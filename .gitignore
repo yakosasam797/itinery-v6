@@ -11,3 +11,5 @@ dist-standalone/
 playwright-report/
 test-results/
 artifacts/
+
+.vercel/

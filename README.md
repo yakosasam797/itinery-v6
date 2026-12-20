@@ -41,3 +41,28 @@ For local PDF export, install Chromium with `npx playwright install chromium`.
 The earlier proposal versions remain available because V6 shares their modules.
 Generated output, local drafts, credentials, dependencies and temporary QA captures
 are excluded. This is a source import; it does not copy browser-saved proposals.
+
+## Vercel deployment
+
+Use the repository root as the Vercel project's Root Directory (`.`).
+`vercel.json` uses Services mode with one public `itinerary-builder` Vite service.
+`packages/ui` and `packages/format` are build-time npm workspace dependencies,
+not separately deployed services. No service bindings are needed or declared.
+
+The service installs from the root lockfile, builds the shared packages and
+itinerary site, and deploys `projects/itinerary-builder/site/dist`.
+The domain root redirects to `/proposal.html?version=am`. All public paths route
+to the frontend, and assets/API URLs keep their existing `/` base.
+
+Test Services mode from the repository root:
+
+```sh
+npx vercel@latest dev --local
+```
+
+The deployed frontend keeps drafts in the visitor's browser. Customer-link
+publishing and response collection require the local sharing server and are not
+provided by this static deployment. PDF export retains its existing print fallback;
+the Cloudflare Worker is not deployed by this configuration. No production storage,
+authentication, or private backend has been added. External weather calls remain
+browser-to-provider requests and do not use Vercel service bindings.

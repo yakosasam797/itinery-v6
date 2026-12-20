@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "itinerary-builder": {
+      "root": "projects/itinerary-builder",
+      "framework": "vite",
+      "installCommand": "cd ../.. && npm ci --ignore-scripts",
+      "buildCommand": "cd ../.. && npm run build",
+      "devCommand": "vite --config site/vite.config.ts --host 127.0.0.1 --port $PORT",
+      "outputDirectory": "site/dist"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/proposal.html?version=am",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "itinerary-builder"
+      }
+    }
+  ]
+}
