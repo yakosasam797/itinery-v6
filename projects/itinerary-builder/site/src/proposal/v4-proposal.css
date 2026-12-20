@@ -1,0 +1,379 @@
+main:has([data-round="4"]) {
+  scrollbar-gutter: stable;
+}
+
+@media (min-width: 1000px) {
+  /* paryatech-ignore-next-line no-ds-restyle -- Align V4 breadcrumb text with the shell's page gutter. */
+  .pt-shell__workspace:has([data-round="4"]) > .pt-topbar { padding-inline-start: var(--pt-page-pad); }
+}
+
+[data-round="4"] {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+[data-round="4"] .v4-next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  min-height: var(--pt-size-control-md);
+  padding-inline: var(--pt-space-3);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-subtle);
+  font-size: var(--pt-type-meta-size);
+}
+
+[data-round="4"] .v4-record-dates {
+  white-space: nowrap;
+}
+
+[data-round="4"] .v4-assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.v4-assignee-avatar { font-size: var(--pt-type-micro-size); }
+/* V4 · K labelled assignee (ghost Button): muted "Assigned to" prefix, then the person. */
+.v4-assignee-label { display: inline-flex; gap: var(--pt-space-1-5); align-items: center; }
+.v4-assignee-prefix { color: var(--pt-color-text-muted); font-weight: var(--pt-type-body-weight); }
+
+[data-round="4"] .v4-record-mobile-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  [data-variant="B"] .v4b-record-tabs { --pt-tabbar-fade: var(--pt-space-10); }
+}
+
+.v4-stack, .v4-stack-small { display: grid; min-width: 0; gap: var(--pt-space-5); }
+.v4-stack-small { gap: var(--pt-space-3); }
+/* paryatech-ignore-next-line no-ds-restyle -- Panel has no compact header variant for the proposal's 52px rhythm. */
+[data-round="4"] .pt-panel__head { min-height: calc(var(--pt-size-control-md) + var(--pt-space-4)); padding-block: var(--pt-space-2); }
+.v4-muted { margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.v4-inline-actions, .v4-quote-hero, .v4-version-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--pt-space-2); }
+.v4-version-row { justify-content: space-between; border-block-start: 1px solid var(--pt-color-border-subtle); padding-block-start: var(--pt-space-3); }
+.v4-quote-hero { margin-block-end: var(--pt-space-3); }
+.v4-quote-unknown { font-size: var(--pt-type-section-title-size); }
+.v4-requirements { max-width: var(--pt-size-content-max); margin-inline: auto; }
+.v4-announcement { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.v4-form-error { padding: var(--pt-space-3); color: var(--pt-color-status-danger-text); }
+.v4-choice-rows { gap: var(--pt-space-2); }
+.v4-choice-rows > div { min-height: calc(2 * var(--pt-size-control-sm)); padding: var(--pt-space-2) var(--pt-space-3); border: 1px solid var(--pt-color-border-subtle); border-radius: var(--pt-radius-md); }
+.v4-choice-rows label { display: flex; align-items: center; gap: var(--pt-space-2); font-size: var(--pt-type-subsection-title-size); }
+.v4-create-options { display: grid; gap: var(--pt-space-2); margin: 0; padding: 0; list-style: none; }
+.v4-create-option {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--pt-space-3);
+  inline-size: 100%; min-block-size: calc(2 * var(--pt-size-control-sm)); padding: var(--pt-space-2) var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default); border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); font: inherit; text-align: start; cursor: pointer;
+}
+.v4-create-option:hover { border-color: var(--pt-color-border-strong); background: var(--pt-color-bg-subtle); }
+.v4-create-option:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.v4-create-option-icon { display: grid; place-items: center; inline-size: var(--pt-size-control-md); block-size: var(--pt-size-control-md); border-radius: var(--pt-radius-md); color: var(--pt-color-tone-work-text); background: var(--pt-color-tone-work-bg); }
+.v4-create-option-copy { display: grid; gap: var(--pt-space-1); }
+.v4-create-option-copy strong { font-size: var(--pt-type-subsection-title-size); }
+.v4-create-option-copy > span { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+@media (min-width: 1001px) {
+  .v4-traveller-table [role="cell"] label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* paryatech-ignore-next-line no-ds-restyle -- Compact table cells need room for a 38px form control in a 44px row. */
+  .v4-traveller-table [role="cell"] { padding-block: calc((var(--pt-size-table-row-compact) - var(--pt-size-input) - 1px) / 2); }
+}
+@container pt-table (max-width: 639px) {
+  /* paryatech-ignore-next-line no-ds-restyle -- Editable traveller fields already include their own labels. */
+  .v4-traveller-table [data-mobile="meta"][data-label]::before { content: none; }
+}
+.v4-traveller-table [role="cell"] > div { width: 100%; }
+.v4-event-actor { color: var(--pt-color-text-muted); font-weight: 400; }
+.v4-milestone-summary { display: none; }
+@media (max-width: 767px) {
+  .v4-milestone-strip { display: none; }
+  .v4-milestone-summary { display: block; }
+}
+.v4-cost-toolbar { padding: var(--pt-space-2) var(--pt-space-4); }
+/* paryatech-ignore-next-line no-ds-restyle -- The service filter needs a full-width slot so its chips can wrap within the panel. */
+.v4-cost-toolbar .pt-list-toolbar__slot { min-width: 0; flex: 1 1 100%; }
+.v4-cost-vendor { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v4-cost-rates [role="row"]:has(.v4-cost-group) { background: var(--pt-color-bg-raised); }
+.v4-cost-rates [role="cell"]:has(.v4-cost-group) { grid-column: 1 / -1; }
+.v4-cost-rates [role="cell"]:has(.v4-cost-group) ~ [role="cell"] { display: none; }
+/* paryatech-ignore-next-line no-ds-restyle -- Remove the second gap between the template toolbar and first lane. */
+.v4-query-board .pt-kanban__scroller { padding-block-start: 0; }
+/* paryatech-ignore-next-line no-ds-restyle -- ActivityTimeline has no compact row density; proposal actors are already inline in the event. */
+.v4-proposal-timeline .pt-activity-timeline__item { min-height: var(--pt-size-table-row-compact); grid-template-columns: auto var(--pt-space-8) minmax(0, 1fr); grid-template-areas: "when rail event"; padding-block: 0; }
+/* paryatech-ignore-next-line no-ds-restyle -- Keep clock, marker and event in one row even when a narrow timeline would normally stack them. */
+.v4-proposal-timeline :is(.pt-activity-timeline__when, .pt-activity-timeline__rail) { margin-block: 0; padding: 0; align-items: center; }
+/* paryatech-ignore-next-line no-ds-restyle -- The actor is part of the event text in this density. */
+.v4-proposal-timeline .pt-activity-timeline__actor:empty { display: none; }
+/* paryatech-ignore-next-line no-ds-restyle -- Match the proposal ledger’s date treatment. */
+.v4-proposal-timeline .pt-activity-timeline__day { font-family: var(--pt-type-mono-family); }
+/* paryatech-ignore-next-line no-ds-restyle -- Match the activity timeline to the compact table row rhythm. */
+.v4-proposal-timeline .pt-activity-timeline__event { grid-area: event; padding: var(--pt-space-2) 0; }
+/* paryatech-ignore-next-line no-ds-restyle -- Restore centered connectors for the inline proposal timeline. */
+.v4-proposal-timeline .pt-activity-timeline__rail::before { height: 50%; }
+/* paryatech-ignore-next-line no-ds-restyle -- Restore centered connectors for the inline proposal timeline. */
+.v4-proposal-timeline .pt-activity-timeline__rail::after { top: auto; bottom: 0; height: 50%; }
+/* paryatech-ignore-next-line no-ds-restyle -- The default padded facts slot adds a second inset; the proposal fields align with the Panel title. */
+.v4-facts .pt-description-list__item { padding-inline-start: 0; }
+/* paryatech-ignore-next-line no-ds-restyle -- DescriptionList has no inline ledger density for quote amounts. */
+.v4-quote-lines .pt-description-list__item { flex-direction: row; justify-content: space-between; align-items: center; min-height: var(--pt-size-control-sm); padding: 0; border-inline-end: 0; }
+/* paryatech-ignore-next-line no-ds-restyle -- Inline ledger values share the right edge of the quote panel. */
+.v4-quote-lines .pt-description-list__value { margin: 0; justify-content: flex-end; }
+/* paryatech-ignore-next-line no-ds-restyle -- DescriptionList labels are strings, so align the markup tag beside its label from the value slot. */
+.v4-quote-lines .pt-description-list__value:has(.v4-markup-tag) { flex: 1; justify-content: space-between; }
+
+[data-round="4"] .v4-preview { min-width: 0; margin-block-start: calc(-1 * var(--pt-space-5)); }
+.v4-preview-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  margin-block: var(--pt-space-2) var(--pt-space-4);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+}
+[data-round="4"] .v4-preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  min-height: var(--pt-size-control-md);
+  margin-block-end: var(--pt-space-4);
+  background: var(--pt-color-bg-surface);
+}
+[data-round="4"] .v4-preview-actions { display: flex; align-items: center; gap: var(--pt-space-2); margin-inline-start: auto; }
+[data-round="4"] .v4-preview-grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--pt-size-rail); gap: var(--pt-space-5); }
+[data-round="4"] .v4-preview-rail { display: grid; align-content: start; gap: var(--pt-space-5); position: sticky; inset-block-start: calc(var(--pt-size-control-md) + var(--pt-space-4)); align-self: start; max-height: calc(100dvh - var(--pt-size-topbar) - var(--pt-space-8) - var(--pt-size-control-md) - var(--pt-space-4)); overflow: auto; }
+[data-round="4"] .v4-preview-meta, .v4-preview-privacy { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+[data-round="4"] .v4-preview-compact { display: none; min-width: 0; gap: var(--pt-space-2); }
+[data-round="4"] .v4-preview-canvas { min-width: 0; background: var(--pt-color-bg-muted); border: 1px solid var(--pt-color-border-default); border-radius: var(--pt-radius-lg); padding: 0 var(--pt-space-5) var(--pt-space-5); }
+[data-round="4"] .v4-preview-frame { margin-inline: auto; overflow: hidden; }
+[data-round="4"] [data-device="mobile"] .v4-preview-frame { max-width: 390px; max-height: 844px; overflow: auto; border-radius: var(--pt-radius-xl); box-shadow: var(--pt-shadow-panel); }
+[data-round="4"] [data-device="desktop"] .v4-preview-frame { height: var(--v4-document-height); }
+[data-round="4"] [data-device="desktop"] [data-staff-document] { width: 1280px; transform: scale(var(--v4-document-scale, 1)); transform-origin: top left; }
+@media (min-width: 768px) {
+  .ps-ui-n [data-round="4"] [data-device] .v4-preview-frame {
+    max-block-size: max(var(--pt-space-14), calc(100dvh - var(--v4-frame-top, var(--pt-size-topbar)) - var(--pt-space-3)));
+    overflow: auto;
+  }
+  .ps-ui-n [data-round="4"] [data-device="desktop"] [data-staff-document] {
+    transform: none; zoom: var(--v4-document-scale, 1);
+  }
+}
+.v4-preview-content-form { display: grid; gap: var(--pt-space-4); }
+.v4-preview-cover p { display: block; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--pt-color-text-muted); }
+.v4-preview-cover { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--pt-space-3); }
+.v4-preview-cover img { width: 64px; height: 48px; border-radius: var(--pt-radius-sm); object-fit: cover; }
+.v4-preview-cover > div { min-width: 0; }
+.v4-preview-privacy { display: flex; align-items: center; gap: var(--pt-space-2); }
+
+@media (max-width: 1279px) {
+  [data-round="4"] .v4-preview-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+
+@media (min-width: 1001px) {
+  /* paryatech-ignore-next-line no-ds-restyle -- Proposal rails stack at the viewport breakpoint, not at the shell container breakpoint. */
+  [data-round="4"] .pt-record-overview__columns { grid-template-columns: minmax(0, 2fr) minmax(320px, var(--pt-size-rail)); }
+}
+
+@media (max-width: 1023px) {
+  [data-round="4"] .v4-preview-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-round="4"] .v4-preview-rail, [data-round="4"] .v4-preview-toolbar > .v4-preview-meta { display: none; }
+  [data-round="4"] .v4-preview-compact { display: flex; }
+}
+
+@media (max-width: 767px) {
+  [data-round="4"] .v4-preview-device, [data-round="4"] .v4-preview-print { display: none; }
+  [data-round="4"] .v4-preview-canvas { padding: 0; background: transparent; border: 0; }
+  [data-round="4"] [data-device] .v4-preview-frame { max-width: none; max-height: none; height: auto; overflow: visible; border-radius: 0; box-shadow: none; }
+  [data-round="4"] [data-device] [data-staff-document] { width: auto; transform: none; }
+  [data-round="4"] .v4-client-action { position: fixed; z-index: 3; inset: auto var(--pt-page-pad) 0; padding-block: var(--pt-space-2) max(var(--pt-space-2), env(safe-area-inset-bottom)); background: var(--pt-color-bg-surface); }
+  [data-round="4"] .v4-preview { padding-block-end: calc(var(--pt-size-control-sm) + max(var(--pt-space-2), env(safe-area-inset-bottom))); }
+  [data-round="4"] .v4-client-action button { width: 100%; }
+  .v4-preview-frame .cx-b-decision { inset-block-end: calc(var(--pt-size-control-sm) + var(--pt-space-4)); }
+  .ps-ui-n [data-round="4"] .v4-preview { padding-block-end: 0; }
+  .ps-ui-n [data-round="4"] .v4-preview-toolbar { flex-wrap: wrap; padding-block-end: var(--pt-space-2); }
+  .ps-ui-n [data-round="4"] .v4-client-action {
+    position: static; flex: 1 0 100%; display: flex; justify-content: flex-end; padding: 0;
+  }
+  .ps-ui-n [data-round="4"] .v4-client-action button { width: auto; }
+  .ps-ui-n .v4-preview-frame .cx-b-decision { inset-block-end: 0; }
+}
+
+[data-round="4"] .jb-main[data-record-preview] { padding-block-start: var(--pt-space-3); }
+[data-round="4"] .v4-preview[data-record-preview] { margin-block-start: 0; }
+[data-round="4"] .v4-preview-record-toolbar { position: static; }
+.v4-share-link { display: grid; gap: var(--pt-space-3); }
+.v4-share-link__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-2); }
+.v4-share-offer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--pt-space-2) var(--pt-space-4);
+  margin: 0;
+}
+.v4-share-offer dt { color: var(--pt-color-text-muted); }
+.v4-share-offer dd { margin: 0; overflow-wrap: anywhere; }
+.v4-share-offer + .v4-share-link { margin-block-start: var(--pt-space-4); }
+[data-round="4"] .v4-preview[data-record-preview] .v4-preview-rail { position: static; max-block-size: none; overflow: visible; }
+.mb-settings-button { flex: none; }
+.v4r-record-tabs { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--pt-space-2); }
+
+[data-round="4"] .v4-preview[data-journey-workspace] .v4-preview-record-toolbar {
+  flex-wrap: wrap;
+  margin-block-end: var(--pt-space-3);
+  padding-block-end: 0;
+}
+[data-round="4"] [data-journey-workspace] .v4-preview-compact { display: flex; flex: 0 1 auto; }
+[data-round="4"] [data-journey-workspace] .v4-preview-actions { order: 0; flex: 0 0 auto; }
+.journey-preview-document {
+  margin-inline: auto;
+  max-inline-size: 80rem;
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+}
+.journey-preview-document[data-narrow] { max-inline-size: 390px; }
+@media print {
+  .journey-preview-document, .journey-preview-document[data-narrow] { max-inline-size: none; border: 0; }
+}
+
+@media (max-width: 767px) {
+  [data-round="4"] .v4-preview-record-toolbar .v4-preview-device { display: block; }
+  [data-round="4"] .v4-preview-record-toolbar .v4-preview-compact { flex: 1 1 0; }
+  [data-round="4"] .v4-preview-record-toolbar .v4-preview-actions { order: 1; flex: 1 0 100%; flex-wrap: wrap; }
+  [data-round="4"] .v4-preview-record-toolbar .v4-preview-actions > :last-child { margin-inline-start: auto; }
+  [data-round="4"] .v4-preview[data-record-preview] [data-device="desktop"] .v4-preview-frame { overflow: clip; }
+  [data-round="4"] .v4-preview[data-record-preview] [data-device="desktop"] [data-staff-document] {
+    width: 1280px;
+    zoom: var(--v4-document-scale, 1);
+  }
+  [data-round="4"] .v4-preview[data-record-preview] [data-actual-size] .v4-preview-frame {
+    max-block-size: max(var(--pt-space-14), calc(100dvh - var(--v4-frame-top) - var(--pt-space-3)));
+    overflow: auto;
+  }
+}
+
+.v4-record-heading h1[tabindex="-1"]:focus, .v4j-record-heading h1[tabindex="-1"]:focus { outline: none; }
+
+@media (max-width: 600px) {
+  [data-round="4"] .v4-record-heading {
+    position: relative;
+    padding: var(--pt-space-3);
+  }
+
+  /* paryatech-ignore-next-line no-ds-restyle -- This staff record needs the compact action placement from the measured spec, which RecordHeader cannot express through props. */
+  [data-round="4"] .v4-record-heading .pt-record-header__layout {
+    display: block;
+  }
+
+  /* paryatech-ignore-next-line no-ds-restyle -- Keep the status adjacent to the title in the compact record header. */
+  [data-round="4"] .v4-record-heading .pt-record-header__title-row {
+    flex-direction: row;
+    align-items: center;
+    padding-inline-end: calc(2 * var(--pt-size-control-sm) + var(--pt-space-4));
+  }
+
+  /* paryatech-ignore-next-line no-ds-restyle -- Wrap long names beside the mobile action slot above. */
+  [data-round="4"] .v4-record-heading .pt-record-header__title {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* paryatech-ignore-next-line no-ds-restyle -- RecordHeader has no mobile action slot on its title line. */
+  [data-round="4"] .v4-record-heading .pt-record-header__actions {
+    position: absolute;
+    inset-block-start: var(--pt-space-3);
+    inset-inline-end: var(--pt-space-3);
+    display: flex;
+    flex-wrap: nowrap;
+    inline-size: max-content;
+    gap: var(--pt-space-1);
+  }
+}
+
+/* V4 · J builder on the Itinerary tab: a title-only RecordHeader carries the proposal's h1, and the
+   builder's route, Customer view and Share sit beside the record tabs so the editor starts high. */
+.v4j-tabs-row { display: flex; flex-wrap: wrap; align-items: stretch; column-gap: var(--pt-space-3); border-block-end: 1px solid var(--pt-color-border-default); }
+.v4j-tabs-row > .v4j-record-tabs { flex: 0 0 auto; width: auto; }
+.v4j-record-slot { display: flex; flex: 1 1 0; align-items: center; justify-content: flex-end; min-width: 0; }
+.v4j-tabs-row > :last-child { align-self: center; }
+@media (max-width: 767px) {
+  .v4j-tabs-row > .v4j-record-tabs { flex-basis: 100%; }
+  .v4j-record-slot { padding-block: var(--pt-space-2); }
+}
+
+/* V4 · L round 3: header actions (assignee, route, Customer view, Share, more) on one line; tabs alone below. */
+.v4l-head-actions { display: flex; flex-wrap: wrap; gap: var(--pt-space-2) var(--pt-space-3); align-items: center; justify-content: flex-end; min-width: 0; }
+.v4l-head-slot { flex: 0 1 auto; }
+.v4l-tabs-row > .v4j-record-tabs { flex: 0 1 auto; }
+.v4l-route-slot { display: flex; flex: 1 1 0; align-items: center; justify-content: flex-end; min-width: 0; }
+/* V4 · L header (fix pass 2): between the stacked layout and a roomy header, the assignee drops its "Assigned to"
+   prefix (the button's accessible name keeps it) so the title stays whole; stacked, the actions line up with the title. */
+@container pt-record-header (min-width: 761px) and (max-width: 1000px) {
+  .v4l-record-heading .v4-assignee-prefix { display: none; }
+}
+@container pt-record-header (min-width: 761px) and (max-width: 900px) {
+  .v4l-record-heading .v4-assignee-label > span:last-child { display: none; }
+}
+@container pt-record-header (max-width: 760px) {
+  .v4l-record-heading .v4l-head-actions { justify-content: flex-start; margin-inline-start: calc(var(--pt-space-3) * -1); }
+}
+/* Phones (fix pass 3): the status and the assignee share one line under the title; the ghost button's own inner
+   space is the gap between them. */
+.v4l-head-assignee { display: inline-flex; flex-wrap: wrap; gap: var(--pt-space-1); align-items: center; }
+
+/* V4 · M record header (designer 2026-11-28): the title takes focus on open for screen readers, without a ring. */
+[data-m-header] .v4m-record-heading h1[tabindex="-1"]:focus:not(:focus-visible),
+[data-m-header] .v4m-record-heading h1[tabindex="-1"]:focus { outline: none; }
+/* Mid-width cards: the actions take their own row under the identity, so the title and facts keep the full width. */
+@container pt-record-header (min-width: 521px) and (max-width: 960px) {
+  /* paryatech-ignore-next-line no-ds-restyle -- DS-GAP: RecordHeader cannot move several actions under the identity at mid widths (proposed: actionsPlacement="below"). */
+  [data-m-header] .v4m-record-heading .pt-record-header__layout { flex-wrap: wrap; }
+  /* paryatech-ignore-next-line no-ds-restyle -- Same DS-GAP: the actions row starts under the title instead of squeezing it. */
+  [data-m-header] .v4m-record-heading .pt-record-header__actions { width: 100%; justify-content: flex-start; margin-left: 0; }
+}
+/* M header actions: Preview and Share, then ⋯ (Undo · Redo live at the top-left of the builder's content). */
+[data-m-header] .v4m-head-actions { display: flex; align-items: center; gap: var(--pt-space-2); }
+.q-assignee-options { display: grid; gap: var(--pt-space-3); }
+.q-saved-version-page { display: grid; gap: var(--pt-space-4); padding: var(--pt-page-pad); }
+.q-saved-version-tools,
+.q-saved-version-tools > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-2); }
+.q-saved-version-tools { justify-content: space-between; }
+.q-saved-version-page .pi-preview-device-bar { padding: 0; }
+.q-saved-version-page .pf-preview-layout { display: block; height: auto; overflow: visible; }
+.q-saved-version-page .pf-client-paper {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  overflow: visible;
+  border-radius: var(--pt-radius-md);
+}
+.q-saved-version-page[data-mobile-preview] .pf-client-paper { max-inline-size: 24.375rem; }
+.q-saved-version-page .pe-mobile-decision-bar {
+  position: sticky;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  transform: none;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+/* Phones: the actions get their own row under the trip's identity (thumbnail, title, facts), never over the photo. */
+.v4s-draft-short { display: none; }
+@container pt-record-header (max-width: 520px) {
+  /* paryatech-ignore-next-line no-ds-restyle -- DS-GAP: on phones RecordHeader puts the actions beside the photo; M's four actions need their own row. */
+  [data-m-header] .v4m-record-heading .pt-record-header__actions { order: 3; grid-column: 1 / -1; justify-content: flex-start; flex-wrap: nowrap; }
+  /* paryatech-ignore-next-line no-ds-restyle -- The same RecordHeader action-placement gap requires wrapping the Save proposal action and overflow menu on phones. */
+  [data-m-header] .v4m-record-heading .pt-record-header__actions:has([data-save-action]) { flex-wrap: wrap; }
+  [data-m-header] .v4m-preview-label { display: none; }
+  .v4s-draft-full { display: none; }
+  .v4s-draft-short { display: inline; }
+}

@@ -1,0 +1,47 @@
+/* PersonInline: avatar + name (+ subtitle) inside detail lists. Inline so it sits in a
+   DescriptionList <dd> or an ItemList value without forcing a block. */
+.pt-person-inline {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2);
+  vertical-align: middle;
+}
+
+.pt-person-inline--xs {
+  gap: var(--pt-space-1-5);
+}
+
+.pt-person-inline__avatar {
+  flex: none;
+}
+
+.pt-person-inline__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  text-align: left;
+}
+
+.pt-person-inline__name {
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-person-inline__subtitle {
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-micro-size);
+  font-weight: var(--pt-type-body-weight);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

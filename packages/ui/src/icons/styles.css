@@ -1,0 +1,15 @@
+.pt-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  stroke-width: var(--pt-icon-stroke);
+}
+/* Tiny glyphs that read thin at small sizes (brand caret, kebab dots). */
+.pt-icon[data-weight="strong"] { stroke-width: var(--pt-icon-stroke-strong); }
+
+.pt-icon--xs { width: var(--pt-size-icon-xs); height: var(--pt-size-icon-xs); }
+.pt-icon--sm { width: var(--pt-size-icon-sm); height: var(--pt-size-icon-sm); }
+.pt-icon--md { width: var(--pt-size-icon-md); height: var(--pt-size-icon-md); }
+.pt-icon--nav { width: var(--pt-size-icon-nav); height: var(--pt-size-icon-nav); }
+.pt-icon--lg { width: var(--pt-size-icon-lg); height: var(--pt-size-icon-lg); }
+.pt-icon--xl { width: var(--pt-size-icon-xl); height: var(--pt-size-icon-xl); }

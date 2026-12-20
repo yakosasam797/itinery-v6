@@ -1,0 +1,226 @@
+/* Version G: day context and its service tiles share one overview row. */
+.pg-shell .pf-day {
+  padding-block: 28px;
+  gap: 20px;
+}
+.pg-day-overview {
+  display: grid;
+  grid-template-columns: minmax(120px, 148px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  min-height: 112px;
+}
+.pg-day-info {
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
+}
+.pg-day-info > div > span {
+  display: block;
+  font-size: 11px;
+  color: var(--pt-color-text-muted);
+  margin-bottom: 5px;
+}
+.pg-day-info h3 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.pg-day-info p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--pt-color-text-muted);
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.pg-day-overview > .pf-day-heading-actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pg-day-overview .pf-day-heading-actions strong {
+  font:
+    550 15px/1.4 Onest,
+    sans-serif;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pg-day-overview .pf-day-heading-actions .pt-icon-button {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border-color: transparent;
+}
+.pg-day-overview > .pf-service-strip {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 3px 0 0;
+  gap: 16px 12px;
+  min-width: 0;
+}
+.pg-shell .pf-service-tile {
+  width: 100px;
+}
+.pg-shell .pf-add-service {
+  width: 84px;
+}
+.pg-shell .pf-service-tile > span,
+.pg-shell .pf-add-service > span {
+  width: 58px;
+  height: 56px;
+  margin-bottom: 11px;
+}
+.pg-shell .pf-service-tile > strong {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 33px;
+}
+.pg-shell .pf-service-tile > small {
+  font-size: 10px;
+  line-height: 1.5;
+}
+.pg-shell .pf-add-service > strong {
+  font-size: 11px;
+}
+.pg-shell .pf-add-service:hover > span {
+  border-color: var(--pt-color-action-primary);
+  background: var(--pt-color-action-primary-soft);
+}
+.pg-empty-day-hint {
+  align-self: center;
+  font-size: 11px;
+  color: var(--pt-color-text-muted);
+  padding-bottom: 23px;
+}
+.pg-shell .pf-day-bottom {
+  padding-top: 18px;
+}
+.pg-shell .pf-vendor-list {
+  margin-top: 18px;
+}
+.pg-day-overview > .pf-simple-day {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+.pg-day-overview > .pf-simple-day > img {
+  width: 38%;
+  height: 112px;
+}
+.pg-day-overview > .pf-simple-day > span {
+  font-size: 18px;
+}
+@media (max-width: 1300px) {
+  .pg-day-overview {
+    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-rows: min-content 1fr;
+    gap: 15px 18px;
+  }
+  .pg-day-overview > .pf-day-heading-actions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .pg-day-overview .pf-day-subtotal {
+    align-items: flex-start;
+  }
+  .pg-day-overview > .pf-service-strip,
+  .pg-day-overview > .pf-simple-day {
+    grid-row: 1 / 3;
+  }
+  .pg-shell .pf-service-tile {
+    width: 94px;
+  }
+  .pg-day-overview > .pf-service-strip {
+    gap: 16px 9px;
+  }
+}
+@media (max-width: 700px) {
+  .pg-shell .pf-day {
+    gap: 13px;
+    padding-block: 24px;
+  }
+  .pg-day-overview {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 14px 12px;
+  }
+  .pg-day-info h3 {
+    font-size: 18px;
+  }
+  .pg-day-info p {
+    font-size: 10px;
+  }
+  .pg-day-info > div > span {
+    font-size: 10px;
+  }
+  .pg-shell .pf-service-tile,
+  .pg-shell .pf-add-service {
+    width: 76px;
+  }
+  .pg-day-overview > .pf-service-strip {
+    gap: 14px 6px;
+  }
+  .pg-shell .pf-service-tile > span,
+  .pg-shell .pf-add-service > span {
+    width: 50px;
+    height: 50px;
+  }
+  .pg-shell .pf-service-tile > strong {
+    font-size: 10px;
+    min-height: 30px;
+  }
+  .pg-shell .pf-service-tile > small {
+    font-size: 9px;
+  }
+  .pg-shell .pf-add-service > strong {
+    font-size: 10px;
+  }
+  .pg-day-overview .pf-day-heading-actions {
+    gap: 3px;
+  }
+  .pg-day-overview .pf-day-heading-actions strong {
+    font-size: 13px;
+  }
+  .pg-day-overview > .pf-simple-day {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .pg-day-overview > .pf-simple-day > img {
+    width: 100%;
+    height: 85px;
+  }
+  .pg-day-overview > .pf-simple-day > span {
+    font-size: 15px;
+    padding-inline: 10px;
+  }
+  .pg-day-overview > .pf-simple-day > .pt-icon {
+    margin: 0 10px 10px auto;
+  }
+  .pg-empty-day-hint {
+    width: 100%;
+    text-align: left;
+    font-size: 10px;
+    padding: 0;
+  }
+}
+@media (max-width: 370px) {
+  .pg-day-overview {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pg-day-overview > .pf-day-heading-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .pg-day-overview > .pf-service-strip,
+  .pg-day-overview > .pf-simple-day {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .pg-day-overview .pf-day-subtotal {
+    align-items: flex-end;
+  }
+}

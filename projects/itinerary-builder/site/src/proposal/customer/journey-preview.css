@@ -1,0 +1,124 @@
+/* Use the existing customer templates and brand colours with a quieter reading layout. */
+@media screen {
+  .cx-itinerary[data-journey-preview] {
+    --cx-section-gap: var(--pt-space-10);
+    --cx-heading-gap: var(--pt-space-4);
+  }
+
+  [data-journey-preview] .cx-day .cx-day-lead .cx-picture {
+    max-block-size: clamp(8rem, 32cqi, 14rem);
+  }
+  [data-journey-preview] .cx-day .cx-day-strip .cx-picture {
+    max-block-size: 7rem;
+  }
+
+  [data-journey-preview] .cx-cover .cx-lede {
+    max-inline-size: 54ch;
+    font-size: var(--cx-body-size);
+    line-height: 1.65;
+  }
+
+  [data-journey-preview] .cx-guide-title:has(.cx-option-picker) .cx-mini-price,
+  [data-logistics-options] .cx-guide-title .cx-mini-price { display: none; }
+  [data-journey-preview] .cx-guide-title:has(.cx-option-picker) .cx-guide-summary,
+  [data-logistics-options] .cx-guide-title .cx-guide-summary {
+    justify-items: start;
+    padding: 0;
+    background: transparent;
+  }
+  [data-journey-preview] .cx-bali-cover[data-photo] { min-block-size: clamp(22rem, 55svh, 35rem); }
+  [data-journey-preview] .cx-bali-cover-copy { padding-block-end: var(--pt-space-8); }
+  [data-journey-preview] .cx-bali-facts { display: grid; gap: var(--pt-space-3); }
+  [data-journey-preview] .cx-bali-facts .cx-b-cover-options { margin-block-start: 0; }
+  [data-journey-preview] .cx-b-terms .cx-terms-grid { align-items: start; }
+
+  :is(.journey-preview-document[data-contained-decision], .journey-customer-preview__frame) .cx-b-decision {
+    position: sticky;
+    box-sizing: border-box;
+    margin-block-end: calc(-1 * var(--cx-b-bar-space));
+  }
+
+  @container itinerary (max-width: 767px) {
+    [data-journey-preview] :is(.cx-rajasthan-c, .cx-heritage-cover) { --cx-logo-height: var(--pt-space-12); }
+    [data-journey-preview] .cx-rajasthan-c h1 { font-size: var(--pt-space-8); }
+    [data-journey-preview] .cx-rajasthan-c:has(.cx-triptych) .cx-rajasthan-intro { order: 1; }
+    [data-journey-preview] .cx-rajasthan-c:has(.cx-triptych) .cx-rajasthan-key { order: 2; }
+    [data-journey-preview] .cx-rajasthan-c .cx-triptych figure:first-child .cx-picture { aspect-ratio: 16 / 10; }
+
+    [data-journey-preview] .cx-heritage-cover:has(.cx-heritage-cover-image) {
+      justify-items: center;
+      text-align: center;
+    }
+    [data-journey-preview] .cx-heritage-cover:has(.cx-heritage-cover-image) .cx-heritage-title { display: contents; }
+    [data-journey-preview] .cx-heritage-title :is(.cx-logo, .cx-wordmark) { justify-self: center; }
+    [data-journey-preview] .cx-heritage-cover:has(.cx-heritage-cover-image) :is(.cx-lede, .cx-facts) { order: 1; }
+  }
+
+  [data-journey-preview] .cx-option-picker[data-compact] { gap: var(--pt-space-2); }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    min-block-size: var(--cx-target);
+    padding: var(--pt-space-2) var(--pt-space-3);
+    border: 1px solid var(--cx-rule-strong);
+    border-radius: var(--cx-b-choice-radius);
+    background: var(--cx-surface);
+    color: var(--cx-ink);
+  }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option[data-selected] {
+    border-color: var(--cx-action);
+    background: var(--cx-surface-tint);
+  }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option:has(:focus-visible) {
+    outline: 2px solid var(--cx-focus);
+    outline-offset: 2px;
+  }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option-money { grid-column: 2; }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option-name { font-variant: normal; }
+  [data-journey-preview] .cx-option-picker[data-compact] .cx-option-badge {
+    display: block;
+    margin: 0;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  [data-journey-preview] .cx-journey-compare {
+    display: inline-flex;
+    gap: var(--pt-space-1);
+    align-items: center;
+    justify-self: start;
+    min-block-size: var(--cx-target);
+    text-underline-offset: var(--pt-space-0-5);
+  }
+  .cx-logistics-options {
+    display: grid;
+    gap: var(--pt-space-2);
+  }
+  .cx-logistics-options .cx-option-picker { max-inline-size: 36rem; }
+  .cx-logistics-options .cx-journey-compare { justify-self: start; }
+}
+
+@media screen {
+  @container itinerary (min-width: 600px) {
+    [data-journey-preview][data-customer-template="journey-rajasthan"] .cx-c-stay {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: start;
+      padding-block: var(--pt-space-5);
+    }
+    [data-journey-preview][data-customer-template="journey-rajasthan"] .cx-c-stay:nth-child(even) .cx-c-media {
+      order: 0;
+    }
+  }
+}
+
+@media print {
+  [data-journey-preview][data-version="f"][data-customer-template="journey-rajasthan"] .cx-c-stay:nth-child(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  [data-journey-preview][data-version="f"][data-customer-template="journey-rajasthan"] .cx-c-stay:nth-child(even) .cx-c-media {
+    order: 0;
+  }
+}

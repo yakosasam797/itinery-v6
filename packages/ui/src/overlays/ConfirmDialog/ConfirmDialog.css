@@ -1,0 +1,16 @@
+/* ConfirmDialog — Modal sm anatomy (pt-modal-overlay / pt-modal--sm) with a message body. */
+
+.pt-confirm__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-3);
+}
+
+.pt-confirm__message {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+  text-wrap: pretty;
+}

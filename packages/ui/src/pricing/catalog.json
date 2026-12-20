@@ -1,0 +1,131 @@
+[
+  {
+    "name": "MinorRateMatrix",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "Exact bigint minor-unit rate-card grid with an explicit ISO currency and distinct price, NA, free and blank cells. Same sticky season/row geometry and keyboard selection as RateMatrix. Decimal typing/paste obeys the currency precision, rejects ambiguous dashes unless dashState is supplied, and rejects an invalid paste atomically. Fill selection, copy first season, exact percentage adjustment and command undo. Internal use only; legacy numeric RateMatrix stays compatible.",
+    "useWhen": ["Application rate cards use bigint minor units and ISO currency", "Editing vendor rates with distinct NA, free and blank meanings", "Rates must preserve precision beyond Number.MAX_SAFE_INTEGER"],
+    "avoidWhen": ["Legacy number-major-unit fixtures → use RateMatrix", "One amount field → use MoneyField", "Customer-facing prices → use Money with a sell-only exact decimal string"],
+    "props": "aria-label: string; rows: RateMatrixRow[]; groups: RateMatrixGroup[]; currency: string (active ISO 4217 with defined minor units); values: MinorRateMatrixValues (rateCellKey → { state: price, amountMinor: bigint } | { state: na|free|blank }); onValuesChange?(next, changedKeys); mode?: view|edit; baseline?; dashState?: blank|na; rowHeaderLabel?; unit?; trimWholeAmounts?: boolean",
+    "example": "<MinorRateMatrix aria-label=\"Room rates\" currency=\"INR\" rows={rows} groups={groups} values={{ [rateCellKey(\"deluxe\", \"peak\", \"cp\")]: { state: \"price\", amountMinor: 980050n } }} mode=\"edit\" onValuesChange={setValues} />",
+    "synonyms": ["bigint", "minor units", "paise", "exact money", "RTC-Q11", "rate card", "spreadsheet", "free", "NA", "paste", "percentage", "undo"],
+    "related": ["RateMatrix", "SeasonHeader", "SeasonLegend", "RateVersionBar", "Panel"]
+  },
+  {
+    "name": "RateMatrix",
+    "kind": "component",
+    "purpose": "Spreadsheet-like price grid for a vendor rate card: rows (room types, vehicle types, activity slots; optional group headers and icons) × column groups (seasons with date ranges and blackouts) × sub-columns (meal plans CP/MAP/AP, occupancy Single/Double/Extra bed, trip types). Mono right-aligned INR, '—' for unpriced cells, sticky row column and header rows, horizontal scroll with faded edges, hairline grid. view | edit modes; cost | sell display (sell shows a margin % hint; derived from markupPercent unless a cell overrides it). Edit mode: role=grid keyboard model (arrows, Shift+arrows select, Home/End, Enter/F2/typing edit, Enter/Tab commit and move, Escape cancel, Delete clears), paste tab-separated blocks from Excel/Sheets (one value fills a selected range), Ctrl+C copies, row Menu (copy first season to all seasons, copy row, clear row). Highlights cells changed against `baseline`; flags negative amounts (error) and sell below cost (warning). INTERNAL ONLY.",
+    "useWhen": [
+      "Viewing or editing a rate card's prices by season × meal plan / occupancy / trip type",
+      "Comparing a rate card version with the previous one (previousValues → ↑/↓ % hints)",
+      "Any tariff, price grid or contract-rate table where both axes are fixed vocabularies and cells are money"
+    ],
+    "avoidWhen": [
+      "A list of rate cards (name, validity, status) → DataTable with StatusBadge domain=\"rateCard\"",
+      "A single price in a form → MoneyField",
+      "Supplements, add-ons or charges with their own columns (basis, unit, dates) → DataTable (+ PriceChip for change vs last version)",
+      "Customer-facing quotes, itineraries or invoices → Money / MoneyCell with the sell price only (never cost or margin)",
+      "Free-form spreadsheets with arbitrary columns → DataTable, or import a file with FileDropzone"
+    ],
+    "props": "aria-label: string; rows: RateMatrixRow[] ({ id, label, description?, icon?, group? }); groups: RateMatrixGroup[] ({ id, name, ranges?, blackouts?, tone?: peak|high|shoulder|low, note?, columns: { id, label, description? }[] }); values: RateMatrixValues (keys from rateCellKey(rowId, groupId, columnId) → { cost, sell? }); onValuesChange?(next, changedKeys); mode?: \"view\"|\"edit\"; display?: \"cost\"|\"sell\"; markupPercent?; baseline?: RateMatrixValues; previousValues?; previousLabel?; rowHeaderLabel? (\"Room type\"); currency? (INR)",
+    "example": "<Panel title=\"Room rates\" meta=\"Per room per night\" padding=\"none\" actions={<SegmentedControl aria-label=\"Price shown\" size=\"sm\" value={display} onValueChange={setDisplay} options={[{ value: \"cost\", label: \"Cost\" }, { value: \"sell\", label: \"Sell +18%\" }]} />} footer={<SeasonLegend seasons={groups} />}><RateMatrix aria-label=\"Room rates\" rows={rows} groups={groups} values={draft} onValuesChange={setDraft} baseline={published} mode={editing ? \"edit\" : \"view\"} display={display} markupPercent={18} /></Panel>",
+    "synonyms": ["rate card", "tariff", "price grid", "pricing matrix", "rate matrix", "seasons", "room rates", "contract rates", "net rates", "meal plan", "CP MAP AP", "occupancy", "price sheet", "spreadsheet grid", "editable grid"],
+    "related": ["SeasonHeader", "SeasonLegend", "RateVersionBar", "PriceChip", "Panel", "SegmentedControl", "RecordPageTemplate", "validateRateMatrix"]
+  },
+  {
+    "name": "SeasonHeader",
+    "kind": "component",
+    "purpose": "Season name with a tone swatch (peak/high/shoulder/low), compact mono date-range chips (\"20 Dec – 5 Jan\") and a red blackout count; full dates with years and blackout reasons are in the accessible text. It is RateMatrix's column-group header; use it alone where a season is labelled outside the grid (quote lines, test-rate results).",
+    "useWhen": [
+      "Labelling a season with its dates outside a RateMatrix (e.g. a night-by-night price breakdown)"
+    ],
+    "avoidWhen": [
+      "Inside a RateMatrix → pass the season as a group; the matrix renders SeasonHeader itself",
+      "A key for all seasons of a card → SeasonLegend",
+      "A plain date range in a table → DateCell with `to`; in text → DateText"
+    ],
+    "props": "name: string; ranges?: { from, to }[]; blackouts?: { from, to, reason? }[]; tone?: \"peak\"|\"high\"|\"shoulder\"|\"low\"",
+    "example": "<SeasonHeader name=\"Peak\" tone=\"peak\" ranges={[{ from: \"2026-12-20\", to: \"2027-01-05\" }]} blackouts={[{ from: \"2026-12-31\", to: \"2027-01-01\", reason: \"New Year gala\" }]} />",
+    "synonyms": ["season", "season label", "date band", "peak season", "blackout", "stop sale"],
+    "related": ["RateMatrix", "SeasonLegend", "DateCell"]
+  },
+  {
+    "name": "SeasonLegend",
+    "kind": "component",
+    "purpose": "Key for a rate card's seasons: swatch, name, every date range, night count, the season rule (\"Overrides High\") and each blackout with its reason. A wrapping list; sits in the footer of the Panel that holds the RateMatrix.",
+    "useWhen": [
+      "Under a RateMatrix so readers see overlapping seasons, priorities and blackout dates at a glance"
+    ],
+    "avoidWhen": [
+      "Blackout dates as the main content of a section → ItemList in a Panel (icon ban, reason, mono date)",
+      "One season label → SeasonHeader"
+    ],
+    "props": "seasons: RateSeason[] (RateMatrixGroup works); aria-label? (\"Seasons\")",
+    "example": "<Panel title=\"Room rates\" padding=\"none\" footer={<SeasonLegend seasons={groups} />}>…</Panel>",
+    "synonyms": ["season legend", "season key", "calendar key", "blackout dates", "season priority"],
+    "related": ["RateMatrix", "SeasonHeader", "Panel"]
+  },
+  {
+    "name": "PriceChip",
+    "kind": "component",
+    "purpose": "A price with its change against a previous version: mono INR amount + a toned pill \"↑ 8.6%\" / \"↓ 4.2%\" / \"–\" / \"New\". Tone follows goodDirection (default \"down\" for vendor costs: up = warning, down = success). Screen readers hear \"up 8.6% from v3 (₹7,000)\". Internal pricing only.",
+    "useWhen": [
+      "A cost or sell column in a DataTable that should show movement since the last rate-card version (supplements, versions, vendor comparisons)",
+      "Review screens before publishing a new rate-card version"
+    ],
+    "avoidWhen": [
+      "A plain amount → Money (text) or MoneyCell (tables)",
+      "Price cells inside a grid → RateMatrix with previousValues (shows the same ↑/↓ hint)",
+      "Customer-facing prices → Money with the sell price only"
+    ],
+    "props": "value: number; previous?: number | null (undefined → no comparison, null → \"New\"); goodDirection?: \"down\"|\"up\"; previousLabel?: string; currency?; size?: \"sm\"|\"md\"",
+    "example": "{ id: \"cost\", header: \"Cost\", align: \"end\", cell: (s) => <PriceChip value={s.cost} previous={s.previousCost} previousLabel=\"v3\" size=\"sm\" /> }",
+    "synonyms": ["price change", "price delta", "rate change", "price trend", "increase", "decrease", "diff"],
+    "related": ["Money", "MoneyCell", "RateMatrix", "DataTable"]
+  },
+  {
+    "name": "RateVersionBar",
+    "kind": "component",
+    "purpose": "Version switcher and publish state for a versioned rate card, above its RateMatrix: \"Version v4\" menu (radio list with status, date and change note), StatusBadge domain=rateCard, a summary (\"Published 12 Aug 2026 · Peak +6%\", \"Superseded by v4\", or \"3 unsaved changes\"), error/warning counts, then Discard changes (only with changes) and optional Publish.",
+    "useWhen": [
+      "A rate card (or any versioned price list) whose versions can be browsed, edited as a draft and published"
+    ],
+    "avoidWhen": [
+      "The full version history with authors and counts → DataTable (Versions tab) with StatusBadge domain=\"rateCard\"",
+      "Page-level record status → RecordHeader status slot",
+      "Publish already in the RecordHeader actions → omit onPublish (one primary per region)"
+    ],
+    "props": "versions: RateVersion[] ({ id, label, status, at?, note? }, newest first); value: string; onValueChange(id); changes?: number; issues?: { errors, warnings }; onPublish?; publishDisabled?; onDiscard?",
+    "example": "<RateVersionBar versions={versions} value={selectedId} onValueChange={setSelectedId} changes={changedRateKeys(draft, published).length} issues={{ errors, warnings }} onDiscard={discard} />",
+    "synonyms": ["version picker", "version switcher", "publish bar", "draft bar", "rate card version", "revision"],
+    "related": ["RateMatrix", "StatusBadge", "Menu", "ConfirmDialog"]
+  },
+  {
+    "name": "validateRateMatrix",
+    "kind": "foundation",
+    "purpose": "Pure helpers for rate cards. validateRateMatrix(rows, groups, values, { display, markupPercent }) → RateIssue[] (error: negative amounts; warning: sell below cost in sell display) for Publish gating and accessible inline alerts. Also exported: rateCellKey, sellOf, displayedAmount, marginPercent, changePercent, changedRateKeys (dirty keys vs a baseline), countPricedCells, parseRateAmount (\"₹5,200\" → 5200, blank → null, text → undefined), parseRatePaste / formatRatePaste (spreadsheet TSV), validateRateCell, nightsIn.",
+    "useWhen": [
+      "Disabling Publish while a draft has errors, and summarising issues in an accessible inline alert",
+      "Counting changed or priced cells for tabs, meta lines and confirm dialogs"
+    ],
+    "avoidWhen": [
+      "Formatting money for display → Money / MoneyCell / @paryatech/format (these helpers return numbers)",
+      "Hand-built keys like `${row}-${season}` → rateCellKey(rowId, groupId, columnId)"
+    ],
+    "props": "validateRateMatrix(rows, groups, values, options?) · changedRateKeys(values, baseline) · countPricedCells(rows, groups, values, display?, markupPercent?) · rateCellKey(rowId, groupId, columnId)",
+    "example": "const issues = validateRateMatrix(rows, groups, draft, { display, markupPercent: 18 }); const canPublish = !issues.some((i) => i.level === \"error\");",
+    "synonyms": ["rate validation", "price validation", "dirty cells", "changed prices", "parse amount", "paste from excel"],
+    "related": ["RateMatrix", "RateVersionBar", "Panel"]
+  },
+  {
+    "name": "Rate card page",
+    "kind": "guideline",
+    "purpose": "Anatomy of a rate card record (golden page /vendors/:vendorId/rate-cards/:rateCardId): AppShell breadcrumbs [CRM, Vendors, <vendor>, <rate card>] + back to the vendor's Rate cards tab › RecordPageTemplate(RecordHeader(title, meta [property, validity, IdChip code, IdChip version, INR], actions: Edit rates (tertiary) → Stop editing + Publish (primary) + overflow Menu [Duplicate, Download PDF, Archive]), banner = edit guidance / validation feedback, TabBar [Rates, Supplements, Policies, Versions, Activity]). Rates = RecordOverviewLayout(main: RateVersionBar + Panel(RateMatrix, actions: Cost/Sell SegmentedControl, footer: SeasonLegend)). Supplements = DataTable (PriceChip cost, MoneyCell sell). Policies = Panels (cancellation ItemList, child policy DescriptionList, blackout ItemList, terms). Versions = DataTable + StatusBadge. Activity = ActivityTimeline in a Panel. Editing creates a draft version; Publish uses ConfirmDialog; cost, sell and margin never reach customer surfaces.",
+    "useWhen": ["Building a hotel, transport or activity rate card screen"],
+    "avoidWhen": ["Customer-facing price lists → quote/package pages with sell prices only (Money)"],
+    "props": "",
+    "example": "See apps/reference/src/pages/vendors/RateCardPage.tsx",
+    "synonyms": ["rate card page", "tariff page", "contract page", "rate card detail"],
+    "related": ["RateMatrix", "RateVersionBar", "RecordPageTemplate", "RecordHeader"]
+  }
+]

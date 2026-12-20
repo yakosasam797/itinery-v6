@@ -1,0 +1,64 @@
+/* BarChart: HTML category axis laid over the SVG (positions from the rendered scene). */
+.pt-bar-chart__axis {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pt-bar-chart__label {
+  position: absolute;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-1);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  font-weight: 500;
+  line-height: var(--pt-type-label-line);
+  pointer-events: auto; /* native title shows the full label when truncated */
+}
+
+.pt-bar-chart__label .pt-icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-bar-chart__label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Vertical: centred under each band; the icon sits above the label so long names keep the band width. */
+.pt-chart--bar:not([data-orientation="horizontal"]) .pt-bar-chart__label {
+  top: calc(var(--pt-bar-top) + var(--pt-space-2));
+  left: var(--pt-bar-x);
+  width: var(--pt-bar-label-width);
+  flex-direction: column;
+  gap: var(--pt-space-1);
+  padding-inline: var(--pt-space-0-5);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.pt-chart--bar:not([data-orientation="horizontal"]) .pt-bar-chart__label-text {
+  max-width: 100%;
+}
+
+/* Horizontal: right-aligned in the label column, centred on each band. */
+.pt-chart--bar[data-orientation="horizontal"] .pt-bar-chart__label {
+  top: var(--pt-bar-y);
+  left: 0;
+  width: var(--pt-bar-label-width);
+  justify-content: flex-end;
+  transform: translateY(-50%);
+}
+
+.pt-bar-chart__axis[data-compact="true"] .pt-bar-chart__label-text {
+  display: none;
+}
+
+.pt-bar-chart__axis[data-compact="true"] .pt-bar-chart__label .pt-icon {
+  color: var(--pt-color-text-secondary);
+}

@@ -1,0 +1,465 @@
+/*
+  RateMatrix — spreadsheet-like price grid.
+  Every row is its own CSS grid with the same track list: [row header | N value columns].
+  Header rows (season groups, then sub-columns) stick to the top of the matrix's own scroll
+  area; the row-header column sticks to the left. Hairline grid (no zebra): subtle cell rules,
+  a default-weight rule between seasons. Amounts are mono, right aligned.
+  The matrix scrolls sideways; faded edges show there is more (start: shadow off the sticky
+  column, end: surface fade).
+*/
+
+.pt-rate-matrix {
+  --pt-rate-matrix-first: 248px; /* layout width of the sticky row-header column */
+  --pt-rate-matrix-cell: 112px; /* minimum value column: fits "₹1,25,000" + hint */
+  --pt-rate-matrix-pad-start: var(--pt-space-5);
+  --pt-rate-matrix-fade: var(--pt-space-8);
+
+  container: pt-rate-matrix / inline-size;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: 1.35;
+}
+
+.pt-rate-matrix__scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+}
+
+.pt-rate-matrix__grid {
+  min-width: calc(var(--pt-rate-matrix-first) + var(--pt-rate-matrix-count) * var(--pt-rate-matrix-cell));
+  outline: none;
+  user-select: none;
+}
+
+.pt-rate-matrix__row {
+  display: grid;
+  grid-template-columns: var(--pt-rate-matrix-first) repeat(var(--pt-rate-matrix-count), minmax(var(--pt-rate-matrix-cell), 1fr));
+  align-items: stretch;
+}
+
+/* ---------- header ---------- */
+.pt-rate-matrix__head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--pt-color-bg-raised);
+}
+
+.pt-rate-matrix__corner,
+.pt-rate-matrix__season,
+.pt-rate-matrix__col {
+  min-width: 0;
+  background: var(--pt-color-bg-raised);
+}
+
+.pt-rate-matrix__corner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  border-right: 1px solid var(--pt-color-border-default);
+}
+
+.pt-rate-matrix__corner--unit {
+  padding: var(--pt-space-3) var(--pt-space-3-5) 0 var(--pt-rate-matrix-pad-start);
+}
+
+.pt-rate-matrix__unit {
+  display: block;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-micro-size);
+  line-height: 1.4;
+}
+
+.pt-rate-matrix__corner--label {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: var(--pt-space-2);
+  min-height: var(--pt-size-table-row-compact);
+  padding: 0 var(--pt-space-3-5) 0 var(--pt-rate-matrix-pad-start);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-table-head-family);
+  font-size: var(--pt-type-table-head-size);
+  font-weight: var(--pt-type-table-head-weight);
+  letter-spacing: var(--pt-type-table-head-tracking);
+  white-space: nowrap;
+}
+
+.pt-rate-matrix__season {
+  grid-column: span var(--pt-rate-matrix-span, 1);
+  padding: var(--pt-space-3) var(--pt-space-3-5) var(--pt-space-2-5);
+  border-left: 1px solid var(--pt-color-border-default);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-rate-matrix__corner + .pt-rate-matrix__season {
+  border-left: 0;
+}
+
+.pt-rate-matrix__col {
+  display: flex;
+  min-height: var(--pt-size-table-row-compact);
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  padding: var(--pt-space-1-5) var(--pt-space-3);
+  border-left: 1px solid var(--pt-color-border-subtle);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  white-space: nowrap;
+}
+
+.pt-rate-matrix__col[data-group-start] {
+  border-left-color: var(--pt-color-border-default);
+}
+
+.pt-rate-matrix__corner--label + .pt-rate-matrix__col {
+  border-left: 0;
+}
+
+.pt-rate-matrix__col-label {
+  line-height: 1.3;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-table-head-family);
+  font-size: var(--pt-type-table-head-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  letter-spacing: var(--pt-type-table-head-tracking);
+}
+
+.pt-rate-matrix__col-description {
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 1.3;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-micro-size);
+  text-overflow: ellipsis;
+}
+
+/* ---------- body ---------- */
+.pt-rate-matrix__cell {
+  position: relative;
+  min-width: 0;
+  min-height: var(--pt-space-14);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+  border-left: 1px solid var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-surface);
+  outline: none;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-rate-matrix__cell[data-group-start] {
+  border-left-color: var(--pt-color-border-default);
+}
+
+.pt-rate-matrix__rowhead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  padding: var(--pt-space-2) var(--pt-space-2) var(--pt-space-2) var(--pt-rate-matrix-pad-start);
+  border-left: 0;
+  border-right: 1px solid var(--pt-color-border-default);
+}
+
+.pt-rate-matrix__rowhead + .pt-rate-matrix__cell {
+  border-left: 0;
+}
+
+.pt-rate-matrix__row-icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-rate-matrix__row-text {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-rate-matrix__row-label {
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-rate-matrix__row-description {
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-micro-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-rate-matrix__row-menu {
+  flex: none;
+  opacity: 0;
+  transition: opacity var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-rate-matrix__row:hover .pt-rate-matrix__row-menu,
+.pt-rate-matrix__rowhead:focus-visible .pt-rate-matrix__row-menu,
+.pt-rate-matrix__row-menu:focus-visible,
+.pt-rate-matrix__row-menu[data-state="open"] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .pt-rate-matrix__row-menu { opacity: 1; }
+}
+
+/* Group header row ("Rooms", "Extra guests"). The label sticks while the row scrolls. */
+.pt-rate-matrix__group {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: var(--pt-size-control-sm);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-rate-matrix__group-label {
+  position: sticky;
+  left: 0;
+  padding: 0 var(--pt-space-3-5) 0 var(--pt-rate-matrix-pad-start);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-overline-family);
+  font-size: var(--pt-type-overline-size);
+  font-weight: var(--pt-type-overline-weight);
+  letter-spacing: var(--pt-type-overline-tracking);
+  text-transform: uppercase;
+}
+
+/* ---------- price cells ---------- */
+.pt-rate-matrix__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--pt-space-0-5);
+  padding: var(--pt-space-2) var(--pt-space-3);
+  text-align: end;
+  cursor: default;
+}
+
+.pt-rate-matrix__amount {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+.pt-rate-matrix__price[data-empty] .pt-rate-matrix__amount {
+  color: var(--pt-color-text-disabled);
+  font-weight: var(--pt-type-mono-weight);
+}
+
+.pt-rate-matrix__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-0-5);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-id-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pt-rate-matrix__hint[data-tone="override"] { color: var(--pt-color-action-primary-text); font-weight: var(--pt-type-mono-money-weight); }
+.pt-rate-matrix__hint[data-tone="up"] { color: var(--pt-color-status-warning-text); }
+.pt-rate-matrix__hint[data-tone="down"] { color: var(--pt-color-status-success-text); }
+
+.pt-rate-matrix__issue {
+  position: absolute;
+  top: var(--pt-space-1);
+  left: var(--pt-space-1-5);
+  display: inline-flex;
+}
+
+.pt-rate-matrix__issue[data-level="error"] { color: var(--pt-color-status-danger-text); }
+.pt-rate-matrix__issue[data-level="warning"] { color: var(--pt-color-status-warning-text); }
+
+/* Edit mode: cells look enterable. */
+.pt-rate-matrix[data-mode="edit"] .pt-rate-matrix__price {
+  cursor: cell;
+}
+
+.pt-rate-matrix[data-mode="edit"] .pt-rate-matrix__price:hover:not([data-active]) {
+  background: var(--pt-color-bg-subtle);
+}
+
+/* States — order matters: changed < warning < error < range selection. */
+.pt-rate-matrix__price[data-changed] {
+  background: var(--pt-color-action-primary-soft);
+}
+
+.pt-rate-matrix__price[data-changed]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-top: 7px solid var(--pt-color-action-primary); /* spreadsheet "edited" corner mark */
+  border-left: 7px solid transparent;
+}
+
+.pt-rate-matrix__price[data-issue="warning"] {
+  background: var(--pt-color-status-warning-bg);
+}
+
+.pt-rate-matrix__price[data-issue="warning"] .pt-rate-matrix__amount {
+  color: var(--pt-color-status-warning-text);
+}
+
+.pt-rate-matrix__price[data-issue="error"] {
+  background: var(--pt-color-status-danger-bg);
+  /* hairline ring so the error still reads where the danger background is low-contrast (dark theme) */
+  outline: 1px solid var(--pt-color-status-danger-border);
+  outline-offset: -1px;
+}
+
+.pt-rate-matrix__price[data-issue="error"] .pt-rate-matrix__amount {
+  color: var(--pt-color-status-danger-text);
+}
+
+.pt-rate-matrix__price[data-in-range] {
+  background: var(--pt-color-focus-soft);
+}
+
+/* Active cell: inset ring; visible when the grid has focus (keyboard or pointer). */
+.pt-rate-matrix__cell:focus-visible,
+.pt-rate-matrix__grid:focus-within .pt-rate-matrix__price[data-active] {
+  z-index: 2;
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.pt-rate-matrix__rowhead:focus-visible {
+  z-index: 2;
+}
+
+/* ---------- editor ---------- */
+.pt-rate-matrix__input {
+  width: 100%;
+  min-width: 0;
+  height: var(--pt-size-control-sm);
+  margin: 0;
+  padding: 0 var(--pt-space-1);
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  outline: none;
+  user-select: text;
+}
+
+.pt-rate-matrix__price:has(.pt-rate-matrix__input) {
+  z-index: 2;
+  background: var(--pt-color-bg-surface);
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.pt-rate-matrix__price:has(.pt-rate-matrix__input[aria-invalid="true"]) {
+  outline-color: var(--pt-color-status-danger-text);
+}
+
+.pt-rate-matrix__editor-error {
+  position: absolute;
+  top: calc(100% + var(--pt-space-1));
+  right: 0;
+  z-index: var(--pt-z-dropdown);
+  padding: var(--pt-space-1-5) var(--pt-space-2-5);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-tooltip);
+  box-shadow: var(--pt-shadow-tooltip);
+  color: var(--pt-color-text-inverse);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  font-weight: var(--pt-type-label-weight);
+  white-space: nowrap;
+}
+
+/* ---------- overflow edges ---------- */
+.pt-rate-matrix [data-sticky-col]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: -1px;
+  left: 100%;
+  width: var(--pt-space-3);
+  background: linear-gradient(to right, color-mix(in srgb, var(--pt-color-text-primary) 8%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-rate-matrix[data-overflow-start] [data-sticky-col]::after {
+  opacity: 1;
+}
+
+.pt-rate-matrix::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: var(--pt-rate-matrix-fade);
+  background: linear-gradient(to left, var(--pt-color-bg-surface), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-rate-matrix[data-overflow-end]::after {
+  opacity: 1;
+}
+
+/* Narrow containers: slimmer sticky column, row descriptions drop. */
+@container pt-rate-matrix (max-width: 640px) {
+  .pt-rate-matrix__grid {
+    --pt-rate-matrix-first: 148px;
+    --pt-rate-matrix-cell: 100px;
+    --pt-rate-matrix-pad-start: var(--pt-space-4);
+  }
+
+  .pt-rate-matrix__row-icon,
+  .pt-rate-matrix__row-description,
+  .pt-rate-matrix__col-description {
+    display: none;
+  }
+
+  .pt-rate-matrix__row-label {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-rate-matrix__cell,
+  .pt-rate-matrix::after,
+  .pt-rate-matrix [data-sticky-col]::after {
+    transition: none;
+  }
+}

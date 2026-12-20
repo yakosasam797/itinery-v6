@@ -1,0 +1,3 @@
+/* Agenda counts remain beside their labels in narrow calendar rails. */
+.pt-agenda-summary .pt-item-list__row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon text value"; align-items: start; }
+.pt-agenda-summary .pt-item-list__value { justify-self: end; text-align: right; }

@@ -1,0 +1,170 @@
+/*
+  AppShell — prototype .pt-frame / .pt-workspace / .pt-content.
+  Frame: page canvas, 10px padding and gap, [sidebar | workspace] grid.
+  Workspace: surface card, radius xl, container `pt-workspace` which sets --pt-page-pad.
+  Height: 100dvh; embedders (galleries, docs) may set `--pt-shell-height` on the root.
+*/
+.pt-shell {
+  display: grid;
+  grid-template-columns: var(--pt-size-sidebar) minmax(0, 1fr);
+  gap: var(--pt-size-shell-gap);
+  width: 100%;
+  height: var(--pt-shell-height, 100dvh);
+  padding: var(--pt-size-shell-gap);
+  overflow: hidden;
+  background: var(--pt-color-bg-page);
+  transition: grid-template-columns var(--pt-motion-shell) var(--pt-motion-ease);
+}
+
+.pt-shell--collapsed {
+  grid-template-columns: var(--pt-size-sidebar-collapsed) minmax(0, 1fr);
+}
+
+.pt-shell__sidebar {
+  min-height: 0;
+}
+
+.pt-shell__workspace {
+  container: pt-workspace / inline-size;
+  --pt-page-pad: clamp(16px, 2.2cqi, 52px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-xl);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-panel);
+}
+
+.pt-shell__scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.pt-shell__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  padding: var(--pt-space-4) var(--pt-page-pad) 0;
+}
+
+/* ---------- skip link ---------- */
+.pt-shell__skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+.pt-shell__skip:focus-visible {
+  position: fixed;
+  top: var(--pt-space-3);
+  left: var(--pt-space-3);
+  z-index: var(--pt-z-tooltip);
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--pt-space-2-5) var(--pt-space-3-5);
+  overflow: visible;
+  clip: auto;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-panel);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-button-family);
+  font-size: var(--pt-type-button-size);
+  font-weight: var(--pt-type-button-weight);
+  text-decoration: none;
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- mobile: full-bleed workspace, sidebar in a drawer ---------- */
+@media (max-width: 999.98px) {
+  .pt-shell,
+  .pt-shell--collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+  .pt-sidebar.pt-shell__sidebar {
+    display: none;
+  }
+  .pt-shell__workspace {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.pt-shell-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--pt-z-overlay);
+  background: var(--pt-color-bg-scrim);
+}
+.pt-shell-drawer-overlay[data-state="open"] {
+  animation: pt-shell-fade-in var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-shell-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--pt-z-overlay);
+  width: min(var(--pt-size-sidebar), calc(100vw - var(--pt-space-12)));
+  overflow: hidden;
+  border-right: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+  box-shadow: var(--pt-shadow-overlay);
+  outline: none;
+}
+.pt-shell-drawer[data-state="open"] {
+  animation: pt-shell-drawer-in var(--pt-motion-shell) var(--pt-motion-ease);
+}
+
+.pt-shell-drawer .pt-sidebar__top {
+  padding-right: calc(var(--pt-space-4) + var(--pt-size-control-sm));
+}
+
+.pt-shell-drawer__close {
+  position: absolute;
+  top: var(--pt-space-3-5);
+  right: var(--pt-space-2);
+}
+
+@keyframes pt-shell-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes pt-shell-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-shell {
+    transition: none;
+  }
+  .pt-shell-drawer[data-state="open"],
+  .pt-shell-drawer-overlay[data-state="open"] {
+    animation: none;
+  }
+}
+
+.pt-shell__scroll:has(.pt-notes-panel) { overflow: hidden; }

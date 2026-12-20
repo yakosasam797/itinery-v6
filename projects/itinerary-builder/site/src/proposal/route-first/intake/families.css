@@ -1,0 +1,83 @@
+.proposal-families {
+  display: grid;
+  gap: var(--pt-space-4);
+  max-inline-size: var(--pt-size-modal-form);
+}
+
+.proposal-family {
+  display: grid;
+  gap: var(--pt-space-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--pt-space-3) var(--pt-space-4) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-subtle);
+}
+
+.proposal-family > legend {
+  padding-inline: var(--pt-space-1);
+}
+
+.proposal-family-name {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+}
+
+.proposal-family-actions,
+.proposal-family-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.proposal-v6-travellers + .proposal-family-toolbar {
+  padding-block-start: var(--pt-space-3);
+}
+
+.proposal-family-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 7.5rem));
+  gap: var(--pt-space-2);
+}
+
+.proposal-family-ages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 7.5rem));
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.proposal-family-rooms {
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.proposal-family-move-children {
+  display: grid;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  margin: var(--pt-space-3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.proposal-family-move-children > legend {
+  margin-block-end: var(--pt-space-2);
+}
+
+@container proposal-fields (max-width: 34rem) {
+  .proposal-family-name { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container proposal-fields (max-width: 21.5rem) {
+  .proposal-family-counts,
+  .proposal-family-ages { grid-template-columns: repeat(2, minmax(0, 7.5rem)); }
+}

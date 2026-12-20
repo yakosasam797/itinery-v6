@@ -1,0 +1,181 @@
+.v4-service-picker .v4-offering-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-4) var(--pt-space-6);
+}
+
+.v4-offering-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.v4-offering-context > time {
+  padding-inline-start: var(--pt-space-2);
+  border-inline-start: 1px solid var(--pt-color-border-default);
+}
+
+.v4-offering-results-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+.v4-offering-results-bar > p {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.v4-service-picker.pf-service-picker .pe-picker-results > .v4-offering-card {
+  align-self: stretch;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-4);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+}
+
+.v4-service-picker.pf-service-picker .pe-picker-results > .v4-offering-card > .v4-offering-photo {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border-radius: var(--pt-radius-md);
+}
+
+.v4-offering-photo--empty {
+  display: grid;
+  place-items: center;
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-muted);
+}
+
+.v4-service-picker.pf-service-picker .pe-picker-results > .v4-offering-card > div {
+  flex: 0 0 auto;
+  padding: 0;
+}
+
+.v4-offering-summary {
+  display: grid;
+  gap: var(--pt-space-2);
+}
+
+.v4-offering-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--pt-space-3);
+}
+
+.v4-offering-symbol {
+  display: grid;
+  place-items: center;
+  inline-size: var(--pt-size-control-lg);
+  aspect-ratio: 1;
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-action-primary-soft);
+  color: var(--pt-color-text-link);
+}
+
+.v4-service-picker.pf-service-picker .v4-offering-card h3 {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  overflow-wrap: anywhere;
+}
+
+.v4-service-picker.pf-service-picker .v4-offering-card :is(p, small) {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+  overflow-wrap: anywhere;
+}
+
+.v4-offering-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.v4-offering-rating svg {
+  fill: currentColor;
+}
+
+.v4-offering-checkout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  margin-block-start: auto;
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.v4-service-picker.pf-service-picker .pe-picker-results > .v4-offering-card > .v4-offering-checkout {
+  padding-block-start: var(--pt-space-3);
+}
+
+.v4-offering-price {
+  flex: 1 1 11rem;
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--pt-space-0-5);
+}
+
+.v4-offering-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+@media (min-width: 75rem) {
+  .v4-service-picker.pf-service-picker .pe-picker-results:has(.v4-offering-photo) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .v4-service-picker .v4-offering-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--pt-space-4);
+    gap: var(--pt-space-2);
+  }
+}
+.v4-rooms-form {
+  display: grid;
+  gap: var(--pt-space-4);
+}
+
+.v4-rooms-hint {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+.v4-picker-content { display: grid; min-width: 0; gap: var(--pt-space-3); }
+.v4-picker-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--pt-space-2); }
+.v4-picker-search { flex: 1 1 20rem; min-width: 0; }
+@media (min-width: 768px) {
+  /* paryatech-ignore-next-line no-ds-restyle -- This toolbar only has search and a small location control, so both fit next to the source switch. */
+  .v4-picker-search .pt-list-toolbar__row { display: grid; }
+}
+.v4-picker-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--pt-space-2); }
+.v4-picker-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--pt-space-2); font-size: var(--pt-type-meta-size); }
+.v4-picker-mobile-row { display: grid; gap: var(--pt-space-1); padding-block: var(--pt-space-1); }
+.v4-picker-mobile-price { display: flex; justify-content: space-between; gap: var(--pt-space-2); align-items: center; }
+.v4-picker-mobile-price > :first-child { min-width: 0; text-align: start; }
+/* paryatech-ignore-next-line no-ds-restyle -- A rate description must fit within its selling-price cell. */
+.v4-picker-money .pt-money-cell__note { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
+.v4-picker-modal input[type="search"]:focus-visible { outline: none; }

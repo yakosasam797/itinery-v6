@@ -1,0 +1,110 @@
+/* Breadcrumbs — prototype .pt-crumbs: 13.5px Public Sans, 6px gaps, chevron separators. */
+.pt-breadcrumbs {
+  position: relative; /* anchors the measuring copy */
+  flex: 1 1 0%; /* fill the topbar's free space: that width decides how many crumbs fit */
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pt-breadcrumbs__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-weight);
+  line-height: var(--pt-type-body-line);
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-breadcrumbs__crumb {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* The current page takes the remaining room and ellipsizes first. */
+.pt-breadcrumbs__crumb--current {
+  flex: 0 1 auto;
+}
+
+.pt-breadcrumbs__separator {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-breadcrumbs__item {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-breadcrumbs__link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.pt-breadcrumbs__link:hover {
+  color: var(--pt-color-text-primary);
+}
+.pt-breadcrumbs__link:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-breadcrumbs__item--current {
+  color: var(--pt-color-text-primary);
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.pt-breadcrumbs__crumb[hidden] {
+  display: none;
+}
+
+/* "…" — opens a menu with the collapsed leading crumbs. */
+.pt-breadcrumbs__more {
+  display: inline-grid;
+  height: var(--pt-size-control-xs);
+  place-items: center;
+  padding: 0 var(--pt-space-1); /* glyph-tight: every pixel goes to the current page */
+  border-radius: var(--pt-radius-sm);
+}
+.pt-breadcrumbs__overflow .pt-breadcrumbs__more:hover,
+.pt-breadcrumbs__overflow .pt-breadcrumbs__more[data-state="open"] {
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+.pt-breadcrumbs__overflow .pt-breadcrumbs__more:focus-visible {
+  outline-offset: 0;
+}
+
+/* Natural-width copy for measuring (never visible, never announced). */
+.pt-breadcrumbs__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pt-breadcrumbs__measure-text::before {
+  content: attr(data-label);
+}

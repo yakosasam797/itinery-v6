@@ -1,0 +1,473 @@
+[
+  {
+    "name": "AppShell",
+    "kind": "pattern",
+    "purpose": "The Paryatech application frame: sidebar card (brand, notes strip, module navigation, credits, collapse) + workspace card (topbar with back, breadcrumbs, search, help, notifications, account; scrolling page content). Below 1000px the sidebar becomes a drawer opened from the topbar menu button. Mounts the Toaster.",
+    "useWhen": [
+      "Every full screen of a Paryatech product \u2014 list, record, create, settings and dashboard pages all render inside AppShell",
+      "Breadcrumbs are required: [Module, Page] on lists (\"CRM \u203a Vendors\"), [Module, List, Record] on records (\"CRM \u203a Vendors \u203a Trailmakers Experiences\"), [Module, List, \"New \u2026\"] on create pages",
+      "Record, detail and create pages pass onBack (back button left of the breadcrumbs)",
+      "Sidebar navigation comes from paryatechNav() with activeNavId set to the current module",
+      "Router integration via renderLink (nav items and breadcrumbs)",
+      "Agency apps where people juggle records: pass <OpenRecordsList/> as `openRecords` and <OpenRecordsSwitcher/> as `topbarActions`; the bell shows the unread count and opens <NotificationsDrawer/>"
+    ],
+    "avoidWhen": [
+      "Never build a local sidebar, topbar, header bar or app frame \u2192 AppShell (navGroups, breadcrumbs, search, account)",
+      "Page-level title/actions \u2192 PageHeader in the page, not the topbar",
+      "Record title, status and record actions \u2192 RecordHeader in the page, not the topbar",
+      "Page layout inside the workspace \u2192 a template (ListPageTemplate, RecordPageTemplate, FormPageTemplate, \u2026), not ad-hoc wrappers",
+      "Hand-written sidebar config \u2192 paryatechNav({ counts, hide, href })"
+    ],
+    "props": "navGroups: NavGroup[]; activeNavId; breadcrumbs: Breadcrumb[] (required); onBack?; backLabel?; notes?: { label, count?, onOpen, onAdd? }; credits?: { used, total, onUpgrade? }; search?: { placeholder?, shortcut? (\"Ctrl K\"), onOpen }; notifications?: { unread, onOpen, panel?: <NotificationsPanel/> }; help?: { onOpen }; account: { name, email?, avatarSrc?, subtitle?, menu?: MenuItem[] }; renderLink?; sidebarCollapsed?; onSidebarCollapsedChange?; workspaceMenu?: MenuItem[]; children; openRecords?: ReactNode (<OpenRecordsList/>); topbarActions?: ReactNode (<OpenRecordsSwitcher/>); help.menu?; account.meta? / theme? / onShortcuts?",
+    "example": "<AppShell navGroups={paryatechNav({ counts: { tasks: 4 } })} activeNavId=\"vendors\" breadcrumbs={[{ label: \"CRM\", href: \"/crm\" }, { label: \"Vendors\" }]} notes={{ label: \"Module notes\", onOpen, onAdd }} credits={{ used: 720, total: 1000, onUpgrade }} search={{ onOpen: openPalette }} notifications={{ unread: 3, onOpen, panel: <NotificationsPanel items={\u2026} /> }} help={{ onOpen: openHelp }} account={{ name: \"Vrushabh Jain\", subtitle: \"Personal account\", menu }}><ListPageTemplate \u2026 /></AppShell>",
+    "synonyms": [
+      "layout",
+      "app layout",
+      "frame",
+      "app frame",
+      "shell",
+      "chrome",
+      "navigation",
+      "sidebar",
+      "side nav",
+      "nav bar",
+      "topbar",
+      "top bar",
+      "header bar",
+      "app header",
+      "menu",
+      "hamburger",
+      "drawer navigation",
+      "global search",
+      "ctrl k"
+    ],
+    "related": [
+      "paryatechNav",
+      "Breadcrumbs",
+      "PageHeader",
+      "ListPageTemplate",
+      "RecordPageTemplate",
+      "NotesPanel",
+      "NotificationsPanel",
+      "CommandPalette"
+    ]
+  },
+  {
+    "name": "Sidebar",
+    "kind": "component",
+    "purpose": "App sidebar with grouped navigation and collapsible child destinations: active parent is pink, selected child has a teal outline. Parent navigation and disclosure are separate. Open records start collapsed at the bottom above the footer; navigation scrolls independently. Icon rail exposes children in a navigation popover.",
+    "useWhen": [
+      "Only inside AppShell (it renders it for you)"
+    ],
+    "avoidWhen": [
+      "Any product screen \u2192 AppShell navGroups/activeNavId",
+      "In-page section navigation \u2192 TabBar or SettingsPageTemplate nav"
+    ],
+    "props": "navGroups; activeNavId; renderLink?; notes?; credits?; collapsed?; onCollapsedChange?; workspaceMenu?; variant?: \"rail\"|\"drawer\"; onNavigate?; openRecords?: ReactNode; NavItem.children?: NavItem[]; NavItem.expanded?/defaultExpanded?/onExpandedChange?",
+    "example": "<AppShell navGroups={paryatechNav()} activeNavId=\"vendors\" \u2026 />",
+    "synonyms": [
+      "sidebar",
+      "side nav",
+      "left nav",
+      "navigation rail",
+      "module nav",
+      "collapsible navigation",
+      "sidebar children",
+      "nested navigation",
+      "queries submenu",
+      "supply submenu"
+    ],
+    "related": [
+      "AppShell",
+      "paryatechNav"
+    ]
+  },
+  {
+    "name": "Topbar",
+    "kind": "component",
+    "purpose": "The 57px workspace topbar AppShell renders: [menu on mobile] [back] breadcrumbs \u2026 search trigger (Ctrl/\u2318 K), help, notifications bell, account menu. Exported for completeness.",
+    "useWhen": [
+      "Only inside AppShell (it renders it for you)"
+    ],
+    "avoidWhen": [
+      "Page title and actions \u2192 PageHeader in the page",
+      "Any product screen \u2192 AppShell (breadcrumbs, search, notifications, account)"
+    ],
+    "props": "breadcrumbs; renderLink?; onBack?; backLabel?; search?; help?; notifications?; account; onOpenNavigation?",
+    "example": "<AppShell breadcrumbs={[{ label: \"CRM\" }, { label: \"Vendors\" }]} search={{ onOpen }} \u2026 />",
+    "synonyms": [
+      "topbar",
+      "top bar",
+      "header bar",
+      "app bar",
+      "toolbar header",
+      "global header"
+    ],
+    "related": [
+      "AppShell",
+      "Breadcrumbs",
+      "AccountMenu",
+      "NotificationsPanel"
+    ]
+  },
+  {
+    "name": "Breadcrumbs",
+    "kind": "component",
+    "purpose": "\"CRM \u203a Vendors\" trail in the topbar: 13.5px, links secondary, current page 600 with aria-current=page. When the trail does not fit, crumbs collapse from the front into a \"\u2026\" button whose menu lists (and navigates to) the hidden crumbs; the parent goes before the current page is truncated, so the current page always gets the most room.",
+    "useWhen": [
+      "Always through AppShell `breadcrumbs` \u2014 [Module, Page] on lists, [Module, List, Record] on records",
+      "Breadcrumbs, the page H1 and the primary action must describe the same page"
+    ],
+    "avoidWhen": [
+      "Rendering <Breadcrumbs> inside page content \u2192 pass breadcrumbs to AppShell",
+      "An eyebrow/overline above the page title \u2192 breadcrumbs carry that context"
+    ],
+    "props": "items: { label, href?, onClick? }[] (last = current page); renderLink?",
+    "example": "<AppShell breadcrumbs={[{ label: \"CRM\", href: \"/crm\" }, { label: \"Vendors\", href: \"/vendors\" }, { label: vendor.name }]} onBack={goBack} \u2026 />",
+    "synonyms": [
+      "breadcrumbs",
+      "breadcrumb",
+      "crumbs",
+      "trail",
+      "path",
+      "location"
+    ],
+    "related": [
+      "AppShell",
+      "BackButton",
+      "PageHeader"
+    ]
+  },
+  {
+    "name": "BackButton",
+    "kind": "component",
+    "purpose": "36px bordered chevron-left button left of the breadcrumbs on record, detail and create pages.",
+    "useWhen": [
+      "Through AppShell `onBack` (+ optional backLabel \"Back to vendors\")"
+    ],
+    "avoidWhen": [
+      "A \"Back\" text button in page content \u2192 AppShell onBack",
+      "Cancel in a form \u2192 FormFooter Cancel button"
+    ],
+    "props": "onClick; label? (\"Back\")",
+    "example": "<AppShell onBack={() => navigate(\"/vendors\")} backLabel=\"Back to vendors\" \u2026 />",
+    "synonyms": [
+      "back",
+      "back button",
+      "return",
+      "go back",
+      "previous page"
+    ],
+    "related": [
+      "AppShell",
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "name": "NotesStrip",
+    "kind": "component",
+    "purpose": "Sidebar strip (38px) that opens the module/record notes panel, with a \"+\" to write a note and an optional count.",
+    "useWhen": [
+      "Through AppShell `notes` \u2014 \"Module notes\" on list pages, \"Vendor notes\" etc. on records"
+    ],
+    "avoidWhen": [
+      "Anywhere else \u2192 AppShell notes + NotesPanel"
+    ],
+    "props": "label; count?; onOpen; onAdd?; collapsed?",
+    "example": "<AppShell notes={{ label: \"Vendor notes\", count: notes.length, onOpen: () => setNotesOpen(true), onAdd: () => { setCompose(true); setNotesOpen(true); } }} \u2026 />",
+    "synonyms": [
+      "notes",
+      "notes strip",
+      "module notes",
+      "sticky notes"
+    ],
+    "related": [
+      "NotesPanel",
+      "AppShell"
+    ]
+  },
+  {
+    "name": "NotesPanel",
+    "kind": "component",
+    "purpose": "Workspace notes preserve the AppShell navigation and page context. Four review directions: top composer, thread with linked-record rail, grouped days, and dense rows. Final direction is not frozen.",
+    "useWhen": [
+      "Opened from AppShell `notes.onOpen` / `notes.onAdd` (pass autoCompose for the \"+\")",
+      "Internal notes about a module or record (never on customer-facing surfaces)"
+    ],
+    "avoidWhen": [
+      "A chronological history of changes \u2192 ActivityTimeline",
+      "Customer-visible comments or messages \u2192 a dedicated communication panel",
+      "Editing record fields \u2192 Modal"
+    ],
+    "props": "open; onOpenChange; title; notes; onAdd?; autoCompose?; variant?: list|cards|timeline|compact; linkedRecords?",
+    "example": "<NotesPanel open={notesOpen} onOpenChange={setNotesOpen} title=\"Vendor notes\" notes={notes} onAdd={addNote} autoCompose={compose} />",
+    "synonyms": [
+      "notes",
+      "notes panel",
+      "internal notes",
+      "comments",
+      "memo",
+      "notes workspace"
+    ],
+    "related": [
+      "NotesStrip",
+      "AppShell",
+      "ActivityTimeline"
+    ]
+  },
+  {
+    "name": "CreditsMeter",
+    "kind": "component",
+    "purpose": "Sidebar credit usage as a clamped percentage and usage bar beside an accessible primary plus icon upgrade control on the same row. Collapsed rail puts usage in its tooltip.",
+    "useWhen": [
+      "Through AppShell `credits`"
+    ],
+    "avoidWhen": [
+      "Usage/quota bars in page content \u2192 Meter",
+      "Billing summaries \u2192 KpiStrip"
+    ],
+    "props": "used; total; onUpgrade?; collapsed?",
+    "example": "<AppShell credits={{ used: 720, total: 1000, onUpgrade: openPlans }} \u2026 />",
+    "synonyms": [
+      "credits",
+      "usage",
+      "quota",
+      "plan",
+      "upgrade"
+    ],
+    "related": [
+      "AppShell",
+      "Meter"
+    ]
+  },
+  {
+    "name": "AccountMenu",
+    "kind": "component",
+    "purpose": "Topbar account button (avatar + chevron, pink border) and launcher menu, built on Menu: identity header (Menu `header`: avatar, name, subtitle) above rich rows with a trailing chevron; destructive \"Sign out\" always last. Optional third header line (`meta`, e.g. the email under \"Owner \u00b7 Sharma Travels\") and a footer with the Theme switch (Light \u00b7 Dark \u00b7 System) and Shortcuts, all arrow-key reachable.",
+    "useWhen": [
+      "Through AppShell `account` \u2014 items like My profile, Security and sign-in, Devices and sessions, Personal preferences, Sign out (destructive)"
+    ],
+    "avoidWhen": [
+      "Row or record actions \u2192 Menu",
+      "Settings navigation \u2192 SettingsPageTemplate",
+      "Another menu with an identity/context block \u2192 Menu with `header`"
+    ],
+    "props": "name; email?; avatarSrc?; subtitle?; meta?; items?: MenuItem[]; theme?: { value: AccountTheme; onValueChange }; onShortcuts?; trigger?",
+    "example": "<AppShell account={{ name: \"Asha Sharma\", subtitle: \"Owner \u00b7 Sharma Travels\", meta: \"asha@sharmatravels.in\", theme: { value: theme, onValueChange: setTheme }, onShortcuts: openShortcuts, menu: [{ id: \"profile\", label: \"My profile\", icon: \"user\", description: \"Name, photo and contact details.\", onSelect }, { id: \"out\", label: \"Sign out\", icon: \"logout\", description: \"End this session on this device.\", destructive: true, onSelect: signOut }] }} \u2026 />",
+    "synonyms": [
+      "account",
+      "profile menu",
+      "user menu",
+      "avatar menu",
+      "sign out",
+      "logout",
+      "theme switch",
+      "dark mode toggle",
+      "personal settings"
+    ],
+    "related": [
+      "AppShell",
+      "Menu",
+      "Avatar"
+    ]
+  },
+  {
+    "name": "NotificationsPanel",
+    "kind": "component",
+    "purpose": "Notification center body: Unread/All filter, Mark all as read, items (title, body, \"Mentions \u00b7 12 min ago\" meta, unread tint) and footer links. AppShell shows it in a 480px popover from the bell.",
+    "useWhen": [
+      "Pass as AppShell `notifications.panel` (the bell opens it)"
+    ],
+    "avoidWhen": [
+      "Transient confirmations \u2192 toast()",
+      "Page-level alerts \u2192 an accessible inline status or alert",
+      "Record history \u2192 ActivityTimeline",
+      "The agency app's bell (triage, module groups, keyboard) \u2192 NotificationsDrawer"
+    ],
+    "props": "items: { id, title, body?, meta?, unread?, onSelect? }[]; filter?; onFilterChange?; onMarkAllRead?; onViewAll?; onOpenPreferences?",
+    "example": "<AppShell notifications={{ unread, onOpen: track, panel: <NotificationsPanel items={items} onMarkAllRead={markAll} onViewAll={() => navigate(\"/notifications\")} /> }} \u2026 />",
+    "synonyms": [
+      "notifications",
+      "notification center",
+      "inbox bell",
+      "alerts",
+      "bell",
+      "activity feed"
+    ],
+    "related": [
+      "AppShell",
+      "Popover",
+      "toast"
+    ]
+  },
+  {
+    "name": "TabBar",
+    "kind": "component",
+    "purpose": "Underlined tab row with counts (\"Vendors 12 | Services 11\"). Optional showZeroCounts preserves explicit zero counts for filtered lists; otherwise zero and omitted counts are hidden. primary 44px/13.5px for page and record sections; secondary 40px/12.5px with icons for categories inside a section. Pink active tab in both. Arrow-key roving focus; scrolls horizontally with faded edges when it overflows.",
+    "useWhen": [
+      "Categorical views of the same list with counts (Vendors / Services)",
+      "Record sections (Overview, Services, Rate cards, Bookings, \u2026)",
+      "Categories inside a record section \u2192 variant=\"secondary\" with icons"
+    ],
+    "avoidWhen": [
+      "Switching a form value or a small view mode (List | Grid) \u2192 SegmentedControl",
+      "Filtering a list by attribute \u2192 FilterMenu + FilterChips",
+      "Step-by-step flows \u2192 Steps",
+      "Settings navigation \u2192 SettingsPageTemplate nav"
+    ],
+    "props": "items: { value, label, count?, icon?, disabled? }[]; value; onValueChange; variant?: \"primary\"|\"secondary\" (primary); aria-label?; idPrefix?",
+    "example": "<TabBar aria-label=\"Vendor views\" items={[{ value: \"vendors\", label: \"Vendors\", count: 12 }, { value: \"services\", label: \"Services\", count: 11 }]} value={tab} onValueChange={setTab} />",
+    "synonyms": [
+      "tabs",
+      "tab bar",
+      "tab strip",
+      "tab navigation",
+      "sections",
+      "category tabs",
+      "segments"
+    ],
+    "related": [
+      "ListPageTemplate",
+      "RecordPageTemplate",
+      "SegmentedControl",
+      "CountBadge"
+    ]
+  },
+  {
+    "name": "Pagination",
+    "kind": "component",
+    "purpose": "30px mono pager: previous/next chevrons, pages with ellipses (1 \u2026 4 5 6 \u2026 20), pink current page with aria-current=page.",
+    "useWhen": [
+      "Paging outside a table (card grids, search results)"
+    ],
+    "avoidWhen": [
+      "Table footers \u2192 TableFooter, which wraps Pagination with \"Showing 1\u201312 of 12 vendors\"",
+      "Infinite feeds \u2192 a \"Load more\" Button"
+    ],
+    "props": "page (1-based); pageCount; onPageChange",
+    "example": "<Pagination page={page} pageCount={20} onPageChange={setPage} />",
+    "synonyms": [
+      "pager",
+      "pagination",
+      "page numbers",
+      "next page",
+      "previous page"
+    ],
+    "related": [
+      "TableFooter",
+      "DataTable"
+    ]
+  },
+  {
+    "name": "OpenRecordsList",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "The member's open records inside the sidebar card (AppShell `openRecords`): DS nav-item rows (type icon + title; \u00d7 on hover; orange dot for unsaved work), a collapsible header (chevron \u00b7 title \u00b7 count \u00b7 \u22ef Show all / Close others / Reopen / Close all), drag and Alt+\u2191/\u2193 reorder. Starts collapsed at the bottom above the sidebar footer. Navigation scrolls independently; the expanded record list is bounded and scrolls itself. In the collapsed rail it is one icon with a popover list.",
+    "useWhen": [
+      "Agency apps where people keep several queries, bookings or customers open while they work (records open into the list instead of replacing the page)",
+      "Persist `expanded` per member; keep the records themselves in the app (useOpenRecords in the playground)",
+      "Keep the section collapsed until the member opens it; opening a record does not expand the section"
+    ],
+    "avoidWhen": [
+      "Saved views or module sections \u2192 Sidebar navGroups",
+      "Recently visited records in search \u2192 CommandPalette groups",
+      "Tabs across the page top \u2192 TabBar (sections of one record, not open records)",
+      "Small screens \u2192 OpenRecordsSwitcher in AppShell `topbarActions`"
+    ],
+    "props": "records: OpenRecord[]; activeId; onSelect; onClose; onReorder?; onCloseAll?; onCloseOthers?; onReopen?; expanded?; defaultExpanded? (false); onExpandedChange?; label?; collapsed?",
+    "example": "<AppShell openRecords={<OpenRecordsList records={open.map((r) => ({ id: r.key, title: r.title, icon: r.icon, reference: r.code, typeLabel: \"Query\", unsaved: !!r.draft }))} activeId={activeKey} onSelect={select} onClose={requestClose} onReorder={move} onCloseAll={closeAll} expanded={expanded} onExpandedChange={setExpanded} />} \u2026 />",
+    "synonyms": [
+      "open records",
+      "open tabs",
+      "record tabs",
+      "working set",
+      "open editors",
+      "recent records sidebar"
+    ],
+    "related": [
+      "AppShell",
+      "Sidebar",
+      "OpenRecordsSwitcher",
+      "CommandPalette"
+    ]
+  },
+  {
+    "name": "OpenRecordsSwitcher",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "Small screens (< 1000px): a topbar button with the open-record count that opens a Modal of open records (56px rows, the module page first, Find and open a record, Close all). Hidden at desktop widths.",
+    "useWhen": [
+      "Alongside OpenRecordsList, in AppShell `topbarActions`"
+    ],
+    "avoidWhen": [
+      "Desktop list \u2192 OpenRecordsList (sidebar)",
+      "Search for a record that isn't open \u2192 CommandPalette"
+    ],
+    "props": "records; activeId; onSelect: (id | null) => void; onClose; onCloseAll?; home?: { label; icon }; onSearch?; label?",
+    "example": "<AppShell topbarActions={<OpenRecordsSwitcher records={records} activeId={activeKey} onSelect={select} onClose={requestClose} onCloseAll={closeAll} home={{ label: \"Queries\", icon: \"queries\" }} onSearch={openPalette} />} \u2026 />",
+    "synonyms": [
+      "tab switcher",
+      "open records mobile",
+      "record switcher"
+    ],
+    "related": [
+      "OpenRecordsList",
+      "AppShell",
+      "Modal"
+    ]
+  },
+  {
+    "name": "NotificationsDrawer",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "The agency notifications inbox in a focused Drawer (scrim, focus trapped, Esc/scrim close): unread count, Unread/All, one Filter menu (+ chips), Mark all read, module groups with \"N need you\", NotificationRow rows with same-record rows folded (\"and N more\"), Undo strip after Mute, key hints. Keys J/K, Enter, Ctrl/\u2318 Enter, E, Shift E, M. Designed loading, error and empty states.",
+    "useWhen": [
+      "The bell in an agency app (AppShell notifications.onOpen opens it)",
+      "The app renders sentences, reasons and context and builds groups (filter by tab/filters, needs-you first, fold same-record rows, never fold mentions)"
+    ],
+    "avoidWhen": [
+      "A small product with a handful of notifications \u2192 NotificationsPanel in the bell popover",
+      "Record activity history \u2192 ActivityTimeline",
+      "Transient confirmation \u2192 toast",
+      "Record-changing actions from the list (accept, assign) \u2192 not allowed; open the record"
+    ],
+    "props": "open; onOpenChange; groups: NotificationGroup[]; unreadCount; tab; onTabChange; filters?; now?; loading?; error?; onRetry?; onOpen(row, { background }); onSetRead(ids, read); onMarkAllRead?; onCopyLink?; onMute?; onUnmute?; onOpenSettings?; onLoadMore?",
+    "example": "<NotificationsDrawer open={open} onOpenChange={setOpen} groups={groups} unreadCount={unread} tab={tab} onTabChange={setTab} filters={{ groups: filterGroups, value: filter, onValueChange: setFilter }} onOpen={(row, o) => openRecord(row.id, o)} onSetRead={setRead} onMarkAllRead={markAllRead} onMute={mute} onUnmute={unmute} onOpenSettings={() => go(\"/account/notifications\")} />",
+    "synonyms": [
+      "notifications",
+      "inbox",
+      "bell",
+      "notification center",
+      "activity feed",
+      "alerts drawer"
+    ],
+    "related": [
+      "NotificationRow",
+      "Drawer",
+      "AppShell",
+      "NotificationsPanel"
+    ]
+  },
+  {
+    "name": "NotificationRow",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "One notification row: unread dot, actor avatar or toned system tile, the sentence (actor bold), one line of in-app context, record title \u00b7 reason, compact time; hover/focus swaps the time for actions (open in background, mark read/unread, copy link, mute). One spoken sentence for screen readers.",
+    "useWhen": [
+      "Inside NotificationsDrawer (it renders rows itself); standalone only for a notifications list on a full page"
+    ],
+    "avoidWhen": [
+      "Activity history on a record \u2192 ActivityTimeline",
+      "Generic list rows \u2192 ItemList / DataTable"
+    ],
+    "props": "row: NotificationRowData; now?; focused?; nested?; more?; onOpen; onSetRead; onCopyLink?; onMute?; onFocusRow?",
+    "example": "<ul><NotificationRow row={{ id: \"n1\", sentence: \"Asha assigned you Query Q-1102\", actor: { name: \"Asha Sharma\" }, recordTitle: \"Goa honeymoon \u00b7 Dec\", reason: \"You're assigned\", needsYou: true, at, unread: true, canOpen: true }} onOpen={open} onSetRead={setRead} /></ul>",
+    "synonyms": [
+      "notification item",
+      "notification row"
+    ],
+    "related": [
+      "NotificationsDrawer"
+    ]
+  }
+]

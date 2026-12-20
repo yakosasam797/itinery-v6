@@ -1,0 +1,93 @@
+/* FilterChips — applied filters under the toolbar: 28px soft-rect chips + Clear all. */
+.pt-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-width: 0;
+}
+
+.pt-filter-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  max-width: 100%;
+  height: var(--pt-size-control-xs);
+  padding: 0 var(--pt-space-1) 0 var(--pt-space-2-5);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pt-filter-chip__text {
+  display: inline-flex;
+  gap: var(--pt-space-1);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pt-filter-chip__group {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  font-weight: 500;
+}
+
+.pt-filter-chip__values {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  text-overflow: ellipsis;
+}
+
+.pt-filter-chip__more {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-filter-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px; /* hit area inside a 28px chip */
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  background: transparent;
+  color: var(--pt-color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-filter-chip__remove:hover {
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-filter-chip__remove:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 1px;
+}
+
+.pt-filter-chips__clear {
+  margin-left: var(--pt-space-1);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-body-strong-weight);
+}

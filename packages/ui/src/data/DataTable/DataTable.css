@@ -1,0 +1,318 @@
+/*
+  DataTable — prototype DataSheet (pt-sheet) / vendors-sheet.
+  Header 40px on raised bg, body rows 60px (compact 44px), cell padding 10px 14px,
+  vertical rules in border-subtle that stop at the last row (they are cell borders,
+  never a background painted into empty space).
+  bleed: first/last cell padding = page gutter so content aligns with the page while the
+  table spans the workspace edge to edge (ListPageTemplate applies the negative margin).
+  The table is its own scroll container (flex: auto), so the header sticks at top: 0.
+*/
+
+.pt-table {
+  --pt-table-pad-start: var(--pt-space-3-5);
+  --pt-table-pad-end: var(--pt-space-3-5);
+  /* 18px checkbox + 28px gutter after it, plus the leading pad */
+  --pt-table-check-col: calc(var(--pt-table-pad-start) + 18px + var(--pt-space-7));
+  --pt-table-actions-col: calc(var(--pt-space-3-5) + var(--pt-size-control-md) + var(--pt-table-pad-end));
+  --pt-table-row-height: var(--pt-size-table-row);
+  --pt-table-extra-check: 0px;
+  --pt-table-extra-actions: 0px;
+
+  container: pt-table / inline-size;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: 1.4;
+}
+
+.pt-table--bleed {
+  --pt-table-pad-start: var(--pt-page-pad, var(--pt-space-4));
+  --pt-table-pad-end: var(--pt-page-pad, var(--pt-space-4));
+}
+
+.pt-table--compact { --pt-table-row-height: var(--pt-size-table-row-compact); }
+.pt-table--selectable { --pt-table-extra-check: var(--pt-table-check-col); }
+.pt-table--actions { --pt-table-extra-actions: var(--pt-table-actions-col); }
+
+.pt-table__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+}
+
+.pt-table__grid {
+  /* Below the sum of the column minimums the table scrolls sideways instead of crushing cells. */
+  min-width: calc(var(--pt-table-min, 0px) + var(--pt-table-extra-check) + var(--pt-table-extra-actions));
+}
+
+.pt-table__head {
+  position: sticky;
+  top: 0;
+  z-index: var(--pt-z-sticky);
+}
+
+.pt-table__row {
+  display: grid;
+  grid-template-columns: var(--pt-table-columns);
+  align-items: stretch;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+/* ---------- cells ---------- */
+.pt-table__cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--pt-table-row-height);
+  padding: var(--pt-space-2-5) var(--pt-space-3-5);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+  border-left: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-table__cell:first-child {
+  padding-left: var(--pt-table-pad-start);
+  border-left: 0;
+}
+
+.pt-table__cell:last-child {
+  padding-right: var(--pt-table-pad-end);
+}
+
+.pt-table__cell[data-align="end"] {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.pt-table__cell[data-align="center"] {
+  justify-content: center;
+  text-align: center;
+}
+
+.pt-table__cell--check {
+  padding-right: 0;
+}
+
+.pt-table__cell--actions {
+  justify-content: flex-start;
+  padding-left: var(--pt-space-3-5);
+}
+
+/* "Actions" may use the gutter so the 36px kebab column never truncates its header. */
+.pt-table__row--head > .pt-table__cell--actions {
+  padding-right: 0;
+}
+
+.pt-table__row--head > .pt-table__cell--actions .pt-table__head-label {
+  overflow: visible;
+}
+
+/* ---------- header ---------- */
+.pt-table__cell--head,
+.pt-table__row--head > .pt-table__cell {
+  min-height: var(--pt-size-table-head);
+  padding-block: 0;
+  border-top: 1px solid var(--pt-color-border-default);
+  border-bottom-color: var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-table-head-family);
+  font-size: var(--pt-type-table-head-size);
+  font-weight: var(--pt-type-table-head-weight);
+  letter-spacing: var(--pt-type-table-head-tracking);
+  white-space: nowrap;
+}
+
+.pt-table__head-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-table__sort:hover,
+.pt-table__sort[data-active] {
+  color: var(--pt-color-text-primary);
+}
+
+.pt-table__sort:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-table__sort-icon {
+  flex: none;
+  opacity: 0;
+  color: var(--pt-color-text-muted);
+  transition: opacity var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-table__sort:hover .pt-table__sort-icon,
+.pt-table__sort:focus-visible .pt-table__sort-icon {
+  opacity: 1;
+}
+
+.pt-table__sort[data-active] .pt-table__sort-icon {
+  opacity: 1;
+  color: var(--pt-color-text-primary);
+}
+
+/* ---------- body rows ---------- */
+.pt-table__body > .pt-table__row:not(.pt-table__row--loading):hover {
+  background: var(--pt-color-bg-subtle);
+}
+
+/* :where keeps existing hover specificity; checkbox-only rows retain the normal surface.
+   An open record remains highlighted independently of bulk selection appearance. */
+:where(.pt-table:not(.pt-table--selection-checkbox)) .pt-table__body > .pt-table__row[data-selected],
+.pt-table__body > .pt-table__row[data-active] {
+  background: var(--pt-color-bg-selected);
+}
+
+.pt-table__row--clickable {
+  cursor: pointer;
+}
+
+.pt-table__row--clickable:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.pt-table__skeleton-entity {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  width: 100%;
+}
+
+/* ---------- empty ---------- */
+.pt-table__empty {
+  padding: 0 var(--pt-table-pad-end) var(--pt-space-4) var(--pt-table-pad-start);
+}
+
+/* ---------- mobile cards (opt-in) ---------- */
+@container pt-table (max-width: 639px) {
+  .pt-table--cards .pt-table__grid {
+    min-width: 0;
+  }
+
+  .pt-table--cards .pt-table__head {
+    display: none;
+  }
+
+  /* The record title remains readable when a table becomes a narrow card list. */
+  .pt-table--cards .pt-stack-cell__primary,
+  .pt-table--cards .pt-entity-cell__title,
+  .pt-table--cards .pt-entity-cell__subtitle {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-table--cards .pt-entity-cell__meta {
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .pt-table--cards .pt-table__row {
+    grid-template-columns: [main] minmax(0, 1fr) [actions] auto [end];
+    align-items: center;
+    column-gap: var(--pt-space-3);
+    row-gap: var(--pt-space-1-5);
+    padding: var(--pt-space-3) var(--pt-table-pad-end) var(--pt-space-3) var(--pt-table-pad-start);
+    border-bottom: 1px solid var(--pt-color-border-subtle);
+  }
+
+  .pt-table--cards.pt-table--selectable .pt-table__row {
+    grid-template-columns: [check] auto [main] minmax(0, 1fr) [actions] auto [end];
+  }
+
+  .pt-table--cards .pt-table__cell {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pt-table--cards .pt-table__cell--check {
+    grid-row: 1;
+    grid-column: check;
+  }
+
+  .pt-table--cards .pt-table__cell[data-mobile="title"] {
+    grid-row: 1;
+    grid-column: main / actions;
+  }
+
+  .pt-table--cards .pt-table__cell--actions {
+    grid-row: 1;
+    grid-column: actions / end;
+  }
+
+  .pt-table--cards .pt-table__cell[data-mobile="meta"] {
+    grid-column: main / end;
+    justify-content: flex-start;
+    gap: var(--pt-space-2);
+    text-align: start;
+  }
+
+  .pt-table--cards .pt-table__cell[data-mobile="meta"][data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    width: 34%;
+    color: var(--pt-color-text-muted);
+    font-size: var(--pt-type-caption-size);
+  }
+
+  .pt-table--cards .pt-table__cell[data-mobile="hidden"] {
+    display: none;
+  }
+}
+
+/* Opt-in paginated fit layout: the shell owns scrolling, cells keep every value. */
+.pt-table--fit { flex: none; }
+.pt-table--fit .pt-table__scroll { flex: none; overflow: visible; }
+.pt-table--fit .pt-table__grid { min-width: 0; }
+.pt-table--fit .pt-table__cell { overflow-wrap: anywhere; }
+.pt-table--fit .pt-table__cell--head { white-space: normal; }
+.pt-table--fit .pt-table__head-label { overflow: visible; }
+.pt-table--fit .pt-table__sort { align-items: flex-start; text-align: start; }
+.pt-table--fit .pt-table__head .pt-table__cell { padding-block: var(--pt-space-2); }
+.pt-table--fit :is(.pt-entity-cell__title, .pt-entity-cell__meta, .pt-entity-cell__code, .pt-entity-cell__subtitle, .pt-stack-cell__primary, .pt-stack-cell__secondary, .pt-money-cell__amount, .pt-money-cell__note, .pt-money, .pt-date-cell__value, .pt-status-chip__label, .pt-person-cell__name, .pt-person-cell__subtitle, .pt-icon-text-cell__text) {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pt-table--fit .pt-entity-cell__meta { flex-wrap: wrap; }
+
+.pt-table--fit .pt-status-chip {
+  height: auto;
+  min-height: var(--pt-size-control-xs);
+  padding-block: var(--pt-space-1);
+  white-space: normal;
+}

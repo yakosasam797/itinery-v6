@@ -1,0 +1,16 @@
+{
+  "name": "@paryatech/format",
+  "version": "2.1.0",
+  "description": "Indian-default display formatting for Paryatech products (en-IN, INR, Asia/Kolkata).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./package.json": "./package.json" },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test tests/*.test.mjs"
+  },
+  "devDependencies": { "typescript": "~5.9.3" }
+}

@@ -1,0 +1,160 @@
+/* V4 · D, exploration A — options side by side in "Where you'll stay" and "Getting around".
+   Every class here is .cx-d-col* and only rendered on version=p with compare=a, so A, B, C and exploration B never
+   match these rules. Shared items reuse the C card classes (stays-transport-c.css). The chosen option uses the
+   same edge as the option picker at the top (--cx-b-option-edge, else the brand action colour). */
+
+.cx-d-cols { --cx-d-edge: var(--cx-b-option-edge, var(--cx-action)); }
+.cx-d-cols .cx-d-col-list { grid-template-columns: minmax(0, 1fr); }
+
+/* Phone switch: hidden on wide pages with two options, where both columns are already in view. */
+.cx-d-col-switch { display: flex; margin-block: calc(-1 * var(--pt-space-2)) var(--pt-space-4); }
+
+/* A row: what and when once, then one column per option */
+.cx-d-col-row {
+  display: grid; gap: var(--pt-space-3); min-width: 0; padding: var(--pt-space-4);
+  background: var(--cx-surface); border: 1px solid var(--cx-rule); border-radius: var(--cx-c-radius);
+}
+.cx-itinerary .cx-d-col-row:focus { outline: 2px solid var(--cx-focus); outline-offset: 2px; }
+.cx-d-col-row-head { display: grid; gap: var(--pt-space-1); min-width: 0; }
+.cx-d-col-row-head > * { margin: 0; min-width: 0; }
+.cx-d-col-row-head > .cx-c-index { display: none; }
+.cx-itinerary .cx-d-col-row-head h3 { margin: 0; font: var(--cx-display-weight, 700) var(--pt-space-5)/1.2 var(--cx-font-display); text-wrap: balance; }
+.cx-d-col-row-head .cx-c-place { font-size: var(--pt-type-body-size); }
+
+.cx-d-col-scroll {
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--pt-space-3);
+  min-width: 0; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.cx-d-cols:not([data-options="2"]) .cx-d-col-scroll {
+  grid-auto-columns: minmax(16rem, 1fr); overflow-x: auto; overscroll-behavior-x: contain; padding-block-end: var(--pt-space-2);
+}
+
+/* A column: option name, photo, name, facts. The chosen option is lifted; the others sit on the tint, still readable. */
+.cx-d-col {
+  display: grid; grid-template-rows: auto auto 1fr; min-width: 0; overflow: hidden; scroll-snap-align: start;
+  background: var(--cx-surface-tint); border: 1px solid var(--cx-rule); border-radius: var(--cx-c-media-radius);
+}
+.cx-d-col[data-chosen] { background: var(--cx-surface); border-color: var(--cx-d-edge); outline: 1px solid var(--cx-d-edge); outline-offset: -2px; }
+.cx-d-col-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pt-space-1) var(--pt-space-2);
+  min-height: var(--pt-space-10); padding: var(--pt-space-2) var(--pt-space-3);
+}
+.cx-d-col-option { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); font-weight: 700; letter-spacing: .02em; }
+.cx-d-col[data-chosen] .cx-d-col-option { color: var(--cx-ink); }
+.cx-d-col-choice {
+  display: inline-flex; align-items: center; gap: var(--pt-space-1); min-height: var(--pt-space-6); padding-inline: var(--pt-space-2);
+  border-radius: var(--pt-radius-pill); background: var(--cx-d-edge); color: var(--cx-on-action);
+  font-size: var(--pt-type-caption-size); font-weight: 700;
+}
+.cx-d-col .cx-c-media { aspect-ratio: 3 / 2; }
+/* Transfers: a compact column, photo beside the vehicle, so a car never fills the row. */
+.cx-d-col[data-kind="moves"] { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.cx-d-col[data-kind="moves"] .cx-d-col-head { grid-column: 1 / -1; }
+.cx-d-col[data-kind="moves"] .cx-c-media { aspect-ratio: 4 / 3; align-self: start; margin: 0 0 var(--pt-space-3) var(--pt-space-3); border-radius: var(--pt-radius-sm); }
+.cx-d-col[data-kind="moves"] .cx-d-col-body { padding-block-start: 0; gap: var(--pt-space-1); }
+.cx-d-col[data-kind="moves"] .cx-c-facts { font-size: var(--pt-type-caption-size); }
+.cx-d-col-note { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); }
+.cx-d-col:not([data-chosen]) .cx-c-media img { filter: saturate(.8); }
+.cx-d-col-body { display: grid; align-content: start; gap: var(--pt-space-2); min-width: 0; padding: var(--pt-space-3); }
+.cx-d-col-body > * { margin: 0; min-width: 0; }
+.cx-itinerary .cx-d-col-body h4 { margin: 0; font: var(--cx-display-weight, 700) var(--pt-type-body-size)/1.3 var(--cx-font-display); color: var(--cx-ink); text-wrap: balance; }
+.cx-d-col:not([data-chosen]) .cx-c-chips li { background: var(--cx-surface); }
+.cx-d-col-detail { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); }
+.cx-d-col-none {
+  display: grid; place-items: center; margin: 0; padding: var(--pt-space-6) var(--pt-space-3);
+  color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); text-align: center;
+}
+
+/* Shared items: one C card with a "Same in both options" line */
+.cx-d-col-same { display: inline-flex; align-items: center; gap: var(--pt-space-1); color: var(--cx-accent-text); font-size: var(--pt-type-body-sm-size); font-weight: 700; }
+.cx-d-col-same svg { flex: none; }
+.cx-c-move .cx-c-note .cx-d-col-same { margin: 0; }
+
+@container itinerary (min-width: 600px) {
+  .cx-d-col-row { padding: var(--pt-space-5); gap: var(--pt-space-4); }
+  .cx-d-cols .cx-c-stay.cx-d-col-shared { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: none; }
+  .cx-d-cols .cx-c-stay.cx-d-col-shared .cx-c-media { aspect-ratio: auto; min-height: 100%; }
+  .cx-d-col-body { padding: var(--pt-space-4); }
+  .cx-itinerary .cx-d-col[data-kind="stays"] .cx-d-col-body h4 { font-size: var(--pt-space-5); line-height: 1.2; }
+  .cx-d-col[data-kind="moves"] { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); }
+  .cx-d-col[data-kind="moves"] .cx-d-col-body { padding: 0 var(--pt-space-4) var(--pt-space-3); }
+}
+@container itinerary (min-width: 768px) {
+  .cx-d-cols[data-options="2"] .cx-d-col-switch { display: none; }
+  .cx-d-col-scroll { gap: var(--pt-space-4); }
+  /* Wide rows: what and when on the left, the options across the rest. */
+  .cx-d-col-row { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); align-items: start; column-gap: var(--pt-space-6); }
+  .cx-d-col-row-head { padding-block-start: var(--pt-space-2); }
+}
+
+/* Phone (the builder's Mobile frame too): each row is a swipe pair; the next option peeks in from the edge. */
+@container itinerary (max-width: 767px) {
+  .cx-d-col-scroll, .cx-d-cols:not([data-options="2"]) .cx-d-col-scroll {
+    grid-auto-columns: 84%; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 0;
+    margin-inline: calc(-1 * var(--pt-space-4)); padding-inline: var(--pt-space-4); scroll-padding-inline-start: var(--pt-space-4);
+    padding-block-end: var(--pt-space-1); scrollbar-width: none;
+  }
+  .cx-d-col-scroll::-webkit-scrollbar { display: none; }
+  .cx-d-col-switch { display: flex; }
+}
+
+/* ── Heritage atlas: hairline ledger, small caps, arch-topped photos, terracotta edge ───────────────── */
+[data-customer-template="heritage-atlas"] .cx-d-col-row { background: transparent; border: 0; border-block-end: 1px solid var(--cx-rule); border-radius: 0; padding-inline: 0; }
+[data-customer-template="heritage-atlas"] .cx-d-col-row-head > .cx-c-index { display: block; color: var(--cx-accent-text); font: var(--cx-display-weight, 700) var(--pt-space-8)/1 var(--cx-font-display); }
+[data-customer-template="heritage-atlas"] .cx-d-col-row-head .cx-c-place { color: var(--cx-ink); font-variant: small-caps; letter-spacing: .04em; }
+[data-customer-template="heritage-atlas"] .cx-d-col-row-head .cx-c-place svg { display: none; }
+[data-customer-template="heritage-atlas"] .cx-d-col { background: transparent; border-color: var(--cx-rule-strong); border-radius: 0; }
+[data-customer-template="heritage-atlas"] .cx-d-col[data-chosen] { background: var(--cx-surface); border-color: var(--cx-d-edge); border-block-start-width: 3px; }
+[data-customer-template="heritage-atlas"] .cx-d-col[data-kind="stays"] .cx-c-media { margin-inline: var(--pt-space-3); border-radius: var(--cx-arch); aspect-ratio: 4 / 3; }
+[data-customer-template="heritage-atlas"] .cx-d-col-option,
+[data-customer-template="heritage-atlas"] .cx-d-col-same { font-variant: small-caps; letter-spacing: .05em; }
+[data-customer-template="heritage-atlas"] .cx-d-col-choice { border-radius: var(--pt-radius-xs); font-variant: small-caps; letter-spacing: .04em; }
+[data-customer-template="heritage-atlas"] .cx-d-col .cx-c-chips li { background: transparent; border: 1px solid var(--cx-rule-strong); border-radius: var(--pt-radius-xs); font-variant: small-caps; letter-spacing: .03em; }
+
+/* ── Journey atlas · Rajasthan: ink rules, uppercase labels, square photos, action-red choice ─────── */
+[data-customer-template="journey-rajasthan"] .cx-d-col-list { gap: 0; }
+[data-customer-template="journey-rajasthan"] .cx-d-col-row { background: transparent; border: 0; border-block-start: 1px solid var(--cx-ink); border-radius: 0; padding-inline: 0; }
+[data-customer-template="journey-rajasthan"] .cx-d-col-row-head > .cx-c-index { display: block; color: var(--cx-day-marker, var(--cx-accent-text)); font: var(--cx-display-weight, 700) calc(2 * var(--pt-space-6))/1 var(--cx-font-display); }
+[data-customer-template="journey-rajasthan"] .cx-d-col-row-head .cx-c-place { color: var(--cx-ink); text-transform: uppercase; letter-spacing: .06em; font-size: var(--pt-type-caption-size); font-weight: 700; }
+[data-customer-template="journey-rajasthan"] .cx-d-col-row-head .cx-c-when { color: var(--cx-link); text-transform: uppercase; letter-spacing: .06em; font-size: var(--pt-type-caption-size); }
+[data-customer-template="journey-rajasthan"] .cx-d-col { background: transparent; border-color: var(--cx-rule-strong); border-radius: 0; }
+[data-customer-template="journey-rajasthan"] .cx-d-col[data-chosen] { background: var(--cx-surface); border-color: var(--cx-ink); outline-color: var(--cx-ink); }
+[data-customer-template="journey-rajasthan"] .cx-d-col .cx-c-media { border-radius: 0; }
+[data-customer-template="journey-rajasthan"] .cx-d-col[data-kind="stays"] .cx-c-media { aspect-ratio: 4 / 3; }
+[data-customer-template="journey-rajasthan"] .cx-d-col-option { text-transform: uppercase; letter-spacing: .08em; font-size: var(--pt-type-caption-size); }
+[data-customer-template="journey-rajasthan"] .cx-d-col-choice { border-radius: 0; background: var(--cx-action); text-transform: uppercase; letter-spacing: .06em; }
+[data-customer-template="journey-rajasthan"] .cx-d-col .cx-c-chips li { background: transparent; border: 1px solid var(--cx-ink); border-radius: 0; text-transform: uppercase; letter-spacing: .05em; font-size: var(--pt-type-caption-size); }
+[data-customer-template="journey-rajasthan"] .cx-d-col-same { color: var(--cx-link); text-transform: uppercase; letter-spacing: .06em; font-size: var(--pt-type-caption-size); }
+@container itinerary (min-width: 768px) {
+  [data-customer-template="journey-rajasthan"] .cx-d-col-row { padding-block: var(--pt-space-8); grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+  [data-customer-template="journey-rajasthan"] .cx-d-col-row-head > .cx-c-index { font-size: calc(2 * var(--pt-space-8)); margin-block-end: var(--pt-space-2); }
+  [data-customer-template="journey-rajasthan"] .cx-d-col-row-head { padding-block-start: 0; }
+}
+
+/* ── Journey atlas · Bali: soft tinted band, xl radius, floating pills ──────────────────────────── */
+[data-customer-template="journey-bali"] .cx-d-col-row { border: 0; box-shadow: var(--pt-shadow-panel); }
+[data-customer-template="journey-bali"] .cx-c-transport .cx-d-col-row { box-shadow: var(--pt-shadow-block); }
+[data-customer-template="journey-bali"] .cx-d-col { border-color: transparent; border-radius: var(--pt-radius-lg); }
+[data-customer-template="journey-bali"] .cx-d-col[data-kind="stays"] .cx-c-media { margin: 0 var(--pt-space-2); border-radius: var(--pt-radius-md); }
+[data-customer-template="journey-bali"] .cx-d-col[data-kind="moves"] .cx-c-media { border-radius: var(--pt-radius-md); }
+[data-customer-template="journey-bali"] .cx-d-col-row-head .cx-c-place { color: var(--cx-muted); }
+.cx-itinerary[data-customer-template="journey-bali"] .cx-d-col-body h4,
+.cx-itinerary[data-customer-template="journey-bali"] .cx-d-col-row-head h3 { font-weight: var(--cx-templated-weight, 500); }
+[data-customer-template="journey-bali"] .cx-d-col .cx-c-chips li { background: color-mix(in srgb, var(--cx-accent), transparent 88%); }
+[data-customer-template="journey-bali"] .cx-d-col-same { color: var(--cx-muted); }
+
+@media print {
+  .cx-d-col-switch { display: none; }
+  .cx-d-col-row, .cx-d-col { break-inside: avoid; box-shadow: none; }
+  .cx-d-col-scroll, .cx-d-cols:not([data-options="2"]) .cx-d-col-scroll { overflow: visible; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; }
+  .cx-d-col-row { grid-template-columns: 35mm minmax(0, 1fr); }
+}
+
+/* Designer feedback 2026-11-25: no boxed strokes around the option columns.
+   The chosen option reads as a soft tinted panel with a top accent bar; the other sits plain on the page. */
+.cx-itinerary .cx-d-col { border-color: transparent; outline: 0; box-shadow: none; }
+.cx-itinerary .cx-d-col[data-chosen] {
+  background: var(--cx-surface-tint); border-color: transparent; outline: 0;
+  box-shadow: inset 0 3px 0 var(--cx-d-edge);
+}
+.cx-itinerary .cx-d-col:not([data-chosen]) { background: transparent; }

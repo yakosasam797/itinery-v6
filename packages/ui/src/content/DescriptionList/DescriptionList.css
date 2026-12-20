@@ -1,0 +1,79 @@
+/* DescriptionList: prototype .vo-profile. Each cell draws its right + bottom hairline;
+   the grid is pulled 1px past the clipping wrapper so the outer edges disappear. */
+.pt-description-list {
+  container-type: inline-size;
+  container-name: pt-description-list;
+  min-width: 0;
+  overflow: clip;
+}
+
+.pt-description-list__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pt-dl-columns, 2), minmax(0, 1fr));
+  margin: 0 -1px -1px 0;
+}
+
+.pt-description-list--cols-1 { --pt-dl-columns: 1; }
+.pt-description-list--cols-2 { --pt-dl-columns: 2; }
+.pt-description-list--cols-3 { --pt-dl-columns: 3; }
+
+.pt-description-list__item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-1-5);
+  padding: var(--pt-space-3) var(--pt-space-5);
+  border-right: 1px solid var(--pt-color-border-subtle);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-description-list__item--full {
+  grid-column: 1 / -1;
+}
+
+.pt-description-list__label {
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-description-list__value {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pt-description-list__value--mono {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-date-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+}
+
+.pt-description-list__empty {
+  color: var(--pt-color-text-disabled);
+  font-weight: var(--pt-type-body-weight);
+}
+
+@container pt-description-list (max-width: 520px) {
+  .pt-description-list__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container pt-description-list (min-width: 521px) and (max-width: 760px) {
+  .pt-description-list--cols-3 .pt-description-list__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

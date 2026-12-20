@@ -1,0 +1,157 @@
+/* MiniCalendar: month title + nav, 7-column day grid (32px cells), event dots, neutral today underline,
+   selected fill (pink = selection), agenda range as a teal-tinted band. */
+.pt-mini-calendar {
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--pt-size-rail);
+  gap: var(--pt-space-2);
+}
+
+.pt-mini-calendar__head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-mini-calendar__title {
+  min-width: 0;
+  flex: 1;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+  letter-spacing: var(--pt-type-subsection-title-tracking);
+  line-height: var(--pt-type-subsection-title-line);
+}
+
+.pt-mini-calendar__grid {
+  display: grid;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-mini-calendar__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.pt-mini-calendar__weekday {
+  padding-block: var(--pt-space-1);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-micro-size);
+  font-weight: var(--pt-type-label-weight);
+  text-align: center;
+}
+
+.pt-mini-calendar__day {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: var(--pt-size-control-sm);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pt-color-text-primary);
+  cursor: pointer;
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-caption-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--pt-type-body-weight);
+}
+
+/* The visible day is an inner 32px chip so the range band can run edge to edge. */
+.pt-mini-calendar__num {
+  display: inline-flex;
+  width: var(--pt-size-control-sm);
+  height: var(--pt-size-control-sm);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pt-radius-sm);
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-mini-calendar__day:hover:not([aria-disabled="true"]) .pt-mini-calendar__num {
+  background: var(--pt-color-bg-muted);
+}
+
+.pt-mini-calendar__day:focus-visible {
+  outline: none;
+}
+
+.pt-mini-calendar__day[data-outside] {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-mini-calendar__day[data-outside] .pt-mini-calendar__num { opacity: 0.55; }
+
+.pt-mini-calendar__day[aria-disabled="true"] {
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+
+/* Range band */
+.pt-mini-calendar__day[data-in-range] {
+  background: var(--pt-color-action-primary-soft);
+}
+
+.pt-mini-calendar__day[data-range-start] {
+  border-start-start-radius: var(--pt-radius-sm);
+  border-end-start-radius: var(--pt-radius-sm);
+}
+
+.pt-mini-calendar__day[data-range-end] {
+  border-start-end-radius: var(--pt-radius-sm);
+  border-end-end-radius: var(--pt-radius-sm);
+}
+
+.pt-mini-calendar__day[aria-current="date"] .pt-mini-calendar__num {
+  font-weight: var(--pt-type-label-weight);
+  text-decoration: underline;
+  text-decoration-color: var(--pt-color-text-muted);
+  text-underline-offset: var(--pt-space-1);
+}
+
+.pt-mini-calendar__day[aria-selected="true"] .pt-mini-calendar__num {
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+  font-weight: var(--pt-type-label-weight);
+  outline: 1px solid var(--pt-color-border-selected);
+  outline-offset: -1px;
+}
+
+
+.pt-mini-calendar__dot {
+  position: absolute;
+  bottom: var(--pt-space-0-5);
+  left: 50%;
+  width: 4px; /* geometric dot */
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-action-primary);
+}
+
+.pt-mini-calendar__day[aria-disabled="true"] .pt-mini-calendar__dot {
+  background: var(--pt-color-text-disabled);
+}
+
+.pt-mini-calendar__day[aria-selected="true"] .pt-mini-calendar__dot {
+  background: var(--pt-color-text-selected);
+}
+
+/* Focus last so it wins over the today/selected rings. */
+.pt-mini-calendar__day:focus-visible .pt-mini-calendar__num {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-mini-calendar__num {
+    transition: none;
+  }
+}

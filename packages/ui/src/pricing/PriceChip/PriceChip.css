@@ -1,0 +1,63 @@
+/* PriceChip: mono amount + a toned delta pill ("↑ 8.6%"). md 24px, sm 20px. */
+.pt-price-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  max-width: 100%;
+  color: var(--pt-color-text-primary);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pt-price-chip__amount {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+}
+
+.pt-price-chip__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-0-5);
+  height: 22px; /* pill beside a 13.5px mono amount */
+  padding: 0 var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-tone-neutral-border);
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-tone-neutral-bg);
+  color: var(--pt-color-tone-neutral-text);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-id-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pt-price-chip[data-tone="success"] .pt-price-chip__delta {
+  border-color: var(--pt-color-status-success-border);
+  background: var(--pt-color-status-success-bg);
+  color: var(--pt-color-status-success-text);
+}
+
+.pt-price-chip[data-tone="warning"] .pt-price-chip__delta {
+  border-color: var(--pt-color-status-warning-border);
+  background: var(--pt-color-status-warning-bg);
+  color: var(--pt-color-status-warning-text);
+}
+
+.pt-price-chip[data-trend="new"] .pt-price-chip__delta {
+  border-color: var(--pt-color-status-info-border);
+  background: var(--pt-color-status-info-bg);
+  color: var(--pt-color-status-info-text);
+  font-family: var(--pt-type-body-family);
+}
+
+.pt-price-chip--sm .pt-price-chip__amount {
+  font-size: var(--pt-type-mono-ref-size);
+}
+
+.pt-price-chip--sm .pt-price-chip__delta {
+  height: 18px;
+  padding: 0 var(--pt-space-1);
+}

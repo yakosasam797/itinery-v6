@@ -1,0 +1,33 @@
+.pt-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 18px; /* keeps single digits square */
+  height: 18px;
+  padding: 0 var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pt-count-badge--selected {
+  background: var(--pt-color-action-accent-soft);
+  border-color: var(--pt-color-border-selected);
+  color: var(--pt-color-action-accent-text);
+}
+
+.pt-count-badge--danger {
+  background: var(--pt-color-status-danger-bg);
+  border-color: var(--pt-color-status-danger-border);
+  color: var(--pt-color-status-danger-text);
+}

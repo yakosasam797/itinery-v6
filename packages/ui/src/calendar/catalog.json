@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Agenda",
+    "kind": "pattern",
+    "purpose": "Day-grouped schedule: kind chips with icons + counts (All · Departures · Returns · Payments due · Tasks · Meetings · Follow-ups; [] = all), an \"Overdue\" group pinned on top (unsettled payments/tasks/follow-ups dated before today, with \"N days late\"), then one section per day with sticky h2 headings (\"Today · Sun, 27 Sep\", \"Tomorrow · Mon, 28 Sep\", holidays/peaks as markers) and EventRows as a list. Mixed event types from the closed EVENT_KINDS vocabulary; civil YYYY-MM-DD dates never shift time zone. Built-in loading skeleton, first-use empty, kind no-results (\"Show all types\"), empty period and an \"End of schedule\" line. Below 640px it shows its own collapsible week strip (MiniCalendar) and the chips scroll sideways. Its own card surface: place it directly in a template slot, never inside a Panel (Panel clips sticky headings).",
+    "useWhen": [
+      "\"What's next / what's overdue\" across departures, returns, payments due, tasks, meetings and follow-ups",
+      "Bookings › Schedule / Departures, Home or My work agendas, a customer's or booking's upcoming timeline",
+      "Mobile-first schedules (reads identically at 390px)"
+    ],
+    "avoidWhen": [
+      "Tabular records with sorting, selection or bulk actions → DataTable (e.g. a departures register)",
+      "KPIs / counts at a glance → KpiStrip (or AgendaSummary in a rail Panel)",
+      "Month grid, week time-grid or resource availability (vehicles, guides, allotments) → not yet in the DS — report a DS-GAP; do not hand-build a calendar grid",
+      "Past activity / history → ActivityTimeline",
+      "Owner / destination filters as labelled SelectFields → FilterMenu in `filters` + FilterChips in `chips`",
+      "Inside a Panel → put Agenda straight in the template's main slot (Panel clips the sticky day headings)"
+    ],
+    "props": "events: CalendarEvent[]; today?: civil; range?: { days } | { from, to } (default 14 days); kinds?/defaultKinds?/onKindsChange ([] = all); filterKinds?; showOverdue? (true); selectedDate?/onSelectedDateChange (scrolls that day to the top); navigator?: \"auto\"|\"none\"; scroll?: \"page\"|\"contained\" (contained keeps a rail MiniCalendar in view); markers?: { start, end?, label, kind: holiday|peak|blackout }[]; filters?: ReactNode (FilterMenu); chips?: ReactNode (FilterChips); onEventOpen?(event); renderEventActions?(event) → ReactNode; loading?; empty?: ReactNode; label? (\"Agenda\")",
+    "example": "<Agenda label=\"Schedule\" events={events} today={TODAY} range={{ days: 14 }} scroll=\"contained\" kinds={kinds} onKindsChange={setKinds} selectedDate={day} onSelectedDateChange={setDay} filters={<FilterMenu groups={groups} value={filters} onValueChange={setFilters} />} chips={<FilterChips groups={groups} value={filters} onValueChange={setFilters} />} onEventOpen={openSheet} renderEventActions={(e) => <Menu items={actionsFor(e)} trigger={<IconButton icon=\"more-vertical\" label={`Actions for ${e.title}`} size=\"sm\" variant=\"ghost\" />} />} loading={loading} empty={<EmptyState size=\"sm\" variant=\"no-results\" … />} />",
+    "synonyms": ["calendar", "agenda", "schedule", "departures", "upcoming", "due dates", "itinerary list", "day list", "what's next", "planner", "returns", "payments due", "follow-ups", "overdue"],
+    "related": ["MiniCalendar", "EventRow", "AgendaSummary", "EVENT_KINDS", "FilterMenu", "FilterChips", "DashboardPageTemplate"]
+  },
+  {
+    "name": "MiniCalendar",
+    "kind": "component",
+    "purpose": "Month grid date navigator: \"Sep 2026\" title with previous/next, Su–Sa headers, event dots with counts in each day's name, neutral today underline (aria-current=\"date\"), pink selected day, an optional teal range band (the agenda window), min/max disabled days, and an optional collapse to one week. APG date-grid keyboard: arrows (day/week), Home/End (week edges), PageUp/PageDown (month; Shift = year), Enter/Space select; one tab stop. Civil dates only.",
+    "useWhen": [
+      "Jumping an Agenda to a day (rail Panel on the schedule page)",
+      "Showing which days have departures/events in a month at a glance",
+      "Future date-picker popovers (the grid is the picker surface)"
+    ],
+    "avoidWhen": [
+      "Entering a date in a form → DateField / DateRangeField",
+      "A full month of events with bars → not yet in the DS — report a DS-GAP",
+      "Inside the Agenda on phones → Agenda already renders its own week strip (navigator=\"auto\")"
+    ],
+    "props": "value?/defaultValue?/onValueChange(date); month?/defaultMonth?/onMonthChange (\"YYYY-MM\"); today?; marks?: Record<civil, count>; range?: { from, to }; selectionMode?: single|range (selected and named endpoints); min?; max?; weekStartsOn?: 0|1 (0); collapsed?/defaultCollapsed?/onCollapsedChange; collapsible?; autoFocus? (picker mount focuses selected enabled day/today/bound); aria-label?",
+    "example": "<Panel><MiniCalendar aria-label=\"Jump to a day\" today={TODAY} value={day ?? TODAY} onValueChange={setDay} marks={marks} range={{ from, to }} min={from} max={to} /></Panel>",
+    "synonyms": ["mini calendar", "month picker", "date navigator", "calendar", "month grid", "date grid", "jump to date", "week strip"],
+    "related": ["Agenda", "DateField", "DateRangeField"]
+  },
+  {
+    "name": "EventRow",
+    "kind": "component",
+    "purpose": "One agenda line: time column (\"10:30–11:00\", \"Departs · 5 days\", \"Due\", or for overdue \"20 Sep · 7 days late\"), a kind icon tile tinted by EVENT_KINDS tone (danger when overdue, muted when settled, dashed when pending/on hold, struck through when cancelled), title + meta with a mono reference; narrow subtitles wrap to two lines, StatusBadge, Money, owner Avatar and trailing actions. With onOpen/href the title stretches over the whole row (one target) while actions stay clickable. Below 520px status and amount drop under the title.",
+    "useWhen": [
+      "Rendering a CalendarEvent outside the Agenda (Sheet lists, popovers, a booking's upcoming items)"
+    ],
+    "avoidWhen": [
+      "A whole schedule → Agenda (it renders EventRows with day headings and list semantics)",
+      "Table rows → DataTable",
+      "Key/value facts → DescriptionList or ItemList"
+    ],
+    "props": "event: CalendarEvent; today: civil; context?: \"day\"|\"overdue\"; onOpen?(event); actions?: ReactNode",
+    "example": "<EventRow event={event} today={TODAY} onOpen={openSheet} actions={<IconButton icon=\"more-vertical\" label={`Actions for ${event.title}`} size=\"sm\" variant=\"ghost\" />} />",
+    "synonyms": ["event row", "agenda item", "schedule row", "calendar event"],
+    "related": ["Agenda", "EVENT_KINDS", "StatusBadge", "Money"]
+  },
+  {
+    "name": "AgendaSummary",
+    "kind": "component",
+    "purpose": "\"Next 7 days\" at a glance: ItemList rows per event kind with the count (payments: the ₹ total due and number of payments) and the next date (\"Today\" or \"Next: Tue, 29 Sep\"). Counts stay on the title line in narrow rails; the next date sits below. Cancelled events are not counted. Put it in <Panel title=\"Next 7 days\" padding=\"none\">.",
+    "useWhen": [
+      "Rail summary beside an Agenda",
+      "A compact per-kind count of upcoming departures, returns, payments due and tasks"
+    ],
+    "avoidWhen": [
+      "Page-level KPIs with icons and tones in the dashboard kpis slot → KpiStrip",
+      "Charts of volumes over time → ChartCard + BarChart"
+    ],
+    "props": "events: CalendarEvent[]; today?; days?: number (7); kinds?: CalendarEventKind[] (departure, return, payment, task)",
+    "example": "<Panel title=\"Next 7 days\" padding=\"none\"><AgendaSummary events={events} today={TODAY} days={7} /></Panel>",
+    "synonyms": ["next 7 days", "upcoming summary", "schedule summary", "week summary", "counts by type"],
+    "related": ["Agenda", "ItemList", "KpiStrip", "summarizeEvents"]
+  },
+  {
+    "name": "EVENT_KINDS",
+    "kind": "domain",
+    "purpose": "Closed calendar event vocabulary: departure (plane-takeoff, work/teal, \"Departs\"), return (plane, work, \"Returns\"), payment (hand-coins, warm, \"Due\"), task (check-circle, neutral, \"Any time\"), meeting (users, channel/blue), follow-up (phone, person/pink). Payments, tasks and follow-ups are actionable: dated before today and not settled → overdue (danger). Status keys settle (done, paid, completed, cancelled…) or mark tentative (pending, on-hold…). Helpers: EVENT_KIND_IDS, eventState(event, today), isOverdue, groupAgenda(events, { today, from, to }), summarizeEvents, resolveRange, todayCivil(timeZone = Asia/Kolkata).",
+    "useWhen": [
+      "Choosing an event's kind, icon or label anywhere a schedule item is shown",
+      "Counting or grouping schedule items outside the Agenda (page descriptions, needs-attention lists)"
+    ],
+    "avoidWhen": [
+      "Picking icons or colours for schedule items by hand → kind + EVENT_KINDS",
+      "A trip as one multi-day item → two events: kind \"departure\" on the start (end = return date) and kind \"return\" on the end"
+    ],
+    "props": "type CalendarEvent = { id; kind: CalendarEventKind; title; start: \"YYYY-MM-DD\"; end?; startTime?: \"HH:mm\"; endTime?; status?: { domain: StatusDomain; key }; meta?; code?; amount?; owner?: { name; avatarSrc? }; href? }",
+    "example": "{ id: \"BK-2026-0398-dep\", kind: \"departure\", title: \"Aarav Singh · Munnar\", start: \"2026-09-29\", end: \"2026-10-03\", startTime: \"06:10\", meta: \"Munnar, Kerala · 3 pax\", code: \"BK-2026-0398\", status: { domain: \"booking\", key: \"confirmed\" }, owner: { name: \"Priya Nair\" } }",
+    "synonyms": ["event kind", "event type", "calendar event", "CalendarEvent", "schedule item", "departure", "return", "payment due", "follow-up"],
+    "related": ["Agenda", "EventRow", "StatusBadge", "STATUS_MAP"]
+  }
+]

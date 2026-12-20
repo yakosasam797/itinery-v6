@@ -1,0 +1,30 @@
+/* TableFooter — prototype pt-foot: 12px pad / 16px bottom, gutter-aligned, top rule. */
+.pt-table-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  min-width: 0;
+  padding: var(--pt-space-3) var(--pt-page-pad, var(--pt-space-4)) var(--pt-space-4);
+  border-top: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-surface);
+}
+
+/* Record-tab pattern: keep the pager in view while the page scrolls past a long table. */
+.pt-table-footer--sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--pt-z-sticky);
+}
+
+.pt-table-footer__range {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  font-variant-numeric: tabular-nums;
+}

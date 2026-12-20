@@ -1,0 +1,76 @@
+[data-customer-template="heritage-atlas"] { --cx-arch: 50% 50% 0 0 / 38% 38% 0 0; }
+.cx-heritage-cover { display: grid; gap: var(--pt-space-5); }
+.cx-heritage-title { text-align: center; justify-items: center; }
+.cx-heritage-title :is(.cx-logo,.cx-wordmark) { justify-self: inherit; }
+.cx-heritage-title h1 { font-weight: var(--cx-templated-weight, 500); }
+.cx-heritage-title h1 span { display: block; color: var(--cx-accent-text); }
+.cx-heritage-title .cx-lede { max-width: 36ch; }
+.cx-heritage-title .cx-facts { width: 100%; order: 3; }
+.cx-heritage-early { display: grid; gap: var(--pt-space-2); }
+.cx-heritage-early .cx-cover-cta { justify-content: center; }
+.cx-heritage-cover-image { width: 88%; justify-self: center; text-align: center; }
+.cx-heritage-cover-image .cx-picture { border-radius: var(--cx-arch); aspect-ratio: 3/4; }
+.cx-heritage-cover-image figcaption { margin-block-start: var(--pt-space-2); }
+[data-customer-template="heritage-atlas"] .cx-places { background: var(--cx-surface-warm); }
+[data-customer-template="heritage-atlas"] .cx-places h2 { margin-block-end: var(--pt-space-2); }
+[data-customer-template="heritage-atlas"] .cx-stops {
+  grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pt-space-4);
+  margin-block-start: var(--pt-space-6); padding-block: 0; overflow: visible;
+}
+[data-customer-template="heritage-atlas"] .cx-stops a { display: block; }
+[data-customer-template="heritage-atlas"] .cx-stops strong { display: inline; }
+[data-customer-template="heritage-atlas"] .cx-stop-number { margin-inline-end: var(--pt-space-1); color: var(--cx-accent-text); font-weight: 700; font-size: var(--pt-size-icon-xs); }
+[data-customer-template="heritage-atlas"] .cx-stop-photo { border-radius: var(--cx-arch); aspect-ratio: 3/4; margin-block-end: var(--pt-space-2); }
+.cx-stop-placeholder { display: grid; place-items: center; padding: var(--pt-space-2); text-align: center; background: var(--cx-surface-tint); }
+.cx-itinerary .cx-ledger > h2 { margin-block-end: var(--pt-space-6); font-weight: var(--cx-templated-weight, 500); }
+.cx-ledger-row { display: grid; grid-template-columns: 64px minmax(0,1fr); column-gap: var(--pt-space-3); row-gap: var(--pt-space-3); border-block-start: 1px solid var(--cx-rule); padding-block: var(--pt-space-6); }
+.cx-ledger-count { grid-column: 1; grid-row: 1/5; color: var(--cx-muted); font-size: var(--pt-size-icon-xs); }
+.cx-ledger-count .cx-day-number { font-size: var(--pt-space-10); }
+.cx-ledger-count > p { margin-block-end: var(--pt-space-1); }
+.cx-ledger-story,.cx-ledger-media { display: contents; }
+.cx-ledger-intro,.cx-ledger-photos,.cx-ledger-entries,.cx-ledger-extra { grid-column: 2; }
+.cx-ledger-photos { order: 1; }
+.cx-ledger-entries { order: 2; }
+.cx-ledger-extra { order: 3; }
+.cx-ledger-photos:empty,.cx-ledger-extra:empty { display: none; }
+[data-customer-variant="B"] .cx-ledger-media:not(:has(.cx-picture, .cx-day-media)) { display: none; }
+.cx-ledger-photos .cx-day-lead .cx-picture { border-radius: 50% 50% 0 0 / 20% 20% 0 0; }
+.cx-ledger-row .cx-entry { grid-template-columns: 74px minmax(0,1fr); gap: var(--pt-space-2); }
+[data-customer-template="heritage-atlas"] .cx-price { --cx-price-bg: var(--cx-surface); border: 1px solid var(--cx-rule-strong); border-block-start: var(--pt-space-1) solid var(--cx-accent); }
+@container itinerary (max-width: 600px) {
+  .cx-ledger-row { grid-template-columns: minmax(0,1fr); }
+  .cx-ledger-count,.cx-ledger-intro,.cx-ledger-photos,.cx-ledger-entries,.cx-ledger-extra { grid-column: 1; }
+  .cx-ledger-count { grid-row: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-1) var(--pt-space-2); }
+  .cx-ledger-count > p { margin: 0; }
+  .cx-ledger-count > p:not(:first-child)::before { content: "·"; margin-inline-end: var(--pt-space-2); }
+  .cx-ledger-count .cx-ledger-day-label { color: var(--cx-accent-text); font-weight: 700; }
+  .cx-ledger-count .cx-day-number { display: inline; font: inherit; }
+  .cx-ledger-row .cx-entry { grid-template-columns: 7ch minmax(0,1fr); }
+  .cx-ledger-row .cx-entry-time { overflow-wrap: anywhere; }
+}
+@container itinerary (min-width: 1024px) {
+  .cx-heritage-cover { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--pt-space-10); }
+  [data-customer-variant="B"] .cx-heritage-cover:not(:has(.cx-heritage-cover-image)) {
+    grid-template-columns: minmax(0, 44rem); justify-content: center;
+  }
+  [data-customer-variant="B"] .cx-heritage-cover:not(:has(.cx-heritage-cover-image)) .cx-heritage-title {
+    text-align: center; justify-items: center;
+  }
+  .cx-heritage-title { text-align: start; justify-items: start; gap: var(--pt-space-5); }
+  .cx-heritage-title h1 { font-size: clamp(calc(2 * var(--pt-space-8)),6.5cqi,calc(3 * var(--pt-space-8))); }
+  .cx-heritage-title .cx-lede { font-size: var(--pt-space-5); max-width: 44ch; }
+  .cx-heritage-title .cx-facts { order: 0; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .cx-heritage-early { order: 1; }
+  .cx-heritage-early .cx-mobile-dates { display: none; }
+  .cx-heritage-cover-image { width: min(92%, 480px); }
+  [data-customer-template="heritage-atlas"] .cx-stops { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cx-ledger-row { grid-template-columns: calc(120px - var(--pt-space-4)) minmax(0, 3fr) minmax(0, 2fr); gap: var(--pt-space-4); align-items: start; }
+  [data-customer-variant="B"] .cx-ledger-row:not(:has(.cx-ledger-media .cx-picture, .cx-ledger-media .cx-day-media)) {
+    grid-template-columns: calc(120px - var(--pt-space-4)) minmax(0, 1fr);
+  }
+  .cx-ledger-count { display: grid; grid-row: auto; align-content: start; }
+  .cx-ledger-story,.cx-ledger-media { display: grid; min-width: 0; gap: var(--pt-space-4); }
+  .cx-ledger-story > *,.cx-ledger-media > * { grid-column: auto; order: initial; }
+  .cx-ledger-photos .cx-day-lead .cx-picture { aspect-ratio: 16/9; }
+  .cx-ledger-media:empty { display: none; }
+}

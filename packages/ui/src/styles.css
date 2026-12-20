@@ -1,0 +1,17 @@
+/* @paryatech/ui — all component styles. Import once at the app root after fonts.css. */
+@import "./tokens/tokens.css";
+@import "./styles/base.css";
+@import "./primitives/styles.css";
+@import "./icons/styles.css";
+@import "./domain/styles.css";
+@import "./forms/styles.css";
+@import "./overlays/styles.css";
+@import "./shell/styles.css";
+@import "./data/styles.css";
+@import "./content/styles.css";
+@import "./patterns/styles.css";
+@import "./templates/styles.css";
+@import "./charts/styles.css";
+@import "./pricing/styles.css";
+@import "./board/styles.css";
+@import "./calendar/styles.css";

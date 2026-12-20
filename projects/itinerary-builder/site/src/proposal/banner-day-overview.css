@@ -1,0 +1,129 @@
+/* K keeps I's day controls together over the cover, with a surface-colored
+   reading area so the same controls remain legible in either theme. */
+.pk-shell .pk-day-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: 12px;
+  padding-top: 88px;
+  background: var(--pt-color-bg-muted);
+}
+.pk-day-banner > .pk-banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.pk-day-banner > .pk-banner-content {
+  position: relative;
+  padding: 22px;
+  background: color-mix(in srgb, var(--pt-color-bg-surface) 94%, transparent);
+  border-top: 1px solid
+    color-mix(in srgb, var(--pt-color-bg-surface) 65%, transparent);
+}
+.pk-day-banner .pg-day-overview {
+  min-height: 126px;
+}
+.pk-day-banner .pg-day-info h3 {
+  font-size: 22px;
+  line-height: 1.35;
+}
+.pk-day-banner .pf-service-strip {
+  padding-block: 4px 0;
+}
+.pk-day-banner .pf-day-heading-actions {
+  align-self: start;
+}
+.pk-day-banner .pf-day-subtotal small {
+  color: var(--pt-color-text-secondary);
+}
+.pk-shell .pk-day-banner .pf-day-heading-actions .pt-icon-button {
+  background: var(--pt-color-bg-surface);
+  border: 1px solid var(--pt-color-border-default);
+}
+.pk-day-banner.is-image-unavailable {
+  padding-top: 0;
+}
+.pk-shell .pk-banner-unavailable {
+  padding: 16px 22px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pt-color-text-secondary);
+}
+@media (max-width: 1000px) {
+  .pk-day-banner .pg-day-overview {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+  }
+  .pk-day-banner .pg-day-info {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pk-day-banner .pf-day-heading-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: end;
+  }
+  .pk-day-banner .pf-service-strip,
+  .pk-day-banner .pf-simple-day {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .pk-day-banner .pf-day-subtotal {
+    align-items: end;
+  }
+}
+@media (max-width: 600px) {
+  .pk-shell .ps-version-switcher {
+    max-width: calc(100vw - 156px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pk-shell .ps-version-switcher::-webkit-scrollbar {
+    display: none;
+  }
+  .pk-shell .ps-version-switcher button {
+    flex-shrink: 0;
+  }
+  .pk-shell .pk-day-banner {
+    padding-top: 64px;
+    border-radius: 9px;
+  }
+  .pk-day-banner > .pk-banner-content {
+    padding: 16px 12px;
+  }
+  .pk-day-banner .pg-day-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pk-day-banner .pg-day-info {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pk-day-banner .pf-day-heading-actions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .pk-day-banner .pf-day-subtotal {
+    align-items: start;
+  }
+  .pk-day-banner .pf-service-strip,
+  .pk-day-banner .pf-simple-day {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .pk-day-banner .pi-service-tile-wrap {
+    width: 76px;
+  }
+  .pk-day-banner .pi-service-remove.pt-icon-button {
+    right: 6px;
+  }
+  .pk-day-banner.is-image-unavailable {
+    padding-top: 0;
+  }
+}

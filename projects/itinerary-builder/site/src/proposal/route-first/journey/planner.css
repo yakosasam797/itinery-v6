@@ -1,0 +1,152 @@
+.journey-planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pt-space-3);
+  max-inline-size: var(--pt-size-content-max);
+  margin-inline: auto;
+}
+
+.journey-unified-itinerary {
+  display: grid;
+  gap: var(--pt-space-5);
+  min-inline-size: 0;
+  max-inline-size: var(--pt-size-content-max);
+  margin-inline: auto;
+}
+
+.journey-unified-itinerary > :is(.journey-planner, .journey-worksheet) {
+  inline-size: 100%;
+}
+
+.journey-unified-toolbar {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: var(--pt-space-2);
+}
+
+.journey-unified-options {
+  flex-wrap: nowrap;
+}
+
+.journey-unified-option-segments {
+  min-inline-size: 0;
+  max-inline-size: min(28vw, var(--pt-size-popover-lg));
+}
+
+@container jb (max-width: 600px) {
+  .journey-unified-option-segments { max-inline-size: 46vw; }
+}
+
+.mb[data-journey-layout="rail"] .jb-body > .journey-navigation {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: var(--pt-size-content-max);
+  padding-block-start: var(--pt-space-3);
+}
+
+.mb[data-journey-layout="rail"] .jb-body:has(> .journey-navigation) > .jb-main {
+  padding-block-start: var(--pt-space-4);
+}
+
+.mb[data-journey-layout="compact"] .jb-main:has(> .journey-planner, > .lb-panel) {
+  padding-block-start: var(--pt-space-4);
+}
+
+/* Even a short tab needs enough scroll range for the proposal card to clear the sticky tabs. */
+.mb[data-scrollable-header] {
+  min-block-size: var(--journey-viewport-block, 0px);
+  align-content: start;
+}
+
+.mb:is([data-journey-layout="rail"], [data-journey-layout="compact"]) .journey-planner > .mt-trip {
+  padding-block-start: 0;
+}
+
+.mb:is([data-journey-layout="rail"], [data-journey-layout="compact"]) .journey-planner > .mt-trip[data-tab="stay"] {
+  gap: var(--pt-space-3);
+}
+
+.mb[data-journey-layout="compact"] .journey-planner,
+.mb[data-journey-layout="compact"] .journey-planner > .mt-trip {
+  max-inline-size: none;
+}
+
+.mb[data-journey-layout="compact"] .jb-navrow .jb-options[data-day-toolbar] {
+  flex: 1 1 100%;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+  padding-inline-start: 0;
+  overflow: visible;
+}
+
+.mb .jb-options > .journey-navigation[data-layout="compact"] {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.journey-navigation[data-layout="compact"] .journey-navigation-days {
+  --journey-day-fade-direction: 90deg;
+  --journey-day-fade-start: 0%;
+  --journey-day-fade-end: 100%;
+  gap: var(--pt-space-0-5);
+  padding: var(--pt-space-0-5);
+  scroll-padding-inline: var(--pt-space-4);
+  scrollbar-width: none;
+  mask-image: linear-gradient(var(--journey-day-fade-direction), transparent, currentColor var(--journey-day-fade-start),
+    currentColor var(--journey-day-fade-end), transparent);
+}
+
+.journey-navigation[data-layout="compact"] .journey-navigation-days:dir(rtl) {
+  --journey-day-fade-direction: 270deg;
+}
+
+.journey-navigation[data-layout="compact"] .journey-navigation-days[data-more-days-before] {
+  --journey-day-fade-start: var(--pt-space-4);
+}
+
+.journey-navigation[data-layout="compact"] .journey-navigation-days[data-more-days-after] {
+  --journey-day-fade-end: calc(100% - var(--pt-space-4));
+}
+
+.journey-navigation[data-layout="compact"] .journey-navigation-days li {
+  flex: none;
+}
+
+@container pt-workspace (max-width: 520px) {
+  .journey-toolbar-day-prefix {
+    display: none;
+  }
+}
+
+.journey-planner-transport {
+  min-inline-size: 0;
+}
+
+.journey-planner[data-route-editing] :is(.lb-title-button, .lb-intro-button, .journey-rail-day-photo, .lb-weather-chip, .mt-name, .mt-sub:not([data-empty]), .mt-time:not([data-empty])):disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+@media (min-width: 1000px) {
+  .mb:is([data-journey-layout="rail"], [data-journey-layout="compact"])[data-live] .jb-body:has(.journey-planner) {
+    grid-template-columns: minmax(0, 1fr) clamp(21rem, 32%, 25rem);
+    column-gap: var(--pt-space-4);
+  }
+
+  .mb:is([data-journey-layout="rail"], [data-journey-layout="compact"]) .jb-body:has(.journey-planner) > .lb-panel[data-mode="panel"] {
+    margin-block-start: var(--pt-space-4);
+    margin-inline-end: 0;
+    inset-block-start: calc(var(--jb-head, 0px) + var(--pt-space-4));
+    border: 1px solid var(--pt-color-border-default);
+    border-radius: var(--pt-radius-lg);
+  }
+
+  .mb:is([data-journey-layout="rail"], [data-journey-layout="compact"]) .jb-body:has(.journey-planner) > .lb-panel[data-mode="panel"] .lb-panel-foot {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+}

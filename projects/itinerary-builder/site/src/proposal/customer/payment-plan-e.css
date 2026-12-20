@@ -1,0 +1,9 @@
+/* V4 · E (version=q) only — "How you'll pay" as one whole-trip schedule.
+   Every class is .cx-e-*, rendered only by PaymentPlanE, so B, C and D never match. */
+
+/* One quiet line under the schedule pointing to each family's share in "Your trip price". */
+.cx-e-payment-shares-link {
+  margin-block-start: var(--pt-space-3); padding-block-start: var(--pt-space-3);
+  border-block-start: 1px dashed var(--cx-rule); font-size: var(--pt-type-body-sm-size);
+}
+.cx-e-payment-shares-link a { display: inline-flex; align-items: center; gap: var(--pt-space-1); color: var(--cx-link); }

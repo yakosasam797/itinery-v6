@@ -1,0 +1,66 @@
+.pt-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid transparent;
+  font-family: var(--pt-font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  user-select: none;
+  vertical-align: middle;
+}
+
+/* sizes (initials scale with the box) */
+.pt-avatar--xs { width: var(--pt-size-avatar-xs); height: var(--pt-size-avatar-xs); font-size: calc(var(--pt-size-avatar-xs) * 0.45); }
+.pt-avatar--sm { width: var(--pt-size-avatar-sm); height: var(--pt-size-avatar-sm); font-size: var(--pt-type-micro-size); }
+.pt-avatar--md { width: var(--pt-size-avatar-md); height: var(--pt-size-avatar-md); font-size: var(--pt-type-caption-size); }
+.pt-avatar--lg { width: var(--pt-size-avatar-lg); height: var(--pt-size-avatar-lg); font-size: var(--pt-type-body-sm-size); }
+.pt-avatar--xl { width: var(--pt-size-avatar-xl); height: var(--pt-size-avatar-xl); font-size: var(--pt-type-section-title-size); }
+
+/* shapes */
+.pt-avatar--rounded { border-radius: var(--pt-radius-sm); }
+.pt-avatar--xs.pt-avatar--rounded { border-radius: var(--pt-radius-xs); }
+.pt-avatar--xl.pt-avatar--rounded { border-radius: var(--pt-radius-md); }
+
+/* tones */
+.pt-avatar--person { background: var(--pt-color-tone-person-bg); color: var(--pt-color-tone-person-text); border-color: var(--pt-color-tone-person-border); }
+.pt-avatar--work { background: var(--pt-color-tone-work-bg); color: var(--pt-color-tone-work-text); border-color: var(--pt-color-tone-work-border); }
+.pt-avatar--warm { background: var(--pt-color-tone-warm-bg); color: var(--pt-color-tone-warm-text); border-color: var(--pt-color-tone-warm-border); }
+.pt-avatar--channel { background: var(--pt-color-tone-channel-bg); color: var(--pt-color-tone-channel-text); border-color: var(--pt-color-tone-channel-border); }
+.pt-avatar--neutral { background: var(--pt-color-tone-neutral-bg); color: var(--pt-color-tone-neutral-text); border-color: var(--pt-color-tone-neutral-border); }
+
+/* photo: no tone border; a 1px inset ring keeps light photos from bleeding into the surface */
+.pt-avatar--image {
+  border-color: transparent;
+  background: var(--pt-color-bg-subtle);
+}
+.pt-avatar--image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--pt-color-border-default);
+  pointer-events: none;
+}
+.pt-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* unassigned slot (name={null}): dashed control-coloured ring, muted glyph */
+.pt-avatar--unassigned {
+  border: 1px dashed var(--pt-color-border-control);
+  background: transparent;
+  color: var(--pt-color-text-muted);
+}
+
+/* Additive compact media role: same Avatar photo/fallback/error semantics. */
+.pt-avatar--chip { width: var(--pt-size-avatar-chip); height: var(--pt-size-avatar-chip); font: var(--pt-type-avatar-chip-weight) var(--pt-type-avatar-chip-size) / var(--pt-type-avatar-chip-line) var(--pt-type-avatar-chip-family); letter-spacing: var(--pt-type-avatar-chip-tracking); }
+.pt-avatar--chip.pt-avatar--rounded { border-radius: var(--pt-radius-avatar-chip); }
+.pt-avatar--chip.pt-avatar--image { border-color: var(--pt-color-avatar-chip-photo-ring); }
+.pt-avatar--chip.pt-avatar--image::after { box-shadow: none; }

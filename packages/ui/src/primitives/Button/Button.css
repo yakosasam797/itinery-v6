@@ -1,0 +1,163 @@
+.pt-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pt-space-1-5);
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-button-family);
+  font-weight: var(--pt-type-button-weight);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-button:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pt-button[data-loading] {
+  cursor: progress;
+}
+
+.pt-button__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-button--full {
+  width: 100%;
+}
+
+/* ---------- sizes ---------- */
+.pt-button--xs {
+  height: var(--pt-size-control-xs);
+  padding: 0 var(--pt-space-2-5);
+  border-radius: var(--pt-radius-sm);
+  font-size: var(--pt-type-button-xs-size);
+}
+
+.pt-button--sm {
+  height: var(--pt-size-control-sm);
+  padding: 0 var(--pt-space-3);
+  border-radius: var(--pt-radius-sm);
+  font-size: var(--pt-type-button-sm-size);
+}
+
+.pt-button--md {
+  height: var(--pt-size-control-md);
+  padding: 0 var(--pt-space-3-5);
+  gap: var(--pt-space-2);
+  border-radius: var(--pt-radius-md);
+  font-size: var(--pt-type-button-size);
+}
+
+/* Companion form action: match the existing input token without changing toolbar or default buttons. */
+.pt-button--input {
+  height: var(--pt-size-input);
+  padding: 0 var(--pt-space-3-5);
+  gap: var(--pt-space-2);
+  border-radius: var(--pt-radius-md);
+  font-size: var(--pt-type-button-size);
+}
+
+/* ---------- variants ---------- */
+.pt-button--primary {
+  background: var(--pt-color-action-primary);
+  border-color: var(--pt-color-action-primary);
+  color: var(--pt-color-text-on-action);
+}
+.pt-button--primary:hover:not(:disabled) {
+  background: var(--pt-color-action-primary-hover);
+  border-color: var(--pt-color-action-primary-hover);
+}
+.pt-button--primary:active:not(:disabled) {
+  background: var(--pt-color-action-primary-pressed);
+  border-color: var(--pt-color-action-primary-pressed);
+}
+
+.pt-button--brand {
+  background: var(--pt-color-bg-surface);
+  border-color: var(--pt-color-action-primary);
+  /* text-link = teal-500 in light, lighter teal in dark (action-primary is too dim on dark surfaces) */
+  color: var(--pt-color-text-link);
+}
+.pt-button--brand:hover:not(:disabled) {
+  background: var(--pt-color-action-primary-soft);
+  border-color: var(--pt-color-action-primary-hover);
+  color: var(--pt-color-action-primary-text);
+}
+.pt-button--brand:active:not(:disabled) {
+  background: var(--pt-color-action-primary-soft-hover);
+}
+
+.pt-button--secondary {
+  background: var(--pt-color-bg-surface);
+  border-color: var(--pt-color-border-default);
+  color: var(--pt-color-text-primary);
+}
+.pt-button--secondary:hover:not(:disabled) {
+  background: var(--pt-color-bg-muted);
+  border-color: var(--pt-color-border-strong);
+}
+.pt-button--secondary:active:not(:disabled) {
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-button--tertiary,
+.pt-button--ghost {
+  color: var(--pt-color-text-secondary);
+}
+.pt-button--tertiary:hover:not(:disabled),
+.pt-button--ghost:hover:not(:disabled) {
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+.pt-button--tertiary:active:not(:disabled),
+.pt-button--ghost:active:not(:disabled) {
+  background: var(--pt-color-bg-muted-strong);
+}
+
+.pt-button--danger {
+  background: var(--pt-color-action-danger);
+  border-color: var(--pt-color-action-danger);
+  color: var(--pt-color-text-on-action);
+}
+.pt-button--danger:hover:not(:disabled) {
+  background: var(--pt-color-action-danger-hover);
+  border-color: var(--pt-color-action-danger-hover);
+}
+
+/* Inline text action: no box, inherits the surrounding line height. */
+.pt-button--link {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  gap: var(--pt-space-1);
+  color: var(--pt-color-text-link);
+  font-size: inherit;
+  line-height: inherit;
+}
+.pt-button--link:hover:not(:disabled) {
+  color: var(--pt-color-text-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

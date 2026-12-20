@@ -1,0 +1,162 @@
+/* BarList: ranked/ordered horizontal bars as a plain <ul>. Rows share one column grid (subgrid)
+   so bars start and values align across rows: label · track · value · secondary. */
+.pt-bar-list {
+  container-type: inline-size;
+  container-name: pt-bar-list;
+  min-width: 0;
+  font-family: var(--pt-type-body-family);
+}
+
+.pt-bar-list__list {
+  /* label column 120px (fixed, truncates) · bar fills · mono value · optional secondary */
+  --pt-bar-list-columns: calc(var(--pt-space-1) * 30) minmax(var(--pt-space-8), 1fr) auto;
+  display: grid;
+  grid-template-columns: var(--pt-bar-list-columns);
+  /* Bleed the row padding so text lines up with the card edge; hover backgrounds keep breathing room. */
+  margin: 0 calc(var(--pt-space-2) * -1);
+  padding: 0;
+  list-style: none;
+}
+
+.pt-bar-list[data-secondary="true"] .pt-bar-list__list {
+  --pt-bar-list-columns: calc(var(--pt-space-1) * 30) minmax(var(--pt-space-8), 1fr) auto auto;
+}
+
+.pt-bar-list__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.pt-bar-list__row {
+  position: relative; /* anchors the visually-hidden row name */
+  display: grid;
+  min-height: var(--pt-size-control-sm);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: var(--pt-space-2-5);
+  padding-inline: var(--pt-space-2);
+  border-radius: var(--pt-radius-xs);
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+button.pt-bar-list__row {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--pt-type-caption-size);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+button.pt-bar-list__row:hover:not(:disabled) {
+  background: var(--pt-color-bg-raised-hover);
+}
+
+button.pt-bar-list__row:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px; /* inset: rows touch each other */
+}
+
+button.pt-bar-list__row:disabled {
+  color: var(--pt-color-text-muted);
+  cursor: default;
+}
+
+.pt-bar-list__label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  color: var(--pt-color-text-secondary);
+  font-weight: 500;
+}
+
+.pt-bar-list__label .pt-icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-bar-list__label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-bar-list__track {
+  display: block;
+  height: 8px; /* geometric: bar thickness */
+  overflow: hidden;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-bar-list__fill {
+  display: block;
+  width: var(--pt-bar-list-share, 0%);
+  height: 100%;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-bar-list-color, var(--pt-color-chart-1));
+}
+
+.pt-bar-list__value {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pt-bar-list__secondary {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--pt-color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+button.pt-bar-list__row:disabled .pt-bar-list__label,
+button.pt-bar-list__row:disabled .pt-bar-list__value {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-bar-list__skeleton {
+  display: grid;
+  gap: var(--pt-space-6);
+  padding-block: var(--pt-space-3);
+}
+
+/* The enclosing card is already the surface: render the empty state bare (like ChartFrame). */
+.pt-bar-list__empty {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Narrow (rails on small screens): keep label, bar and value; drop the secondary column. */
+@container pt-bar-list (max-width: 279px) {
+  .pt-bar-list[data-secondary="true"] .pt-bar-list__list {
+    --pt-bar-list-columns: calc(var(--pt-space-1) * 24) minmax(var(--pt-space-6), 1fr) auto;
+  }
+
+  .pt-bar-list__secondary {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pt-bar-list__fill {
+    forced-color-adjust: none;
+  }
+}

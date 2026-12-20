@@ -1,0 +1,447 @@
+[
+  {
+    "name": "ServiceTypeLabel",
+    "kind": "domain",
+    "purpose": "One service type rendered as its canonical icon + label from SERVICE_TYPES. The travel vocabulary: accommodation (hotel), transport (car), activity \u2192 \"Activities\" (compass), flight \u2192 \"Flights\" (plane), visa (id-card), addon \u2192 \"Add-ons\" (package-plus), insurance (shield-check), cruise (ship), rail (train), meal \u2192 \"Meals\" (utensils), guide \u2192 \"Guides\" (flag).",
+    "useWhen": [
+      "Showing the type of a service, rate card, booking line or package component",
+      "A record header meta item or description-list value that is a service type",
+      "Building filter/picker options: read SERVICE_TYPES[type].label and .icon (e.g. FilterGroup options, SelectOption icon)"
+    ],
+    "avoidWhen": [
+      "Never render a service type as plain text or with an ad-hoc icon \u2192 ServiceTypeLabel",
+      "Never show the service-type icon alone (no label) \u2192 ServiceTypeLabel always pairs icon + label",
+      "Several types in one cell \u2192 ServiceTypeList (handles overflow)",
+      "Inventing a type label (\"Hotels\", \"Cab\", \"Sightseeing\") \u2192 use the ServiceType key; labels come from SERVICE_TYPES",
+      "Selectable/removable service chips in a form \u2192 ChoiceChips with options built from SERVICE_TYPES"
+    ],
+    "props": "type: ServiceType; size?: \"sm\" (table cells: 14px icon, 12.5px/600) | \"md\" (16px icon, 13.5px/600) (md). Data: SERVICE_TYPES: Record<ServiceType, { label; icon; description }>, SERVICE_TYPE_IDS, isServiceType()",
+    "example": "<ServiceTypeLabel type=\"accommodation\" size=\"sm\" />",
+    "synonyms": [
+      "service type",
+      "SERVICE_TYPES",
+      "service category",
+      "hotel",
+      "accommodation",
+      "transport",
+      "activities",
+      "flights",
+      "visa",
+      "add-ons",
+      "insurance",
+      "cruise",
+      "rail",
+      "meals",
+      "guides",
+      "service icon"
+    ],
+    "related": [
+      "ServiceTypeList",
+      "EnumLabel",
+      "QueryTypeLabel",
+      "VENDOR_TYPES",
+      "Icon",
+      "FilterMenu",
+      "ChoiceChips"
+    ]
+  },
+  {
+    "name": "ServiceTypeList",
+    "kind": "domain",
+    "purpose": "Inline, de-duplicated list of ServiceTypeLabels on ONE line (never wraps): beyond `max` (3) the rest collapse into a muted \"+N\" pill with a tooltip (and screen-reader text) naming them. The pill never shrinks; the last visible label ellipsises first. Give the column \u2265 260px at size sm for 3 labels. Em dash when empty.",
+    "useWhen": [
+      "\"Services offered\" column in a vendor table (size=\"sm\")",
+      "Service types included in a package, rate card or booking",
+      "Any place that lists more than one service type"
+    ],
+    "avoidWhen": [
+      "Never join service types into a comma string (\"Hotel, Car, Flights\") \u2192 ServiceTypeList",
+      "Never map over types rendering your own icons or Tags \u2192 ServiceTypeList",
+      "A single type \u2192 ServiceTypeLabel",
+      "Filtering by service type \u2192 FilterMenu with options from SERVICE_TYPES",
+      "A column narrower than ~260px with the default max \u2192 lower max (max={2} \u2248 200px) instead of letting labels clip",
+      "Wrapping service labels onto a second row \u2192 ServiceTypeList (it is single-line by design; size the column)"
+    ],
+    "props": "types: ServiceType[]; max?: number (3); size?: \"sm\"|\"md\" (md); aria-label?: string (\"Service types\"). Single line; recommended column width \u2265 260px (sm, max 3)",
+    "example": "<ServiceTypeList types={vendor.serviceTypes} size=\"sm\" aria-label={`Services offered by ${vendor.name}`} />",
+    "synonyms": [
+      "services offered",
+      "service types column",
+      "service tags",
+      "service chips",
+      "+N more",
+      "overflow list"
+    ],
+    "related": [
+      "ServiceTypeLabel",
+      "DataTable",
+      "Tooltip",
+      "CountBadge"
+    ]
+  },
+  {
+    "name": "EnumLabel",
+    "kind": "domain",
+    "purpose": "Generic icon + label for one value of a closed vocabulary; the base of ServiceTypeLabel, VendorTypeLabel, CustomerTypeLabel and QueryTypeLabel. Icon is muted and decorative; label 13.5px/600 (md) or 12.5px/600 (sm).",
+    "useWhen": [
+      "A value from a domain map that has no dedicated label component, e.g. IMPORTANT_DATE_TYPES: <EnumLabel icon={IMPORTANT_DATE_TYPES.birthday.icon} label={IMPORTANT_DATE_TYPES.birthday.label} />"
+    ],
+    "avoidWhen": [
+      "Service / vendor / customer / query types \u2192 ServiceTypeLabel, VendorTypeLabel, CustomerTypeLabel, QueryTypeLabel",
+      "Never pass a hand-written label or hand-picked icon for a domain value \u2192 read both from the domain map",
+      "Location or date cell with an icon \u2192 IconTextCell / DateCell",
+      "Removable or selectable chip \u2192 Tag / ChoiceChips",
+      "Statuses \u2192 StatusBadge"
+    ],
+    "props": "icon: IconName; label: string; size?: \"sm\"|\"md\" (md)",
+    "example": "<EnumLabel icon={IMPORTANT_DATE_TYPES.anniversary.icon} label={IMPORTANT_DATE_TYPES.anniversary.label} />",
+    "synonyms": [
+      "icon label",
+      "icon + text",
+      "enum label",
+      "type label",
+      "IMPORTANT_DATE_TYPES",
+      "important dates",
+      "birthday",
+      "anniversary",
+      "passport expiry",
+      "visa expiry"
+    ],
+    "related": [
+      "ServiceTypeLabel",
+      "VendorTypeLabel",
+      "CustomerTypeLabel",
+      "QueryTypeLabel",
+      "Icon"
+    ]
+  },
+  {
+    "name": "VENDOR_TYPES",
+    "kind": "domain",
+    "purpose": "Canonical vendor-type labels and icons: direct \"Direct supplier\" (handshake), dmc \"DMC\" (briefcase), wholesaler (warehouse), airline (plane), hotel-chain \"Hotel chain\" (building), transporter (van), activity-operator \"Activity operator\" (compass), visa-agent \"Visa agent\" (passport).",
+    "useWhen": [
+      "Vendor type filter options, pickers and SelectField options",
+      "Vendor record meta or a DescriptionList value showing what kind of supplier a vendor is"
+    ],
+    "avoidWhen": [
+      "Rendering a vendor type \u2192 VendorTypeLabel (icon + label)",
+      "Never hand-write vendor type labels (\"Supplier\", \"Ground handler\", \"Agent\") \u2192 VENDOR_TYPES[type].label",
+      "What a vendor supplies (hotel, transport\u2026) is a service type, not a vendor type \u2192 ServiceTypeList"
+    ],
+    "props": "VENDOR_TYPES: Record<VendorType, { label: string; icon: IconName }>; VENDOR_TYPE_IDS: VendorType[]",
+    "example": "const options = VENDOR_TYPE_IDS.map((value) => ({ value, label: VENDOR_TYPES[value].label, icon: VENDOR_TYPES[value].icon }));",
+    "synonyms": [
+      "vendor type",
+      "supplier type",
+      "vendor category",
+      "DMC",
+      "wholesaler",
+      "direct supplier",
+      "hotel chain",
+      "transporter",
+      "visa agent"
+    ],
+    "related": [
+      "VendorTypeLabel",
+      "SelectField",
+      "FilterMenu",
+      "ServiceTypeLabel"
+    ]
+  },
+  {
+    "name": "VendorTypeLabel",
+    "kind": "domain",
+    "purpose": "A vendor type from VENDOR_TYPES as its canonical icon + label (Direct supplier, DMC, Wholesaler, Airline, Hotel chain, Transporter, Activity operator, Visa agent).",
+    "useWhen": [
+      "Vendor type column, vendor record meta, DescriptionList value"
+    ],
+    "avoidWhen": [
+      "Never render a vendor type as plain text or with an ad-hoc icon \u2192 VendorTypeLabel",
+      "What the vendor supplies \u2192 ServiceTypeList"
+    ],
+    "props": "type: VendorType; size?: \"sm\"|\"md\" (md)",
+    "example": "<VendorTypeLabel type=\"dmc\" size=\"sm\" />",
+    "synonyms": [
+      "vendor type",
+      "supplier type",
+      "vendor category label"
+    ],
+    "related": [
+      "VENDOR_TYPES",
+      "EnumLabel",
+      "ServiceTypeList"
+    ]
+  },
+  {
+    "name": "CustomerTypeLabel",
+    "kind": "domain",
+    "purpose": "A customer type from CUSTOMER_TYPES as icon + label: b2c \"B2C\" (user), b2b \"B2B agent\" (handshake), sub-agent \"Sub-agent\" (users), corporate \"Corporate\" (building). Also drives customer list tabs and filters (CUSTOMER_TYPE_IDS).",
+    "useWhen": [
+      "Customer category column, record header meta, DescriptionList value",
+      "Building TabBar items or FilterMenu options by customer type: label from CUSTOMER_TYPES[type].label"
+    ],
+    "avoidWhen": [
+      "Never hand-write \"B2B\", \"Agent\", \"Retail\" labels \u2192 CUSTOMER_TYPES / CustomerTypeLabel",
+      "Loyalty level \u2192 TierBadge",
+      "Customer lifecycle (lead, active, VIP\u2026) \u2192 StatusBadge domain=\"customer\""
+    ],
+    "props": "type: CustomerType; size?: \"sm\"|\"md\" (md). Data: CUSTOMER_TYPES: Record<CustomerType, { label; icon }>, CUSTOMER_TYPE_IDS",
+    "example": "<CustomerTypeLabel type={customer.type} size=\"sm\" />",
+    "synonyms": [
+      "customer type",
+      "customer category",
+      "CUSTOMER_TYPES",
+      "B2C",
+      "B2B",
+      "agent",
+      "sub-agent",
+      "corporate",
+      "segment"
+    ],
+    "related": [
+      "TierBadge",
+      "EnumLabel",
+      "TabBar",
+      "FilterMenu"
+    ]
+  },
+  {
+    "name": "TierBadge",
+    "kind": "domain",
+    "purpose": "An agency-defined tier name with a semantic preset or validated full #RRGGBB record colour. Neutral semantic label text stays readable in both themes; custom dots are outlined.",
+    "useWhen": [
+      "Tier column in the customers table",
+      "Next to the customer name in a RecordHeader or vault row",
+      "Tier value in a DescriptionList"
+    ],
+    "avoidWhen": [
+      "Record workflow state \u2192 use StatusBadge",
+      "Free-form attribute \u2192 use Tag",
+      "Sorting tiers \u2192 use the agency\u2019s configured ordering"
+    ],
+    "props": "label: string; color?: TierBadgeColor (semantic preset or full #RRGGBB, neutral); size?: \"sm\"|\"md\"",
+    "example": "<TierBadge label=\"Priority families\" color=\"person\" />",
+    "synonyms": [
+      "tier",
+      "loyalty tier",
+      "customer tier",
+      "custom tier name",
+      "tier colour",
+      "membership level",
+      "custom hex color",
+      "agency tier color"
+    ],
+    "related": [
+      "CustomerTypeLabel",
+      "RecordHeader",
+      "StatusBadge",
+      "CustomerTierDialog"
+    ]
+  },
+  {
+    "name": "QueryTypeLabel",
+    "kind": "domain",
+    "purpose": "A sales query type from QUERY_TYPES as icon + label: trip \"Trip\" (luggage), flight, accommodation, visa, cruise, transport (same glyphs as the matching service types).",
+    "useWhen": [
+      "Query type column, query record meta, new-query type picker options"
+    ],
+    "avoidWhen": [
+      "Never render a query type as plain text or pick its icon \u2192 QueryTypeLabel",
+      "The services inside a quote or package \u2192 ServiceTypeList"
+    ],
+    "props": "type: QueryType; size?: \"sm\"|\"md\" (md). Data: QUERY_TYPES, QUERY_TYPE_IDS",
+    "example": "<QueryTypeLabel type=\"trip\" size=\"sm\" />",
+    "synonyms": [
+      "query type",
+      "lead type",
+      "enquiry type",
+      "inquiry type",
+      "QUERY_TYPES",
+      "trip"
+    ],
+    "related": [
+      "ServiceTypeLabel",
+      "EnumLabel",
+      "StatusBadge"
+    ]
+  },
+  {
+    "name": "DocumentTypeTile",
+    "kind": "domain",
+    "purpose": "32\u00d732 (or 40\u00d740 `size=\"lg\"`) mono code tile leading a row in document lists; accessible name is the full type label. Data: DOCUMENT_TYPES (label, icon, code) \u2014 traveller/booking: passport PASS, visa VISA, pan PAN, aadhaar AADH, photo PHOT, insurance INSU, ticket TKT, voucher VCHR, invoice INV; vendor compliance: gst-certificate GST, agreement AGMT, trade-licence TL, cancelled-cheque CHQ, msme MSME (+ insurance); other DOC.",
+    "useWhen": [
+      "Leading media of a document row in the document vault, traveller documents, vendor compliance documents or a booking's documents",
+      "In a DataTable primary cell \u2192 EntityCell media={{ documentType }} (renders this tile at 40px)",
+      "Document type picker/filter options: DOCUMENT_TYPES[type].label and .icon"
+    ],
+    "avoidWhen": [
+      "Never draw your own code box or file icon in a document row \u2192 DocumentTypeTile",
+      "Document status (valid, expired, missing) \u2192 StatusBadge domain=\"document\"",
+      "Uploading \u2192 FileDropzone",
+      "An icon tile (media={{ icon: DOCUMENT_TYPES[t].icon }}) for a document row in a table \u2192 EntityCell media={{ documentType: t }}"
+    ],
+    "props": "type: DocumentType; size?: \"md\" 32px | \"lg\" 40px (md). Data: DOCUMENT_TYPES: Record<DocumentType, { label; icon; code }>, DOCUMENT_TYPE_IDS",
+    "example": "<DocumentTypeTile type=\"passport\" />  // table: <EntityCell title={doc.name} code={doc.file} media={{ documentType: doc.type }} />",
+    "synonyms": [
+      "document type",
+      "document icon",
+      "file type",
+      "DOCUMENT_TYPES",
+      "passport",
+      "visa",
+      "PAN",
+      "aadhaar",
+      "voucher",
+      "document vault",
+      "doc code",
+      "GST certificate",
+      "agreement",
+      "trade licence",
+      "cancelled cheque",
+      "MSME",
+      "compliance documents",
+      "KYC"
+    ],
+    "related": [
+      "StatusBadge",
+      "FileDropzone",
+      "DataTable",
+      "EntityCell"
+    ]
+  },
+  {
+    "name": "statusMeta",
+    "kind": "domain",
+    "purpose": "Label + tone for any domain status from STATUS_MAP (vendor, service, rateCard, booking, payment, invoice, task, customer, query, package, document, ledger, member). Normalises casing/spacing (\"On trip\", \"on_trip\" \u2192 on-trip); unknown statuses fall back to a sentence-cased label with the neutral tone.",
+    "useWhen": [
+      "You need a status's tone or label outside a chip (e.g. FilterMenu option labels, KpiStrip value tone, sorting by tone)",
+      "Checking which statuses exist for a domain: Object.keys(STATUS_MAP.booking)"
+    ],
+    "avoidWhen": [
+      "Rendering a status \u2192 StatusBadge (it calls statusMeta for you)",
+      "Never write a local status \u2192 colour/tone switch (if status === \"Active\" return \"success\") \u2192 statusMeta / STATUS_MAP",
+      "A status that is missing from STATUS_MAP \u2192 add it to domain/status.ts (reviewed), don't special-case it in the product",
+      "A local MEMBER_STATUS / status \u2192 tone record in the product \u2192 statusMeta / StatusBadge (member, payment due, invoice partially-paid now exist)"
+    ],
+    "props": "statusMeta(domain: StatusDomain, status: string): { label: string; tone: StatusTone }. Also STATUS_MAP, STATUS_DOMAINS, normalizeStatusKey(), type StatusKey<D>",
+    "example": "const { label, tone } = statusMeta(\"payment\", invoice.paymentStatus);",
+    "synonyms": [
+      "STATUS_MAP",
+      "status tone",
+      "status colour",
+      "status color",
+      "status mapping",
+      "status label",
+      "state"
+    ],
+    "related": [
+      "StatusBadge",
+      "StatusChip"
+    ]
+  },
+  {
+    "name": "StatusBadge",
+    "kind": "domain",
+    "purpose": "A domain status as a StatusChip (pill with dot) using the canonical label and tone. Tones: success = Active/Published/Confirmed/Completed/Paid/Settled/Done/Won/Verified; warning = Draft/In progress/Pending/Upcoming/Part paid/Quoted/On hold; danger = Expired/Blocked/Overdue/Cancelled/Lost/Failed/Missing; info = Open/New/On trip/To collect/Due/Sent/Lead/Scheduled/Invited; neutral = Inactive/Archived/Refunded/Void/Deactivated. warning also covers invoice Partially paid; danger covers member Suspended. Document readiness roll-ups use domain=\"document\" (ready, action-needed, expiring-soon, expired, missing); ledger entries use domain=\"ledger\" (credit = payment received \u2192 success, debit \u2192 info, refund \u2192 warning, adjustment \u2192 neutral). Team members use domain=\"member\" (active success, invited info, deactivated neutral, suspended danger).",
+    "useWhen": [
+      "Status column in any DataTable",
+      "RecordHeader status slot and PageHeader status",
+      "Anywhere a vendor, service, rate card, booking, payment, invoice, task, customer, query, package, document (incl. traveller readiness), ledger or team-member status is shown"
+    ],
+    "avoidWhen": [
+      "Never pick a status colour by hand or pass a tone to StatusChip for a domain status \u2192 StatusBadge",
+      "<StatusChip tone=\"success\">Active</StatusChip> (or a tone from a local status map) for a word in STATUS_MAP \u2192 <StatusBadge domain=\"member\" status=\"active\" /> (paryatech check warns)",
+      "Never render a status as plain or coloured text \u2192 StatusBadge",
+      "A non-domain, one-off state label (e.g. \"Beta\") \u2192 StatusChip or Tag",
+      "Counts \u2192 CountBadge",
+      "Customer loyalty tier \u2192 TierBadge (a tier is not a status)"
+    ],
+    "props": "domain: StatusDomain; status: string (kebab key, any casing; autocompletes known keys); size?: \"sm\" 22px (dense cells)|\"md\" 28px (md); dot?: boolean (true). Domains: vendor, service, rateCard, booking, payment, invoice, task, customer, query, package, document, ledger, member, proposal (experimental: draft, sent, viewed, accepted, declined, expired)",
+    "example": "<StatusBadge domain=\"booking\" status={booking.status} size=\"sm\" />",
+    "synonyms": [
+      "status",
+      "status chip",
+      "status pill",
+      "status badge",
+      "state badge",
+      "booking status",
+      "payment status",
+      "vendor status",
+      "lifecycle",
+      "member status",
+      "team status",
+      "invited",
+      "deactivated"
+    ],
+    "related": [
+      "StatusChip",
+      "statusMeta",
+      "DataTable",
+      "RecordHeader"
+    ]
+  },
+  {
+    "name": "paryatechNav",
+    "kind": "domain",
+    "purpose": "The canonical Paryatech sidebar (PARYATECH_NAV) with counts, hidden modules and routing applied. Groups: Workspace (Home, Inbox, News, Tasks) | Sales (Queries, Packages, Bookings) | CRM (Customers, Vendors) | Operations (Finance, Team, Automations, Insights, Settings). Ids: home, inbox, news, tasks, queries, packages, bookings, customers, vendors, finances, team, automations, reports, settings. Optional application-configured child destinations preserve their own links and callbacks; nested navigation is recursively copied and filtered, with controlled or initial canonical parent expansion.",
+    "useWhen": [
+      "Every AppShell in a Paryatech product: navGroups={paryatechNav({ counts, hide, href })}",
+      "Hiding modules the user cannot access (hide), showing badges (counts: { tasks: 4 })",
+      "Module subviews with real application routes: pass children keyed by canonical parent module; parent and child IDs remain stable"
+    ],
+    "avoidWhen": [
+      "Never hand-write a sidebar config, reorder modules or rename them \u2192 paryatechNav()",
+      "Never build a local sidebar/nav component \u2192 AppShell with navGroups from paryatechNav()",
+      "In-page section navigation \u2192 TabBar or SettingsPageTemplate nav"
+    ],
+    "props": "paryatechNav(options?: { counts?: Record<string, number | undefined>; hide?: string[]; href?: (id: ParyatechNavId) => string | undefined; onSelect?: (id: ParyatechNavId) => void; children?: Partial<Record<ParyatechNavId, ParyatechNavItem[]>>; expanded?: Partial<Record<ParyatechNavId, boolean>>; defaultExpanded?: Partial<Record<ParyatechNavId, boolean>>; onExpandedChange?: (id: ParyatechNavId, expanded: boolean) => void }): ParyatechNavGroup[]. ParyatechNavItem adds children/expanded/defaultExpanded/onExpandedChange and remains structurally identical to shell NavItem. hide recursively removes child IDs; hidden parents omit their subtree. counts override matching supplied child IDs; zero removes the badge. Child href/onSelect are never replaced by canonical module routing.",
+    "example": "<AppShell navGroups={paryatechNav({ counts: { tasks: 4 }, href: (id) => `/${id}` })} activeNavId=\"vendors\" breadcrumbs={[{ label: \"CRM\" }, { label: \"Vendors\" }]} \u2026 />",
+    "synonyms": [
+      "PARYATECH_NAV",
+      "sidebar",
+      "navigation",
+      "nav config",
+      "modules",
+      "menu items",
+      "left nav",
+      "nested navigation",
+      "child destinations",
+      "collapsible modules"
+    ],
+    "related": [
+      "AppShell",
+      "Breadcrumbs",
+      "Sidebar"
+    ]
+  },
+  {
+    "name": "CustomerTierDialog",
+    "kind": "domain",
+    "status": "experimental",
+    "purpose": "Add an agency-defined customer tier in a compact non-scrolling modal, with required name, native colour chooser, full hex input and readable live badge preview.",
+    "useWhen": [
+      "Creating a customer tier from agency settings or a tier selector",
+      "An agency chooses its own tier name and custom colour"
+    ],
+    "avoidWhen": [
+      "Selecting an existing tier \u2192 use SelectField",
+      "Displaying a tier \u2192 use TierBadge",
+      "Editing a full customer profile \u2192 use FormPageTemplate"
+    ],
+    "props": "open: boolean; onOpenChange: (open:boolean)=>void; onAddTier: (tier:CustomerTierSelection)=>void; initialColor?: `#${string}` (#c9a20e); existingNames?: string[]; CustomerTierSelection: {name:string;color:`#${string}`}",
+    "example": "<CustomerTierDialog open={open} onOpenChange={setOpen} existingNames={tiers.map(t => t.name)} onAddTier={tier => setTiers(current => [...current, tier])} />",
+    "synonyms": [
+      "add customer tier",
+      "tier name",
+      "hex color",
+      "custom tier color",
+      "agency customer tiers"
+    ],
+    "related": [
+      "TierBadge",
+      "Modal",
+      "TextField",
+      "SelectField"
+    ]
+  }
+]

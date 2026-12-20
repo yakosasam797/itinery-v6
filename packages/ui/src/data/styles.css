@@ -1,0 +1,10 @@
+/* Styles for the data area: @import each component stylesheet here. */
+@import "./DataTable/DataTable.css";
+@import "./DataTable/cells.css";
+@import "./BulkActionBar/BulkActionBar.css";
+@import "./TableFooter/TableFooter.css";
+@import "./EmptyState/EmptyState.css";
+@import "./FilterMenu/FilterMenu.css";
+@import "./FilterMenu/FilterChips.css";
+@import "./SortMenu/SortMenu.css";
+@import "./ListToolbar/ListToolbar.css";

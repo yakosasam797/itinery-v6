@@ -1,0 +1,38 @@
+.s-stay-room {
+  display: grid;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+}
+
+.s-stay-room-family {
+  color: var(--pt-color-text-muted);
+}
+
+.s-stay-room-guests {
+  display: grid;
+  gap: var(--pt-space-1);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.s-stay-room-occupancy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--pt-space-2);
+}
+
+.s-stay-room-bedding {
+  color: var(--pt-color-text-muted);
+}
+
+.s-stay-room-advisory {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pt-space-1-5);
+  color: var(--pt-color-status-warning-text);
+}
+
+.s-stay-room-advisory > svg {
+  flex-shrink: 0;
+}

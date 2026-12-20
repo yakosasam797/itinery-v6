@@ -1,0 +1,131 @@
+/* V4 · G rate card and hotel record. Semantic tokens only. */
+.g-room-type { display: grid; gap: var(--pt-space-4); min-inline-size: 0; }
+.g-card-muted { margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.g-card-small { display: block; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.g-card-source { display: grid; gap: var(--pt-space-0-5); font-family: var(--pt-font-mono); }
+.g-card-source small { font-family: var(--pt-font-sans); color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.g-card-manual { display: grid; gap: var(--pt-space-1); margin-block-start: var(--pt-space-3); padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.g-card-manual h3, .g-terms-section h3 { margin: 0; font-size: var(--pt-type-label-size); font-weight: var(--pt-type-label-weight); line-height: var(--pt-type-label-line); color: var(--pt-color-text-primary); }
+.g-card-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-2) var(--pt-space-3); color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.g-num { font-family: var(--pt-font-mono); }
+.g-card-body { container: g-card / inline-size; display: grid; gap: var(--pt-space-5); min-inline-size: 0; padding-block-end: var(--pt-space-8); }
+
+/* Dates the sheet names but does not price, under the season legend. */
+.g-card-unpriced { min-width: 0; margin-block-start: var(--pt-space-3); padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); }
+
+/* Under each grid: supplement chips (details in a popover) and one "to check" line. */
+.g-room-foot-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--pt-space-2) var(--pt-space-4); }
+.g-supplements { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-1-5); min-inline-size: 0; }
+.g-supplements > .g-card-muted { margin-inline-end: var(--pt-space-1); }
+.g-supplement-pop { display: grid; gap: var(--pt-space-3); }
+.g-supplement-quote { margin: 0; color: var(--pt-color-text-primary); font-family: var(--pt-font-mono); font-size: var(--pt-type-meta-size); line-height: var(--pt-type-body-line); }
+.g-supplement-note { display: flex; gap: var(--pt-space-1-5); align-items: flex-start; margin: 0; color: var(--pt-color-status-warning-text); font-size: var(--pt-type-meta-size); line-height: var(--pt-type-body-line); }
+.g-supplement-note > svg { flex: none; margin-block-start: var(--pt-space-0-5); }
+.g-room-checks { display: grid; gap: var(--pt-space-1); justify-items: start; min-inline-size: 0; }
+.g-room-checks > button { color: var(--pt-color-status-warning-text); }
+.g-room-checks:has(> ul) { flex-basis: 100%; }
+
+/* A value to check, marked inside the grid cell (FlaggedRateMatrix.gap). */
+.g-cell-flag {
+  position: absolute;
+  inset-block-start: var(--pt-space-1-5);
+  inset-inline-start: var(--pt-space-1-5);
+  inline-size: var(--pt-space-2);
+  block-size: var(--pt-space-2);
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-status-warning-text);
+}
+
+/* Notes: one line each, full text on expand. */
+.g-note-rows { display: grid; margin: 0; padding: 0; list-style: none; inline-size: 100%; }
+.g-note-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--pt-space-2);
+  align-items: start;
+  padding-block: var(--pt-space-1-5);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+}
+.g-note-row:last-child { border-block-end: 0; }
+.g-note-row > svg { margin-block-start: var(--pt-space-1); color: var(--pt-color-text-muted); }
+.g-note-row[data-tone="warning"] > svg { color: var(--pt-color-status-warning-text); }
+.g-note-row[data-tone="info"] > svg { color: var(--pt-color-status-info-text); }
+.g-note-text { min-inline-size: 0; padding-block: var(--pt-space-0-5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-note-text[data-open] { white-space: normal; overflow-wrap: anywhere; }
+.g-note-end { display: inline-flex; align-items: center; gap: var(--pt-space-1); }
+@container g-card (max-width: 560px) {
+  .g-note-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .g-note-row:has(.g-note-end > span) .g-note-text { grid-column: 2 / 4; }
+  .g-note-row:has(.g-note-end > span) .g-note-end { grid-column: 2 / 4; justify-content: space-between; }
+}
+
+/* Bottom: notes, inclusions and extras beside terms and special supplements. */
+.g-card-bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pt-space-5); align-items: start; }
+.g-card-col { display: grid; gap: var(--pt-space-5); min-inline-size: 0; }
+.g-inclusions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--pt-space-2-5) var(--pt-space-5); margin: 0; padding: 0; list-style: none; }
+.g-inclusions li { display: flex; gap: var(--pt-space-2); align-items: flex-start; color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); line-height: var(--pt-type-body-line); }
+.g-inclusions li > svg { flex: none; margin-block-start: var(--pt-space-0-5); color: var(--pt-color-action-primary-text); }
+.g-extras { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 var(--pt-space-5); margin: 0; padding: 0; list-style: none; }
+.g-extras li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--pt-space-3); padding-block: var(--pt-space-2); border-block-end: 1px solid var(--pt-color-border-subtle); color: var(--pt-color-text-primary); font-size: var(--pt-type-meta-size); }
+.g-extras li > span { display: grid; gap: var(--pt-space-0-5); min-inline-size: 0; }
+.g-extras small, .g-special small { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.g-special { display: grid; gap: var(--pt-space-0-5); min-inline-size: 0; white-space: normal; }
+.g-terms { display: grid; gap: var(--pt-space-3); }
+.g-terms-times { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pt-space-3); margin: 0; }
+.g-terms-times div { display: grid; gap: var(--pt-space-0-5); }
+.g-terms-times dt { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.g-terms-times dd { margin: 0; color: var(--pt-color-text-primary); font-family: var(--pt-font-mono); font-size: var(--pt-type-meta-size); }
+.g-terms-section { display: grid; gap: var(--pt-space-1-5); padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.g-terms-times + .g-card-muted, .g-terms-section + .g-card-muted { padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.g-terms-section ul { display: grid; gap: var(--pt-space-1); margin: 0; padding-inline-start: var(--pt-space-5); color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); line-height: var(--pt-type-body-line); }
+
+/* Test this rate card: requirement | result. */
+.g-test { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pt-space-5); }
+.g-test-req { container: g-test-req / inline-size; display: grid; gap: var(--pt-space-4); min-inline-size: 0; align-content: start; }
+.g-test-req .g-families { grid-template-columns: minmax(0, 1fr); gap: var(--pt-space-3); }
+.g-test-req .g-family { padding: var(--pt-space-3); }
+.g-test-when { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pt-space-4); }
+@container g-test-req (min-width: 520px) { .g-test-when { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.g-test-summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-1-5); margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.g-test-summary strong { color: var(--pt-color-text-primary); font-weight: var(--pt-type-label-weight); }
+.g-test-pin { flex: 1 1 11rem; max-inline-size: 15rem; }
+.g-test-result {
+  container: g-test / inline-size;
+  display: grid;
+  gap: var(--pt-space-3);
+  min-inline-size: 0;
+  padding: var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised);
+}
+.g-test-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--pt-space-3); }
+.g-test-match { display: grid; gap: var(--pt-space-1); justify-items: start; min-inline-size: 0; flex: 1 1 12rem; }
+.g-test-total { display: grid; justify-items: end; gap: var(--pt-space-0-5); text-align: end; }
+.g-test-total small { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.g-test-splits { display: grid; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--pt-color-border-subtle); }
+.g-test-splits li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--pt-space-3); padding-block: var(--pt-space-1-5); border-block-end: 1px solid var(--pt-color-border-subtle); font-size: var(--pt-type-meta-size); color: var(--pt-color-text-primary); }
+.g-test-split-amounts { display: inline-flex; align-items: baseline; gap: var(--pt-space-3); }
+@container g-test (max-width: 640px) {
+  .g-test-result .g-assignment-main { grid-template-columns: minmax(0, 1fr) auto; }
+  .g-test-result .g-assignment-type { grid-column: 1 / -1; grid-row: 2; }
+}
+@container g-test (max-width: 380px) {
+  .g-test-total { justify-items: start; text-align: start; }
+}
+@container g-test-req (max-width: 420px) {
+  .g-test-req .g-occupant { grid-template-columns: minmax(0, 1fr) 4rem auto; }
+  .g-test-req .g-occupant > :nth-child(3) { grid-column: 1 / 3; }
+  .g-test-req .g-occupant-head { display: none; }
+}
+
+@container g-card (min-width: 940px) {
+  .g-card-bottom { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .g-test { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+  .g-test-result { position: sticky; inset-block-start: var(--pt-space-4); }
+}
+.g-test-jump { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--pt-space-1); }
+@container g-card (min-width: 940px) { .g-test-jump { display: none; } }

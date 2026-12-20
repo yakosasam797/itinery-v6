@@ -1,0 +1,2075 @@
+[
+  {
+    "id": "p-1-0",
+    "name": "00 · Start here",
+    "artboards": [
+      {
+        "id": "I3I-0",
+        "name": "Start here · Paryatech Design System v2",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-2-0",
+    "name": "01 · Foundations & tokens",
+    "artboards": [
+      {
+        "id": "1-0",
+        "name": "01.01 · Start with tokens — usage and capabilities",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "TD-0",
+        "name": "01.02 · Semantic colors — surfaces, text & borders",
+        "childCount": 32,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "TN-0",
+        "name": "01.03 · Semantic colors — actions, focus & status",
+        "childCount": 37,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "TX-0",
+        "name": "01.04 · Semantic colors — object tones, tiers & chrome",
+        "childCount": 23,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "U7-0",
+        "name": "01.05 · Semantic colors — charts & workflow",
+        "childCount": 44,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      },
+      {
+        "id": "1RA-0",
+        "name": "01.06 · Private palette — implementation reference",
+        "childCount": 21,
+        "width": 1440,
+        "height": null,
+        "worldX": 7600,
+        "worldY": 0
+      },
+      {
+        "id": "2FC-0",
+        "name": "01.07 · Typography — operational roles",
+        "childCount": 28,
+        "width": 1440,
+        "height": null,
+        "worldX": 9120,
+        "worldY": 0
+      },
+      {
+        "id": "2HP-0",
+        "name": "01.08 · Typography — data & workflow roles",
+        "childCount": 18,
+        "width": 1440,
+        "height": null,
+        "worldX": 10640,
+        "worldY": 0
+      },
+      {
+        "id": "38G-0",
+        "name": "01.09 · Spacing & radii — dimensional scales",
+        "childCount": 34,
+        "width": 1440,
+        "height": null,
+        "worldX": 12160,
+        "worldY": 0
+      },
+      {
+        "id": "3ML-0",
+        "name": "01.10 · Component sizes — controls, icons & rows",
+        "childCount": 39,
+        "width": 1440,
+        "height": null,
+        "worldX": 13680,
+        "worldY": 0
+      },
+      {
+        "id": "3XY-0",
+        "name": "01.11 · Component sizes — layout, overlays & plots",
+        "childCount": 24,
+        "width": 1440,
+        "height": null,
+        "worldX": 15200,
+        "worldY": 0
+      },
+      {
+        "id": "4QP-0",
+        "name": "01.12 · Elevation — exact CSS specimens",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 16720,
+        "worldY": 0
+      },
+      {
+        "id": "4TR-0",
+        "name": "01.13 · Motion, layers & unsupported expressions",
+        "childCount": 22,
+        "width": 1440,
+        "height": null,
+        "worldX": 18240,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-3-0",
+    "name": "02 · Primitives",
+    "artboards": [
+      {
+        "id": "M-0",
+        "name": "Button · Text actions / all variants & states",
+        "childCount": 16,
+        "width": 1440,
+        "height": 2626,
+        "worldX": 0,
+        "worldY": 800
+      },
+      {
+        "id": "RX-0",
+        "name": "Checkbox · Selection / states",
+        "childCount": 10,
+        "width": 1440,
+        "height": 1528.671875,
+        "worldX": 1520,
+        "worldY": 800
+      },
+      {
+        "id": "25D-0",
+        "name": "IconButton · Source library / variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": 1810,
+        "worldX": 3040,
+        "worldY": 800
+      },
+      {
+        "id": "4KU-0",
+        "name": "RadioGroup · Source library / variants & states",
+        "childCount": 7,
+        "width": 1440,
+        "height": 1332.703125,
+        "worldX": 4560,
+        "worldY": 800
+      },
+      {
+        "id": "4NX-0",
+        "name": "Switch · Source library / variants & states",
+        "childCount": 8,
+        "width": 1440,
+        "height": 1298.6875,
+        "worldX": 0,
+        "worldY": 3586
+      },
+      {
+        "id": "57I-0",
+        "name": "Avatar · Source library / variants & states",
+        "childCount": 9,
+        "width": 1440,
+        "height": 1340,
+        "worldX": 1520,
+        "worldY": 3586
+      },
+      {
+        "id": "5FZ-0",
+        "name": "StatusChip · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": 894,
+        "worldX": 3040,
+        "worldY": 3586
+      },
+      {
+        "id": "5IO-0",
+        "name": "Tag · Source library / variants & states",
+        "childCount": 7,
+        "width": 1440,
+        "height": 1022,
+        "worldX": 4560,
+        "worldY": 3586
+      },
+      {
+        "id": "5QD-0",
+        "name": "CountBadge · Source library / variants & states",
+        "childCount": 7,
+        "width": 1440,
+        "height": 986,
+        "worldX": 0,
+        "worldY": 5086
+      },
+      {
+        "id": "5UA-0",
+        "name": "IdChip · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": 900,
+        "worldX": 1520,
+        "worldY": 5086
+      },
+      {
+        "id": "5Y5-0",
+        "name": "Tooltip · Source library / variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": 2221,
+        "worldX": 3040,
+        "worldY": 5086
+      },
+      {
+        "id": "7TX-0",
+        "name": "Kbd · Source library / variants & states",
+        "childCount": 4,
+        "width": 1440,
+        "height": 627,
+        "worldX": 4560,
+        "worldY": 5086
+      },
+      {
+        "id": "7WZ-0",
+        "name": "Spinner · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": 935,
+        "worldX": 0,
+        "worldY": 7467
+      },
+      {
+        "id": "82G-0",
+        "name": "Skeleton · Source library / variants & states",
+        "childCount": 5,
+        "width": 1440,
+        "height": 1078,
+        "worldX": 1520,
+        "worldY": 7467
+      },
+      {
+        "id": "8BM-0",
+        "name": "Meter · Source library / variants & states",
+        "childCount": 8,
+        "width": 1440,
+        "height": 1130,
+        "worldX": 3040,
+        "worldY": 7467
+      },
+      {
+        "id": "8GD-0",
+        "name": "TextLink · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": 885,
+        "worldX": 4560,
+        "worldY": 7467
+      },
+      {
+        "id": "8JA-0",
+        "name": "Divider · Source library / variants & states",
+        "childCount": 4,
+        "width": 1440,
+        "height": 862,
+        "worldX": 0,
+        "worldY": 8757
+      },
+      {
+        "id": "8LL-0",
+        "name": "Stack · Source library / variants & states",
+        "childCount": 5,
+        "width": 1440,
+        "height": 946.5,
+        "worldX": 1520,
+        "worldY": 8757
+      },
+      {
+        "id": "8VQ-0",
+        "name": "HeadingLevelProvider · Source library / variants & states",
+        "childCount": 4,
+        "width": 1440,
+        "height": 1236.921875,
+        "worldX": 3040,
+        "worldY": 8757
+      },
+      {
+        "id": "91M-0",
+        "name": "VisuallyHidden · Source library / variants & states",
+        "childCount": 3,
+        "width": 1440,
+        "height": 552,
+        "worldX": 4560,
+        "worldY": 8757
+      },
+      {
+        "id": "12MD-0",
+        "name": "00 · Primitives directory — start here",
+        "childCount": 7,
+        "width": 1440,
+        "height": 578,
+        "worldX": 0,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-4-0",
+    "name": "03 · Forms & validation",
+    "artboards": [
+      {
+        "id": "R6-0",
+        "name": "TextField · Input anatomy / variants & states",
+        "childCount": 13,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 800
+      },
+      {
+        "id": "AYT-0",
+        "name": "Field · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 800
+      },
+      {
+        "id": "B4A-0",
+        "name": "TextArea · Source library / variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 800
+      },
+      {
+        "id": "B6T-0",
+        "name": "SelectField · Source library / variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 800
+      },
+      {
+        "id": "BAK-0",
+        "name": "Combobox · Source library / variants & states",
+        "childCount": 16,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 3500
+      },
+      {
+        "id": "BEK-0",
+        "name": "MultiSelect · Source library / variants & states",
+        "childCount": 13,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 3500
+      },
+      {
+        "id": "BJR-0",
+        "name": "DateField · Source library / variants & states",
+        "childCount": 11,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 3500
+      },
+      {
+        "id": "C0X-0",
+        "name": "TimeField · Source library / variants & states",
+        "childCount": 11,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 3500
+      },
+      {
+        "id": "CA7-0",
+        "name": "DateRangeField · Source library / variants & states",
+        "childCount": 17,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 7358
+      },
+      {
+        "id": "COC-0",
+        "name": "PhoneField · Source library / variants & states",
+        "childCount": 11,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 7358
+      },
+      {
+        "id": "CXH-0",
+        "name": "MoneyField · Source library / variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 7358
+      },
+      {
+        "id": "D1V-0",
+        "name": "SearchField · Source library / variants & states",
+        "childCount": 9,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 7358
+      },
+      {
+        "id": "DAW-0",
+        "name": "ChoiceChips · Source library / variants & states",
+        "childCount": 9,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 12359
+      },
+      {
+        "id": "DKE-0",
+        "name": "SegmentedControl · Source library / variants & states",
+        "childCount": 9,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 12359
+      },
+      {
+        "id": "E8U-0",
+        "name": "FormSection · Source library / variants & states",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 12359
+      },
+      {
+        "id": "EI0-0",
+        "name": "FormGrid · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 12359
+      },
+      {
+        "id": "EQD-0",
+        "name": "FormFooter · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 14005
+      },
+      {
+        "id": "EYQ-0",
+        "name": "Form anatomy · Source library / variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 14005
+      },
+      {
+        "id": "F9V-0",
+        "name": "QuantityField · Source library / variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 14005
+      },
+      {
+        "id": "FM0-0",
+        "name": "PaxSelector · Source library / variants & states",
+        "childCount": 16,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 14005
+      },
+      {
+        "id": "I5A-0",
+        "name": "00 · Forms directory — start here",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-5-0",
+    "name": "04 · Tables & collections",
+    "artboards": [
+      {
+        "id": "2AM-0",
+        "name": "EntityCell · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "3D6-0",
+        "name": "IconTextCell · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "3F7-0",
+        "name": "PersonCell · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "3HE-0",
+        "name": "StackCell · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "3IQ-0",
+        "name": "MoneyCell · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      },
+      {
+        "id": "3KO-0",
+        "name": "DateCell · variants, states & source",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 7600,
+        "worldY": 0
+      },
+      {
+        "id": "3MI-0",
+        "name": "BulkActionBar · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 9120,
+        "worldY": 0
+      },
+      {
+        "id": "6E4-0",
+        "name": "TableFooter · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 10640,
+        "worldY": 0
+      },
+      {
+        "id": "8L3-0",
+        "name": "EmptyState · variants, states & source",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 12160,
+        "worldY": 0
+      },
+      {
+        "id": "8XV-0",
+        "name": "FilterMenu · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 13680,
+        "worldY": 0
+      },
+      {
+        "id": "94W-0",
+        "name": "FilterChips · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 15200,
+        "worldY": 0
+      },
+      {
+        "id": "9G2-0",
+        "name": "SortMenu · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 16720,
+        "worldY": 0
+      },
+      {
+        "id": "9K7-0",
+        "name": "filterRows · variants, states & source",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 18240,
+        "worldY": 0
+      },
+      {
+        "id": "9L6-0",
+        "name": "searchRows · variants, states & source",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 19760,
+        "worldY": 0
+      },
+      {
+        "id": "9OC-0",
+        "name": "sortRows · variants, states & source",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 21280,
+        "worldY": 0
+      },
+      {
+        "id": "9Q6-0",
+        "name": "paginate · variants, states & source",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 22800,
+        "worldY": 0
+      },
+      {
+        "id": "1481-0",
+        "name": "ListToolbar · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 24320,
+        "worldY": 0
+      },
+      {
+        "id": "14S0-0",
+        "name": "DataTable · variants, states & source",
+        "childCount": 15,
+        "width": 1440,
+        "height": null,
+        "worldX": 25840,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-6-0",
+    "name": "05 · Content & records",
+    "artboards": [
+      {
+        "id": "SV-0",
+        "name": "PageHeader · anatomy & variants",
+        "childCount": 1,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "3SX-0",
+        "name": "PageHeader · variants, states & source",
+        "childCount": 9,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "46T-0",
+        "name": "IconText · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "9QI-0",
+        "name": "RecordHeader · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "A46-0",
+        "name": "Panel · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      },
+      {
+        "id": "BO6-0",
+        "name": "DescriptionList · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 7600,
+        "worldY": 0
+      },
+      {
+        "id": "BWT-0",
+        "name": "ContactList · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 9120,
+        "worldY": 0
+      },
+      {
+        "id": "CSZ-0",
+        "name": "FileDropzone · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 10640,
+        "worldY": 0
+      },
+      {
+        "id": "D1E-0",
+        "name": "Steps · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 12160,
+        "worldY": 0
+      },
+      {
+        "id": "DDN-0",
+        "name": "Checklist · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 13680,
+        "worldY": 0
+      },
+      {
+        "id": "E2B-0",
+        "name": "ItemList · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 15200,
+        "worldY": 0
+      },
+      {
+        "id": "EUS-0",
+        "name": "PersonInline · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 16720,
+        "worldY": 0
+      },
+      {
+        "id": "F0Y-0",
+        "name": "Money · variants, states & source",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 18240,
+        "worldY": 0
+      },
+      {
+        "id": "FE7-0",
+        "name": "DateText · variants, states & source",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 19760,
+        "worldY": 0
+      },
+      {
+        "id": "FMC-0",
+        "name": "Banner · variants, states & source",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 21280,
+        "worldY": 0
+      },
+      {
+        "id": "FR6-0",
+        "name": "SummaryStrip · variants, states & source",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 22800,
+        "worldY": 0
+      },
+      {
+        "id": "19D9-0",
+        "name": "EmailCommunication · variants, states & source",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 24320,
+        "worldY": 0
+      },
+      {
+        "id": "1B4W-0",
+        "name": "KpiStrip · variants, states & source",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 25840,
+        "worldY": 0
+      },
+      {
+        "id": "1BXG-0",
+        "name": "ActivityTimeline · variants, states & source",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 27360,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-7-0",
+    "name": "06 · Shell & navigation",
+    "artboards": [
+      {
+        "id": "2-0",
+        "name": "06.01 · Shell anatomy & navigation",
+        "childCount": 2,
+        "width": 1440,
+        "height": 900,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "8F-0",
+        "name": "TabBar · primary counts · Light",
+        "childCount": 2,
+        "width": 1440,
+        "height": 300,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "1QX-0",
+        "name": "AppShell · full-shell · Light",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 1060
+      },
+      {
+        "id": "4QB-0",
+        "name": "Breadcrumbs · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 6329
+      },
+      {
+        "id": "4XV-0",
+        "name": "BackButton · source variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 7242
+      },
+      {
+        "id": "50J-0",
+        "name": "NotesStrip · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 7903
+      },
+      {
+        "id": "52S-0",
+        "name": "CreditsMeter · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 8900
+      },
+      {
+        "id": "55A-0",
+        "name": "TabBar · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 11997
+      },
+      {
+        "id": "5BA-0",
+        "name": "Pagination · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 13006
+      },
+      {
+        "id": "ZYQ-0",
+        "name": "Sidebar Â· Light source states",
+        "childCount": 19,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 1060
+      },
+      {
+        "id": "11LA-0",
+        "name": "Topbar · Light source states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 3961
+      },
+      {
+        "id": "11T3-0",
+        "name": "AccountMenu · Light source states",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 4666
+      },
+      {
+        "id": "120C-0",
+        "name": "NotificationsPanel · Light source states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 9815
+      },
+      {
+        "id": "12AP-0",
+        "name": "OpenRecordsList · Light source states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 13921
+      },
+      {
+        "id": "18WS-0",
+        "name": "NotesPanel Â· Light source states",
+        "childCount": 17,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 8850
+      },
+      {
+        "id": "1A36-0",
+        "name": "OpenRecordsSwitcher Â· Light source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 15188
+      },
+      {
+        "id": "1ACF-0",
+        "name": "NotificationRow Â· Light source states",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 16421
+      },
+      {
+        "id": "1ARX-0",
+        "name": "NotificationsDrawer Â· Light source states",
+        "childCount": 29,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 15771
+      },
+      {
+        "id": "1P6I-0",
+        "name": "AccountMenu · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 4666
+      },
+      {
+        "id": "1SI9-0",
+        "name": "AppShell · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 1060
+      },
+      {
+        "id": "1T4X-0",
+        "name": "Sidebar · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 1060
+      },
+      {
+        "id": "1TAG-0",
+        "name": "Topbar · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 3961
+      },
+      {
+        "id": "1TC7-0",
+        "name": "Breadcrumbs · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 6329
+      },
+      {
+        "id": "1TCW-0",
+        "name": "BackButton · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 7242
+      },
+      {
+        "id": "1TDE-0",
+        "name": "NotesStrip · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 7903
+      },
+      {
+        "id": "1TE6-0",
+        "name": "NotesPanel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 8850
+      },
+      {
+        "id": "1TFY-0",
+        "name": "CreditsMeter · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 8900
+      },
+      {
+        "id": "1TGT-0",
+        "name": "NotificationsPanel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 9815
+      },
+      {
+        "id": "1TIR-0",
+        "name": "TabBar · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 11997
+      },
+      {
+        "id": "1TJM-0",
+        "name": "Pagination · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 13006
+      },
+      {
+        "id": "1TKU-0",
+        "name": "OpenRecordsList · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 13921
+      },
+      {
+        "id": "1TLO-0",
+        "name": "OpenRecordsSwitcher · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 15188
+      },
+      {
+        "id": "1TSE-0",
+        "name": "NotificationsDrawer · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 15771
+      },
+      {
+        "id": "1TSZ-0",
+        "name": "NotificationRow · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 16421
+      }
+    ]
+  },
+  {
+    "id": "p-8-0",
+    "name": "07 · Overlays & feedback",
+    "artboards": [
+      {
+        "id": "11Q-0",
+        "name": "Modal · edit-small · Light",
+        "childCount": 2,
+        "width": 1440,
+        "height": 900,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "DIV-0",
+        "name": "Modal · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 1104
+      },
+      {
+        "id": "E4U-0",
+        "name": "Sheet · source variants & states",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 1104
+      },
+      {
+        "id": "EQC-0",
+        "name": "Popover · source variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 3737
+      },
+      {
+        "id": "F9W-0",
+        "name": "Menu · source variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 4249
+      },
+      {
+        "id": "FWJ-0",
+        "name": "ConfirmDialog · source variants & states",
+        "childCount": 14,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 5754
+      },
+      {
+        "id": "G5X-0",
+        "name": "CommandPalette · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 6406
+      },
+      {
+        "id": "H9Q-0",
+        "name": "Drawer · source variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 7988
+      },
+      {
+        "id": "HDQ-0",
+        "name": "toast · source variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 9458
+      },
+      {
+        "id": "HYE-0",
+        "name": "Toaster · source variants & states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 9649
+      },
+      {
+        "id": "1FXB-0",
+        "name": "OverlayChoice · Contract guide / documented source demos",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "1PAV-0",
+        "name": "Modal · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 1104
+      },
+      {
+        "id": "1RZK-0",
+        "name": "Sheet · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 1104
+      },
+      {
+        "id": "1S27-0",
+        "name": "Popover · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 3737
+      },
+      {
+        "id": "1S3Y-0",
+        "name": "Menu · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 4249
+      },
+      {
+        "id": "1S5F-0",
+        "name": "ConfirmDialog · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 5754
+      },
+      {
+        "id": "1S5Y-0",
+        "name": "toast · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 9458
+      },
+      {
+        "id": "1S6P-0",
+        "name": "Toaster · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 9649
+      },
+      {
+        "id": "1S7G-0",
+        "name": "CommandPalette · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 6406
+      },
+      {
+        "id": "1SCH-0",
+        "name": "Drawer · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 7988
+      }
+    ]
+  },
+  {
+    "id": "p-9-0",
+    "name": "08 · Boards & workflow",
+    "artboards": [
+      {
+        "id": "FVZ-0",
+        "name": "KanbanSignal · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "G5P-0",
+        "name": "StageLabel · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "H15-0",
+        "name": "PriorityDot · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "HB7-0",
+        "name": "BoardViewSwitch · variants, states & source",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "WZO-0",
+        "name": "KanbanCard · variants, states & source",
+        "childCount": 11,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      },
+      {
+        "id": "138X-0",
+        "name": "describeKanbanSignal · source contract and examples",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 7600,
+        "worldY": 0
+      },
+      {
+        "id": "13PZ-0",
+        "name": "PRIORITY_LEVELS · source contract and examples",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 9120,
+        "worldY": 0
+      },
+      {
+        "id": "13Q3-0",
+        "name": "Board page · source contract and examples",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 10640,
+        "worldY": 0
+      },
+      {
+        "id": "1DTR-0",
+        "name": "KanbanBoard · variants, states & source",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 12160,
+        "worldY": 0
+      },
+      {
+        "id": "1QDC-0",
+        "name": "RecordPreviewPanel · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 13680,
+        "worldY": 0
+      },
+      {
+        "id": "1RLE-0",
+        "name": "RecordPreviewSection · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 15200,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-A-0",
+    "name": "09 · Calendars & scheduling",
+    "artboards": [
+      {
+        "id": "IOC-0",
+        "name": "EventRow · variants, states & source",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "NZK-0",
+        "name": "AgendaSummary · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "O8N-0",
+        "name": "MiniCalendar · variants, states & source",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "XC9-0",
+        "name": "Agenda · variants, states & source",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "13Q4-0",
+        "name": "EVENT_KINDS · source contract and examples",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-B-0",
+    "name": "10 · Charts & analytics",
+    "artboards": [
+      {
+        "id": "JZN-0",
+        "name": "AreaChart · variants, states & source",
+        "childCount": 11,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "PTN-0",
+        "name": "LineChart · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "Q8C-0",
+        "name": "BarChart · variants, states & source",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "QQJ-0",
+        "name": "BarList · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "RDI-0",
+        "name": "DonutChart · variants, states & source",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      },
+      {
+        "id": "S2Q-0",
+        "name": "Sparkline · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 7600,
+        "worldY": 0
+      },
+      {
+        "id": "THQ-0",
+        "name": "ChartCard · variants, states & source",
+        "childCount": 9,
+        "width": 1440,
+        "height": null,
+        "worldX": 9120,
+        "worldY": 0
+      },
+      {
+        "id": "13Q5-0",
+        "name": "Charts · source contract and examples",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 10640,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-C-0",
+    "name": "11 · Pricing & finance",
+    "artboards": [
+      {
+        "id": "I7G-0",
+        "name": "PriceChip · variants, states & source",
+        "childCount": 7,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "P89-0",
+        "name": "SeasonHeader · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "PBM-0",
+        "name": "SeasonLegend · variants, states & source",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "PIZ-0",
+        "name": "RateVersionBar · variants, states & source",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 0
+      },
+      {
+        "id": "UN5-0",
+        "name": "RateMatrix · variants, states & source",
+        "childCount": 9,
+        "width": 1440,
+        "height": null,
+        "worldX": 6080,
+        "worldY": 0
+      },
+      {
+        "id": "13Q6-0",
+        "name": "validateRateMatrix · source contract and examples",
+        "childCount": 5,
+        "width": 1440,
+        "height": null,
+        "worldX": 7600,
+        "worldY": 0
+      },
+      {
+        "id": "13Q7-0",
+        "name": "Rate card page · source contract and examples",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 9120,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-D-0",
+    "name": "12 · Templates & recipes",
+    "artboards": [
+      {
+        "id": "J9X-0",
+        "name": "ListPageTemplate · source list screen",
+        "childCount": 14,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 1242
+      },
+      {
+        "id": "KCU-0",
+        "name": "RecordPageTemplate · Light source states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 1242
+      },
+      {
+        "id": "KYR-0",
+        "name": "RecordOverviewLayout · Light source states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 6132
+      },
+      {
+        "id": "LKN-0",
+        "name": "FormPageTemplate · Light source states",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 7732
+      },
+      {
+        "id": "M12-0",
+        "name": "SettingsPageTemplate · Light source states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 8322
+      },
+      {
+        "id": "MC8-0",
+        "name": "DashboardPageTemplate · Light source states",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 9942
+      },
+      {
+        "id": "1FYT-0",
+        "name": "Page anatomy · Contract guide / documented source demos",
+        "childCount": 8,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "1TYO-0",
+        "name": "ListPageTemplate · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 1242
+      },
+      {
+        "id": "1U3Q-0",
+        "name": "RecordOverviewLayout · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 6132
+      },
+      {
+        "id": "1UEA-0",
+        "name": "RecordPageTemplate · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 1242
+      },
+      {
+        "id": "1VD6-0",
+        "name": "FormPageTemplate · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 7732
+      },
+      {
+        "id": "1W19-0",
+        "name": "SettingsPageTemplate · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 8322
+      },
+      {
+        "id": "1XJD-0",
+        "name": "DashboardPageTemplate · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 9942
+      }
+    ]
+  },
+  {
+    "id": "p-E-0",
+    "name": "13 · Icons",
+    "artboards": [
+      {
+        "id": "3-0",
+        "name": "Icon · exact SVG inventory / 24-grid",
+        "childCount": 21,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "16W5-0",
+        "name": "Icon · sizes, semantics and source usage",
+        "childCount": 6,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-F-0",
+    "name": "14 · Domain vocabulary",
+    "artboards": [
+      {
+        "id": "5IH-0",
+        "name": "ServiceTypeLabel · source variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 1164
+      },
+      {
+        "id": "64N-0",
+        "name": "ServiceTypeList · source variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 1164
+      },
+      {
+        "id": "6K8-0",
+        "name": "EnumLabel · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 2709
+      },
+      {
+        "id": "6QI-0",
+        "name": "VendorTypeLabel · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 3269
+      },
+      {
+        "id": "74X-0",
+        "name": "CustomerTypeLabel · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 3814
+      },
+      {
+        "id": "7LK-0",
+        "name": "TierBadge · source variants & states",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 4680
+      },
+      {
+        "id": "7XE-0",
+        "name": "QueryTypeLabel · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 5325
+      },
+      {
+        "id": "8JW-0",
+        "name": "DocumentTypeTile · source variants & states",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 6035
+      },
+      {
+        "id": "9QJ-0",
+        "name": "StatusBadge · source variants & states",
+        "childCount": 16,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 6549
+      },
+      {
+        "id": "I1S-0",
+        "name": "CustomerTierDialog · source variants & states",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 8634
+      },
+      {
+        "id": "1FVI-0",
+        "name": "VENDOR_TYPES · Contract guide / documented source demos",
+        "childCount": 13,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "1FVV-0",
+        "name": "statusMeta · Contract guide / documented source demos",
+        "childCount": 12,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      },
+      {
+        "id": "1FVW-0",
+        "name": "paryatechNav · Contract guide / documented source demos",
+        "childCount": 10,
+        "width": 1440,
+        "height": null,
+        "worldX": 3040,
+        "worldY": 0
+      },
+      {
+        "id": "1QNO-0",
+        "name": "ServiceTypeLabel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 1164
+      },
+      {
+        "id": "1QSK-0",
+        "name": "ServiceTypeList · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 1164
+      },
+      {
+        "id": "1QYX-0",
+        "name": "EnumLabel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 2709
+      },
+      {
+        "id": "1R06-0",
+        "name": "VendorTypeLabel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 3269
+      },
+      {
+        "id": "1R7C-0",
+        "name": "CustomerTypeLabel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 3814
+      },
+      {
+        "id": "1RDB-0",
+        "name": "TierBadge · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 4680
+      },
+      {
+        "id": "1RE7-0",
+        "name": "QueryTypeLabel · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 5325
+      },
+      {
+        "id": "1RKA-0",
+        "name": "DocumentTypeTile · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 6035
+      },
+      {
+        "id": "1RQB-0",
+        "name": "StatusBadge · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 4560,
+        "worldY": 6549
+      },
+      {
+        "id": "1RWR-0",
+        "name": "CustomerTierDialog · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 8634
+      }
+    ]
+  },
+  {
+    "id": "p-G-0",
+    "name": "15 · Patterns",
+    "artboards": [
+      {
+        "id": "IO6-0",
+        "name": "ActivityTable · source pattern",
+        "childCount": 11,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      },
+      {
+        "id": "1SDO-0",
+        "name": "ActivityTable · Dark source states",
+        "childCount": 3,
+        "width": 1440,
+        "height": null,
+        "worldX": 1520,
+        "worldY": 0
+      }
+    ]
+  },
+  {
+    "id": "p-H-0",
+    "name": "16 · Coverage & handoff",
+    "artboards": [
+      {
+        "id": "INM-0",
+        "name": "Coverage & handoff · migration checkpoint",
+        "childCount": 4,
+        "width": 1440,
+        "height": null,
+        "worldX": 0,
+        "worldY": 0
+      }
+    ]
+  }
+]

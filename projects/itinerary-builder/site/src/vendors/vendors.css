@@ -1,0 +1,421 @@
+.vendors-workspace {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  color: var(--pt-color-text-primary);
+}
+
+.vendors-workspace:focus {
+  outline: none;
+}
+
+.vendors-form {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.vendors-stack,
+.vendors-prices {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-3);
+}
+
+.vendors-prices {
+  gap: var(--pt-space-5);
+}
+
+.vendors-stack > *,
+.vendors-card-tab,
+.vendors-matrix-section {
+  min-inline-size: 0;
+}
+
+.vendors-workspace p,
+.vendors-stack p {
+  margin: 0;
+}
+
+.vendors-section-bar,
+.vendors-range,
+.vendors-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+
+.vendors-section-bar h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  margin: 0 auto 0 0;
+  font: var(--pt-type-section-title-weight) var(--pt-type-section-title-size) /
+    var(--pt-type-section-title-line) var(--pt-type-section-title-family);
+}
+
+.vendors-section-bar {
+  margin-block-end: var(--pt-space-3);
+}
+
+.vendors-repeat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--pt-space-2);
+  padding-block: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.vendors-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--pt-space-3);
+  align-items: end;
+}
+
+.vendors-full {
+  grid-column: 1 / -1;
+}
+.vendors-mono {
+  font-family: var(--pt-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.vendors-muted {
+  color: var(--pt-color-text-secondary);
+}
+.vendors-warning {
+  color: var(--pt-color-status-warning-text);
+}
+
+.vendors-alert {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-3) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+  color: var(--pt-color-status-info-text);
+  background: var(--pt-color-status-info-bg);
+}
+
+.vendors-alert--error {
+  color: var(--pt-color-status-danger-text);
+  background: var(--pt-color-status-danger-bg);
+}
+
+.vendors-alert--warning {
+  color: var(--pt-color-status-warning-text);
+  background: var(--pt-color-status-warning-bg);
+}
+
+.vendors-edit-count {
+  margin-inline-start: auto;
+}
+.vendors-panel-fields {
+  padding: var(--pt-space-3) var(--pt-space-5);
+}
+.vendors-panel-fields.vendors-section-bar {
+  align-items: flex-end;
+  margin: 0;
+}
+
+.vendors-receipt {
+  position: sticky;
+  inset-block-start: var(--pt-space-4);
+  min-inline-size: 0;
+}
+
+.vendors-receipt-total {
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-subtle);
+}
+
+
+.vendors-test-summary {
+  display: none;
+}
+
+.vendors-blockers,
+.vendors-history-list {
+  margin: 0;
+  padding-inline-start: var(--pt-space-5);
+}
+.vendors-blockers li + li,
+.vendors-history-list li + li {
+  margin-block-start: var(--pt-space-1);
+}
+
+.vendors-subheading {
+  margin-block: var(--pt-space-3) 0;
+  font: var(--pt-type-section-title-weight) var(--pt-type-section-title-size) /
+    var(--pt-type-section-title-line) var(--pt-type-section-title-family);
+}
+
+@container pt-workspace (max-width: 620px) {
+  .vendors-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vendors-receipt {
+    position: static;
+  }
+  .vendors-edit-count {
+    margin-inline-start: 0;
+  }
+  .vendors-test-summary {
+    display: block;
+    position: sticky;
+    inset-block-end: 0;
+    padding-block: var(--pt-space-2);
+    background: var(--pt-color-bg-surface);
+  }
+}
+
+.vendors-entity-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.vendors-entity-link:hover {
+  color: var(--pt-color-text-link);
+}
+
+.vendors-validity {
+  white-space: nowrap;
+}
+
+.vendors-card-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-1) var(--pt-space-2);
+}
+
+.vendors-alert-action {
+  margin-inline-start: auto;
+}
+
+.vendors-receipt-alert {
+  margin: var(--pt-space-3) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+}
+
+.vendors-receipt-alert a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.vendors-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+  margin-block: var(--pt-space-2);
+}
+.vendors-receipt-alert strong {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  color: var(--pt-color-status-warning-text);
+  padding: var(--pt-space-3) var(--pt-space-4);
+}
+
+.vendors-receipt-alert > p {
+  padding: 0 var(--pt-space-4) var(--pt-space-3);
+}
+
+.vendors-receipt-notes {
+  margin-block: var(--pt-space-2) 0;
+  padding-inline-start: 0;
+  font-size: var(--pt-type-body-sm-size);
+  list-style: none;
+}
+
+.vendors-season-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: start;
+  gap: var(--pt-space-2);
+  padding-block: var(--pt-space-2);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.vendors-season-ranges {
+  display: grid;
+  gap: var(--pt-space-1);
+}
+
+.vendors-season-row:first-child > :not(.vendors-season-name) {
+  margin-block-start: var(--pt-space-5);
+}
+
+.vendors-matrix-view {
+  overflow: auto;
+}
+
+.vendors-matrix-footer {
+  inline-size: 100%;
+}
+
+.vendors-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.vendors-filter-picker {
+  gap: 0;
+}
+
+/* DS-GAP: Enabled MultiSelect placeholders inherit the disabled text colour, which falls below 4.5:1. */
+/* paryatech-ignore-next-line no-ds-restyle -- Keep the vendor filter's enabled placeholder readable until the shared control uses a semantic placeholder colour. */
+.vendors-filter-picker .pt-control__placeholder {
+  color: var(--pt-color-text-muted);
+}
+
+.vendors-matrix-view table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.vendors-matrix-view caption {
+  padding: var(--pt-space-2) var(--pt-space-3);
+  text-align: start;
+  color: var(--pt-color-text-secondary);
+}
+
+.vendors-matrix-view th,
+.vendors-matrix-view td {
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  border-inline-end: 1px solid var(--pt-color-border-subtle);
+  padding: var(--pt-space-2);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.vendors-matrix-view th {
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.vendors-matrix-view th[scope="colgroup"] {
+  text-align: start;
+}
+
+.vendors-matrix-view thead {
+  background: var(--pt-color-bg-raised);
+}
+
+.vendors-matrix-view tr > :first-child {
+  width: 18%;
+  min-inline-size: 9rem;
+  max-inline-size: 13rem;
+  padding-inline: var(--pt-space-3);
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--pt-color-bg-surface);
+  text-align: start;
+  white-space: normal;
+}
+
+.vendors-matrix-view thead tr > :first-child {
+  background: var(--pt-color-bg-raised);
+}
+
+.vendors-matrix-view small {
+  display: block;
+  color: var(--pt-color-text-secondary);
+  font-weight: var(--pt-type-body-weight);
+}
+
+@container pt-workspace (max-width: 620px) {
+  .vendors-card-status {
+    justify-content: flex-start;
+  }
+
+  .vendors-season-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .vendors-season-ranges {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  .vendors-season-row:first-child > :not(.vendors-season-name) {
+    margin-block-start: 0;
+  }
+}
+
+/* The legacy prototype draws an input outline in addition to the search field's own ring. */
+.vendors-workspace input[type="search"]:focus-visible {
+  outline: none;
+}
+
+/* The linked grid cell retains a visible focus indicator after pointer navigation. */
+.vendors-workspace [data-vendor-focus],
+[id^="extra-edit-"][data-vendor-focus] {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.vendors-panel-meta {
+  font-family: var(--pt-font-sans);
+  color: var(--pt-color-text-secondary);
+}
+
+.vendors-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vendors-status-trigger {
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-pill);
+  background: none;
+  cursor: help;
+}
+
+.vendors-quote-compact {
+  display: grid;
+  gap: var(--pt-space-1);
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.vendors-quote-compact > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--pt-space-3);
+}
+
+.vendors-quote-compact dd {
+  margin: 0;
+  text-align: end;
+}
+
+.vendors-quote-compact-total {
+  padding-block-start: var(--pt-space-1);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+  font-weight: var(--pt-type-body-strong-weight);
+  color: var(--pt-color-text-primary);
+}

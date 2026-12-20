@@ -1,0 +1,541 @@
+[
+  {
+    "name": "DataTable",
+    "kind": "component",
+    "purpose": "Record list grid: sticky 40px header, 60px rows (compact 44px), sortable headers, row or checkbox-only selection, whole-row activation, trailing actions kebab, 8-row loading skeleton (same columns as the loaded table, including the selection and actions columns, so nothing shifts) and an empty-state slot. Full-bleed to the page gutter by default.",
+    "useWhen": [
+      "Any list of records (vendors, customers, bookings, services, invoices) on a list page or record tab",
+      "Rows need selection + bulk actions (selection + BulkActionBar)",
+      "Bulk selection should keep normal row surfaces → selectionAppearance=\"checkbox\" with BulkActionBar; the default \"row\" mode highlights selected rows",
+      "Rows open a record (onRowClick) or have per-row actions (rowActions)",
+      "Mobile: pass mobileLayout=\"cards\" so rows restack below 640px with complete wrapping EntityCell titles/subtitles and StackCell primary text instead of scrolling sideways",
+      "Customer directories and bulk lists keep normal row surfaces with checked boxes → selectionAppearance=\"checkbox\"",
+      "Paginated rows without inner scrolling: layout=\"fit\" + mobileLayout=\"cards\"; pair with ListPageTemplate scroll=\"page\""
+    ],
+    "avoidWhen": [
+      "Hand-built <table> or div grid → DataTable",
+      "Plain text primary cell → EntityCell with media + mono code",
+      "Kebab built by hand in a cell → rowActions",
+      "Status text coloured by hand → StatusBadge in a cell",
+      "Service icons + labels built by hand → ServiceTypeList size=\"sm\" in a cell",
+      "Key/value facts about ONE record → DescriptionList",
+      "A table with no rows at all on first use → pass empty={<EmptyState variant=\"first-use\" …/>} (the header is hidden)",
+      "An icon-only column (edit/remove button) with header \"\" → header: \"Edit\" + headerHidden: true (screen readers still get the name)",
+      "A footer/pager prop on DataTable → render TableFooter after the table (ListPageTemplate `footer` slot; in record tabs TableFooter sticky)",
+      "Checkbox-only selection through className, style or token overrides → selectionAppearance=\"checkbox\""
+    ],
+    "props": "label: string; columns: { id; header; headerHidden? (sr-only header, not sortable); width?: grid track (minmax(120px, 1fr)); align?: start|end|center; sortable?; cell(row); mobile?: title|meta|hidden }[]; rows; getRowId; getRowLabel?; selection?: { selected: Set; onSelectedChange }; selectionAppearance?: row|checkbox (row); activeRowId?: string|null (independent open-record highlight); sort?: { columnId; direction }; onSortChange?; onRowClick?; rowActions?: (row) => MenuItem[]; loading?; empty?: ReactNode; density?: default|compact; bleed? (true); mobileLayout?: scroll|cards (scroll); layout?: scroll|fit (scroll; fit removes inner scroll, retains fr proportions and wraps full cell values)",
+    "example": "<DataTable label=\"Vendors\" columns={[{ id: \"name\", header: \"Vendor\", width: \"minmax(260px, 1.2fr)\", sortable: true, cell: (v) => <EntityCell title={v.name} code={v.code} media={{ src: v.photo }} /> }, { id: \"services\", header: \"Services offered\", cell: (v) => <ServiceTypeList types={v.services} size=\"sm\" /> }, { id: \"location\", header: \"Location\", cell: (v) => <IconTextCell icon=\"map-pin\">{v.city}</IconTextCell> }, { id: \"status\", header: \"Status\", width: \"126px\", cell: (v) => <StatusBadge domain=\"vendor\" status={v.status} /> }]} rows={pageRows} getRowId={(v) => v.id} getRowLabel={(v) => v.name} selection={{ selected, onSelectedChange: setSelected }} sort={sort} onSortChange={setSort} onRowClick={open} rowActions={(v) => [{ id: \"edit\", label: \"Edit\", icon: \"pencil\", onSelect: () => edit(v) }]} empty={<EmptyState variant=\"no-results\" title=\"No vendors match these filters\" secondaryAction={<Button onClick={clear}>Clear filters</Button>} />} />",
+    "synonyms": [
+      "table",
+      "grid",
+      "data grid",
+      "list",
+      "data sheet",
+      "sheet",
+      "index",
+      "records",
+      "rows",
+      "columns",
+      "sortable table",
+      "selection",
+      "row actions",
+      "kebab",
+      "hidden header",
+      "icon column",
+      "action column header",
+      "checkbox-only selection",
+      "normal selected row surface",
+      "fit columns",
+      "no inner scroll",
+      "paginated table"
+    ],
+    "related": [
+      "EntityCell",
+      "IconTextCell",
+      "PersonCell",
+      "StackCell",
+      "MoneyCell",
+      "DateCell",
+      "ListToolbar",
+      "BulkActionBar",
+      "TableFooter",
+      "EmptyState",
+      "StatusBadge",
+      "ServiceTypeList"
+    ]
+  },
+  {
+    "name": "EntityCell",
+    "kind": "component",
+    "purpose": "Primary entity cell: optional rounded media, title with inline tags, and a secondary line combining mono code and subtitle. In narrow DataTable mobile cards the complete title/subtitle wrap; ordinary desktop cells retain ellipsis.",
+    "useWhen": [
+      "First column of every record list (vendor, customer, service, package, booking)"
+    ],
+    "avoidWhen": [
+      "Plain text name in the first column → EntityCell",
+      "Code in brackets \"(CUST-0001)\" → pass code=\"CUST-0001\"; EntityCell styles it",
+      "A person who is not the row's record (owner, assignee) → PersonCell",
+      "A marker like \"Primary\" / \"Default\" put in `subtitle` or appended to the title → tags={<Tag size=\"sm\">Primary</Tag>} (title truncates first, tag stays)",
+      "A document row with an icon tile or hand-built code box → media={{ documentType: \"gst-certificate\" }} (40px DocumentTypeTile)"
+    ],
+    "props": "title: string; code?: string; subtitle?: ReactNode; tags?: ReactNode (inline after the title, e.g. <Tag size=\"sm\">); media?: { src?; name?; icon?: IconName; tone?: AvatarTone (work); documentType?: DocumentType (wins over src/icon) }",
+    "example": "<EntityCell title=\"Trailmakers Experiences\" code=\"V-TRAILMAKERS\" media={{ src: photoUrl }} />  // people: media={{ tone: \"person\" }} tags={<Tag size=\"sm\">Primary</Tag>}; documents: media={{ documentType: doc.type }}",
+    "synonyms": [
+      "primary cell",
+      "lead cell",
+      "name cell",
+      "title cell",
+      "thumbnail cell",
+      "record cell",
+      "primary tag",
+      "inline tag",
+      "document row",
+      "document cell"
+    ],
+    "related": [
+      "DataTable",
+      "PersonCell",
+      "Avatar",
+      "Tag",
+      "DocumentTypeTile"
+    ],
+    "description": "Code and subtitle share a compact metadata row, separated by a dot. Narrow mobile-card metadata wraps so the complete customer identity remains readable."
+  },
+  {
+    "name": "IconTextCell",
+    "kind": "component",
+    "purpose": "14px icon + 13.5px text cell (location with map-pin, phone, email). tone danger for overdue/late.",
+    "useWhen": [
+      "Location, contact or any single-value cell that benefits from a type icon"
+    ],
+    "avoidWhen": [
+      "Service types → ServiceTypeList",
+      "Dates → DateCell (mono, formatted)",
+      "Status → StatusBadge"
+    ],
+    "props": "icon: IconName; children; tone?: default|muted|danger",
+    "example": "<IconTextCell icon=\"map-pin\">Kochi, India</IconTextCell>",
+    "synonyms": [
+      "location cell",
+      "icon cell",
+      "text cell",
+      "meta cell"
+    ],
+    "related": [
+      "DataTable",
+      "DateCell"
+    ]
+  },
+  {
+    "name": "PersonCell",
+    "kind": "component",
+    "purpose": "Owner / assignee / contact cell: 26px person avatar + name (13.5/600) with optional inline tags + optional 11.5px sub-line.",
+    "useWhen": [
+      "Owner, assignee, agent or primary contact column"
+    ],
+    "avoidWhen": [
+      "The row IS a person record (customer list) → EntityCell with media tone \"person\"",
+      "A marker (\"You\", \"Owner\", \"Primary\") appended to the name or put in subtitle → tags={<Tag size=\"sm\">You</Tag>}"
+    ],
+    "props": "name: string; subtitle?: string; avatarSrc?: string; tags?: ReactNode (inline after the name; the name truncates first)",
+    "example": "<PersonCell name=\"Vijay Jain\" subtitle=\"Sales\" />",
+    "synonyms": [
+      "owner cell",
+      "assignee",
+      "user cell",
+      "avatar cell",
+      "contact cell"
+    ],
+    "related": [
+      "DataTable",
+      "Avatar",
+      "EntityCell",
+      "Tag"
+    ]
+  },
+  {
+    "name": "StackCell",
+    "kind": "component",
+    "purpose": "Two-line cell: primary 13.5px over a 12.5px muted secondary line; mono option for references.",
+    "useWhen": [
+      "A value plus context (\"4 travellers\" / \"2 adults, 2 children\"; trip name / dates)"
+    ],
+    "avoidWhen": [
+      "Record name + code → EntityCell",
+      "Amount + note → MoneyCell"
+    ],
+    "props": "primary: ReactNode; secondary?: ReactNode; mono?: boolean",
+    "example": "<StackCell primary=\"4 travellers\" secondary=\"2 adults · 2 children\" />",
+    "synonyms": [
+      "two line cell",
+      "stacked cell",
+      "multi-line cell"
+    ],
+    "related": [
+      "DataTable"
+    ]
+  },
+  {
+    "name": "MoneyCell",
+    "kind": "component",
+    "purpose": "Right-aligned mono amount via @paryatech/format (\"₹3,00,000\", Indian grouping, no \".00\") with an optional note line (\"₹30,000 due\").",
+    "useWhen": [
+      "Any money column (total value, balance, rate) — set the column align \"end\""
+    ],
+    "avoidWhen": [
+      "Formatting money by hand or with toLocaleString → MoneyCell / Money",
+      "Money outside a table → Money (content)"
+    ],
+    "props": "amount: number (major units); currency? (INR); note?: ReactNode; noteTone?: muted|danger; tone?: default|success|danger",
+    "example": "{ id: \"value\", header: \"Total value\", align: \"end\", sortable: true, cell: (c) => <MoneyCell amount={c.total} note={c.due ? `${formatMoney(c.due)} due` : undefined} noteTone=\"danger\" /> }",
+    "synonyms": [
+      "amount",
+      "currency cell",
+      "price",
+      "rupees",
+      "balance",
+      "value column"
+    ],
+    "related": [
+      "DataTable",
+      "Money"
+    ]
+  },
+  {
+    "name": "DateCell",
+    "kind": "component",
+    "purpose": "Mono date \"12 Dec 2026\" or range \"12–16 Dec 2026\" (`to`) via @paryatech/format; civil YYYY-MM-DD dates never shift by timezone. Optional calendar icon, danger tone for overdue.",
+    "useWhen": [
+      "Travel dates, due dates, created/updated columns",
+      "Stay / travel / validity ranges → value + to"
+    ],
+    "avoidWhen": [
+      "Formatting dates by hand → DateCell / DateText",
+      "A fmt.dateRange(...) string as a bare cell value → <DateCell value={from} to={to} />",
+      "Range plus a note (\"3 nights\") → StackCell mono primary={fmt.dateRange(from, to)} secondary=…"
+    ],
+    "props": "value: string (YYYY-MM-DD or offset instant; range start); to?: string (range end, same kind); icon?: boolean; tone?: default|danger",
+    "example": "<DateCell value=\"2026-12-12\" icon />  // range: <DateCell value={trip.from} to={trip.to} /> → \"12–16 Dec 2026\"",
+    "synonyms": [
+      "date column",
+      "due date",
+      "travel date",
+      "timestamp cell",
+      "date range",
+      "travel dates",
+      "stay dates",
+      "validity"
+    ],
+    "related": [
+      "DataTable",
+      "DateText"
+    ]
+  },
+  {
+    "name": "BulkActionBar",
+    "kind": "component",
+    "purpose": "Pink 56px band shown while rows are selected: \"2 vendors selected\" + bulk actions + Clear. Sticky above the TableFooter; gutter-aligned; count announced politely.",
+    "useWhen": [
+      "A DataTable with selection offers actions on many rows (Export, Archive, Assign)"
+    ],
+    "avoidWhen": [
+      "Primary page actions → PageHeader actions",
+      "Bulk actions as a row of buttons above the table → BulkActionBar in ListPageTemplate bulkBar",
+      "A primary (teal fill) button inside the bar → Button variant \"brand\" size \"sm\""
+    ],
+    "props": "count: number (renders nothing at 0); noun: { one; other }; children: actions; onClear; clearLabel? (\"Clear\")",
+    "example": "<BulkActionBar count={selected.size} noun={{ one: \"vendor\", other: \"vendors\" }} onClear={() => setSelected(new Set())}><Button variant=\"brand\" size=\"sm\" leadingIcon=\"export\">Export</Button></BulkActionBar>",
+    "synonyms": [
+      "bulk actions",
+      "selection bar",
+      "batch actions",
+      "selected rows bar",
+      "multi select actions"
+    ],
+    "related": [
+      "DataTable",
+      "ListPageTemplate",
+      "TableFooter"
+    ]
+  },
+  {
+    "name": "TableFooter",
+    "kind": "component",
+    "purpose": "Footer under a DataTable: mono \"Showing 1–12 of 12 vendors\" (en-IN numbers, \"No vendors\" at 0) + Pagination on the right. `sticky` docks it to the bottom of its scroll parent (surface background, top rule) for record tabs.",
+    "useWhen": [
+      "Under every paginated DataTable on a list page (ListPageTemplate `footer` slot, already docked) or record tab",
+      "Record-tab / nested list whose page scrolls: <TableFooter sticky …/> directly after the DataTable keeps the pager visible"
+    ],
+    "avoidWhen": [
+      "A bare Pagination under a table → TableFooter (it adds the range text and gutter alignment)",
+      "Hand-written \"Showing x of y\" text → TableFooter",
+      "Pagination outside tables (e.g. a card grid) → Pagination (shell)",
+      "A hand-made sticky wrapper around the pager, or a footer prop on DataTable → TableFooter sticky",
+      "sticky inside ListPageTemplate `footer` → not needed, the template docks it (default false)"
+    ],
+    "props": "page (1-based); pageSize; total (after filters); noun: { one; other }; onPageChange; sticky?: boolean (false)",
+    "example": "<TableFooter page={page} pageSize={12} total={filtered.length} noun={{ one: \"vendor\", other: \"vendors\" }} onPageChange={setPage} />  // record tab: <TableFooter sticky … />",
+    "synonyms": [
+      "pagination footer",
+      "table footer",
+      "pager",
+      "showing x of y",
+      "results count",
+      "sticky footer",
+      "sticky pager"
+    ],
+    "related": [
+      "Pagination",
+      "DataTable",
+      "paginate"
+    ]
+  },
+  {
+    "name": "EmptyState",
+    "kind": "component",
+    "purpose": "Centered bordered card with a 44px context-icon tile, Onest title, one-line description and actions. Variants: first-use, no-results (\"Clear filters\"), error (danger tile, \"Try again\"), permission (lock). size sm for panels.",
+    "useWhen": [
+      "DataTable has no rows (pass as `empty`)",
+      "first-use: nothing exists yet — context icon (e.g. \"vendors\") + primary create action",
+      "no-results: search/filters matched nothing — secondaryAction Button \"Clear filters\"",
+      "error: loading failed — action Button \"Try again\"",
+      "permission: the user cannot see this list"
+    ],
+    "avoidWhen": [
+      "Always using the map-pin (or any one) icon → pick the context icon, or rely on the variant default",
+      "\"No results\" without a way out → secondaryAction \"Clear filters\"",
+      "Plain grey text \"No data\" in a table → EmptyState",
+      "Inline form errors → Field error; page-level warnings → accessible inline alert"
+    ],
+    "props": "variant?: first-use|no-results|error|permission (first-use); icon?: IconName; title?: string (variant default); description?; action?; secondaryAction?; size?: sm|md; headingLevel?: 2|3|4 (3)",
+    "example": "<EmptyState variant=\"no-results\" title=\"No vendors match these filters\" description=\"Try another vendor, service, location or supplier type.\" secondaryAction={<Button onClick={clearAll}>Clear filters</Button>} />",
+    "synonyms": [
+      "empty",
+      "empty state",
+      "zero state",
+      "no results",
+      "no data",
+      "blank slate",
+      "nothing found",
+      "error state",
+      "no access"
+    ],
+    "related": [
+      "DataTable",
+      "Panel",
+      "Panel"
+    ]
+  },
+  {
+    "name": "FilterMenu",
+    "kind": "component",
+    "purpose": "Filters trigger (36px brand button, filter icon, pink count badge when active) opening a 300px popover: \"Filters\" + Clear all, fieldset groups with overline legends, 36px checkbox / radio rows with optional icon and mono count, and Switch rows (selection \"toggle\"). Changes apply instantly; Escape closes.",
+    "useWhen": [
+      "A list needs faceted filtering (service category, supplier type, tier, outstanding balance)"
+    ],
+    "avoidWhen": [
+      "Row of labelled SelectFields as filters → ListToolbar + FilterMenu + FilterChips",
+      "An Apply / Cancel footer in a filter popover → FilterMenu applies instantly",
+      "Switching whole categories of records (B2C / B2B) → TabBar",
+      "Showing which filters are applied → FilterChips (not text under the toolbar)"
+    ],
+    "props": "groups: { id; label; chipLabel?; options: { value; label; icon?; count? }[]; selection?: multiple|single|toggle }[]; value: Record<groupId, string[]>; onValueChange; label? (\"Filters\")",
+    "example": "<FilterMenu groups={[{ id: \"service\", label: \"Service category\", chipLabel: \"Service\", options: SERVICE_OPTIONS }, { id: \"balance\", label: \"Balance\", selection: \"toggle\", options: [{ value: \"outstanding\", label: \"Outstanding balance\" }] }]} value={filters} onValueChange={setFilters} />",
+    "synonyms": [
+      "filters",
+      "filter button",
+      "facets",
+      "filter popover",
+      "refine",
+      "narrow results"
+    ],
+    "related": [
+      "FilterChips",
+      "ListToolbar",
+      "filterRows",
+      "SortMenu"
+    ]
+  },
+  {
+    "name": "FilterChips",
+    "kind": "component",
+    "purpose": "Applied filters as removable 28px chips, one per group (\"Service: Transport, Flights +1 ×\"), plus a \"Clear all\" link. Renders nothing when no filter is active.",
+    "useWhen": [
+      "Always alongside FilterMenu — pass as ListToolbar chips"
+    ],
+    "avoidWhen": [
+      "Removable values inside a form → Tag with onRemove or MultiSelect",
+      "Status or category labels in cells → StatusBadge / Tag"
+    ],
+    "props": "groups; value; onValueChange; onClearAll?; maxValues? (2)",
+    "example": "<FilterChips groups={FILTER_GROUPS} value={filters} onValueChange={setFilters} />",
+    "synonyms": [
+      "chips",
+      "filter chips",
+      "active filters",
+      "applied filters",
+      "filter pills",
+      "facet chips"
+    ],
+    "related": [
+      "FilterMenu",
+      "ListToolbar"
+    ]
+  },
+  {
+    "name": "SortMenu",
+    "kind": "component",
+    "purpose": "36px \"Sort: Name\" trigger (arrow-up-down) opening a menu of sort fields and Ascending/Descending, both as checked radio items. Collapses to icon-only in narrow toolbars.",
+    "useWhen": [
+      "A list offers sorting beyond clicking column headers, or a card/mobile layout has no headers"
+    ],
+    "avoidWhen": [
+      "Sorting a visible DataTable column → sortable column + onSortChange",
+      "A SelectField labelled \"Sort by\" in a toolbar → SortMenu"
+    ],
+    "props": "options: { value; label }[]; value: { by; direction }; onValueChange; directionLabels?: { asc; desc }",
+    "example": "<SortMenu options={[{ value: \"name\", label: \"Name\" }, { value: \"updated\", label: \"Last updated\" }]} value={sortValue} onValueChange={setSortValue} />",
+    "synonyms": [
+      "sort",
+      "order by",
+      "sort by",
+      "sorting",
+      "ordering"
+    ],
+    "related": [
+      "ListToolbar",
+      "DataTable",
+      "sortRows"
+    ]
+  },
+  {
+    "name": "ListToolbar",
+    "kind": "pattern",
+    "purpose": "Search (1fr) + ONE scope field (312px) + Filters + Sort + list actions above a DataTable, all 36px, with FilterChips as a second row when filters are active. Wraps below 760px (search on its own row) and goes icon-only below 480px.",
+    "useWhen": [
+      "Any list or table of records needs search, filter or sort"
+    ],
+    "avoidWhen": [
+      "Row of labelled SelectFields as filters → ListToolbar + FilterMenu + FilterChips",
+      "Filtering inside a form → form fields",
+      "Primary page actions (Add vendor) in the toolbar → PageHeader actions",
+      "More than one scope field → put the rest in FilterMenu groups"
+    ],
+    "props": "search: { value; onValueChange; placeholder; shortcut? }; scope?: ReactNode; filters?: <FilterMenu/>; sort?: <SortMenu/>; actions?: ReactNode; chips?: <FilterChips/>",
+    "example": "<ListToolbar search={{ value: query, onValueChange: setQuery, placeholder: \"Search vendors\" }} scope={<SearchField icon=\"map-pin\" placeholder=\"Location\" value={location} onValueChange={setLocation} />} filters={<FilterMenu groups={GROUPS} value={filters} onValueChange={setFilters} />} sort={<SortMenu options={SORTS} value={sort} onValueChange={setSort} />} chips={<FilterChips groups={GROUPS} value={filters} onValueChange={setFilters} />} />",
+    "synonyms": [
+      "filter bar",
+      "table toolbar",
+      "search bar",
+      "list controls",
+      "toolbar",
+      "sort",
+      "filters"
+    ],
+    "related": [
+      "FilterMenu",
+      "FilterChips",
+      "SortMenu",
+      "SearchField",
+      "DataTable",
+      "ListPageTemplate"
+    ]
+  },
+  {
+    "name": "filterRows",
+    "kind": "foundation",
+    "purpose": "Applies a FilterValue to client-side rows: AND across groups, OR within a group. Groups without an accessor or selected values are ignored.",
+    "useWhen": [
+      "Client-side list pages with FilterMenu"
+    ],
+    "avoidWhen": [
+      "Hand-written filter loops in pages → filterRows",
+      "Server-filtered data → send the FilterValue to the API"
+    ],
+    "props": "filterRows<T>(rows, value: FilterValue, accessors: Record<groupId, (row) => string | string[]>): T[]",
+    "example": "filterRows(vendors, filters, { service: (v) => v.services, type: (v) => v.type })",
+    "synonyms": [
+      "filter",
+      "filter rows",
+      "facet filtering",
+      "client side filtering"
+    ],
+    "related": [
+      "FilterMenu",
+      "FilterChips",
+      "searchRows",
+      "sortRows"
+    ]
+  },
+  {
+    "name": "searchRows",
+    "kind": "foundation",
+    "purpose": "Case-insensitive search over the fields returned for each row; every word of the query must appear.",
+    "useWhen": [
+      "ListToolbar search on client-side lists"
+    ],
+    "avoidWhen": [
+      "Hand-written includes() search in pages → searchRows"
+    ],
+    "props": "searchRows<T>(rows, query: string, fields: (row) => (string | null | undefined)[]): T[]",
+    "example": "searchRows(vendors, query, (v) => [v.name, v.code, v.city])",
+    "synonyms": [
+      "search",
+      "find",
+      "text search",
+      "query"
+    ],
+    "related": [
+      "ListToolbar",
+      "filterRows"
+    ]
+  },
+  {
+    "name": "sortRows",
+    "kind": "foundation",
+    "purpose": "Stable sorted copy: en-IN numeric-aware collation for strings, numbers numerically, Dates and ISO date strings chronologically, empty values last. Accepts a DataTable SortState or a SortMenu value.",
+    "useWhen": [
+      "Client-side sorting driven by DataTable onSortChange or SortMenu"
+    ],
+    "avoidWhen": [
+      "Array.sort with localeCompare in pages → sortRows"
+    ],
+    "props": "sortRows<T>(rows, sort: { columnId, direction } | { by, direction } | undefined, accessors: Record<id, (row) => string | number | Date | null>): T[]",
+    "example": "sortRows(rows, sort, { name: (v) => v.name, updated: (v) => v.updatedAt })",
+    "synonyms": [
+      "sort",
+      "order by",
+      "ordering",
+      "sort rows"
+    ],
+    "related": [
+      "SortMenu",
+      "DataTable"
+    ]
+  },
+  {
+    "name": "paginate",
+    "kind": "foundation",
+    "purpose": "Rows of a 1-based page, clamped to the valid range. Pair with TableFooter (and pageCount for the page count).",
+    "useWhen": [
+      "Client-side pagination under a DataTable"
+    ],
+    "avoidWhen": [
+      "rows.slice(...) math in pages → paginate",
+      "Server pagination → request the page from the API"
+    ],
+    "props": "paginate<T>(rows, page: number, pageSize: number): T[]; pageCount(total, pageSize): number",
+    "example": "const pageRows = paginate(sorted, page, 12)",
+    "synonyms": [
+      "pagination",
+      "paging",
+      "page rows",
+      "slice"
+    ],
+    "related": [
+      "TableFooter",
+      "Pagination"
+    ]
+  }
+]

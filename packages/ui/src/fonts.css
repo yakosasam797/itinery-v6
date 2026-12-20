@@ -1,0 +1,37 @@
+/* Self-hosted variable fonts used by the type roles. Import once, before styles.css. */
+@import "@fontsource-variable/onest/index.css";
+@import "@fontsource-variable/public-sans/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+/*
+ * Noto Sans for Indian scripts (decision 39: web pages and PDFs fall back identically).
+ * Only each script's subset file is declared, with fontsource's unicode-range for that script,
+ * so a browser downloads it only when the page contains that script. Latin text and ₹ come
+ * earlier in the stack from Public Sans, so fontsource's latin subsets are not loaded.
+ */
+@font-face {
+  font-family: "Noto Sans Devanagari Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+
+@font-face {
+  font-family: "Noto Sans Tamil Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/noto-sans-tamil/files/noto-sans-tamil-tamil-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}

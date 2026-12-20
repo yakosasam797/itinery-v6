@@ -1,0 +1,11 @@
+.pt-date-text {
+  white-space: nowrap;
+}
+
+.pt-date-text--mono {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-date-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+}

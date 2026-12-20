@@ -1,0 +1,45 @@
+/* Field: label above the control, hint or error below. */
+.pt-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-1-5);
+}
+
+.pt-field__label {
+  align-self: flex-start;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-field__optional {
+  color: var(--pt-color-text-muted);
+  font-weight: var(--pt-type-body-weight);
+}
+
+.pt-field__hint,
+.pt-field__error {
+  margin: 0;
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-field__hint {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pt-space-1-5);
+  color: var(--pt-color-status-danger-text);
+}
+
+.pt-field__error .pt-icon {
+  /* optical alignment of the 14px icon with the 12px first line */
+  margin-top: -1px;
+}

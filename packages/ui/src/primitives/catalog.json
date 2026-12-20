@@ -1,0 +1,554 @@
+[
+  {
+    "name": "Button",
+    "kind": "component",
+    "purpose": "Text action button (Onest 600). primary = teal fill, brand = teal outline, secondary = neutral outline, tertiary = quiet transparent detail action, ghost = transparent, danger = red fill, link = inline teal text.",
+    "useWhen": [
+      "Any action with a visible text label",
+      "Page primary action (variant=\"primary\", one per view region)",
+      "Secondary work actions such as Import, Export, Open, Filters (variant=\"brand\")",
+      "Cancel / neutral actions (variant=\"secondary\" or \"ghost\")",
+      "Destructive confirmation (variant=\"danger\")",
+      "Companion action beside a form input or select (size=\"input\", same height)",
+      "Quiet detail-page edit actions (variant=\"tertiary\")"
+    ],
+    "avoidWhen": [
+      "Icon-only control \u2192 IconButton",
+      "More than one primary per region \u2192 brand or secondary for the others",
+      "Navigating to another page from inside text \u2192 TextLink",
+      "Choosing one of several values \u2192 SegmentedControl or ChoiceChips",
+      "Asynchronous action progress \u2192 use loading, not a separate Spinner next to the button"
+    ],
+    "props": "variant?: \"primary\"|\"brand\"|\"secondary\"|\"tertiary\"|\"ghost\"|\"danger\"|\"link\" (secondary); size?: \"xs\" 28|\"sm\" 32|\"md\" 36|\"input\" 38 (sm; input matches form fields); leadingIcon?, trailingIcon?: IconName; loading?; fullWidth?; type? (button)",
+    "example": "<Button variant=\"primary\" leadingIcon=\"plus\" onClick={create}>Add vendor</Button>",
+    "synonyms": [
+      "button",
+      "cta",
+      "action",
+      "call to action",
+      "submit",
+      "primary button",
+      "outline button",
+      "form input action",
+      "input height button",
+      "tertiary button"
+    ],
+    "related": [
+      "IconButton",
+      "TextLink",
+      "Menu",
+      "ConfirmDialog"
+    ]
+  },
+  {
+    "name": "IconButton",
+    "kind": "component",
+    "purpose": "Square icon-only button with a required label (aria-label + tooltip), primary/outline/ghost variants and optional alert dot. Primary uses the same action states as Button primary. `badge` is a dot (true) or a count chip (number, 99+ cap) \u2014 the topbar bell shows the unread count.",
+    "useWhen": [
+      "Toolbar/topbar controls whose icon is unambiguous (notifications, help, close)",
+      "Row \"more\" trigger in tables (variant=\"ghost\" size=\"xs\" icon=\"more-vertical\")",
+      "Menu triggers with no visible label",
+      "A compact primary action with an unambiguous icon, such as the credit upgrade plus"
+    ],
+    "avoidWhen": [
+      "The action needs words to be understood \u2192 Button with leadingIcon",
+      "Page primary action \u2192 Button variant=\"primary\"",
+      "Toggling a setting on/off \u2192 Switch"
+    ],
+    "props": "icon: IconName; label: string (required); variant?: \"primary\"|\"outline\"|\"ghost\" (outline); size?: \"xs\" 28|\"sm\" 32|\"md\" 36 (md); badge?: boolean | number; tooltip?: boolean (true)",
+    "example": "<IconButton icon=\"bell\" label=\"Notifications\" badge={unread > 0} onClick={openNotifications} />",
+    "synonyms": [
+      "icon button",
+      "icon-only button",
+      "primary icon action",
+      "more button",
+      "kebab",
+      "close button",
+      "toolbar button"
+    ],
+    "related": [
+      "Button",
+      "Tooltip",
+      "Menu"
+    ]
+  },
+  {
+    "name": "Checkbox",
+    "kind": "component",
+    "purpose": "18px checkbox (pink when checked/indeterminate) with optional label and description.",
+    "useWhen": [
+      "Multi-select in tables and lists (indeterminate for select-all)",
+      "Independent boolean options in forms submitted later"
+    ],
+    "avoidWhen": [
+      "Setting that applies immediately \u2192 Switch",
+      "One choice from a short list \u2192 RadioGroup",
+      "Multi-select of tags/categories in a form \u2192 ChoiceChips or MultiSelect"
+    ],
+    "props": "checked: boolean|\"indeterminate\"; onCheckedChange?: (c: boolean) => void; label?; aria-label? (when no label); description?; disabled?",
+    "example": "<Checkbox checked={sendEmail} onCheckedChange={setSendEmail} label=\"Email the voucher to the customer\" />",
+    "synonyms": [
+      "checkbox",
+      "tick box",
+      "select all",
+      "multi select",
+      "check"
+    ],
+    "related": [
+      "Switch",
+      "RadioGroup",
+      "ChoiceChips",
+      "DataTable"
+    ]
+  },
+  {
+    "name": "RadioGroup",
+    "kind": "component",
+    "purpose": "Single choice from a short, always-visible list of options, each with optional description.",
+    "useWhen": [
+      "2\u20135 mutually exclusive options that benefit from being visible side by side, with explanations"
+    ],
+    "avoidWhen": [
+      "More than 5 options \u2192 SelectField or Combobox",
+      "Compact view/mode switch \u2192 SegmentedControl",
+      "Multiple selections \u2192 Checkbox or ChoiceChips"
+    ],
+    "props": "value: string; onValueChange: (v: string) => void; options: { value, label, description?, disabled? }[]; orientation?: \"vertical\"|\"horizontal\"; aria-label?",
+    "example": "<RadioGroup aria-label=\"Payment terms\" value={terms} onValueChange={setTerms} options={[{ value: \"prepaid\", label: \"Prepaid\" }, { value: \"credit\", label: \"On credit\", description: \"Settle within 30 days\" }]} />",
+    "synonyms": [
+      "radio",
+      "radio buttons",
+      "option group",
+      "single choice"
+    ],
+    "related": [
+      "SegmentedControl",
+      "SelectField",
+      "Checkbox"
+    ]
+  },
+  {
+    "name": "Switch",
+    "kind": "component",
+    "purpose": "On/off toggle for settings that take effect immediately.",
+    "useWhen": [
+      "Settings pages and panels where a change applies immediately (enable notifications, auto-assign)"
+    ],
+    "avoidWhen": [
+      "Boolean inside a form submitted with Save \u2192 Checkbox",
+      "Choosing between two named modes \u2192 SegmentedControl"
+    ],
+    "props": "checked: boolean; onCheckedChange: (c: boolean) => void; label?; aria-label?; description?; disabled?",
+    "example": "<Switch checked={autoAssign} onCheckedChange={setAutoAssign} label=\"Auto-assign new queries\" />",
+    "synonyms": [
+      "toggle",
+      "switch",
+      "on off",
+      "enable",
+      "disable"
+    ],
+    "related": [
+      "Checkbox",
+      "SettingsPageTemplate"
+    ]
+  },
+  {
+    "name": "Avatar",
+    "kind": "component",
+    "purpose": "Rounded person/entity photo or initials with load-error fallback. Default sm26; chip24/radius6 is compact rounded media for Kanban assignees. Existing sizes and tones remain unchanged.",
+    "useWhen": [
+      "People: owners, assignees, account menu, activity actors",
+      "Teams or channels with tone=\"work\"/\"channel\"",
+      "Compact24px rounded assignees on a KanbanCard \u2192 use size=\"chip\"; photos and initials use the same role"
+    ],
+    "avoidWhen": [
+      "Vendor/hotel logos or thumbnails in tables \u2192 EntityCell media",
+      "Person name + subtitle in a table cell \u2192 PersonCell",
+      "Record header thumbnail \u2192 RecordHeader media"
+    ],
+    "props": "name: string|null; src?: string; unassignedLabel?: string; size?: \"xs\"20|\"chip\"24|\"sm\"26|\"md\"32|\"lg\"40|\"xl\"48 (sm); tone?: \"person\"|\"work\"|\"warm\"|\"channel\"|\"neutral\" (person)",
+    "example": "<Avatar name=\"Asha Menon\" src={user.photoUrl} size=\"md\" />",
+    "synonyms": [
+      "avatar",
+      "profile picture",
+      "initials",
+      "user photo",
+      "person icon",
+      "compact avatar",
+      "24px avatar",
+      "chip avatar"
+    ],
+    "related": [
+      "PersonCell",
+      "EntityCell",
+      "AccountMenu"
+    ],
+    "description": "Rounded avatar only, including photos, initials and the empty assignment slot."
+  },
+  {
+    "name": "StatusChip",
+    "kind": "component",
+    "purpose": "28px status pill with tone colours and a leading dot (success, warning, danger, info, neutral).",
+    "useWhen": [
+      "Showing a state that is not a known domain status (e.g. a custom sync state)",
+      "Building a domain-level status component"
+    ],
+    "avoidWhen": [
+      "Choosing tone by hand for a domain status (vendor, booking, payment, invoice\u2026) \u2192 StatusBadge (domain)",
+      "Categories or attributes \u2192 Tag",
+      "Numeric counts \u2192 CountBadge",
+      "Changing status inline \u2192 Menu or SelectField"
+    ],
+    "props": "tone: \"success\"|\"warning\"|\"danger\"|\"info\"|\"neutral\"; dot?: boolean (true); size?: \"sm\" 22|\"md\" 28 (md); children",
+    "example": "<StatusChip tone=\"warning\">Awaiting documents</StatusChip>",
+    "synonyms": [
+      "status",
+      "badge",
+      "pill",
+      "state",
+      "status badge",
+      "lozenge"
+    ],
+    "related": [
+      "StatusBadge",
+      "Tag",
+      "CountBadge"
+    ]
+  },
+  {
+    "name": "Tag",
+    "kind": "component",
+    "purpose": "24px soft-rect label chip for categories and attributes, with optional icon and removable \u00d7.",
+    "useWhen": [
+      "Attributes/categories on records (languages, amenities, regions)",
+      "Removable selections (onRemove + removeLabel)"
+    ],
+    "avoidWhen": [
+      "Status of a record \u2192 StatusBadge / StatusChip",
+      "Active list filters \u2192 FilterChips",
+      "Selectable options in a form \u2192 ChoiceChips",
+      "Service types \u2192 ServiceTypeLabel / ServiceTypeList"
+    ],
+    "props": "children; icon?: IconName; tone?: \"neutral\"|\"work\"|\"person\" (neutral); size?: \"sm\" 20|\"md\" 24 (md); onRemove?: () => void; removeLabel: string (required with onRemove)",
+    "example": "<Tag icon=\"globe\" onRemove={() => remove(\"Hindi\")} removeLabel=\"Remove Hindi\">Hindi</Tag>",
+    "synonyms": [
+      "tag",
+      "chip",
+      "label",
+      "pill",
+      "token",
+      "keyword"
+    ],
+    "related": [
+      "StatusChip",
+      "FilterChips",
+      "ChoiceChips",
+      "ServiceTypeLabel"
+    ]
+  },
+  {
+    "name": "CountBadge",
+    "kind": "component",
+    "purpose": "18px mono count (10.5px) with optional selected/danger tone and max overflow (99+).",
+    "useWhen": [
+      "Counts next to tabs, nav items, filter triggers and section titles",
+      "A count that should only appear when non-zero (unread, needs attention) \u2192 hideZero"
+    ],
+    "avoidWhen": [
+      "Unread/alert indicator with no number \u2192 IconButton badge",
+      "Status \u2192 StatusChip",
+      "Large KPI numbers \u2192 KpiStrip"
+    ],
+    "props": "count: number; tone?: \"neutral\"|\"selected\"|\"danger\" (neutral); max?: number (99); hideZero?: boolean (false \u2014 render nothing when count is 0)",
+    "example": "<CountBadge count={12} tone=\"selected\" />",
+    "synonyms": [
+      "count",
+      "badge",
+      "number badge",
+      "counter",
+      "tally"
+    ],
+    "related": [
+      "TabBar",
+      "FilterMenu",
+      "Sidebar"
+    ]
+  },
+  {
+    "name": "IdChip",
+    "kind": "component",
+    "purpose": "Mono record reference chip with bookmark icon and copy-to-clipboard button (announces \"Copied\").",
+    "useWhen": [
+      "Showing a record's reference/ID in a record header meta row or detail panel so users can copy it"
+    ],
+    "avoidWhen": [
+      "Code under an entity name in a table \u2192 EntityCell code",
+      "Generic mono values (amounts, dates) \u2192 Money / DateText",
+      "Keyboard shortcuts \u2192 Kbd"
+    ],
+    "props": "value: string; icon?: IconName (\"bookmark\"); copyable?: boolean (true); label?: string (\"Reference\", used in aria + tooltip)",
+    "example": "<IdChip value=\"BK-240913-07\" label=\"Booking reference\" />",
+    "synonyms": [
+      "id",
+      "reference",
+      "ref",
+      "code",
+      "copy id",
+      "record number",
+      "booking reference"
+    ],
+    "related": [
+      "RecordHeader",
+      "EntityCell"
+    ]
+  },
+  {
+    "name": "Tooltip",
+    "kind": "component",
+    "purpose": "Dark hover/focus tooltip (12px) around a single focusable trigger. Includes its own provider (300ms delay).",
+    "useWhen": [
+      "Supplementary hint for a control or truncated value"
+    ],
+    "avoidWhen": [
+      "Label for an icon-only button \u2192 IconButton (tooltip is built in)",
+      "Essential information or interactive content \u2192 Popover",
+      "Validation messages \u2192 Field error"
+    ],
+    "props": "content: ReactNode; side?: \"top\"|\"right\"|\"bottom\"|\"left\" (top); children: ReactElement (trigger); delayDuration?",
+    "example": "<Tooltip content=\"Last synced 2 min ago\"><Button variant=\"ghost\" leadingIcon=\"refresh\">Sync</Button></Tooltip>",
+    "synonyms": [
+      "tooltip",
+      "hint",
+      "hover text",
+      "title"
+    ],
+    "related": [
+      "IconButton",
+      "Popover"
+    ]
+  },
+  {
+    "name": "Kbd",
+    "kind": "component",
+    "purpose": "Keyboard key / shortcut hint (mono 10.5px, muted key cap).",
+    "useWhen": [
+      "Showing a keyboard shortcut next to a search field, menu item or in help text"
+    ],
+    "avoidWhen": [
+      "Record references \u2192 IdChip",
+      "Menu item shortcuts \u2192 MenuItem shortcut prop"
+    ],
+    "props": "children",
+    "example": "<Kbd>Ctrl K</Kbd>",
+    "synonyms": [
+      "kbd",
+      "keyboard",
+      "shortcut",
+      "hotkey",
+      "key"
+    ],
+    "related": [
+      "SearchField",
+      "Menu",
+      "CommandPalette"
+    ]
+  },
+  {
+    "name": "Spinner",
+    "kind": "component",
+    "purpose": "Rotating loader arc or refresh arrow in currentColor for indeterminate short waits.",
+    "useWhen": [
+      "Inline indeterminate loading inside a small region (a panel refreshing, a lazy menu)"
+    ],
+    "avoidWhen": [
+      "Button waiting on an action \u2192 Button loading",
+      "Table or page content loading \u2192 Skeleton (or DataTable loading)",
+      "Known progress/usage \u2192 Meter"
+    ],
+    "props": "size?: \"sm\"|\"md\" (md); variant?: \"loader\"|\"refresh\" (loader); label?: string (announced as status)",
+    "example": "<Spinner label=\"Loading rates\" />",
+    "synonyms": [
+      "spinner",
+      "loader",
+      "loading",
+      "busy",
+      "progress indicator",
+      "refresh spinner",
+      "loader"
+    ],
+    "related": [
+      "Skeleton",
+      "Button",
+      "Meter"
+    ]
+  },
+  {
+    "name": "Skeleton",
+    "kind": "component",
+    "purpose": "Shimmering placeholder block or text lines for loading content (aria-hidden).",
+    "useWhen": [
+      "Content with a known shape is loading (cards, panels, text)"
+    ],
+    "avoidWhen": [
+      "Table rows loading \u2192 DataTable loading",
+      "Short action wait \u2192 Button loading or Spinner"
+    ],
+    "props": "width?: string|number; height?: string|number; radius?: \"sm\"|\"md\"|\"pill\" (sm); lines?: number",
+    "example": "<Skeleton lines={3} />",
+    "synonyms": [
+      "skeleton",
+      "placeholder",
+      "shimmer",
+      "loading state",
+      "ghost"
+    ],
+    "related": [
+      "Spinner",
+      "DataTable",
+      "EmptyState"
+    ]
+  },
+  {
+    "name": "Meter",
+    "kind": "component",
+    "purpose": "4px usage bar (pink accent default, on a pink-tinted track; other tones on a neutral track) with optional label and value text; role=meter.",
+    "useWhen": [
+      "Credits, quotas, completion percentage, capacity"
+    ],
+    "avoidWhen": [
+      "Indeterminate loading \u2192 Spinner",
+      "Credits in the shell \u2192 AppShell credits / CreditsMeter",
+      "Step-by-step progress \u2192 Steps"
+    ],
+    "props": "value: number; max: number; tone?: \"accent\"|\"primary\"|\"success\"|\"warning\"|\"danger\" (accent); label?: string; valueText?: string; size?: \"sm\" 4px|\"md\" 6px (sm)",
+    "example": "<Meter value={320} max={500} label=\"Credits used\" valueText=\"320 / 500\" />",
+    "synonyms": [
+      "meter",
+      "progress bar",
+      "usage bar",
+      "quota",
+      "credits bar",
+      "gauge"
+    ],
+    "related": [
+      "CreditsMeter",
+      "Checklist",
+      "Steps"
+    ]
+  },
+  {
+    "name": "TextLink",
+    "kind": "component",
+    "purpose": "Inline teal link, underline on hover; external opens a new tab with an external-link icon.",
+    "useWhen": [
+      "Links inside running text, descriptions and table cells (email, website, related record)"
+    ],
+    "avoidWhen": [
+      "Standalone action \u2192 Button (variant=\"link\" for inline text actions)",
+      "Sidebar or breadcrumb navigation \u2192 AppShell / Breadcrumbs",
+      "Whole table row navigation \u2192 DataTable onRowClick"
+    ],
+    "props": "href?: string; onClick?; external?: boolean; children",
+    "example": "<TextLink href=\"https://trailmakers.in\" external>trailmakers.in</TextLink>",
+    "synonyms": [
+      "link",
+      "anchor",
+      "hyperlink",
+      "url",
+      "external link"
+    ],
+    "related": [
+      "Button",
+      "Breadcrumbs"
+    ]
+  },
+  {
+    "name": "Divider",
+    "kind": "component",
+    "purpose": "1px hairline separator, horizontal or vertical.",
+    "useWhen": [
+      "Separating groups inside a toolbar, menu-like panel or card body"
+    ],
+    "avoidWhen": [
+      "Spacing between page regions \u2192 templates own spacing",
+      "Separating form sections \u2192 FormSection",
+      "Menu separators \u2192 Menu item { type: \"separator\" }"
+    ],
+    "props": "orientation?: \"horizontal\"|\"vertical\" (horizontal)",
+    "example": "<Divider orientation=\"vertical\" />",
+    "synonyms": [
+      "divider",
+      "separator",
+      "rule",
+      "hr",
+      "line"
+    ],
+    "related": [
+      "Panel",
+      "Menu"
+    ]
+  },
+  {
+    "name": "HeadingLevelProvider",
+    "kind": "foundation",
+    "purpose": "Sets the heading level that section components (FormSection) use inside a surface. Modal and Sheet already provide 3 because their title is the h2; useHeadingLevel() reads it.",
+    "useWhen": [
+      "Building a new surface whose own title is an h2 and which hosts FormSections or other section headings"
+    ],
+    "avoidWhen": [
+      "Inside Modal / Sheet \u2192 already provided",
+      "Changing one FormSection \u2192 its headingLevel prop",
+      "Visual heading size \u2192 never; the level is semantic only, the style does not change"
+    ],
+    "props": "level: 2 | 3 | 4 | 5 | 6; children. Hook: useHeadingLevel(fallback = 2)",
+    "example": "<HeadingLevelProvider level={3}><FormSection title=\"Identity\">\u2026</FormSection></HeadingLevelProvider>",
+    "synonyms": [
+      "heading level",
+      "heading context",
+      "document outline",
+      "h2 h3"
+    ],
+    "related": [
+      "FormSection",
+      "Modal",
+      "Sheet"
+    ]
+  },
+  {
+    "name": "Stack",
+    "kind": "component",
+    "purpose": "Flex layout for a few children inside a region: column (default) or row, gap from the space scale (--pt-space-*), align, justify, wrap; renders div, ul or ol. Classes only, no inline styles.",
+    "useWhen": [
+      "A row of actions, chips or tags inside a panel, card or popover",
+      "A vertical list of cards, banners or items inside a region",
+      "Replacing an ad-hoc <div style={{ display: \"flex\", gap }}> wrapper"
+    ],
+    "avoidWhen": [
+      "Page regions (header, toolbar, table, rail) \u2192 templates such as ListPageTemplate, RecordPageTemplate, DashboardPageTemplate",
+      "Form layout \u2192 FormGrid inside FormSection",
+      "Dialog/sheet footers \u2192 the footer slot of Modal / Sheet / FormFooter",
+      "Toolbars above a list \u2192 ListToolbar",
+      "Label/value rows \u2192 DescriptionList"
+    ],
+    "props": "direction?: \"row\"|\"column\" (column); gap?: \"0\"|\"0-5\"|\"1\"|\"1-5\"|\"2\"|\"2-5\"|\"3\"|\"3-5\"|\"4\"|\"5\"|\"6\"|\"7\"|\"8\"|\"10\"|\"12\"|\"14\" (\"2\" = 8px); align?: \"start\"|\"center\"|\"end\"|\"stretch\"|\"baseline\"; justify?: \"start\"|\"center\"|\"end\"|\"between\"; wrap?: boolean; as?: \"div\"|\"ul\"|\"ol\" (div); children; className (placement only)",
+    "example": "<Stack direction=\"row\" gap=\"2\" align=\"center\" wrap><Tag>Breakfast</Tag><Tag>Airport transfers</Tag></Stack>",
+    "synonyms": [
+      "stack",
+      "flex",
+      "hstack",
+      "vstack",
+      "row",
+      "column",
+      "inline",
+      "spacer",
+      "flex wrapper",
+      "layout"
+    ],
+    "related": [
+      "FormGrid",
+      "ListPageTemplate",
+      "Panel",
+      "Tag"
+    ]
+  }
+]

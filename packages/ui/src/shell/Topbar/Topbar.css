@@ -1,0 +1,101 @@
+/*
+  Topbar — prototype .pt-topbar: 57px (10px padding + 36px controls + hairline),
+  search trigger 274px, 8px between actions.
+*/
+.pt-topbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  min-width: 0;
+  height: var(--pt-size-topbar);
+  padding: var(--pt-space-2-5) var(--pt-space-4);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-surface);
+}
+
+.pt-icon-button.pt-topbar__menu {
+  display: none;
+}
+
+.pt-topbar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-2);
+  margin-left: auto;
+}
+
+.pt-topbar__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-2);
+  width: min(var(--pt-size-topbar-search), 28cqi);
+  min-width: 0;
+  height: var(--pt-size-control-md);
+  margin: 0;
+  padding: 0 var(--pt-space-2) 0 var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.pt-topbar__search:hover {
+  border-color: var(--pt-color-border-strong);
+  background: var(--pt-color-bg-muted);
+}
+.pt-topbar__search:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-topbar__search-icon {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-topbar__search-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-topbar__search-kbd {
+  margin-left: auto;
+}
+
+/* Mobile: menu button appears, search collapses to an icon button. */
+@media (max-width: 999.98px) {
+  .pt-topbar {
+    gap: var(--pt-space-2);
+    padding: var(--pt-space-2-5) var(--pt-space-3);
+  }
+  .pt-icon-button.pt-topbar__menu {
+    display: inline-grid;
+  }
+  .pt-topbar__search {
+    justify-content: center;
+    width: var(--pt-size-control-md);
+    padding: 0;
+  }
+  .pt-topbar__search-text,
+  .pt-topbar__search-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .pt-icon-button.pt-topbar__help {
+    display: none;
+  }
+}

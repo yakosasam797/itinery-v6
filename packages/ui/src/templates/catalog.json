@@ -1,0 +1,204 @@
+[
+  {
+    "name": "ListPageTemplate",
+    "kind": "template",
+    "purpose": "List page layout: PageHeader → 12 → (inline feedback → 12) → TabBar → 0 → sub-tab row → 16 → ListToolbar → 16 → DataTable (bled to the workspace edges), with BulkActionBar + TableFooter docked sticky at the bottom. Owns every gap.",
+    "useWhen": [
+      "Any module list page: Vendors, Services, Customers, Bookings, Queries, Packages, Invoices",
+      "No inner table scroll: scroll=\"page\" + paged DataTable layout=\"fit\"; pagination follows rows"
+    ],
+    "avoidWhen": [
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "Hand-built header with eyebrow + h1 + paragraph → PageHeader",
+      "A list inside a record tab → RecordPageTemplate children (ListToolbar + DataTable + TableFooter)",
+      "Two TabBars in one fragment in `tabs` → tabs + subTabs"
+    ],
+    "props": "header: ReactNode (PageHeader); banner?; tabs?: ReactNode (TabBar); subTabs?: ReactNode (TabBar variant=\"secondary\", e.g. service categories); toolbar?: ReactNode (ListToolbar); table: ReactNode (DataTable | EmptyState); bulkBar?: ReactNode (BulkActionBar); footer?: ReactNode (TableFooter); scroll?: contained|page (contained; page uses natural rows and the shell scroll)",
+    "example": "<AppShell breadcrumbs={[{ label: \"CRM\" }, { label: \"Vendors\" }]} …>\n  <ListPageTemplate\n    header={<PageHeader title=\"Vendors\" actions={<><Button variant=\"brand\" leadingIcon=\"import\">Import</Button><Button variant=\"primary\" leadingIcon=\"plus\">Add vendor</Button></>} />}\n    tabs={<TabBar items={[{ value: \"vendors\", label: \"Vendors\", count: 12 }, { value: \"services\", label: \"Services\", count: 11 }]} value={tab} onValueChange={setTab} />}\n    toolbar={<ListToolbar search={{ value: q, onValueChange: setQ, placeholder: \"Search vendors\" }} scope={locationField} filters={<FilterMenu groups={groups} value={filters} onValueChange={setFilters} />} sort={<SortMenu … />} chips={<FilterChips groups={groups} value={filters} onValueChange={setFilters} />} />}\n    table={<DataTable label=\"Vendors\" columns={columns} rows={rows} getRowId={(v) => v.id} selection={selection} rowActions={actions} empty={<EmptyState variant=\"no-results\" … />} />}\n    bulkBar={selected.size > 0 ? <BulkActionBar count={selected.size} noun={{ one: \"vendor\", other: \"vendors\" }} onClear={clear}>…</BulkActionBar> : undefined}\n    footer={<TableFooter page={page} pageSize={12} total={rows.length} noun={{ one: \"vendor\", other: \"vendors\" }} onPageChange={setPage} />}\n  />\n</AppShell>",
+    "synonyms": [
+      "list page",
+      "index page",
+      "table page",
+      "listing",
+      "collection page",
+      "natural page table",
+      "page scrolling",
+      "no inner scroll"
+    ],
+    "related": [
+      "PageHeader",
+      "TabBar",
+      "ListToolbar",
+      "DataTable",
+      "TableFooter",
+      "BulkActionBar"
+    ]
+  },
+  {
+    "name": "RecordPageTemplate",
+    "kind": "template",
+    "purpose": "Record detail layout: RecordHeader → 12 → (inline feedback) → TabBar → 20 → labelled tab body. Nested lists (DataTable, TableFooter) in the body bleed like a list page; nothing in the template clips overflow, so a direct-child `<TableFooter sticky />` stays pinned to the bottom of the viewport.",
+    "useWhen": [
+      "Any record detail page: vendor, service, booking, customer, package"
+    ],
+    "avoidWhen": [
+      "Record page with a list-style PageHeader → RecordHeader",
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "Editing the record → Modal size=\"lg\" with the same FormSections",
+      "Wrapping a record-tab table in a Panel or an overflow container to keep its footer visible → direct DataTable + `<TableFooter sticky />` children"
+    ],
+    "props": "header: ReactNode (RecordHeader); banner?: ReactNode; tabs?: ReactNode (TabBar); contentLabel?: string; children (RecordOverviewLayout or nested list)",
+    "example": "<AppShell breadcrumbs={[{ label: \"CRM\" }, { label: \"Vendors\", href: \"/vendors\" }, { label: \"Trailmakers Experiences\" }]} onBack={back} …>\n  <RecordPageTemplate\n    header={<RecordHeader title=\"Trailmakers Experiences\" meta={[<IconText icon=\"map-pin\">Kochi, India</IconText>, <IdChip value=\"V-TRAILMAKERS\" label=\"Vendor code\" />]} actions={<Button variant=\"tertiary\" leadingIcon=\"pencil\">Edit vendor</Button>} />}\n    tabs={<TabBar items={tabs} value={tab} onValueChange={setTab} />}\n    contentLabel=\"Overview\"\n  >\n    <RecordOverviewLayout\n      summary={<KpiStrip title=\"Operating history\" items={history} />}\n      main={<><Panel title=\"Profile\" padding=\"none\"><DescriptionList items={profile} /></Panel><Panel title=\"Recent activities\" padding=\"none\"><ActivityTimeline items={activity} /></Panel></>}\n      rail={<Panel title=\"Vendor contacts\" meta=\"3 contacts\" padding=\"none\"><ContactList contacts={contacts} max={2} /></Panel>}\n    />\n  </RecordPageTemplate>\n</AppShell>",
+    "synonyms": [
+      "detail page",
+      "record page",
+      "profile page",
+      "show page",
+      "entity page"
+    ],
+    "related": [
+      "RecordHeader",
+      "TabBar",
+      "RecordOverviewLayout"
+    ]
+  },
+  {
+    "name": "RecordOverviewLayout",
+    "kind": "template",
+    "purpose": "Overview tab body: KpiStrip (full width, rules bled to the workspace edges) → 20 → [main 2fr | rail 320–360px]; the rail stacks under 1000px workspace width.",
+    "useWhen": [
+      "Overview tab of a record page",
+      "Any tab that pairs primary panels with a narrow rail"
+    ],
+    "avoidWhen": [
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "Hand-built CSS grids for main/rail → RecordOverviewLayout",
+      "Dashboards → DashboardPageTemplate"
+    ],
+    "props": "summary?: ReactNode (KpiStrip); main: ReactNode (Panels); rail?: ReactNode (Panels)",
+    "example": "<RecordOverviewLayout summary={<KpiStrip title=\"Operating history\" items={history} />} main={<Panel title=\"Profile\" padding=\"none\"><DescriptionList items={profile} /></Panel>} rail={<Panel title=\"Vendor contacts\" padding=\"none\"><ContactList contacts={contacts} max={2} /></Panel>} />",
+    "synonyms": [
+      "overview",
+      "two column",
+      "main and sidebar",
+      "rail layout"
+    ],
+    "related": [
+      "RecordPageTemplate",
+      "KpiStrip",
+      "Panel"
+    ]
+  },
+  {
+    "name": "FormPageTemplate",
+    "kind": "template",
+    "purpose": "Create page: 64px raised header band with PageHeader, optional inline feedback (gutter strip under the band), edge-to-edge FormSections, sticky FormFooter (Cancel, primary Create). Optional onSubmit wraps sections + footer in a <form>.",
+    "useWhen": [
+      "Creating a record with more than ~15 fields or several sections (Add vendor, New package)"
+    ],
+    "avoidWhen": [
+      "Editing an existing record → Modal size=\"lg\" with nav + the same FormSections",
+      "≤ 4 fields → Modal size=\"sm\"",
+      "List-context create with 5–15 fields → Sheet",
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "A inline feedback as the first child of the form sections → banner slot"
+    ],
+    "props": "header: ReactNode (PageHeader); banner?: ReactNode (inline feedback); children (FormSection×n); footer: ReactNode (FormFooter); onSubmit?: (e) => void; formLabel?: string",
+    "example": "<AppShell breadcrumbs={[{ label: \"CRM\" }, { label: \"Vendors\", href: \"/vendors\" }, { label: \"Add vendor\" }]} onBack={back} …>\n  <FormPageTemplate\n    header={<PageHeader title=\"Add vendor\" />}\n    onSubmit={create}\n    footer={<FormFooter><Button onClick={cancel}>Cancel</Button><Button variant=\"primary\" type=\"submit\">Create draft vendor</Button></FormFooter>}\n  >\n    <FormSection title=\"Identity\" description=\"Name the business and the services it provides.\" icon=\"store\">…</FormSection>\n    <FormSection title=\"Primary contact\" icon=\"user\">…</FormSection>\n  </FormPageTemplate>\n</AppShell>",
+    "synonyms": [
+      "create page",
+      "new page",
+      "form page",
+      "add page",
+      "editor"
+    ],
+    "related": [
+      "PageHeader",
+      "FormSection",
+      "FormGrid",
+      "FormFooter",
+      "Modal",
+      "Sheet"
+    ]
+  },
+  {
+    "name": "SettingsPageTemplate",
+    "kind": "template",
+    "purpose": "Settings layout: PageHeader → 20 → [240px section nav (icon tile + label + description, active = pink selected) | content]. Nav becomes a horizontal row under 760px.",
+    "useWhen": [
+      "Workspace or module settings with several sections (Organization, Team & permissions, Brand kit)"
+    ],
+    "avoidWhen": [
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "A settings hub of cards → Panels in DashboardPageTemplate main",
+      "Record sections → RecordPageTemplate tabs"
+    ],
+    "props": "header: ReactNode; nav: { id; label; icon?; description? }[]; activeId: string; onNavigate: (id) => void; navLabel?: string; children",
+    "example": "<SettingsPageTemplate header={<PageHeader title=\"Organization\" />} nav={[{ id: \"organization\", label: \"Organization\", icon: \"building\", description: \"Identity and regional defaults\" }, { id: \"team\", label: \"Team & permissions\", icon: \"team\" }]} activeId={section} onNavigate={setSection}>\n  <Panel title=\"Company identity\">…</Panel>\n</SettingsPageTemplate>",
+    "synonyms": [
+      "settings",
+      "preferences",
+      "configuration",
+      "admin"
+    ],
+    "related": [
+      "PageHeader",
+      "Panel",
+      "FormSection"
+    ]
+  },
+  {
+    "name": "DashboardPageTemplate",
+    "kind": "template",
+    "purpose": "Dashboard layout: PageHeader → 16 → KPI KpiStrip (bled) → 20 → [main 2fr | rail 1fr], stacked under 1000px.",
+    "useWhen": [
+      "Home and module overview pages with KPIs and work queues"
+    ],
+    "avoidWhen": [
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "Hand-built grid of stat cards → KpiStrip in kpis",
+      "A single list → ListPageTemplate"
+    ],
+    "props": "header: ReactNode (PageHeader); kpis?: ReactNode (KpiStrip); main: ReactNode (Panels); rail?: ReactNode (Panels)",
+    "example": "<DashboardPageTemplate header={<PageHeader title=\"Home\" />} kpis={<KpiStrip items={kpis} />} main={<Panel title=\"Bookings departing this week\" padding=\"none\">…</Panel>} rail={<Panel title=\"Recent activity\" padding=\"none\"><ActivityTimeline items={activity} /></Panel>} />",
+    "synonyms": [
+      "dashboard",
+      "home",
+      "overview page",
+      "kpi page"
+    ],
+    "related": [
+      "KpiStrip",
+      "Panel",
+      "ActivityTimeline"
+    ]
+  },
+  {
+    "name": "Page anatomy",
+    "kind": "guideline",
+    "purpose": "Every page is AppShell + one template. Templates own vertical rhythm and bleed; pages never add margins, wrappers or local CSS between regions. Regions carry data-region attributes (header, banner, tabs, toolbar, table, bulk-bar, footer, content, summary, main, rail, sections, nav, kpis) for tests and agents.",
+    "useWhen": [
+      "Building any page"
+    ],
+    "avoidWhen": [
+      "Custom wrappers with margins between regions → the template owns spacing",
+      "Hand-built header with eyebrow + h1 + paragraph → PageHeader",
+      "Record page with a list-style PageHeader → RecordHeader"
+    ],
+    "props": "",
+    "example": "List: ListPageTemplate · Record: RecordPageTemplate › RecordOverviewLayout · Create: FormPageTemplate · Settings: SettingsPageTemplate · Home: DashboardPageTemplate",
+    "synonyms": [
+      "layout",
+      "page structure",
+      "spacing",
+      "recipe"
+    ],
+    "related": [
+      "ListPageTemplate",
+      "RecordPageTemplate",
+      "FormPageTemplate",
+      "SettingsPageTemplate",
+      "DashboardPageTemplate"
+    ]
+  }
+]

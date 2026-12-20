@@ -1,0 +1,746 @@
+/*
+  Paryatech Design System v2 — tokens
+  ------------------------------------------------------------------
+  One namespace: every custom property starts with --pt-.
+
+  Layers
+    1. Palette   --pt-palette-*   raw colour steps. ONLY this file may use them.
+    2. Semantic  --pt-color-*     what components and products use.
+    3. Scales    --pt-space-*, --pt-radius-*, --pt-size-*, --pt-shadow-*,
+                 --pt-motion-*, --pt-z-*
+    4. Type      --pt-font-* and --pt-type-<role>-{family,size,weight,line,tracking}
+
+  Colour meaning (do not invert)
+    teal  = work: primary actions, links, "brand" outline buttons
+    pink  = place/person/selection: active nav, active tab, selected rows,
+            checked controls, person avatars, focus ring
+    status colours are never brand colours; info/neutral is slate.
+
+  Source values: Booking Direction 03 (parity-verified) and the Vendor CRM /
+  Customer prototypes. Density is intentionally the prototype density.
+*/
+
+:root,
+[data-theme="light"] {
+  /* ================= 1. PALETTE (private) ================= */
+  --pt-palette-neutral-0: #ffffff;
+  --pt-palette-neutral-10: #e4e0db;
+  --pt-palette-neutral-20: #f3f0ed;
+  --pt-palette-neutral-25: #fcfbfa;
+  --pt-palette-neutral-40: #f6f8fa;
+  --pt-palette-neutral-50: #f1f4f7;
+  --pt-palette-neutral-75: #e8ecf0;
+  --pt-palette-neutral-100: #eef0f3;
+  --pt-palette-neutral-200: #e4e7ec;
+  --pt-palette-neutral-300: #d7dbe1;
+  --pt-palette-neutral-350: #cfd3d9;
+  --pt-palette-neutral-400: #c6cad1;
+  --pt-palette-neutral-500: #8a909a;
+  --pt-palette-neutral-600: #545c67;
+  --pt-palette-neutral-700: #3e4550;
+  --pt-palette-neutral-800: #2a2f37;
+  --pt-palette-neutral-850: #23272e;
+  --pt-palette-neutral-900: #20242b;
+  --pt-palette-neutral-925: #1b1e24;
+  --pt-palette-neutral-950: #16181d;
+  --pt-palette-neutral-1000: #111317;
+
+  --pt-palette-teal-50: #e7f2f0;
+  --pt-palette-teal-100: #dbebe8;
+  --pt-palette-teal-200: #e3eeec;
+  --pt-palette-teal-300: #9fd0c8;
+  --pt-palette-teal-400: #3aa596;
+  --pt-palette-teal-500: #0f6e63;
+  --pt-palette-teal-600: #0b544b;
+  --pt-palette-teal-700: #094840;
+  --pt-palette-teal-900: #0c2a27;
+
+  --pt-palette-pink-50: #fbeef4;
+  --pt-palette-pink-80: #f1d6e3;
+  --pt-palette-pink-100: #f8dee8;
+  --pt-palette-pink-200: #efcfdf;
+  --pt-palette-pink-300: #e0a9c4;
+  --pt-palette-pink-400: #cf7fa7;
+  --pt-palette-pink-500: #a5537e;
+  --pt-palette-pink-700: #853f64;
+  --pt-palette-pink-900: #3a1d2c;
+
+  --pt-palette-success-50: #e9f6ee;
+  --pt-palette-success-100: #dcefdf;
+  --pt-palette-success-200: #cde9d6;
+  --pt-palette-success-400: #4cb77a;
+  --pt-palette-success-600: #15803d;
+  --pt-palette-success-900: #12301f;
+
+  --pt-palette-warning-50: #fbf2e0;
+  --pt-palette-warning-100: #f6e8c8;
+  --pt-palette-warning-200: #f0dcb4;
+  --pt-palette-warning-400: #e0a13c;
+  --pt-palette-warning-600: #b45309;
+  --pt-palette-warning-900: #36260d;
+
+  --pt-palette-danger-50: #fbedee;
+  --pt-palette-danger-100: #f6e2e5;
+  --pt-palette-danger-200: #f1d2d6;
+  --pt-palette-danger-400: #e2727d;
+  --pt-palette-danger-600: #be3b48;
+  --pt-palette-danger-900: #3a1a1e;
+
+  --pt-palette-info-50: #f1f4f7;
+  --pt-palette-info-100: #e6eaef;
+  --pt-palette-info-200: #e4e7ec;
+  --pt-palette-info-700: #3d4654;
+
+  --pt-palette-blue-50: #e8f0fb;
+  --pt-palette-blue-200: #cfe0f7;
+  --pt-palette-blue-400: #6f9be6;
+  --pt-palette-blue-600: #1d4ed8;
+  --pt-palette-blue-900: #16223a;
+
+  /* ================= 2. SEMANTIC COLOUR ================= */
+  /* Backgrounds */
+  --pt-color-bg-page: var(--pt-palette-neutral-10);          /* warm canvas behind shell cards */
+  --pt-color-bg-surface: var(--pt-palette-neutral-0);        /* workspace, cards, tables, inputs */
+  --pt-color-bg-raised: var(--pt-palette-neutral-25);        /* sidebar, table header, panel heads */
+  --pt-color-bg-raised-hover: var(--pt-palette-neutral-20);
+  --pt-color-bg-subtle: var(--pt-palette-neutral-50);        /* row hover, count chips, icon tiles */
+  --pt-color-bg-muted: var(--pt-palette-neutral-40);         /* kbd, read-only inputs */
+  --pt-color-bg-muted-strong: var(--pt-palette-neutral-75);
+  --pt-color-bg-selected: var(--pt-palette-pink-50);         /* active nav, bulk bar, selected choice */
+  --pt-color-bg-selection: var(--pt-palette-pink-80);        /* ::selection */
+  --pt-color-bg-tooltip: var(--pt-palette-neutral-900);
+  --pt-color-bg-scrim: rgba(22, 24, 29, 0.42);
+  --pt-color-bg-record: linear-gradient(105deg, #f6fbfa 0%, #fbfdfc 42%, #ffffff 100%);
+
+  /* Text */
+  --pt-color-text-primary: var(--pt-palette-neutral-950);
+  --pt-color-text-secondary: var(--pt-palette-neutral-700);
+  --pt-color-text-muted: var(--pt-palette-neutral-600);
+  --pt-color-text-disabled: var(--pt-palette-neutral-500);
+  --pt-color-text-inverse: var(--pt-palette-neutral-0);
+  --pt-color-text-selected: var(--pt-palette-pink-700);
+  --pt-color-text-link: var(--pt-palette-teal-500);
+  --pt-color-text-link-hover: var(--pt-palette-teal-600);
+  --pt-color-text-on-action: var(--pt-palette-neutral-0);
+  --pt-color-text-on-action-muted: rgba(255, 255, 255, 0.82);
+
+  /* Borders */
+  --pt-color-border-default: var(--pt-palette-neutral-200);
+  --pt-color-border-subtle: var(--pt-palette-neutral-100);
+  --pt-color-border-strong: var(--pt-palette-neutral-300);
+  --pt-color-border-control: var(--pt-palette-neutral-400);   /* checkbox / radio outline */
+  --pt-color-border-selected: var(--pt-palette-pink-200);
+  --pt-color-border-work: var(--pt-palette-teal-200);
+
+  /* Action: primary = teal (work) */
+  --pt-color-action-primary: var(--pt-palette-teal-500);
+  --pt-color-action-primary-hover: var(--pt-palette-teal-600);
+  --pt-color-action-primary-pressed: var(--pt-palette-teal-700);
+  --pt-color-action-primary-soft: var(--pt-palette-teal-50);
+  --pt-color-action-primary-soft-hover: var(--pt-palette-teal-100);
+  --pt-color-action-primary-text: var(--pt-palette-teal-600); /* text on soft teal */
+
+  /* Action: accent = pink (person / selection) */
+  --pt-color-action-accent: var(--pt-palette-pink-500);
+  --pt-color-action-accent-hover: var(--pt-palette-pink-700);
+  --pt-color-action-accent-soft: var(--pt-palette-pink-50);
+  --pt-color-action-accent-text: var(--pt-palette-pink-700);
+
+  /* Action: danger */
+  --pt-color-action-danger: var(--pt-palette-danger-600);
+  --pt-color-action-danger-hover: #a3303c;
+  --pt-color-action-danger-soft: var(--pt-palette-danger-50);
+
+  /* Focus */
+  --pt-color-focus: var(--pt-palette-pink-500);
+  --pt-color-focus-soft: rgba(165, 83, 126, 0.12);
+  --pt-color-focus-work: var(--pt-palette-teal-500);
+  --pt-color-focus-work-soft: rgba(15, 110, 99, 0.12);
+
+  /* Status — tones: success | warning | danger | info (info doubles as neutral) */
+  --pt-color-status-success-text: var(--pt-palette-success-600);
+  --pt-color-status-success-bg: var(--pt-palette-success-50);
+  --pt-color-status-success-border: var(--pt-palette-success-200);
+  --pt-color-status-success-bg-hover: var(--pt-palette-success-100);
+
+  --pt-color-status-warning-text: var(--pt-palette-warning-600);
+  --pt-color-status-warning-bg: var(--pt-palette-warning-50);
+  --pt-color-status-warning-border: var(--pt-palette-warning-200);
+  --pt-color-status-warning-bg-hover: var(--pt-palette-warning-100);
+
+  --pt-color-status-danger-text: var(--pt-palette-danger-600);
+  --pt-color-status-danger-bg: var(--pt-palette-danger-50);
+  --pt-color-status-danger-border: var(--pt-palette-danger-200);
+  --pt-color-status-danger-bg-hover: var(--pt-palette-danger-100);
+
+  --pt-color-status-info-text: var(--pt-palette-info-700);
+  --pt-color-status-info-bg: var(--pt-palette-info-50);
+  --pt-color-status-info-border: var(--pt-palette-info-200);
+  --pt-color-status-info-bg-hover: var(--pt-palette-info-100);
+
+  /* Tones for avatars / object tiles (not status) */
+  --pt-color-tone-person-bg: var(--pt-palette-pink-100);
+  --pt-color-tone-person-text: var(--pt-palette-pink-700);
+  --pt-color-tone-person-border: var(--pt-palette-pink-200);
+  --pt-color-tone-work-bg: var(--pt-palette-teal-50);
+  --pt-color-tone-work-text: var(--pt-palette-teal-600);
+  --pt-color-tone-work-border: var(--pt-palette-teal-200);
+  --pt-color-tone-warm-bg: var(--pt-palette-warning-50);
+  --pt-color-tone-warm-text: var(--pt-palette-warning-600);
+  --pt-color-tone-warm-border: var(--pt-palette-warning-200);
+  --pt-color-tone-channel-bg: var(--pt-palette-blue-50);
+  --pt-color-tone-channel-text: var(--pt-palette-blue-600);
+  --pt-color-tone-channel-border: var(--pt-palette-blue-200);
+  --pt-color-tone-neutral-bg: var(--pt-palette-neutral-50);
+  --pt-color-tone-neutral-text: var(--pt-palette-neutral-700);
+  --pt-color-tone-neutral-border: var(--pt-palette-neutral-200);
+
+  /* Customer tiers (dot colours for TierBadge) */
+  --pt-color-tier-platinum: #5b6b82;
+  --pt-color-tier-gold: #c9a20e;
+  --pt-color-tier-silver: #9aa3ad;
+  --pt-color-tier-bronze: #a8612d;
+
+  /* Chrome */
+  --pt-color-scrollbar: var(--pt-palette-neutral-350);
+  --pt-color-alert-dot: var(--pt-palette-danger-600);
+
+  /* ================= 3. SCALES ================= */
+  /* Space (4px grid, with half-steps used by the prototypes) */
+  --pt-space-0: 0px;
+  --pt-space-0-5: 2px;
+  --pt-space-1: 4px;
+  --pt-space-1-5: 6px;
+  --pt-space-2: 8px;
+  --pt-space-2-5: 10px;
+  --pt-space-3: 12px;
+  --pt-space-3-5: 14px;
+  --pt-space-4: 16px;
+  --pt-space-5: 20px;
+  --pt-space-6: 24px;
+  --pt-space-7: 28px;
+  --pt-space-8: 32px;
+  --pt-space-10: 40px;
+  --pt-space-12: 48px;
+  --pt-space-14: 56px;
+
+  /* Radius — soft-rect for actions; pill ONLY for status chips, filter chips, avatars */
+  --pt-radius-xs: 5px;    /* checkbox, tiny chips */
+  --pt-radius-sm: 8px;    /* buttons, count chips, menu items, media thumbs */
+  --pt-radius-md: 10px;   /* inputs, search, icon buttons, popovers, icon tiles */
+  --pt-radius-lg: 14px;   /* modals, menus, empty-state cards, panels */
+  --pt-radius-xl: 16px;   /* shell cards (sidebar, workspace), record header */
+  --pt-radius-pill: 999px;
+
+  /* Control heights */
+  --pt-size-control-xs: 28px;   /* row "more" button, small chips, contact pills */
+  --pt-size-control-sm: 32px;   /* default Button, pager */
+  --pt-size-control-md: 36px;   /* search, toolbar controls, icon buttons, topbar */
+  --pt-size-input: 38px;        /* form inputs / selects in forms */
+  --pt-size-control-lg: 40px;
+
+  /* Icons */
+  --pt-size-icon-xs: 12px;
+  --pt-size-icon-sm: 14px;
+  --pt-size-icon-md: 16px;
+  --pt-size-icon-nav: 17px;
+  --pt-size-icon-lg: 18px;
+  --pt-size-icon-xl: 20px;
+  --pt-icon-stroke: 1.7;
+  --pt-icon-stroke-strong: 1.9;
+
+  /* Avatars / media */
+  --pt-size-avatar-xs: 20px;
+  --pt-size-avatar-sm: 26px;
+  --pt-size-avatar-md: 32px;
+  --pt-size-avatar-lg: 40px;
+  --pt-size-avatar-xl: 48px;
+  --pt-size-media-cell: 40px;      /* entity thumbnail in table primary cell */
+  --pt-size-media-record: 70px;    /* thumbnail in record header */
+  --pt-size-icon-tile: 44px;       /* empty state / summary icon tile */
+
+  /* Layout */
+  --pt-size-sidebar: 250px;
+  --pt-size-sidebar-collapsed: 66px;
+  --pt-size-topbar: 57px;
+  --pt-size-shell-gap: 10px;
+  --pt-size-table-head: 40px;
+  --pt-size-table-row: 60px;          /* prototype density: 40px media + 10px padding */
+  --pt-size-table-row-compact: 44px;  /* text-only secondary tables */
+  --pt-size-modal-sm: 480px;
+  --pt-size-modal-md: 640px;
+  /* Owner 2026-10-08 Add query reference: 720px keeps the two-column chooser and staged form in the same frame. */
+  --pt-size-modal-form: 720px;
+  /* Owner 2026-10-08 Add query recording: the form occupies about 70% of the desktop viewport, keeping context visible. */
+  --pt-size-modal-form-max-height: 70dvh;
+  --pt-size-modal-lg: 1040px;
+  --pt-size-sheet-sm: 480px;
+  --pt-size-sheet-md: 640px;
+  --pt-size-popover-sm: 300px;
+  --pt-size-popover-md: 360px;
+  --pt-size-popover-lg: 430px;
+  --pt-size-menu-min: 180px;
+  --pt-size-content-max: 1200px;
+  --pt-size-form-intro: 240px;   /* intro column of sectioned forms */
+  --pt-size-rail: 360px;         /* record secondary column */
+
+  /*
+    Component sizes — prototype measurements that sit between scale steps. They are
+    owned by one component each; use them only for that component's anatomy.
+  */
+  --pt-size-nav-item: 35px;             /* Sidebar nav row */
+  --pt-size-sidebar-collapse: 34px;     /* Sidebar "Collapse" footer button */
+  --pt-size-pager: 30px;                /* Pagination page buttons */
+  --pt-size-topbar-search: 274px;       /* Topbar search trigger (desktop) */
+  --pt-size-notes-panel: 388px;         /* NotesPanel width */
+  --pt-size-notifications-panel: 480px; /* NotificationsPanel popover width */
+  --pt-size-form-intro-tile: 34px;      /* FormSection intro icon tile */
+  --pt-size-dropdown-max: 320px;        /* max height of Select / Combobox / MultiSelect lists */
+
+  /* Elevation */
+  --pt-shadow-block: 0 1px 2px rgba(23, 43, 77, 0.045);
+  --pt-shadow-panel: 0 1px 3px rgba(23, 43, 77, 0.05);
+  --pt-shadow-menu: 0 12px 30px rgba(20, 26, 33, 0.16);
+  --pt-shadow-tooltip: 0 6px 18px rgba(20, 26, 33, 0.22);
+  --pt-shadow-overlay: 0 20px 54px rgba(20, 26, 33, 0.22), 0 2px 8px rgba(20, 26, 33, 0.08);
+  --pt-shadow-sticky: 0 -8px 24px rgba(23, 43, 77, 0.08);
+
+  /* Motion */
+  --pt-motion-fast: 120ms;
+  --pt-motion-base: 180ms;
+  --pt-motion-shell: 220ms;
+  --pt-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layering */
+  --pt-z-sticky: 25;
+  --pt-z-chrome: 30;
+  --pt-z-dropdown: 40;
+  --pt-z-overlay: 500;
+  --pt-z-toast: 600;
+  --pt-z-tooltip: 700;
+
+  /* ================= 4. TYPOGRAPHY ================= */
+  /* Indian scripts fall back per glyph to Noto Sans (fonts.css), the same order the PDF renderer
+     uses, so web pages and PDFs match (decision 39). */
+  --pt-font-sans: "Public Sans Variable", "Public Sans", "Noto Sans Devanagari Variable", "Noto Sans Tamil Variable", "Noto Sans Bengali Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Onest has no ₹ (U+20B9), so Public Sans follows it and draws the rupee sign. */
+  --pt-font-display: "Onest Variable", "Onest", "Public Sans Variable", "Public Sans", "Noto Sans Devanagari Variable", "Noto Sans Tamil Variable", "Noto Sans Bengali Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pt-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Headings (Onest) */
+  --pt-type-page-title-family: var(--pt-font-display);
+  --pt-type-page-title-size: clamp(20px, 0.7cqi + 18px, 24px);
+  --pt-type-page-title-weight: 700;
+  --pt-type-page-title-line: 1.25;
+  --pt-type-page-title-tracking: -0.03em;
+
+  --pt-type-record-title-family: var(--pt-font-display);
+  --pt-type-record-title-size: clamp(18px, 0.8cqi + 16px, 22px);
+  --pt-type-record-title-weight: 700;
+  --pt-type-record-title-line: 1.25;
+  --pt-type-record-title-tracking: -0.03em;
+
+  --pt-type-dialog-title-family: var(--pt-font-display);
+  --pt-type-dialog-title-size: 17px;
+  --pt-type-dialog-title-weight: 700;
+  --pt-type-dialog-title-line: 1.35;
+  --pt-type-dialog-title-tracking: -0.02em;
+
+  --pt-type-section-title-family: var(--pt-font-display);
+  --pt-type-section-title-size: 15px;
+  --pt-type-section-title-weight: 700;
+  --pt-type-section-title-line: 1.4;
+  --pt-type-section-title-tracking: -0.02em;
+
+  --pt-type-subsection-title-family: var(--pt-font-display);
+  --pt-type-subsection-title-size: 14.5px;
+  --pt-type-subsection-title-weight: 700;
+  --pt-type-subsection-title-line: 1.4;
+  --pt-type-subsection-title-tracking: -0.02em;
+
+  --pt-type-brand-family: var(--pt-font-display);
+  --pt-type-brand-size: 17px;
+  --pt-type-brand-weight: 700;
+
+  /* Values (Onest) */
+  --pt-type-value-family: var(--pt-font-display);
+  --pt-type-value-size: 14.5px;
+  --pt-type-value-weight: 600;
+  --pt-type-value-line: 1.35;
+  --pt-type-value-tracking: -0.02em;
+
+  /* Action labels (Onest) */
+  --pt-type-button-family: var(--pt-font-display);
+  --pt-type-button-size: 13.5px;
+  --pt-type-button-sm-size: 12.5px;
+  --pt-type-button-xs-size: 12px;
+  --pt-type-button-weight: 600;
+
+  --pt-type-tab-family: var(--pt-font-display);
+  --pt-type-tab-size: 13.5px;
+  --pt-type-tab-sm-size: 12.5px;
+  --pt-type-tab-weight: 500;
+  --pt-type-tab-weight-active: 600;
+
+  /* Labels (Public Sans) */
+  --pt-type-nav-family: var(--pt-font-sans);
+  --pt-type-nav-size: 13.5px;
+  --pt-type-nav-weight: 500;
+  --pt-type-nav-weight-active: 600;
+
+  --pt-type-label-family: var(--pt-font-sans);         /* form field labels, chip text */
+  --pt-type-label-size: 12.5px;
+  --pt-type-label-weight: 600;
+  --pt-type-label-line: 1.3;
+
+  --pt-type-table-head-family: var(--pt-font-sans);
+  --pt-type-table-head-size: 12px;
+  --pt-type-table-head-weight: 600;
+  --pt-type-table-head-tracking: 0.01em;
+
+  --pt-type-status-family: var(--pt-font-sans);
+  --pt-type-status-size: 12px;
+  --pt-type-status-weight: 600;
+
+  /* Overline: ONLY for keys in description lists, KPI labels, filter-group
+     legends and sidebar group labels. NEVER above a page or record title. */
+  --pt-type-overline-family: var(--pt-font-sans);
+  --pt-type-overline-size: 11px;
+  --pt-type-overline-weight: 700;
+  --pt-type-overline-tracking: 0.08em;
+
+  /* Body (Public Sans) */
+  --pt-type-body-family: var(--pt-font-sans);
+  --pt-type-body-size: 14px;
+  --pt-type-body-weight: 400;
+  --pt-type-body-line: 1.5;
+
+  --pt-type-body-sm-size: 13.5px;       /* cells, search, menu items */
+  --pt-type-body-strong-weight: 600;    /* entity titles, emphasis */
+  --pt-type-meta-size: 12.5px;          /* meta lines, secondary text */
+  --pt-type-caption-size: 12px;         /* help text, descriptions */
+  --pt-type-micro-size: 11.5px;         /* owner sub-lines, timestamps text */
+
+  /* Data (JetBrains Mono, tabular) */
+  --pt-type-mono-family: var(--pt-font-mono);
+  --pt-type-mono-id-size: 11px;         /* codes under entity names: V-TRAILMAKERS */
+  --pt-type-mono-ref-size: 12px;        /* ID chips, range labels */
+  --pt-type-mono-date-size: 12.5px;
+  --pt-type-mono-money-size: 13.5px;
+  --pt-type-mono-count-size: 10.5px;    /* count chips, kbd */
+  --pt-type-mono-weight: 500;
+  --pt-type-mono-money-weight: 600;
+  --pt-type-mono-tracking: -0.01em;
+
+  color-scheme: light;
+}
+
+/* ================= DARK THEME =================
+   Opt in with data-theme="dark" on <html> (or any subtree).
+   Only semantic colours change; scales and type are shared. */
+[data-theme="dark"] {
+  --pt-color-bg-page: var(--pt-palette-neutral-1000);
+  --pt-color-bg-surface: var(--pt-palette-neutral-925);
+  --pt-color-bg-raised: var(--pt-palette-neutral-900);
+  --pt-color-bg-raised-hover: var(--pt-palette-neutral-850);
+  --pt-color-bg-subtle: var(--pt-palette-neutral-850);
+  --pt-color-bg-muted: var(--pt-palette-neutral-850);
+  --pt-color-bg-muted-strong: var(--pt-palette-neutral-800);
+  --pt-color-bg-selected: var(--pt-palette-pink-900);
+  --pt-color-bg-selection: #5a2c44;
+  --pt-color-bg-tooltip: var(--pt-palette-neutral-0);
+  --pt-color-bg-scrim: rgba(0, 0, 0, 0.6);
+  --pt-color-bg-record: linear-gradient(105deg, #14241f 0%, #171c1d 42%, var(--pt-palette-neutral-925) 100%);
+
+  --pt-color-text-primary: #eef0f3;
+  --pt-color-text-secondary: #c3c8d0;
+  --pt-color-text-muted: #9aa1ab;
+  --pt-color-text-disabled: #6b727c;
+  --pt-color-text-inverse: var(--pt-palette-neutral-950);
+  --pt-color-text-selected: var(--pt-palette-pink-300);
+  --pt-color-text-link: var(--pt-palette-teal-300);
+  --pt-color-text-link-hover: #bfe3dd;
+
+  --pt-color-border-default: #2e333b;
+  --pt-color-border-subtle: #262a31;
+  --pt-color-border-strong: #3b414a;
+  --pt-color-border-control: #545c67;
+  --pt-color-border-selected: #6b3a54;
+  --pt-color-border-work: #1f4a44;
+
+  --pt-color-action-primary: #128073;         /* white text 4.82:1 (AA); fill vs surface 3.47:1 */
+  --pt-color-action-primary-hover: #117a6e;   /* hover darkens so text keeps AA (5.21:1) */
+  --pt-color-action-primary-pressed: #0f7468;
+  --pt-color-action-primary-soft: var(--pt-palette-teal-900);
+  --pt-color-action-primary-soft-hover: #103a35;
+  --pt-color-action-primary-text: var(--pt-palette-teal-300);
+
+  --pt-color-action-accent: var(--pt-palette-pink-400);
+  --pt-color-action-accent-hover: var(--pt-palette-pink-300);
+  --pt-color-action-accent-soft: var(--pt-palette-pink-900);
+  --pt-color-action-accent-text: var(--pt-palette-pink-300);
+
+  --pt-color-action-danger: #c24552;          /* white text stays ≥ 4.5:1 */
+  --pt-color-action-danger-hover: #cf5460;
+  --pt-color-action-danger-soft: var(--pt-palette-danger-900);
+
+  --pt-color-focus: var(--pt-palette-pink-400);
+  --pt-color-focus-soft: rgba(207, 127, 167, 0.18);
+
+  --pt-color-status-success-text: var(--pt-palette-success-400);
+  --pt-color-status-success-bg: var(--pt-palette-success-900);
+  --pt-color-status-success-border: #1f4a31;
+  --pt-color-status-success-bg-hover: #173d27;
+  --pt-color-status-warning-text: var(--pt-palette-warning-400);
+  --pt-color-status-warning-bg: var(--pt-palette-warning-900);
+  --pt-color-status-warning-border: #58401a;
+  --pt-color-status-warning-bg-hover: #44311a;
+  --pt-color-status-danger-text: var(--pt-palette-danger-400);
+  --pt-color-status-danger-bg: var(--pt-palette-danger-900);
+  --pt-color-status-danger-border: #5a2a30;
+  --pt-color-status-danger-bg-hover: #4a2227;
+  --pt-color-status-info-text: #c3c8d0;
+  --pt-color-status-info-bg: var(--pt-palette-neutral-850);
+  --pt-color-status-info-border: #343a43;
+  --pt-color-status-info-bg-hover: #2c3139;
+
+  --pt-color-tone-person-bg: var(--pt-palette-pink-900);
+  --pt-color-tone-person-text: var(--pt-palette-pink-300);
+  --pt-color-tone-person-border: #5a2c44;
+  --pt-color-tone-work-bg: var(--pt-palette-teal-900);
+  --pt-color-tone-work-text: var(--pt-palette-teal-300);
+  --pt-color-tone-work-border: #1f4a44;
+  --pt-color-tone-warm-bg: var(--pt-palette-warning-900);
+  --pt-color-tone-warm-text: var(--pt-palette-warning-400);
+  --pt-color-tone-warm-border: #58401a;
+  --pt-color-tone-channel-bg: var(--pt-palette-blue-900);
+  --pt-color-tone-channel-text: var(--pt-palette-blue-400);
+  --pt-color-tone-channel-border: #26395e;
+  --pt-color-tone-neutral-bg: var(--pt-palette-neutral-850);
+  --pt-color-tone-neutral-text: #c3c8d0;
+  --pt-color-tone-neutral-border: #343a43;
+
+  --pt-color-scrollbar: #3b414a;
+
+  --pt-color-tier-platinum: #9fb0c8;
+  --pt-color-tier-gold: #e3c04a;
+  --pt-color-tier-silver: #b9c0c8;
+  --pt-color-tier-bronze: #d08a55;
+
+  --pt-shadow-block: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --pt-shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --pt-shadow-menu: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --pt-shadow-overlay: 0 20px 54px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --pt-shadow-sticky: 0 -8px 24px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+}
+
+/* ================= CHARTS =================
+   Owned by the charts area (LineChart, AreaChart, BarChart, DonutChart, Sparkline, ChartCard).
+
+   Categorical palette --pt-color-chart-1..8
+     Rationale: series identity needs eight hues that stay distinguishable for
+     protanopes/deuteranopes, so the brand ramps (teal/pink/amber/blue/success)
+     could not be reused as-is: teal-500 reads grey at chart sizes (OKLCH C 0.08)
+     and several status steps fall outside the chart lightness band. Each slot is
+     the nearest brand-family hue re-stepped into the band, and the ORDER is the
+     colour-blind safety mechanism: series are assigned 1→8, never cycled or
+     re-ordered by rank. Validated (OKLab ΔE×100, Machado 2009 CVD simulation):
+       light on #ffffff — worst adjacent CVD ΔE 11.1, normal-vision ΔE 21.3,
+                          every slot ≥ 3:1; slots 1–3 also pass all-pairs.
+       dark on #1b1e24  — worst adjacent CVD ΔE 11.3, normal-vision ΔE 19.6,
+                          every slot ≥ 3:1; slots 1–3 also pass all-pairs.
+     Order: 1 teal (brand work) · 2 amber · 3 blue · 4 pink (brand accent) ·
+            5 green · 6 violet · 7 terracotta · 8 sky.
+     Status colours are NOT chart colours: a series that means good/bad (overdue,
+     paid) still takes its categorical slot; status lives in chips and labels.
+   --pt-color-chart-other   folded "Other" slice/segment — neutral slate, never a hue.
+   Ordinal ramp --pt-color-chart-ordinal-1..5
+     Rationale: ordered series (ageing buckets 0–30 … 90+ days, tiers, size bands)
+     must read as a sequence, which eight unrelated hues cannot do. One brand-teal
+     hue, monotone lightness, step 1 = least → 5 = most. Validated as an ordinal ramp
+     (monotone L, adjacent ΔL ≥ 0.06, single hue ±2°, light end ≥ 2:1): light
+     #7cc4b8 → #07332e on white; dark flips the anchor (#1d5a52 → #b6e8df) so the
+     most severe step stays the most salient on the dark surface.
+   Chrome: grid, axis baseline, crosshair, hover band and the tooltip surface
+   (a surface card, like Popover, so series swatches read in both themes).
+   Sizes: chart plot heights sm/md/lg and sparkline heights. */
+:root,
+[data-theme="light"] {
+  --pt-color-chart-1: #008f7e;
+  --pt-color-chart-2: #c47a14;
+  --pt-color-chart-3: #2f6fd6;
+  --pt-color-chart-4: #b8578a;
+  --pt-color-chart-5: #4f8f2a;
+  --pt-color-chart-6: #6b54c6;
+  --pt-color-chart-7: #d0603a;
+  --pt-color-chart-8: #1f95c4;
+  --pt-color-chart-other: var(--pt-palette-neutral-500);
+  --pt-color-chart-ordinal-1: #7cc4b8;
+  --pt-color-chart-ordinal-2: #3aa596;
+  --pt-color-chart-ordinal-3: #0f7d70;
+  --pt-color-chart-ordinal-4: #0b544b;
+  --pt-color-chart-ordinal-5: #07332e;
+
+  --pt-color-chart-grid: var(--pt-palette-neutral-100);
+  --pt-color-chart-axis: var(--pt-palette-neutral-300);
+  --pt-color-chart-label: var(--pt-palette-neutral-600);
+  --pt-color-chart-crosshair: var(--pt-palette-neutral-400);
+  --pt-color-chart-hover: var(--pt-palette-neutral-50);   /* category band under the pointer */
+  --pt-color-chart-gap: var(--pt-palette-neutral-0);      /* 2px separator between touching fills = surface */
+  --pt-color-chart-tooltip-bg: var(--pt-palette-neutral-0);
+  --pt-color-chart-tooltip-text: var(--pt-palette-neutral-950);
+  --pt-color-chart-tooltip-border: var(--pt-palette-neutral-200);
+
+  --pt-size-chart-sm: 160px;
+  --pt-size-chart-md: 240px;
+  --pt-size-chart-lg: 320px;
+  --pt-size-sparkline-sm: 24px;
+  --pt-size-sparkline-md: 36px;
+}
+
+[data-theme="dark"] {
+  --pt-color-chart-1: #17a08f;
+  --pt-color-chart-2: #bf8024;
+  --pt-color-chart-3: #5b8def;
+  --pt-color-chart-4: #d0719f;
+  --pt-color-chart-5: #5fa33a;
+  --pt-color-chart-6: #8f7ae6;
+  --pt-color-chart-7: #d9683f;
+  --pt-color-chart-8: #2f9acb;
+  --pt-color-chart-other: #6b727c;
+  --pt-color-chart-ordinal-1: #1d5a52;
+  --pt-color-chart-ordinal-2: #1f8577;
+  --pt-color-chart-ordinal-3: #2fae9e;
+  --pt-color-chart-ordinal-4: #72cfc1;
+  --pt-color-chart-ordinal-5: #b6e8df;
+
+  --pt-color-chart-grid: #262a31;
+  --pt-color-chart-axis: #3b414a;
+  --pt-color-chart-label: #9aa1ab;
+  --pt-color-chart-crosshair: #545c67;
+  --pt-color-chart-hover: var(--pt-palette-neutral-850);
+  --pt-color-chart-gap: var(--pt-palette-neutral-925);
+  --pt-color-chart-tooltip-bg: var(--pt-palette-neutral-850);
+  --pt-color-chart-tooltip-text: #eef0f3;
+  --pt-color-chart-tooltip-border: #343a43;
+}
+
+
+/* Exact owner Kanban reference (Figma2581:17545, recording2026-10-09).
+   Additive semantic roles: fixed260 lanes/48 header/24 media/6 media radius;
+   card14/20.25 title,12/16 tracked code,11/14.3 mono age/count; neutral workflow
+   header, pink saved view, pale upcoming due and solid overdue. Existing global
+   component sizes/type/status tokens are untouched. Public Sans is an explicit
+   owner-authorized font adaptation: current Public Sans replaces Helvetica Now Display.
+   300ms expansion/collapse,50ms entry and1.5s pointer hold derive from actual
+   Figma reactions; the recording's~350ms can include delay/measurement uncertainty.
+   Pointer auto-return never truncates an actively focused keyboard/touch title.
+   Dark tokens are semantic adaptations;
+   the supplied Figma reference defines light appearance only. */
+:root {
+  --pt-size-kanban-column: 260px;
+  --pt-size-kanban-header: 48px;
+  --pt-size-kanban-header-action: 28px;
+  --pt-size-kanban-reference-viewport: 564px;
+  --pt-size-kanban-header-icon: 16px;
+  --pt-size-kanban-stage-dot: 8px;
+  --pt-size-kanban-priority-dot: 10px;
+  --pt-space-kanban-column-gap: 16px;
+  --pt-space-kanban-list-block: 10px;
+  --pt-space-kanban-list-inline: 5px;
+  --pt-space-kanban-card-gap: 10px;
+  --pt-space-kanban-signals-gap: 10px;
+  --pt-space-kanban-footer-gap: 4px;
+  --pt-space-kanban-assignee-overlap: 6px;
+  --pt-radius-kanban-column: 16px;
+  --pt-radius-kanban-pinned: 10px;
+  --pt-size-avatar-chip: 24px;
+  --pt-radius-avatar-chip: 6px;
+  --pt-type-avatar-chip-family: var(--pt-font-sans);
+  --pt-type-avatar-chip-size: 12px;
+  --pt-type-avatar-chip-weight: 700;
+  --pt-type-avatar-chip-line: 1;
+  --pt-type-avatar-chip-tracking: -0.01em;
+  --pt-color-avatar-chip-photo-ring: var(--pt-color-bg-surface);
+  /* Owner Figma2582:12390 priority header uses a 20px capsule and 10px bold label; additive pill role leaves existing dot/control sizes untouched. */
+  --pt-size-kanban-priority-pill: 20px;
+  --pt-type-kanban-priority-pill-size: 10px;
+  --pt-type-kanban-priority-pill-line: 1.495;
+  --pt-size-kanban-capsule: 24px;
+  --pt-radius-kanban-due: 6px;
+  --pt-color-kanban-header: #f5f5f5;
+  --pt-color-kanban-pinned: #fbedee;
+  --pt-color-kanban-pin: #be3b48;
+  --pt-color-kanban-card-hover: #f2f2f2;
+  --pt-color-kanban-code: #696969;
+  --pt-color-kanban-due-bg: #fbedee;
+  --pt-color-kanban-due-border: #f1d2d6;
+  --pt-color-kanban-due-text: #be3b48;
+  --pt-color-kanban-overdue-bg: #be3b48;
+  --pt-color-kanban-overdue-text: #fbedee;
+  --pt-color-kanban-priority-low: #15803d;
+  --pt-color-kanban-priority-medium: #15803d;
+  --pt-color-kanban-priority-high: #ee7b24;
+  --pt-color-kanban-priority-urgent: #ff243a;
+  --pt-color-kanban-stage-info: var(--pt-color-action-primary);
+  --pt-color-kanban-stage-warning: #b85000;
+  --pt-color-kanban-avatar-ring: var(--pt-color-bg-surface);
+  --pt-shadow-kanban-card: 0 1px 3px rgba(23, 43, 77, 0.05);
+  --pt-type-kanban-header-family: var(--pt-font-sans);
+  --pt-type-kanban-header-weight: 600;
+  --pt-type-kanban-header-size: 12px;
+  --pt-type-kanban-header-line: 1.3;
+  --pt-type-kanban-header-tracking: -0.01em;
+  --pt-type-kanban-count-family: var(--pt-font-mono);
+  --pt-type-kanban-count-weight: 600;
+  --pt-type-kanban-count-pinned-weight: 500;
+  --pt-type-kanban-count-size: 11px;
+  --pt-type-kanban-count-line: 1.3;
+  --pt-type-kanban-count-tracking: 0;
+  --pt-font-kanban-card: var(--pt-font-sans);
+  --pt-type-kanban-card-family: var(--pt-font-kanban-card);
+  --pt-type-kanban-card-weight: 700;
+  --pt-type-kanban-card-size: 14px;
+  --pt-type-kanban-card-line: 1.4464285714285714;
+  --pt-type-kanban-card-tracking: 0;
+  --pt-type-kanban-code-weight: 700;
+  --pt-type-kanban-code-size: 12px;
+  --pt-type-kanban-code-line: 1.3333333333333333;
+  --pt-type-kanban-code-tracking: 1px;
+  --pt-type-kanban-capsule-size: 12.5px;
+  --pt-type-kanban-capsule-line: 1.3;
+  --pt-type-kanban-capsule-weight: 500;
+  --pt-type-kanban-age-family: var(--pt-font-mono);
+  --pt-type-kanban-age-weight: 400;
+  --pt-type-kanban-age-size: 11px;
+  --pt-type-kanban-age-line: 1.3;
+  --pt-type-kanban-overflow-size: 12px;
+  --pt-type-kanban-overflow-line: 1;
+  --pt-type-kanban-overflow-weight: 700;
+  --pt-type-kanban-overflow-tracking: -0.01em;
+  --pt-motion-kanban-enter-delay: 50ms;
+  --pt-motion-kanban-expand: 300ms;
+  --pt-motion-kanban-collapse: 300ms;
+  --pt-motion-kanban-hold: 1500ms;
+  --pt-motion-kanban-ease: cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+[data-theme="dark"] {
+  --pt-color-kanban-header: var(--pt-color-bg-raised);
+  --pt-color-kanban-pinned: var(--pt-color-tone-person-bg);
+  --pt-color-kanban-pin: var(--pt-color-status-danger-text);
+  --pt-color-kanban-card-hover: var(--pt-color-bg-subtle);
+  --pt-color-kanban-code: var(--pt-color-text-muted);
+  --pt-color-kanban-due-bg: var(--pt-color-status-danger-bg);
+  --pt-color-kanban-due-border: var(--pt-color-status-danger-border);
+  --pt-color-kanban-due-text: var(--pt-color-status-danger-text);
+  --pt-color-kanban-overdue-bg: var(--pt-color-status-danger-text);
+  --pt-color-kanban-overdue-text: var(--pt-color-status-danger-bg);
+  --pt-color-kanban-priority-low: var(--pt-color-status-success-text);
+  --pt-color-kanban-priority-medium: var(--pt-color-status-success-text);
+  --pt-color-kanban-priority-high: var(--pt-color-status-warning-text);
+  --pt-color-kanban-priority-urgent: var(--pt-color-status-danger-text);
+  --pt-color-kanban-stage-warning: var(--pt-color-status-warning-text);
+}

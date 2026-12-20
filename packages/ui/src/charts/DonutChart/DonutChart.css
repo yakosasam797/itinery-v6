@@ -1,0 +1,82 @@
+/* DonutChart: square plot + list legend beside it; stacks when the chart is narrow. */
+.pt-chart--donut {
+  container: pt-donut-chart / inline-size;
+}
+
+.pt-chart--legend-side .pt-chart__body {
+  display: grid;
+  grid-template-columns: var(--pt-chart-height) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pt-space-3) var(--pt-space-6);
+}
+
+.pt-chart--legend-side[data-state="loading"] .pt-chart__body,
+.pt-chart--legend-side[data-state="empty"] .pt-chart__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pt-chart--donut .pt-chart__plot {
+  width: 100%;
+  max-width: var(--pt-chart-height);
+  justify-self: center;
+}
+
+.pt-chart--donut[data-state="loading"] .pt-chart__plot,
+.pt-chart--donut[data-state="empty"] .pt-chart__plot {
+  max-width: none;
+}
+
+.pt-donut-chart__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pt-space-0-5);
+  padding: 22%; /* stays inside the hole (inner radius 70%) */
+  pointer-events: none;
+  text-align: center;
+}
+
+.pt-donut-chart__value {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-dialog-title-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pt-chart--h-lg .pt-donut-chart__value {
+  font-size: var(--pt-type-record-title-size);
+}
+
+.pt-donut-chart__caption {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-donut-chart__legend-label {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+}
+
+.pt-donut-chart__legend-label .pt-icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+@container pt-donut-chart (max-width: 440px) {
+  .pt-chart--legend-side .pt-chart__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

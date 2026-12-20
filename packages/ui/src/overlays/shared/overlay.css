@@ -1,0 +1,136 @@
+/*
+  Shared overlay anatomy (Modal, Sheet, ConfirmDialog):
+  head (subtle band: title + optional description + close) · body (scrolls) · foot (right-aligned actions).
+*/
+
+.pt-overlay-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-4);
+  padding: var(--pt-space-3-5) var(--pt-space-5);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-overlay-head__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-1);
+  min-width: 0;
+}
+
+.pt-overlay-head__title {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-dialog-title-family);
+  font-size: var(--pt-type-dialog-title-size);
+  font-weight: var(--pt-type-dialog-title-weight);
+  line-height: var(--pt-type-dialog-title-line);
+  letter-spacing: var(--pt-type-dialog-title-tracking);
+  text-wrap: balance;
+}
+
+/* Optional staged-query context; other overlay headers keep title + description. */
+.pt-overlay-head__eyebrow {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-overline-family);
+  font-size: var(--pt-type-overline-size);
+  font-weight: var(--pt-type-overline-weight);
+  line-height: var(--pt-type-body-line);
+  letter-spacing: var(--pt-type-overline-tracking);
+  text-transform: uppercase;
+}
+
+.pt-overlay-head__description {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+  text-wrap: pretty;
+}
+
+.pt-overlay-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--pt-space-5);
+  overscroll-behavior: contain;
+}
+
+/* Modal/Sheet with onSubmit: the form sits between the content and body/footer. */
+.pt-overlay-form {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.pt-overlay-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-3-5) var(--pt-space-5);
+  border-top: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-surface);
+}
+
+/* ---------- motion ---------- */
+@keyframes pt-overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pt-overlay-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes pt-overlay-zoom-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pt-overlay-zoom-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+/* Floating panels (Popover, Menu): small slide away from the anchor. */
+@keyframes pt-float-in-down {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pt-float-in-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pt-float-in-left {
+  from { opacity: 0; transform: translateX(4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pt-float-in-right {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+  .pt-overlay-head,
+  .pt-overlay-foot {
+    padding-inline: var(--pt-space-4);
+  }
+
+  .pt-overlay-body {
+    padding: var(--pt-space-4);
+  }
+}

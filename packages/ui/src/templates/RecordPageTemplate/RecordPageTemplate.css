@@ -1,0 +1,47 @@
+/* RecordPageTemplate: RecordHeader → 12 → (Banner → 12) → TabBar → 20 → content.
+   Sticky contract: the shell's scroll area is the only scroller. Nothing here (page,
+   content, RecordOverviewLayout) may set overflow/contain, so a direct-child
+   `<TableFooter sticky />` sticks to the bottom of the viewport and a DataTable head sticks
+   to the top. (A Panel clips its body — tables inside Panels do not stick.) */
+.pt-record-page {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-bottom: var(--pt-space-8);
+}
+
+.pt-record-page__header,
+.pt-record-page__banner,
+.pt-record-page__tabs {
+  flex: none;
+  min-width: 0;
+}
+
+.pt-record-page__banner,
+.pt-record-page__tabs {
+  margin-top: var(--pt-space-3);
+}
+
+.pt-record-page__content {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin-top: var(--pt-space-5);
+}
+
+/* A nested list (toolbar + DataTable + TableFooter) inside a record tab bleeds like a list page. */
+.pt-record-page__content > .pt-table,
+.pt-record-page__content > .pt-table-footer,
+.pt-record-page__content > .pt-bulk-bar {
+  margin-inline: calc(var(--pt-page-pad) * -1);
+}
+
+.pt-record-page__content > .pt-list-toolbar + .pt-table {
+  margin-top: var(--pt-space-4);
+}
+
+.pt-record-page:has(.pt-record-page__content > .pt-table-footer:last-child) {
+  padding-bottom: 0;
+}

@@ -1,0 +1,15 @@
+/* V4 · E (version=q) only — "Price for each family" in "Your trip price": each family's TCS under its price and
+   the trip price the families add up to. Rendered only with data-e / .cx-e-*, so B, C and D never match. */
+
+.cx-b-family-totals[data-e] dd { display: grid; justify-items: end; }
+.cx-b-family-totals[data-e] dd span { color: var(--cx-b-option-muted, var(--cx-muted)); font-size: var(--pt-type-caption-size); font-weight: 400; }
+.cx-b-family-totals dl > .cx-e-family-together {
+  margin-block-start: var(--pt-space-1); padding-block-start: var(--pt-space-2);
+  border-block-start: 1px dashed var(--cx-b-option-edge, var(--cx-rule));
+}
+.cx-e-family-together dt { color: var(--cx-b-option-muted, var(--cx-muted)); font-weight: 600; }
+.cx-e-family-together dd { font-weight: 700; }
+
+[data-customer-template="heritage-atlas"] .cx-e-family-together dt { font-variant: small-caps; }
+[data-customer-template="journey-rajasthan"] .cx-e-family-together { border-block-start-color: var(--cx-action); }
+[data-customer-template="journey-bali"] .cx-e-family-together dd { font-family: var(--cx-font-display); }

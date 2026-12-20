@@ -1,0 +1,231 @@
+/* Shared chart chrome (all chart components).
+   The library renders SVG whose paints are var(--pt-color-chart-*) presentation attributes,
+   so theme changes repaint without JavaScript. Guides inherit `color` and the font from here. */
+.pt-chart {
+  --pt-chart-height: var(--pt-size-chart-md);
+  /* Built-in tooltip chrome reads these (TanStack Charts tooltip variables). Surface card like Popover. */
+  --ts-chart-tooltip-background: var(--pt-color-chart-tooltip-bg);
+  --ts-chart-tooltip-color: var(--pt-color-chart-tooltip-text);
+  --ts-chart-tooltip-border: 1px solid var(--pt-color-chart-tooltip-border);
+  --ts-chart-tooltip-border-radius: var(--pt-radius-md);
+  --ts-chart-tooltip-shadow: var(--pt-shadow-menu);
+  --ts-chart-tooltip-padding: var(--pt-space-2-5) var(--pt-space-3);
+  --ts-chart-tooltip-font: 500 var(--pt-type-caption-size) / 1.35 var(--pt-font-sans);
+  --ts-chart-tooltip-max-width: var(--pt-size-popover-sm);
+
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-3);
+  color: var(--pt-color-chart-label);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-chart--h-sm { --pt-chart-height: var(--pt-size-chart-sm); }
+.pt-chart--h-md { --pt-chart-height: var(--pt-size-chart-md); }
+.pt-chart--h-lg { --pt-chart-height: var(--pt-size-chart-lg); }
+
+.pt-chart__body {
+  min-width: 0;
+}
+
+.pt-chart__plot {
+  position: relative;
+  min-width: 0;
+  height: var(--pt-chart-height);
+}
+
+.pt-chart__host {
+  /* Tick labels are SVG text: keep them Public Sans at the caption size. */
+  font-family: var(--pt-type-body-family);
+}
+
+.pt-chart__host svg {
+  border-radius: var(--pt-radius-xs);
+}
+
+.pt-chart__host svg:focus {
+  outline: none;
+}
+
+.pt-chart__host svg:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-chart__skeleton {
+  display: block;
+}
+
+/* The chart (or its ChartCard) is already the card: the empty state renders bare,
+   the same treatment Panel gives an EmptyState in its body. */
+.pt-chart__plot > .pt-chart__empty {
+  height: 100%;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ---- legend ---- */
+.pt-chart__legend {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1-5) var(--pt-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-chart__legend-item {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  font-weight: 500;
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-chart__legend-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-chart__legend-value {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+.pt-chart__legend-share {
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+/* List legend (donut): one ruled row per slice, value + share right-aligned. */
+.pt-chart__legend--list {
+  display: grid;
+  gap: 0;
+  align-content: center;
+}
+
+.pt-chart__legend--list .pt-chart__legend-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: var(--pt-space-2);
+  padding-block: var(--pt-space-1-5);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-chart__legend--list .pt-chart__legend-item:last-child {
+  border-bottom: 0;
+}
+
+/* Row of the slice focused in the chart (hover / arrow keys). */
+.pt-chart__legend--list .pt-chart__legend-item[data-active="true"] {
+  margin-inline: calc(var(--pt-space-2) * -1);
+  padding-inline: var(--pt-space-2);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-chart__legend--list .pt-chart__legend-share {
+  min-width: 4ch;
+  text-align: right;
+}
+
+.pt-chart__swatch {
+  width: 8px; /* geometric: legend/tooltip key */
+  height: 8px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--pt-chart-swatch);
+}
+
+/* ---- tooltip body (rendered inside the library's tooltip surface) ---- */
+.pt-chart-tooltip__content {
+  display: grid;
+  min-width: var(--pt-size-menu-min);
+  gap: var(--pt-space-1-5);
+}
+
+.pt-chart-tooltip__title {
+  color: var(--pt-color-chart-tooltip-text);
+  font-weight: 600;
+}
+
+.pt-chart-tooltip__rows {
+  display: grid;
+  gap: var(--pt-space-1);
+}
+
+.pt-chart-tooltip__row {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--pt-space-2);
+}
+
+.pt-chart-tooltip__label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-chart-tooltip__value {
+  color: var(--pt-color-chart-tooltip-text);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pt-chart-tooltip__row[data-active="true"] .pt-chart-tooltip__label {
+  color: var(--pt-color-chart-tooltip-text);
+  font-weight: 600;
+}
+
+.pt-chart-tooltip__row[data-active="true"] .pt-chart-tooltip__value {
+  font-weight: var(--pt-type-mono-money-weight);
+}
+
+.pt-chart-tooltip__row--total {
+  margin-top: var(--pt-space-0-5);
+  padding-top: var(--pt-space-1-5);
+  border-top: 1px solid var(--pt-color-chart-tooltip-border);
+}
+
+.pt-chart-tooltip__row--total .pt-chart-tooltip__label {
+  color: var(--pt-color-chart-tooltip-text);
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .pt-chart__swatch {
+    forced-color-adjust: none;
+  }
+}
+
+/* onSelect set: bars/points (and the hover band that selects them) can be activated. */
+.pt-chart[data-selectable="true"] .pt-chart__host svg {
+  cursor: pointer;
+}

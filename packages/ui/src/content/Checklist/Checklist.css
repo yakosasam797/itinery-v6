@@ -1,0 +1,124 @@
+/* Checklist: prototype .vendor-setup. Header row = title (left) + count (right); the
+   progress bar runs full width under it, so nothing re-aligns when a rail is narrow. */
+.pt-checklist {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.pt-checklist--framed {
+  padding: var(--pt-space-4) var(--pt-space-5) var(--pt-space-2);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+}
+
+/* Inside a Panel the panel is the card. */
+.pt-panel__body > .pt-checklist--framed {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.pt-checklist__head {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--pt-space-1) var(--pt-space-3);
+}
+
+.pt-checklist__title {
+  min-width: 0;
+  grid-column: 1;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-section-title-family);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  line-height: var(--pt-type-section-title-line);
+  letter-spacing: var(--pt-type-section-title-tracking);
+}
+
+.pt-checklist__count {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+.pt-checklist__description {
+  max-width: 52rem;
+  grid-column: 1 / -1;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.pt-checklist__meter {
+  width: 100%;
+  margin-top: var(--pt-space-3);
+}
+
+.pt-checklist__list {
+  margin: var(--pt-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-checklist__item {
+  display: flex;
+  min-width: 0;
+  min-height: calc(var(--pt-size-control-xs) + var(--pt-space-4)); /* same height with or without an xs action */
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  padding: var(--pt-space-2) 0;
+  border-top: 1px solid var(--pt-color-border-default);
+}
+
+.pt-checklist__check {
+  flex: none;
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-checklist__item[data-done] .pt-checklist__check {
+  color: var(--pt-color-status-success-text);
+}
+
+.pt-checklist__copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-checklist__label {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-checklist__item[data-done] .pt-checklist__label {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-checklist__item-description {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-checklist__action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-2);
+}

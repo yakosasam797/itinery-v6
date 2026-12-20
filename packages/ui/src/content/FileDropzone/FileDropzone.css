@@ -1,0 +1,117 @@
+/* FileDropzone: prototype .anchored-import__file — dashed when empty, solid teal when chosen. */
+.pt-file-dropzone {
+  display: grid;
+  min-width: 0;
+  gap: var(--pt-space-1-5);
+}
+
+.pt-file-dropzone__target {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  min-height: calc(var(--pt-space-14) + var(--pt-space-2)); /* 64px */
+  padding: var(--pt-space-2-5) var(--pt-space-3);
+  border: 1px dashed var(--pt-color-border-strong);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-subtle);
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-file-dropzone__target:hover,
+.pt-file-dropzone__target[data-state="dragging"] {
+  border-color: var(--pt-color-action-primary);
+  background: var(--pt-color-action-primary-soft);
+}
+
+.pt-file-dropzone__target[data-state="selected"] {
+  border-style: solid;
+  border-color: var(--pt-color-action-primary);
+  background: var(--pt-color-action-primary-soft);
+}
+
+.pt-file-dropzone__target[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pt-file-dropzone__target:has(.pt-file-dropzone__input:focus-visible) {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-file-dropzone__icon {
+  display: grid;
+  width: calc(var(--pt-size-avatar-md) + var(--pt-space-0-5)); /* 34px */
+  height: calc(var(--pt-size-avatar-md) + var(--pt-space-0-5));
+  place-items: center;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-link);
+}
+
+.pt-file-dropzone__copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-file-dropzone__prompt,
+.pt-file-dropzone__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-file-dropzone__browse-link {
+  color: var(--pt-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* The whole empty card opens the picker. */
+.pt-file-dropzone__browse-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pt-file-dropzone__meta {
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-file-dropzone__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+}
+
+.pt-file-dropzone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pt-file-dropzone__error {
+  color: var(--pt-color-status-danger-text);
+  font-size: var(--pt-type-caption-size);
+}

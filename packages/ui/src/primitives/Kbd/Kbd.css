@@ -1,0 +1,15 @@
+.pt-kbd {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 1px 5px; /* tight key cap */
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: var(--pt-type-mono-weight);
+  line-height: 1.4;
+  white-space: nowrap;
+}

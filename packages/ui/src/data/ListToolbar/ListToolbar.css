@@ -1,0 +1,72 @@
+/*
+  ListToolbar — prototype directory toolbar: search 1fr | scope 312px | Filters | Sort | actions,
+  gap 8px, every control 36px. Chips row 10px below, only when filters are active.
+  Narrow (< 760px container): search takes the first row. < 480px: icon-only triggers.
+*/
+
+.pt-list-toolbar {
+  container: pt-list-toolbar / inline-size;
+  --pt-list-toolbar-scope: 312px; /* prototype location field width */
+  min-width: 0;
+}
+
+.pt-list-toolbar__row {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.pt-list-toolbar__row[data-scope] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--pt-list-toolbar-scope));
+}
+
+.pt-list-toolbar__search,
+.pt-list-toolbar__scope {
+  min-width: 0;
+}
+
+.pt-list-toolbar__scope > * {
+  width: 100%;
+}
+
+.pt-list-toolbar__slot {
+  display: flex;
+  justify-self: start;
+  min-width: 0;
+}
+
+.pt-list-toolbar__actions {
+  gap: var(--pt-space-2);
+}
+
+.pt-list-toolbar__chips {
+  margin-top: var(--pt-space-2-5);
+}
+
+.pt-list-toolbar__chips:empty {
+  display: none;
+}
+
+@container pt-list-toolbar (max-width: 759px) {
+  /* search on its own row; scope (flexible) + triggers share the second row */
+  .pt-list-toolbar__row,
+  .pt-list-toolbar__row[data-scope] {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .pt-list-toolbar__search {
+    flex: 1 1 100%;
+  }
+
+  .pt-list-toolbar__scope {
+    flex: 1 1 0;
+  }
+
+  .pt-list-toolbar__slot {
+    flex: none;
+  }
+}

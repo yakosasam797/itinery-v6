@@ -1,0 +1,220 @@
+.customer-trip[data-layout="travel-editorial"] {
+  --editorial-blue: color-mix(in srgb, var(--pt-color-chart-3) 75%, var(--pt-color-text-primary));
+  --editorial-water: color-mix(in srgb, var(--pt-color-chart-8) 9%, var(--pt-color-bg-surface));
+  --pt-color-border-work: color-mix(in srgb, var(--pt-color-chart-8) 28%, var(--pt-color-bg-surface));
+}
+
+.customer-trip[data-layout="travel-editorial"] .travel-editorial__cover {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  grid-template-areas: "heading feature" "inset feature";
+  grid-template-rows: auto 1fr;
+  gap: var(--pt-space-4) clamp(var(--pt-space-5), 4cqi, var(--pt-space-12));
+  align-items: start;
+  background: none;
+}
+.travel-editorial__cover[data-has-inset="false"] { grid-template-areas: "heading feature"; }
+.customer-trip[data-layout="travel-editorial"] .travel-editorial__cover[data-has-cover="false"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "heading";
+}
+.travel-editorial__headline {
+  grid-area: heading;
+  min-inline-size: 0;
+  padding-block-start: clamp(var(--pt-space-3), 3.2cqi, var(--pt-space-10));
+}
+.travel-editorial__headline .customer-trip__title { padding: 0; }
+.travel-editorial__headline h1 {
+  max-inline-size: 13ch;
+  font-size: clamp(calc(var(--pt-type-record-title-size) * 1.35), 5.9cqi, calc(var(--pt-type-record-title-size) * 2.75));
+  line-height: 1.01;
+  color: var(--editorial-blue);
+  text-wrap: balance;
+}
+.travel-editorial__headline .customer-trip__facts { row-gap: var(--pt-space-2); }
+.travel-editorial__feature {
+  grid-area: feature;
+  min-inline-size: 0;
+}
+.travel-editorial__main-image {
+  block-size: clamp(24rem, 43cqi, 38rem);
+}
+.travel-editorial__main-image button,
+.travel-editorial__inset button,
+.travel-editorial__day-image button {
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xl);
+  background: var(--pt-color-bg-subtle);
+  overflow: clip;
+  cursor: zoom-in;
+}
+.travel-editorial__main-image img,
+.travel-editorial__inset img,
+.travel-editorial__day-image img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.travel-editorial__main-image img { object-position: 60% 50%; }
+.travel-editorial__feature-note {
+  display: grid;
+  gap: var(--pt-space-1);
+  padding-block: var(--pt-space-3);
+  justify-items: start;
+  font-size: var(--pt-type-body-sm-size);
+  color: var(--pt-color-text-secondary);
+}
+.travel-editorial__feature-note a { font-weight: var(--pt-type-body-strong-weight); }
+.travel-editorial__feature-note p {
+  font-family: var(--pt-font-display);
+  font-weight: var(--pt-type-section-title-weight);
+  font-size: clamp(var(--pt-type-section-title-size), 2cqi, var(--pt-type-record-title-size));
+  line-height: 1.12;
+  color: var(--editorial-blue);
+}
+.travel-editorial__inset {
+  grid-area: inset;
+  margin-block-start: var(--pt-space-2);
+  max-inline-size: 25rem;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: clamp(13rem, 21cqi, 19rem);
+}
+.travel-editorial__inset button {
+  border-radius: 29% 12% 34% 8% / 31% 10% 39% 12%;
+}
+.travel-editorial__inset figcaption,
+.travel-editorial__day-image figcaption {
+  padding-block-start: var(--pt-space-2);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+@supports (clip-path: shape(from 0 0, line to 100% 0, line to 100% 100%, close)) {
+  .travel-editorial__feature { position: relative; }
+  .travel-editorial__main-image button {
+    clip-path: shape(
+      from 7% 0%, line to 92% 0%,
+      curve to 100% 10% with 100% 0%, line to 100% 91%,
+      curve to 92% 100% with 100% 100%, line to 60% 100%,
+      curve to 47% 85% with 47% 100%, line to 47% 74%,
+      curve to 39% 64% with 47% 65%, line to 14% 64%,
+      curve to 0% 48% with 0% 64%, line to 0% 9%,
+      curve to 7% 0% with 0% 0%, close
+    );
+  }
+  .travel-editorial__main-image:focus-within {
+    outline: 2px solid var(--pt-color-focus);
+    outline-offset: 2px;
+    border-radius: var(--pt-radius-xl);
+  }
+  .travel-editorial__feature-note {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 69%;
+    inline-size: 40%;
+    max-block-size: 33%;
+    overflow-wrap: anywhere;
+    padding: var(--pt-space-2) 0;
+  }
+  .travel-editorial__feature-note p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+.travel-editorial__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-5);
+  margin-block: var(--pt-space-7);
+  padding-block: var(--pt-space-5);
+  border-block: 1px solid var(--pt-color-border-work);
+}
+.travel-editorial__summary > .customer-trip__intro { flex: 1 1 24rem; }
+.travel-editorial__summary .customer-trip__quote {
+  flex: 0 1 21rem;
+  background: var(--editorial-water);
+}
+.travel-editorial__journey h2 {
+  margin-block-end: var(--pt-space-4);
+  font-size: clamp(var(--pt-type-page-title-size), 3cqi, calc(var(--pt-type-record-title-size) * 1.3));
+  letter-spacing: var(--pt-type-page-title-tracking);
+}
+.travel-editorial__days { display: grid; gap: var(--pt-space-6); }
+.travel-editorial__day {
+  padding-block-end: var(--pt-space-4);
+  border-block-end: 1px solid var(--pt-color-border-work);
+}
+.travel-editorial__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--pt-space-5) clamp(var(--pt-space-5), 4cqi, var(--pt-space-12));
+  align-items: center;
+}
+.travel-editorial__spread:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
+.travel-editorial__day:nth-child(even) .travel-editorial__spread:has(figure) {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+.travel-editorial__day:nth-child(even) .travel-editorial__day-image { grid-column: 1; grid-row: 1; }
+.travel-editorial__day-text { min-inline-size: 0; }
+.travel-editorial__day-text h3 {
+  margin-block: var(--pt-space-2);
+  font-size: clamp(var(--pt-type-page-title-size), 3cqi, calc(var(--pt-type-record-title-size) * 1.2));
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+.travel-editorial__date,
+.travel-editorial__location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+  font-size: var(--pt-type-body-sm-size);
+  color: var(--editorial-blue);
+}
+.travel-editorial__description {
+  margin-block-start: var(--pt-space-2);
+  max-inline-size: 62ch;
+  white-space: pre-line;
+}
+.travel-editorial__day-image {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: clamp(13rem, 25cqi, 19rem);
+}
+.travel-editorial__day-image button { border-radius: 8% 26% 8% 27% / 14% 37% 12% 33%; }
+.travel-editorial__day:nth-child(even) .travel-editorial__day-image button { border-radius: 27% 8% 29% 8% / 33% 12% 37% 12%; }
+.travel-editorial__day .customer-trip__services { margin-block-start: var(--pt-space-4); }
+.travel-editorial__day .customer-trip__service:last-child { border-block-end: 0; }
+
+@media screen {
+@container customer-trip (max-width: 44rem) {
+  .customer-trip[data-layout="travel-editorial"] .travel-editorial__cover {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "heading" "feature" "inset";
+  }
+  .travel-editorial__headline { padding-block-start: 0; }
+  .travel-editorial__headline h1 { max-inline-size: 19ch; }
+  .travel-editorial__main-image { block-size: clamp(18rem, 101cqi, 25rem); }
+  .travel-editorial__inset { inline-size: min(84%, 24rem); justify-self: end; }
+  .travel-editorial__feature-note { font-size: var(--pt-type-body-sm-size); }
+  .travel-editorial__summary .customer-trip__quote { flex-basis: 100%; }
+  .travel-editorial__spread, .travel-editorial__day:nth-child(even) .travel-editorial__spread:has(figure) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .travel-editorial__day-image { grid-row: 1; }
+}
+}

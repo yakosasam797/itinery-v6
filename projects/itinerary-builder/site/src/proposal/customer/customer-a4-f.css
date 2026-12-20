@@ -1,0 +1,652 @@
+/* V4 · F (version=r) only — A4 PDF pages for the four customer templates.
+   Every rule sits under .cx-itinerary[data-version="f"] (set only when isVariantF()), so A–E print exactly as before.
+   Rules: days and sections flow across pages; only small units (a photo with its caption, a stay card,
+   a transfer row, a price row, a payment step) stay whole; headings never sit alone at a page foot.
+   Geometry is in mm/pt (paper units); colours, radii and type faces come from the template's --cx-* variables. */
+
+@media print {
+  /* Page: A4, 14 mm top, 15 mm sides, 18 mm foot for the running footer.
+     PrintPageBrand writes "agency · trip title" into @bottom-left; the counter sits on the right. */
+  @page cx-f-a4 {
+    size: A4;
+    margin: 14mm 15mm 18mm;
+    background: var(--cx-print-paper);
+    @bottom-left {
+      vertical-align: top; padding-top: 6mm;
+      font: 8pt/1.2 system-ui, sans-serif; color: var(--pt-color-text-muted);
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      vertical-align: top; padding-top: 6mm;
+      font: 8pt/1.2 system-ui, sans-serif; color: var(--pt-color-text-muted);
+    }
+  }
+  @page cx-f-a4:first {
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  html:has(.cx-itinerary[data-version="f"]) { page: cx-f-a4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .cx-itinerary[data-version="f"] {
+    --cx-f-page: 265mm; /* A4 height minus the page margins */
+    --cx-f-gap: 8mm;   /* between major sections: one rhythm for every section heading */
+    padding: 0; box-decoration-break: slice; font-size: 9.5pt; line-height: 1.38;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    orphans: 3; widows: 3;
+
+    & :is(p, li, dd) { orphans: 3; widows: 3; }
+
+    /* ── Screen-only things ─────────────────────────────────────────────────── */
+    & :is(.cx-screen, .cx-more, .cx-cover-whatsapp, .cx-b-tier-switch, .cx-b-option-switch, .cx-d-col-switch,
+      .cx-d-alts, .cx-d-compare, .cx-b-compare-print, .cx-b-compare, .cx-b-cover-options a, .pt-button,
+      .cx-decision, .cx-b-decision, .cx-photo-viewer, [role="dialog"], dialog, .cx-rail-dots, .cx-skip,
+      .cx-e-payment-shares-link) { display: none !important; }
+
+    /* ── Breaks: let big blocks flow; keep only small units whole ──────────── */
+    & :is(.cx-section, .cx-b-stays, .cx-b-transport, .cx-c-stay-list, .cx-c-moves, .cx-d-col-list, .cx-breakdown,
+      .cx-breakdown-detail, .cx-breakdown-parts, .cx-breakdown-part, .cx-breakdown-person, .cx-breakdown-summary,
+      .cx-terms, .cx-terms-grid, .cx-b-payments, .cx-b-payment-cards, .cx-day, .cx-day-opening, .cx-places,
+      .cx-route, .cx-b-print-postcards, details) { break-inside: auto; }
+    & :is(h1, h2, h3, h4, header, .cx-c-heading, .cx-day-header, .cx-ledger-count, .cx-chapter-rail,
+      .cx-breakdown-lede, .cx-b-lede, .cx-route-head) { break-after: avoid; }
+    & :is(figure, .cx-picture, .cx-c-stay, .cx-c-move, .cx-d-col-row, .cx-b-payment-card,
+      .cx-b-payment-steps li, .cx-breakdown-item li, .cx-price-lines > div, .cx-b-family-totals dl > div,
+      .cx-entry, .cx-route-stop, .cx-planner, .cx-print-planner, .cx-b-print-ready, .cx-terms details,
+      .cx-e-rooms-family, .cx-guests) { break-inside: avoid; }
+    & .cx-section + .cx-section { margin-block-start: 0; }
+
+    /* Photos: never taller than a third of a page unless a rule below says so. */
+    & .cx-picture { display: block; overflow: hidden; }
+    & .cx-picture img { display: block; width: 100%; height: 100%; object-fit: cover; max-block-size: none; }
+    & .cx-print-extras p { font-size: 8pt; line-height: 1.35; color: var(--cx-muted); overflow-wrap: anywhere; }
+
+    /* ── Cover: page 1 on its own, filled like the template's cover ────────── */
+    & .cx-cover { break-after: page; break-inside: avoid; }
+    & .cx-b-cover-options p { margin: 0; color: var(--cx-muted); }
+    /* The cover (Bali: the facts under it) prints the screen's option cards (both options with their trip price, this PDF's one marked)
+       instead of the one-line "Option: Comfort" note. */
+    & :is(.cx-b-cover-options, .cx-price) .cx-option-picker.cx-screen { display: grid !important; gap: 2mm; }
+    & .cx-b-cover-options .cx-option-picker + .cx-b-print-option, & .cx-price > div:has(> .cx-option-picker) + .cx-paper { display: none; }
+    & :is(.cx-b-cover-options, .cx-price) .cx-option-picker .cx-option { min-block-size: 0; }
+
+    /* ── Route ("Your route" / "Your stops"): left to right, like the wide screen ── */
+    & .cx-route { --cx-route-gap: 3mm; }
+    & .cx-route .cx-route-head { margin-block-end: 4mm; }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-list {
+      grid-template-columns: var(--cx-route-columns); grid-template-rows: auto auto; column-gap: var(--cx-route-gap); overflow: visible;
+    }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) :is(.cx-route-stop, .cx-route-link) {
+      display: grid; grid-row: span 2; grid-template-rows: subgrid;
+    }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-link {
+      grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "photo photo" "num copy";
+      align-items: start; row-gap: 2.5mm; padding: 0;
+    }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-stop::before { content: none; }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-photo { align-self: center; }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-stop[data-kind="visit"] .cx-route-photo { width: min(100%, 22mm); }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-dot {
+      grid-area: photo; align-self: center; position: relative; display: block; width: 100%; height: 0;
+    }
+    & .cx-route:is([data-route="guide"], [data-route="bali"]) .cx-route-stop:not(:last-child) .cx-route-dot::after {
+      content: ""; position: absolute; inset-inline: 50% calc(-1 * var(--cx-route-gap) - 50%);
+      inset-block-start: calc(var(--cx-route-line-width) / -2); border-block-start: var(--cx-route-line-width) solid var(--cx-route-line);
+    }
+    & .cx-route[data-route="guide"] .cx-route-stop:is([data-kind="visit"], :has(+ [data-kind="visit"])) .cx-route-dot::after,
+    & .cx-route[data-route="bali"] .cx-route-stop:not(:last-child) .cx-route-dot::after { border-block-start-style: dashed; }
+    & .cx-route .cx-route-photo { box-shadow: none; }
+
+    & .cx-route[data-route="rajasthan"] .cx-route-head { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+    & .cx-route[data-route="rajasthan"] .cx-route-list {
+      grid-template-columns: var(--cx-route-columns); grid-template-rows: repeat(4, auto); column-gap: 4mm; overflow: visible;
+    }
+    & .cx-route[data-route="rajasthan"] :is(.cx-route-stop, .cx-route-link) { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    & .cx-route[data-route="rajasthan"] .cx-route-link {
+      grid-template-columns: minmax(0, 1fr); grid-template-areas: "num" "photo" "dot" "copy"; align-items: start; row-gap: 2.5mm; padding: 0;
+    }
+    & .cx-route[data-route="rajasthan"] .cx-route-stop::before { content: none; }
+    & .cx-route[data-route="rajasthan"] .cx-route-number { font-size: 20pt; }
+    & .cx-route[data-route="rajasthan"] .cx-route-photo { align-self: end; }
+    & .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-photo { justify-self: start; width: 100%; }
+    & .cx-route[data-route="rajasthan"] .cx-route-dot { grid-area: dot; position: relative; display: block; width: 100%; height: 3mm; }
+    & .cx-route[data-route="rajasthan"] .cx-route-dot::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 3mm; border-radius: var(--pt-radius-pill); background: var(--cx-action);
+    }
+    & .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-dot::before {
+      background: var(--cx-surface-warm); box-shadow: inset 0 0 0 var(--cx-route-line-width) var(--cx-action);
+    }
+    & .cx-route[data-route="rajasthan"] .cx-route-stop:not(:last-child) .cx-route-dot::after {
+      content: ""; position: absolute; inset-block-start: calc(50% - var(--cx-route-line-width) / 2);
+      inset-inline: 4mm -3mm; border-block-start: var(--cx-route-line-width) solid var(--cx-route-line);
+    }
+    & .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-dot::after,
+    & .cx-route[data-route="rajasthan"] .cx-route-stop:has(+ [data-kind="visit"]) .cx-route-dot::after { border-block-start-style: dashed; }
+
+    /* "N days at a glance" list stays compact. */
+    & .cx-print-contents { break-inside: avoid; padding-block: 0; }
+    & .cx-print-contents li { padding-block: .6mm; }
+
+    /* ── Days: shared ─────────────────────────────────────────────────────── */
+    & .cx-day-header { break-inside: avoid; }
+    & .cx-day-header h3 { font-size: 14pt; }
+    & .cx-entry { padding-block: 1mm; border-block-start: 0; }
+    & :is(.cx-entry p, .cx-meta, .cx-weather, .cx-entry-time, .cx-b-tonight) { font-size: 8.5pt; }
+    /* A day's last line ("Tonight: …") never starts a page on its own. */
+    & .cx-b-tonight { break-before: avoid; }
+    & .cx-weather-chip { min-height: 0; padding-block: .6mm; }
+
+    /* ── Where you'll stay / Getting around (C cards) ───────────────────────── */
+    & .cx-c-heading { margin-block-end: 3mm; }
+    /* Cards are inline grids: an inline box is never split, so a row that does not fit moves whole to the next page.
+       Chromium ignores orphans for such rows, so the heading carries an invisible reserve (padding, cancelled by an
+       equal negative margin) the height of one card row: it can only stand where its first row fits under it. */
+    & :is(.cx-c-stays, .cx-c-transport) { --cx-f-keep: 30mm; display: block; }
+    & .cx-c-stays { --cx-f-keep: 92mm; }
+    & :is(.cx-c-stays, .cx-c-transport) > .cx-c-heading {
+      break-inside: avoid; padding-block-end: var(--cx-f-keep); margin-block-end: calc(3mm - var(--cx-f-keep));
+    }
+    & :is(.cx-c-stay-list, .cx-c-moves) { display: block; line-height: 0; orphans: 1; widows: 1; }
+    & :is(.cx-c-stay, .cx-c-move) { vertical-align: top; box-sizing: border-box; line-height: 1.38; text-align: start; }
+    & .cx-c-stay { display: inline-grid; inline-size: calc(50% - 2mm); margin-block-end: 4mm; box-shadow: none; }
+    & .cx-c-stay:nth-child(odd) { margin-inline-end: 4mm; }
+    & .cx-c-stay .cx-c-media { aspect-ratio: auto; block-size: 27mm; }
+    & .cx-c-stay .cx-c-body { padding: 2.5mm 3mm 3mm; gap: 1.2mm; }
+    & .cx-c-body h3 { font-size: 11.5pt; }
+    & :is(.cx-c-place, .cx-c-when, .cx-c-chips li, .cx-c-facts, .cx-c-note, .cx-e-rooms) { font-size: 8pt; }
+    & .cx-c-chips { gap: 1.2mm; }
+    & .cx-c-chips li { min-height: 0; padding: .6mm 2mm; }
+    & .cx-c-badge { box-shadow: none; font-size: 7.5pt; }
+    & .cx-e-rooms { gap: 1mm; padding-block-start: 1.5mm; margin-block-start: 0; line-height: 1.3; }
+    & .cx-e-rooms-family { gap: .5mm; }
+    & .cx-e-rooms ul { gap: .3mm; }
+    & .cx-e-rooms-away { padding: 1mm 2mm; }
+    & .cx-c-move {
+      display: inline-grid; inline-size: 100%; margin-block-end: 3mm;
+      grid-template-columns: 34mm minmax(0, 1fr) minmax(0, .8fr); grid-template-rows: auto auto 1fr;
+      gap: 1.2mm 4mm; padding: 3mm; box-shadow: none; align-items: start;
+    }
+    & .cx-c-move .cx-c-body { display: contents; }
+    & .cx-c-move .cx-c-media { grid-row: 1 / -1; aspect-ratio: 4 / 3; }
+    & .cx-c-move :is(.cx-c-when, h3, .cx-c-facts) { grid-column: 2; margin: 0; }
+    & .cx-c-move .cx-c-body h3 { font-size: 11pt; }
+    & .cx-c-move .cx-c-note { grid-column: 3; grid-row: 1 / -1; align-self: center; padding-inline-start: 3mm; border-inline-start: 1px solid var(--cx-rule); }
+
+    /* Compare columns: see the "Where you'll stay / Getting around, options side by side" block at the end. */
+
+    /* ── Your trip price, the breakdown, payments, terms ──────────────────── */
+    & .cx-b-checkout { break-before: auto; padding-block: 0; margin-block: var(--cx-f-gap) 0; }
+    /* The price card and "at a glance" stay on one page together, as one block on screen (about 120 mm). */
+    & .cx-b-checkout { break-inside: avoid; }
+    & .cx-price { break-inside: avoid; box-decoration-break: clone; }
+    & .cx-price > :is(h2, .cx-paper, .cx-price-total, .cx-price-for, div:empty) { break-after: avoid; }
+    & .cx-price > :last-child { break-before: avoid; }
+    & .cx-price .cx-b-family-totals { break-inside: avoid; }
+    & .cx-breakdown, & .cx-breakdown:not([data-expanded]) { break-before: auto; margin-block: var(--cx-f-gap) 0; }
+    & .cx-breakdown-cards { gap: 3mm; }
+    & .cx-breakdown-cards { break-before: avoid; }
+    & .cx-breakdown-person { break-inside: auto; box-decoration-break: clone; }
+    & .cx-breakdown-person > :first-child { break-before: avoid; break-after: avoid; break-inside: avoid; }
+    /* One traveller's lines ("Child · 9" and its four parts) never split; the open/close chevron is screen-only. */
+    & .cx-b-person-details { break-inside: avoid; }
+    & .cx-b-person-details summary svg { display: none; }
+    & .cx-b-payments { margin-block-start: var(--cx-f-gap); padding-block: 0; }
+    & .cx-b-payment-cards { columns: auto; column-count: auto; }
+    & .cx-b-terms { padding-block: 0; margin-block-start: var(--cx-f-gap); }
+    & .cx-b-terms .cx-terms { break-inside: auto; }
+    & .cx-b-terms .cx-terms h2 { break-after: avoid; }
+    /* A hotel's lines in the breakdown may continue on the next page; its name and subtotal never sit alone. */
+    & .cx-breakdown-item { break-inside: auto; padding-block: .7mm; }
+    & .cx-breakdown-item > :first-child { break-inside: avoid; break-after: avoid; }
+    /* Sign-off (markup: PrintSignoffF; layout in the closing block at the end): the photo credits may run on,
+       one paragraph per column ("photo · author · licence; next …") instead of one per line. */
+    & .cx-print-credits { break-inside: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 5mm; font-size: 6.5pt; line-height: 1.25; }
+    & .cx-print-credits li { display: inline; }
+    & .cx-print-credits li:not(:last-child)::after { content: ";  "; }
+    & .cx-b-payment-foot { margin-block-end: 2mm; }
+
+    /* Price card at the screen's scale: the total is the display numeral, rows breathe between their rules,
+       and "Your option at a glance" leads with the option name in the display face. */
+    & .cx-price .cx-price-total { font-size: 28pt; line-height: 1.05; }
+    & .cx-price .cx-price-lines > div { padding-block: 2mm; }
+    & .cx-b-checkout .cx-b-glance { gap: 1.5mm; padding: 4mm; }
+    & .cx-b-checkout .cx-b-glance > strong { font: var(--cx-display-weight) 15pt/1.2 var(--cx-font-display); }
+    & .cx-b-checkout .cx-b-glance :is(p:not(.cx-b-when), li) { font-size: 9pt; }
+
+    /* What's included: the screen's two columns of ruled items. */
+    & .cx-b-closing .cx-terms { display: grid; gap: 2mm; }
+    & .cx-b-closing .cx-terms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8mm; align-items: start; }
+    & .cx-b-terms .cx-terms details { border-block-start: 1px solid var(--cx-rule); }
+    & .cx-b-terms .cx-terms summary { padding-block: 2.5mm 1.2mm; font-size: 10pt; }
+    & .cx-b-terms .cx-terms :is(p, .cx-terms-items) { padding-block: 0 3mm; font-size: 9pt; line-height: 1.45; }
+    & .cx-b-terms .cx-terms--long > .cx-terms-grid { display: block; }
+    & .cx-b-terms .cx-terms--long details { break-inside: auto; }
+    & .cx-b-terms .cx-terms--long summary { break-after: avoid; }
+    & .cx-b-terms .cx-terms--long details > :is(p, .cx-terms-items) { max-inline-size: none; }
+
+    /* Past guests: one row of photos. */
+    & .cx-guests { padding-block: 0; margin-block-start: var(--cx-f-gap); }
+    & .cx-guests-track .cx-picture { height: 26mm; }
+  }
+
+  /* ── Trip guide: the screen cover (title column 1.15 : 1 photo column, the photo as tall as the title column),
+     then the route on the same page; days as on screen: photo column (4 : 5) with its small photos under it. ── */
+  .cx-itinerary[data-version="f"][data-customer-template="trip-guide"] {
+    & .cx-guide-cover {
+      min-block-size: 0; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8mm; align-items: stretch;
+      padding-block: 0 2mm; break-after: auto;
+    }
+    & .cx-guide-cover .cx-guide-title { display: flex; flex-direction: column; gap: 6mm; padding-block: 0; }
+    & .cx-guide-cover .cx-guide-heading { gap: 1.5mm; }
+    & .cx-guide-cover .cx-guide-heading :is(.cx-logo, .cx-wordmark) { margin-block-end: 3mm; }
+    & .cx-guide-cover .cx-logo img { max-block-size: 26mm; inline-size: auto; max-inline-size: 64mm; }
+    & .cx-guide-cover h1 { font-size: 31pt; line-height: 1.1; }
+    & .cx-guide-cover .cx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm 5mm; }
+    & .cx-guide-cover .cx-facts :is(dt, dd) { font-size: 9.5pt; }
+    & .cx-guide-cover .cx-facts dd { font-weight: 600; }
+    & .cx-guide-summary { padding: 3mm 4mm; }
+    /* The photo fills the column beside the title, never narrower than 2 : 3 (the screen's proportion). */
+    & .cx-guide-gallery { display: grid; grid-template-rows: minmax(0, 1fr); margin: 0; }
+    & .cx-guide-cover-image { position: relative; min-block-size: 0; margin: 0; aspect-ratio: 2 / 3; }
+    & .cx-guide-cover-image .cx-picture { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: var(--pt-radius-lg); }
+    & .cx-guide-contents { display: block; padding-block: 0; margin-block-start: 10mm; }
+    & .cx-guide-contents .cx-print-contents { margin-block-start: var(--cx-f-gap); columns: 2; column-gap: 8mm; }
+    & .cx-guide-contents .cx-print-contents h2 { column-span: all; }
+    & .cx-route-photo { block-size: 32mm; aspect-ratio: auto; }
+    & .cx-route-stop[data-kind="visit"] .cx-route-photo { block-size: auto; inline-size: min(100%, 24mm); aspect-ratio: 1; }
+    & .cx-guide-itinerary { break-before: auto; padding-block: 0; margin-block-start: var(--cx-f-gap); }
+    & .cx-guide-days { gap: 0; }
+    & .cx-guide-day, & .cx-guide-day[data-filtered] { padding-block: 5mm; border-block-start: 1px solid var(--cx-rule); }
+    & .cx-guide-day > :not(:last-child) { margin-block-end: 2mm; }
+    & .cx-guide-day-content { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 6mm; align-items: start; }
+    & .cx-guide-day-content:not(:has(.cx-guide-day-photos)) { grid-template-columns: 1fr; }
+    & .cx-guide-days .cx-guide-day .cx-day-lead .cx-picture { height: auto; aspect-ratio: 4 / 3; border-radius: var(--pt-radius-md); }
+    & .cx-guide-day .cx-day-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; margin-block-start: 2mm; }
+    & .cx-guide-day .cx-day-strip > :nth-child(n+3) { display: none; }
+    & .cx-guide-day .cx-day-strip .cx-picture { aspect-ratio: 4 / 3; height: auto; border-radius: var(--pt-radius-sm); }
+  }
+
+  /* ── Heritage atlas: arched cover photo, places band, day ledger with a gallery column ── */
+  .cx-itinerary[data-version="f"][data-customer-template="heritage-atlas"] {
+    /* Cover: the screen's two halves (title column, arched 3 : 4 photo centred beside it), facts in three columns
+       before the option cards, then the places band on the same page. */
+    & .cx-cover { break-after: auto; }
+    & .cx-heritage-cover {
+      min-block-size: 0; padding-block: 0 5mm; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8mm; align-items: center;
+    }
+    & .cx-heritage-title { gap: 4mm; }
+    & .cx-heritage-title h1 { font-size: 34pt; }
+    & .cx-heritage-title .cx-logo { max-block-size: 24mm; }
+    & .cx-heritage-title .cx-logo img { max-block-size: 24mm; inline-size: auto; }
+    & .cx-heritage-title .cx-lede { font-size: 10.5pt; line-height: 1.5; }
+    & .cx-heritage-title .cx-facts { order: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm 4mm; }
+    & .cx-heritage-cover-image { width: 92%; justify-self: center; }
+    & .cx-heritage-cover-image .cx-picture { height: auto; aspect-ratio: 3 / 4; }
+    & .cx-heritage-cover + .cx-places { margin-inline: 0; padding: 5mm 6mm; break-inside: avoid; break-after: auto; }
+    & .cx-heritage-cover + .cx-places .cx-stop-photo { max-block-size: 26mm; }
+    & .cx-stops { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    /* The heading's rule moves to the top of the list: the heading's bottom padding is the invisible keep-with-next
+       reserve, so a rule on the heading itself would print that far down, through the first row's numerals and photos. */
+    & :is(.cx-c-stays, .cx-c-transport) > .cx-c-heading { border-block-end: 0; }
+    & :is(.cx-c-stays, .cx-c-transport) > .cx-c-heading ~ :is(.cx-c-stay-list, .cx-c-moves) {
+      border-block-start: 1px solid var(--cx-rule-strong); padding-block-start: 1mm;
+    }
+    /* Stays keep the template's arched portrait beside the copy. */
+    & .cx-c-stay { padding-block: 4mm; margin-block-end: 0; }
+    & .cx-c-stay .cx-c-media { block-size: auto; aspect-ratio: 3 / 4; }
+    & .cx-c-stay .cx-c-body { padding: 0; }
+    & .cx-ledger { break-before: auto; padding-block: 0; }
+    /* Days: the screen's ledger (a hairline above each day, the gallery column about a third wide, 16 : 9 photo). */
+    & .cx-ledger-row {
+      min-block-size: 0; grid-template-columns: 18mm minmax(0, 1fr) 62mm; gap: 5mm; padding-block: 4mm;
+      border-block-start: 1px solid var(--cx-rule);
+    }
+    & .cx-ledger-photos .cx-day-lead .cx-picture { height: auto; aspect-ratio: 16 / 9; }
+    /* The day gallery prints its big photo and the other photos as small squares in a row of four, as on screen
+       (the thumbnail of the photo already shown big is left out on paper). */
+    & .cx-ledger-media .cx-day-thumbs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5mm; margin-block-start: 1.5mm; }
+    & .cx-ledger-media .cx-day-thumbs .cx-day-thumb { display: block !important; padding: 0; border: 0; aspect-ratio: 1; overflow: hidden; border-radius: var(--pt-radius-sm); background: none; }
+    & .cx-ledger-media .cx-day-thumbs .cx-day-thumb[aria-pressed="true"], & .cx-ledger-media .cx-day-thumbs > :nth-child(n+6) { display: none !important; }
+    & .cx-ledger-media .cx-day-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  /* ── Journey atlas · Rajasthan: big type cover with a photo triptych; chapters with numerals ── */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-rajasthan"] {
+    /* Cover: the screen's order and grid on one page: title, intro (2/3 width), one ruled row of facts,
+       the option, then the photo triptych (2 : 1, the two small photos stacked) filling the rest of the page. */
+    & .cx-rajasthan-cover {
+      block-size: calc(var(--cx-f-page) - 2mm); min-block-size: 0; padding-block: 0;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) minmax(0, 1fr);
+      column-gap: 3mm; row-gap: 6mm; align-content: stretch;
+    }
+    & .cx-rajasthan-cover > * { grid-column: 1 / -1; grid-row: auto; }
+    & .cx-rajasthan-cover .cx-rajasthan-title { gap: 3mm; }
+    & .cx-rajasthan-cover .cx-logo img { max-block-size: 24mm; inline-size: auto; }
+    & .cx-rajasthan-cover h1 { font-size: 38pt; line-height: 1.02; max-inline-size: none; }
+    & .cx-rajasthan-cover .cx-rajasthan-intro { grid-column: 1; max-inline-size: none; font-size: 10.5pt; line-height: 1.5; }
+    & .cx-rajasthan-cover .cx-rajasthan-key {
+      border-block: 1px solid var(--cx-rule); border-block-start-color: var(--cx-ink); padding-block: 4mm;
+    }
+    & .cx-rajasthan-cover .cx-facts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+    & .cx-rajasthan-cover .cx-facts > div { grid-column: auto; padding-inline: 0 3mm; }
+    & .cx-rajasthan-cover .cx-facts > div + div { border-inline-start: 1px solid var(--cx-rule); padding-inline-start: 3mm; }
+    & .cx-rajasthan-cover .cx-facts dt { font-size: 8pt; }
+    & .cx-rajasthan-cover .cx-facts dd { margin-block-start: 1mm; font-size: 9.5pt; font-weight: 600; }
+    & .cx-rajasthan-cover .cx-triptych { block-size: auto; min-block-size: 90mm; max-block-size: 120mm; height: auto; align-self: stretch; gap: 3mm; }
+    & .cx-route-pages { break-inside: auto; }
+    & .cx-route-pages .cx-places { padding: 5mm 6mm; }
+    /* Route: every stop photo the same 4 : 5 portrait, as on screen (day visits too). */
+    & .cx-route-photo, & .cx-route-stop[data-kind="visit"] .cx-route-photo { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; }
+    & .cx-rajasthan-days { padding-block: 0; margin-block-start: var(--cx-f-gap); }
+    /* Days: the screen's 2 : 6 : 4 chapter grid, an ink rule above each day, the photo at the screen's 4 : 3. */
+    & .cx-chapter, & .cx-rajasthan-days > .cx-chapter:last-child:has(.cx-chapter-photo) {
+      min-block-size: 0; grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr); gap: 5mm;
+      padding-block: 5mm; border-block-start: 1px solid var(--cx-ink);
+    }
+    /* Stays read as the screen's alternating chapters: one stay per row, photo and copy side by side. */
+    & .cx-c-stays { --cx-f-keep: 62mm; }
+    & .cx-c-stay {
+      inline-size: 100%; margin-inline-end: 0; margin-block-end: 0; padding-block: 4mm;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: none; gap: 6mm; align-items: center;
+    }
+    & .cx-c-stay:nth-child(odd) { margin-inline-end: 0; }
+    & .cx-c-stay:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    & .cx-c-stay:nth-child(even) .cx-c-media { order: 2; }
+    & .cx-c-stay .cx-c-media { block-size: 52mm; }
+    & .cx-c-stay .cx-c-body { padding: 0; }
+    & .cx-c-index { font-size: 26pt; }
+    & .cx-c-stay h3 { font-size: 15pt; }
+    & .cx-chapter .cx-chapter-photo .cx-day-lead .cx-picture,
+    & .cx-chapter:not(:has(.cx-chapter-strip .cx-picture)) .cx-chapter-photo .cx-day-lead .cx-picture { height: auto; aspect-ratio: 4 / 3; }
+  }
+
+  /* ── Journey atlas · Bali: full-bleed photo cover; day postcards three across ── */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-bali"] {
+    /* Cover photo, facts with the option cards, then "Your stops" all on page 1; no forced break after the stops
+       (when they did not fit, the forced break left page 2 three-quarters empty). */
+    & .cx-bali-cover, &:not(:has(.cx-guests)) .cx-bali-cover[data-photo] { min-block-size: 150mm; break-after: auto; }
+    & .cx-bali-facts { padding-block: 4mm 0; }
+    & .cx-bali-cover .cx-logo img { max-block-size: 20mm; inline-size: auto; }
+    & .cx-route-pages { break-after: auto; }
+    & .cx-route-photo { block-size: 24mm; aspect-ratio: auto; }
+    & .cx-route-stop[data-kind="visit"] .cx-route-photo { block-size: auto; aspect-ratio: 1; }
+    & .cx-bali-days { padding-block: 0; }
+    & .cx-bali-day-grid:has(> .cx-b-print-postcards) { display: block; }
+    & .cx-b-print-postcards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; align-items: start; }
+    & .cx-b-print-postcards + .cx-b-print-postcards { margin-block-start: 3mm; }
+    /* A row of postcards may continue on the next page (each card's surface repeats); the photo and the day
+       header always stay together, so no card ever starts with a lone line. */
+    & .cx-b-print-postcards > .cx-bali-card, & .cx-bali-day-grid > .cx-bali-card {
+      min-block-size: 0; break-inside: auto; box-decoration-break: clone;
+    }
+    & .cx-bali-card-image { break-inside: avoid; break-after: avoid; }
+    & .cx-bali-card-copy > .cx-day-header { break-inside: avoid; }
+    & .cx-b-print-postcards .cx-bali-card-image .cx-day-lead .cx-picture,
+    & .cx-bali-card-image .cx-day-lead .cx-picture { height: auto; aspect-ratio: 4 / 3; }
+    & .cx-bali-card-copy { padding: 3mm; gap: 1.5mm; }
+  }
+}
+
+/* ── Where you'll stay / Getting around, options side by side (D's exploration A) ─────────────────────────
+   The PDF prints every option, as the screen does: one row per stay or transfer, the place and dates on the left,
+   a column per option with "Your choice" on the one this PDF is for and each option's trip price by its name.
+   Items that are the same everywhere print once as a full-width card marked "Same in both options".
+   A row never splits across pages; a section heading only stands where its first row fits under it.
+   Two columns across A4 (about 69 mm each): stay photos 42 mm tall, car photos 28 mm; text no smaller than 8.5 pt.
+   Selectors carry .cx-d-cols so they win over the single-card rules above, per template included. */
+@media print {
+  .cx-itinerary[data-version="f"] .cx-d-cols {
+    --cx-f-head: 34mm;
+    display: block;
+
+    &.cx-c-stays { --cx-f-keep: 84mm; }
+    &.cx-c-transport { --cx-f-keep: 44mm; }
+    & > .cx-c-heading p { font-size: 8.5pt; }
+    & .cx-d-col-list { display: block; line-height: 1.38; }
+
+    /* A row: head on the left, the options across the rest. */
+    & .cx-d-col-row {
+      display: grid; grid-template-columns: var(--cx-f-head) minmax(0, 1fr); column-gap: 5mm; row-gap: 0; align-items: start;
+      margin: 0 0 3mm; padding: 4mm; break-inside: avoid; box-shadow: none;
+    }
+    & .cx-d-col-row-head { gap: 1mm; padding-block-start: 1mm; }
+    & .cx-d-col-row-head :is(.cx-c-place, .cx-c-when, .cx-d-col-note) { font-size: 8.5pt; line-height: 1.35; }
+    & .cx-d-col-row-head .cx-c-place { font-size: 9.5pt; }
+    & .cx-d-col-row-head h3 { font-size: 11pt; line-height: 1.2; }
+    & .cx-d-col-row-head .cx-c-rooms { font-size: 8.5pt; }
+
+    & .cx-d-col-scroll {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4mm;
+      overflow: visible; margin: 0; padding: 0; scroll-snap-type: none;
+    }
+
+    /* A column: option name and price, "Your choice", photo, name, chips, rooms. */
+    & .cx-d-col { break-inside: avoid; }
+    & .cx-d-col-head { min-height: 0; padding: 2mm 3mm; gap: 1mm 2mm; }
+    & .cx-d-col-option { font-size: 8.5pt; }
+    & .cx-d-col-price { display: inline; color: var(--cx-muted); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; font-variant-caps: normal; }
+    & .cx-d-col-price::before { content: " · "; }
+    & .cx-d-col[data-chosen] .cx-d-col-price { color: var(--cx-ink); }
+    & .cx-d-col-choice { min-height: 0; padding: .5mm 2mm; font-size: 8pt; }
+    & .cx-d-col-choice svg { inline-size: 3mm; block-size: 3mm; }
+    & .cx-d-col-body { gap: 1.5mm; padding: 2.5mm 3mm 3mm; }
+    & .cx-d-col-body h4 { font-size: 11pt; line-height: 1.25; }
+    & .cx-d-col :is(.cx-c-chips li, .cx-c-facts, .cx-d-col-detail, .cx-e-rooms, .cx-d-col-none) { font-size: 8.5pt; }
+    & .cx-d-col .cx-c-chips li { min-height: 0; padding: .5mm 2mm; }
+    & .cx-d-col .cx-e-rooms { gap: 1.2mm; padding-block-start: 1.5mm; margin-block-start: 0; line-height: 1.3; }
+    & .cx-d-col .cx-e-rooms-family { gap: .4mm; }
+    & .cx-d-col .cx-e-rooms ul { gap: .3mm; }
+    & .cx-d-col .cx-e-rooms-name + ul { padding-inline-start: 4.5mm; }
+    & .cx-d-col .cx-e-rooms-away { padding: 1mm 2mm; }
+    & .cx-d-col[data-kind="stays"] .cx-c-media { aspect-ratio: auto; block-size: 42mm; }
+
+    /* Transfers: the car beside its facts, as on screen. */
+    & .cx-d-col[data-kind="moves"] { grid-template-columns: 34mm minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    & .cx-d-col[data-kind="moves"] .cx-c-media { aspect-ratio: auto; block-size: 28mm; margin: 0 0 3mm 3mm; }
+    & .cx-d-col[data-kind="moves"] .cx-d-col-body { padding: 0 3mm 3mm; gap: 1mm; }
+    & .cx-d-col[data-kind="moves"] .cx-d-col-body h4 { font-size: 10pt; }
+
+    /* Shared items: one full-width card. */
+    & .cx-c-stay.cx-d-col-shared:nth-child(n) {
+      display: grid; inline-size: 100%; margin: 0 0 3mm; padding: 4mm; break-inside: avoid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: none; gap: 5mm; align-items: start;
+    }
+    & .cx-c-stay.cx-d-col-shared:nth-child(n) .cx-c-media { order: 0; aspect-ratio: auto; block-size: 48mm; }
+    & .cx-c-stay.cx-d-col-shared .cx-c-body { padding: 0; gap: 1.2mm; }
+    & .cx-c-move.cx-d-col-shared {
+      display: grid; inline-size: 100%; margin: 0 0 3mm; padding: 4mm; break-inside: avoid;
+      grid-template-columns: 38mm minmax(0, 1fr) minmax(0, .9fr); gap: 1.2mm 5mm;
+    }
+    & .cx-c-move.cx-d-col-shared .cx-c-media { aspect-ratio: auto; block-size: 28mm; }
+    & .cx-d-col-shared :is(.cx-c-place, .cx-c-when, .cx-c-chips li, .cx-c-facts, .cx-c-note, .cx-e-rooms, .cx-d-col-same) { font-size: 8.5pt; }
+  }
+
+  /* Trip guide: rows are the screen's bordered cards. */
+  .cx-itinerary[data-version="f"][data-customer-template="trip-guide"] .cx-d-cols {
+    & .cx-d-col-row { padding: 4mm; }
+  }
+
+  /* Heritage atlas: a hairline ledger with big numerals; arched photos inset in the column. */
+  .cx-itinerary[data-version="f"][data-customer-template="heritage-atlas"] .cx-d-cols {
+    & .cx-d-col-row, & .cx-d-col-shared:nth-child(n) { margin: 0; padding: 4mm 0; border-block-end: 1px solid var(--cx-rule); }
+    & .cx-d-col-row-head > .cx-c-index { font-size: 24pt; line-height: 1; margin-block-end: 1mm; }
+    & .cx-d-col[data-kind="stays"] .cx-c-media { margin-inline: 3mm; block-size: 44mm; }
+    & .cx-c-stay.cx-d-col-shared:nth-child(n) .cx-c-media { border-radius: var(--cx-arch); }
+  }
+
+  /* Journey atlas · Rajasthan: ink rules between rows, big numerals, square photos. */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-rajasthan"] .cx-d-cols {
+    & .cx-d-col-row, & .cx-d-col-shared:nth-child(n) { margin: 0; padding: 5mm 0; border-block-start: 1px solid var(--cx-ink); }
+    & .cx-d-col-row-head > .cx-c-index { font-size: 30pt; line-height: 1; margin-block-end: 1.5mm; }
+    & .cx-d-col-row-head :is(.cx-c-place, .cx-c-when) { font-size: 8.5pt; }
+    & .cx-d-col .cx-c-chips li { font-size: 8pt; }
+  }
+
+  /* Journey atlas · Bali: white rounded cards on the paper. The screen's tinted band behind the list is left out:
+     a band that continues on the next page would be stretched to the page foot as an empty tinted block. */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-bali"] .cx-d-cols {
+    background: transparent;
+    & .cx-c-moves { padding: 0; background: transparent; }
+    & .cx-d-col-row, & .cx-d-col-shared:nth-child(n) {
+      background: var(--cx-surface); border: 1px solid var(--cx-rule); border-radius: var(--pt-radius-xl); box-shadow: none;
+    }
+  }
+}
+
+/* Designer feedback 2026-11-26: option prices read clearly on paper; the closing is the screen's closing (message card, planner card, agency line). */
+@media print {
+  [data-version="f"] {
+    /* Option cards: the price is ink, not the muted screen grey; the chosen card is a touch stronger. */
+    & .cx-option-picker .cx-option-money {
+      color: var(--cx-ink); font-size: 10.5pt; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0;
+    }
+    & .cx-option-picker .cx-option[data-selected] .cx-option-money { font-weight: 700; }
+    & .cx-option-picker .cx-option-name { font-size: 10pt; }
+    & .cx-option-picker .cx-option-note { color: var(--cx-ink); opacity: .75; font-size: 8.5pt; }
+
+    /* Closing, as the screen ends: the "Ready to go?" message card (centred, about half the page wide), then the
+       planner card, the agency logo and line under it with the small QR at its right, the weather note, small print. */
+    & .cx-b-print-ready {
+      display: block; inline-size: 132mm; box-sizing: border-box; margin: var(--cx-f-gap) auto 0; padding: 6mm 9mm;
+      text-align: center; border: 1px solid var(--cx-rule); border-radius: var(--pt-radius-xl); background: var(--cx-surface);
+    }
+    & .cx-b-print-ready h2 { font-size: 16pt; line-height: 1.2; margin-block-end: 2mm; }
+    & .cx-b-print-ready p { max-inline-size: none; color: var(--cx-muted); font-size: 9.5pt; line-height: 1.5; overflow-wrap: anywhere; }
+    & .cx-b-print-ready p a { color: var(--cx-ink); }
+
+    & .cx-f-signoff { display: block; margin-block-start: 6mm; break-before: avoid; break-inside: auto; }
+    /* Card, agency line and weather note stay together; only the small print may run on. */
+    & .cx-f-signoff-main { break-inside: avoid; }
+    & .cx-f-signoff .cx-planner-c {
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; column-gap: 8mm;
+      padding: 6mm 7mm; border: 1px solid var(--cx-rule); border-radius: var(--pt-radius-xl);
+      box-shadow: none; break-inside: avoid; /* background: the template's own planner tint, as on screen */
+    }
+    & .cx-f-signoff .cx-planner-identity { display: flex; align-items: center; gap: 4mm; }
+    & .cx-f-signoff .cx-planner-avatar { inline-size: 14mm; block-size: 14mm; font-size: 13pt; }
+    & .cx-f-signoff .cx-planner-who { display: grid; gap: 1mm; }
+    & .cx-f-signoff .cx-planner-c .cx-planner-who > :is(h2, p) { margin: 0; min-height: 0; }
+    & .cx-f-signoff .cx-planner-role { font-size: 7.5pt; letter-spacing: .04em; }
+    & .cx-f-signoff .cx-planner-c h2 { font-size: 15pt; line-height: 1.15; }
+    & .cx-f-signoff .cx-planner-who .cx-meta { font-size: 9pt; color: var(--cx-muted); }
+    & .cx-f-signoff .cx-planner-contact { display: grid; gap: 2.5mm; }
+    & .cx-f-signoff .cx-planner-intro { font-size: 10pt; line-height: 1.45; }
+    /* The chips print as plain text with their icons (still links in the PDF). */
+    & .cx-f-signoff .cx-planner-actions { display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; }
+    & .cx-f-signoff .cx-planner-chip {
+      min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; gap: 1.8mm;
+      font-size: 10pt; font-weight: 600; color: var(--cx-ink); font-variant-numeric: tabular-nums;
+    }
+    & .cx-f-signoff :is(.cx-planner-chip, .cx-planner-hours) svg { inline-size: 3.6mm; block-size: 3.6mm; flex: none; }
+    & .cx-f-signoff .cx-planner-hours { display: flex; align-items: center; gap: 1.8mm; font-size: 8.5pt; color: var(--cx-muted); }
+
+    & .cx-f-agency {
+      display: flex; align-items: center; justify-content: space-between; gap: 6mm;
+      margin-block-start: 4mm; padding-block: 0 3mm; border-block-end: 1px solid var(--cx-rule);
+    }
+    & .cx-f-agency .cx-footer-signoff { display: flex; align-items: center; gap: 4mm; color: var(--cx-muted); font-size: 9pt; }
+    & .cx-f-agency .cx-footer-signoff p { margin: 0; }
+    & .cx-f-agency .cx-footer-signoff a { color: inherit; text-decoration: none; }
+    & .cx-f-agency .cx-logo img { display: block; max-block-size: 16mm; inline-size: auto; max-inline-size: 42mm; }
+    & .cx-f-agency .cx-wordmark { font: var(--cx-display-weight) 13pt/1.1 var(--cx-font-display); color: var(--cx-ink); }
+    & .cx-f-agency .cx-print-online { display: block; font-size: 7.5pt; color: var(--cx-muted); text-align: start; }
+    & .cx-f-agency .cx-print-online a { display: flex; align-items: center; gap: 2.5mm; color: inherit; text-decoration: none; }
+    & .cx-f-agency .cx-qr { inline-size: 16mm; block-size: 16mm; flex: none; }
+    & .cx-f-weather { margin: 2.5mm 0 0; font-size: 8.5pt; color: var(--cx-muted); }
+
+    /* Sources and credits: small print under the weather note. */
+    & .cx-f-signoff .cx-print-credits { margin-block-start: 3mm; color: var(--cx-muted); }
+    & .cx-f-signoff .cx-print-credits .cx-print-climate { grid-column: 1 / -1; margin: 0 0 1.5mm; padding: 0; border: 0; font-size: 6.5pt; }
+    & .cx-f-signoff .cx-print-credits p:has(strong) { grid-column: 1 / -1; margin-block-end: .8mm; font-size: 7pt; color: var(--cx-ink); }
+  }
+}
+
+/* Polish pass 2026-11-26 (designer: "some parts of the PDF look unpolished"). One rhythm, no text under 8 pt except
+   the credits, amounts that line up, no empty card fragments, no tint bands without padding, no orphaned headings. */
+@media print {
+  .cx-itinerary[data-version="f"] {
+    /* Section rhythm: every major section starts 8 mm below the one before (was 0–11 mm, section by section). */
+    & .cx-b-closing > :is(.cx-c-stays, .cx-c-transport, .cx-b-checkout, .cx-breakdown, .cx-b-payments, .cx-b-terms, .cx-guests),
+    & .cx-b-closing > .cx-b-closing-compare > :is(.cx-c-stays, .cx-c-transport) {
+      margin-block-start: var(--cx-f-gap); padding-block-start: 0;
+    }
+    & .cx-b-closing > .cx-b-print-ready { margin-block-start: var(--cx-f-gap); }
+    & .cx-b-payments .cx-b-payment-foot, & .cx-b-payments > :last-child { margin-block-end: 0; }
+    /* "You don't pay anything on this page" closes the plan; it never starts a page on its own. */
+    & .cx-b-payments :is(.cx-b-payment-foot, .cx-b-payment-cards + p, > :last-child) { break-before: avoid; }
+
+    /* Small type on paper: never under 8 pt (sub-lines, "per adult" notes, tags, the planner's role label, the QR label). */
+    & :is(.cx-breakdown-person p, .cx-breakdown-item p, .cx-breakdown-note, .cx-breakdown-tag, .cx-breakdown small,
+      .cx-planner-role, .cx-print-online, .cx-print-online a) { font-size: 8pt; }
+    & .cx-print-credits { font-size: 7pt; }
+
+    /* Price breakdown: each traveller's amount lines up with the part amounts under it (the hidden chevron kept a
+       column and its gap), all amounts in tabular figures, and the two family columns never stretch each other:
+       a shorter card no longer repeats as an empty bordered box on the next page. */
+    & .cx-breakdown-cards { align-items: start; }
+    & .cx-b-person-details summary { grid-template-columns: minmax(0, 1fr) auto; column-gap: 3mm; }
+    & .cx-breakdown :is(data, dd, .cx-amount, [class*="amount"]) { font-variant-numeric: tabular-nums; }
+  }
+
+  .cx-itinerary[data-version="f"] {
+    /* A breakdown entry ("Ranakpur Jain Temple · Day 7") never stands alone at a page foot, and its last line
+       ("The infant shares the bed, no charge") never starts a page on its own. */
+    & .cx-breakdown-item > :is(.cx-breakdown-item-title + p, .cx-breakdown-item-title + .cx-breakdown-subrow,
+      p + .cx-breakdown-subrow, .cx-breakdown-subrow:last-child) { break-before: avoid; }
+    & .cx-breakdown-subrow { break-inside: avoid; }
+    & .cx-breakdown-item > .cx-breakdown-item-title, & .cx-breakdown-item > .cx-breakdown-item-title + p { break-after: avoid; }
+    /* "What's included" keeps its first row of columns under it: the heading carries an invisible reserve (padding,
+       cancelled by an equal negative margin), so it can only stand where about 28 mm of the columns fit below it. */
+    & .cx-b-terms .cx-terms { display: block; }
+    & .cx-b-terms .cx-terms > h2 { break-inside: avoid; padding-block-end: 28mm; margin-block-end: calc(3mm - 28mm); }
+  }
+
+  /* Heritage atlas: "The day-by-day journey" opens page 2 with its first day (it stood alone at the foot of page 1). */
+  .cx-itinerary[data-version="f"][data-customer-template="heritage-atlas"] .cx-ledger { break-before: page; }
+
+  /* Journey atlas · Bali: the tinted bands behind the breakdown and payments had no inner padding on paper, so the
+     tint ran flush against every amount and stopped short between sections; on paper the white cards sit on the page. */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-bali"] .cx-b-closing :is(.cx-breakdown, .cx-b-payments, .cx-b-stays, .cx-b-ready-wrap) {
+    background: transparent;
+  }
+  /* Postcards at paper scale: three across as on screen, but with type sized for A4 so the second row of days fits
+     under the first (Day 4 used to break, leaving one narrow card fragment alone at the top of the next page). */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-bali"] {
+    & .cx-b-print-postcards .cx-bali-card-image .cx-day-lead .cx-picture,
+    & .cx-bali-card-image .cx-day-lead .cx-picture { aspect-ratio: 2 / 1; }
+    & .cx-bali-card-copy { padding: 2.5mm 3mm 3mm; gap: .9mm; }
+    & .cx-bali-card-copy .cx-day-meta { font-size: 8.5pt; }
+    & .cx-bali-card-copy .cx-day-header h3 { font-size: 12pt; line-height: 1.2; }
+    & .cx-bali-card-copy :is(p, .cx-entry p) { font-size: 8.5pt; line-height: 1.3; }
+    & .cx-bali-card-copy .cx-entry strong { font-size: 9pt; }
+    & .cx-bali-card-copy h4 { font-size: 8pt; margin-block: 1mm 0; }
+    & .cx-bali-card-copy .cx-entry { padding-block: .6mm; }
+    & .cx-bali-card-copy .cx-entry-groups { gap: .8mm; }
+    & .cx-bali-card .cx-print-extras p { margin-block-end: 0; line-height: 1.25; }
+    & .cx-bali-card-copy .cx-weather p { margin: 0; line-height: 1.3; }
+    /* "Tonight: <stay>" runs as one line of text (the flex row put the label on a line of its own). */
+    & .cx-bali-card-copy .cx-b-tonight { display: block; line-height: 1.3; }
+    & .cx-bali-card-copy .cx-b-tonight > svg { display: inline-block; vertical-align: -.5mm; margin-inline-end: 1mm; inline-size: 3mm; block-size: 3mm; }
+    & .cx-bali-card-copy .cx-b-tonight > :not(svg) { display: inline; min-height: 0; }
+  }
+
+  /* Bali: the payment plan's total matches the breakdown's "Total to pay" (19.4 px, was a 28 px display numeral),
+     and the stay rows keep a 36 mm photo so two rows share a page (the second row missed page 3 by a few mm). */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-bali"] {
+    & .cx-b-payment-total data { font-size: 14.5pt; line-height: 1.2; }
+    & .cx-d-cols .cx-d-col[data-kind="stays"] .cx-c-media { block-size: 36mm; }
+  }
+  /* Payment steps: a little less air above each step's label on paper (the dot row keeps its line). */
+  .cx-itinerary[data-version="f"] .cx-b-payment-steps li { padding-block: 5mm 1.5mm; }
+
+  /* Transfers in the option columns: a slimmer car photo (28 x 21 mm) gives the facts room, so "12 seats · 8 bags · AC"
+     wraps onto two lines instead of one chip per line; every transfer row is about 10 mm shorter (49 -> 40 mm),
+     which lets the price card join the last transfers instead of leaving half a page empty before it. */
+  .cx-itinerary[data-version="f"] .cx-d-cols {
+    & .cx-d-col[data-kind="moves"] { grid-template-columns: 28mm minmax(0, 1fr); }
+    & .cx-d-col[data-kind="moves"] .cx-c-media { block-size: 21mm; margin: 0 0 3mm 3mm; }
+    & .cx-d-col[data-kind="moves"] .cx-c-chips { display: flex; flex-wrap: wrap; gap: .8mm 1.2mm; }
+  }
+
+  /* Journey atlas · Rajasthan: "9 days at a glance" no longer touches the route band above it. */
+  .cx-itinerary[data-version="f"][data-customer-template="journey-rajasthan"] .cx-route-pages .cx-print-contents { margin-block-start: var(--cx-f-gap); }
+}

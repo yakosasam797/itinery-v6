@@ -1,0 +1,5 @@
+/* V4 · C demo brand switch in the Open client preview toolbar. On phones the toolbar does not
+   wrap, so the switch moves into the "Preview content" menu instead. */
+@media (max-width: 767px) {
+  .customer-preview-canvas[data-client-preview] .example-brand-switch--toolbar { display: none; }
+}

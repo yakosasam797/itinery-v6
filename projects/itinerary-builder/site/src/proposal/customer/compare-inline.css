@@ -1,0 +1,158 @@
+/* V4 · D, exploration B (compare=b) — inline option differences on the C stay and transfer cards, and the compare Sheet.
+   Every class here is .cx-d-* and only rendered on version=p with compare=b, so A, B, C and exploration A never match.
+   The base reads as the Trip guide; each template below restyles it in its own language. */
+
+/* ── Section header: "Compare options" sits at the end of the heading row ───────────────── */
+.cx-itinerary .cx-c-heading:has(.cx-d-compare-button) { justify-content: flex-start; align-items: center; }
+.cx-itinerary .cx-c-heading .cx-d-compare-button { margin-inline-start: auto; min-height: var(--pt-size-control-md); padding-inline: var(--pt-space-3); }
+.cx-itinerary .cx-c-heading .cx-d-compare-button svg { color: var(--cx-accent-text); }
+
+/* ── Inline line at the foot of a card ───────────────────────────────────────────────────── */
+.cx-d-alts { display: grid; gap: var(--pt-space-2); margin-block-start: var(--pt-space-1); padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--cx-rule); }
+.cx-c-move > :is(.cx-d-alts,.cx-d-same) { grid-column: 1 / -1; }
+.cx-itinerary .cx-d-alt {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--pt-space-2-5);
+  inline-size: 100%; min-height: var(--cx-target); padding: var(--pt-space-1-5) var(--pt-space-2);
+  border: 0; border-radius: var(--pt-radius-md); background: var(--cx-surface-tint); color: var(--cx-ink);
+  font: 400 var(--pt-type-body-sm-size)/1.35 var(--cx-font-body); text-align: start; cursor: pointer;
+}
+.cx-itinerary .cx-d-alt:hover { background: color-mix(in srgb, var(--cx-accent), var(--cx-surface-tint) 84%); }
+.cx-itinerary .cx-d-alt:hover strong { text-decoration: underline; text-underline-offset: var(--pt-space-0-5); }
+.cx-d-alt > svg { color: var(--cx-accent-text); }
+.cx-d-alt-text { min-width: 0; }
+.cx-d-alt-text strong { font-weight: 700; }
+.cx-d-alt-tier { color: var(--cx-accent-text); font-weight: 600; }
+.cx-d-thumb {
+  position: relative; display: grid; place-items: center; flex: none; overflow: hidden;
+  inline-size: var(--pt-space-12); block-size: var(--pt-space-10);
+  border-radius: var(--pt-radius-sm); background: var(--cx-surface); color: var(--cx-accent-text);
+}
+.cx-d-thumb img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cx-d-thumb img[hidden] { display: none; }
+.cx-d-thumbs { display: flex; }
+.cx-d-thumbs .cx-d-thumb { inline-size: var(--pt-space-10); outline: 2px solid var(--cx-surface-tint); }
+.cx-d-thumbs .cx-d-thumb + .cx-d-thumb { margin-inline-start: calc(-1 * var(--pt-space-3)); }
+
+/* "Same in every option": quiet, no action. */
+.cx-d-same {
+  display: inline-flex; align-items: center; gap: var(--pt-space-1); justify-self: start; margin: var(--pt-space-1) 0 0;
+  color: var(--cx-muted); font-size: var(--pt-type-caption-size); font-weight: 600;
+}
+.cx-d-same svg { color: var(--cx-accent-text); }
+.cx-c-move > .cx-d-same { margin-block-start: 0; }
+@container itinerary (min-width: 1024px) { .cx-c-move > .cx-d-same { grid-column: 2 / -1; } }
+
+/* ── Compare Sheet (portaled; the template's variables travel with it) ───────────────────── */
+.cx-d-sheet {
+  --pt-color-bg-surface: var(--cx-surface);
+  --pt-color-text-primary: var(--cx-ink);
+  --pt-color-text-secondary: var(--cx-muted);
+  --pt-color-border-default: var(--cx-rule);
+  --pt-color-action-primary: var(--cx-action);
+  --pt-color-action-primary-hover: var(--cx-action-hover);
+  --pt-color-action-primary-pressed: var(--cx-action-hover);
+  --pt-color-text-on-action: var(--cx-on-action);
+  --pt-color-focus: var(--cx-focus);
+  --pt-type-body-family: var(--cx-font-body);
+  --pt-type-dialog-title-family: var(--cx-font-display);
+  --pt-type-dialog-title-weight: var(--cx-display-weight);
+  --cx-d-cols: 2;
+  --cx-d-radius: var(--pt-radius-md);
+  font-family: var(--cx-font-body);
+}
+.cx-d-sheet[data-count="3"] { --cx-d-cols: 3; width: min(100vw, calc(var(--pt-size-sheet-md) * 1.4)); }
+.cx-d-sheet[data-count="4"] { --cx-d-cols: 4; width: min(100vw, calc(var(--pt-size-sheet-md) * 1.7)); }
+/* The itinerary is phone-width (a phone, or the builder's Mobile frame): the compare view takes the full screen. */
+.cx-d-sheet[data-narrow] {
+  inset-inline: var(--cx-d-frame-start, 0) auto; width: var(--cx-d-frame-width, 100vw); border-inline-start: 0; border-radius: 0;
+}
+
+.cx-d-compare { display: grid; gap: var(--pt-space-5); color: var(--cx-ink); }
+.cx-d-compare :is(p,ul) { margin: 0; }
+.cx-d-head, .cx-d-cells { display: grid; grid-template-columns: repeat(var(--cx-d-cols), minmax(0, 1fr)); gap: var(--pt-space-3); }
+.cx-d-head {
+  position: sticky; inset-block-start: calc(-1 * var(--pt-space-5)); z-index: 1;
+  margin-block: calc(-1 * var(--pt-space-5)) 0; padding-block: var(--pt-space-4) var(--pt-space-3);
+  background: var(--cx-surface); border-block-end: 1px solid var(--cx-rule);
+}
+.cx-d-col-head { display: grid; align-content: start; justify-items: start; gap: var(--pt-space-1); min-width: 0; }
+.cx-d-col-name { font: var(--cx-display-weight, 700) var(--pt-space-5)/1.15 var(--cx-font-display); }
+.cx-d-col-price { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cx-d-col-head .cx-control { margin-block-start: var(--pt-space-1); }
+/* Name and price first so the columns line up; the tags sit underneath. */
+.cx-d-tags { order: 3; display: flex; flex-wrap: wrap; gap: var(--pt-space-1); min-block-size: var(--pt-space-6); }
+.cx-d-col-head .cx-control { order: 4; }
+.cx-d-tag {
+  display: inline-flex; align-items: center; gap: var(--pt-space-1); padding: var(--pt-space-0-5) var(--pt-space-2);
+  border: 1px solid var(--cx-rule-strong); border-radius: var(--pt-radius-pill);
+  color: var(--cx-ink); font-size: var(--pt-type-caption-size); font-weight: 700; white-space: nowrap;
+}
+.cx-d-tag[data-tone="choice"] { border-color: var(--cx-action); background: var(--cx-action); color: var(--cx-on-action); }
+
+.cx-d-row { display: grid; gap: var(--pt-space-2); }
+.cx-d-row + .cx-d-row { padding-block-start: var(--pt-space-5); border-block-start: 1px solid var(--cx-rule); }
+.cx-d-row-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pt-space-2); color: var(--cx-accent-text); font-size: var(--pt-type-caption-size); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.cx-d-same-chip { display: inline-flex; align-items: center; gap: var(--pt-space-1); color: var(--cx-muted); letter-spacing: 0; text-transform: none; font-weight: 600; }
+.cx-d-cell { min-width: 0; }
+.cx-d-card { display: grid; align-content: start; gap: var(--pt-space-1); min-width: 0; padding: var(--pt-space-2); border: 1px solid var(--cx-rule); border-radius: calc(var(--cx-d-radius) + var(--pt-space-1)); background: var(--cx-surface); }
+.cx-d-cell[data-selected] .cx-d-card { border-color: var(--cx-action); outline: 1px solid var(--cx-action); outline-offset: -2px; }
+.cx-d-card-media {
+  position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; margin-block-end: var(--pt-space-1);
+  border-radius: var(--cx-d-radius); background: var(--cx-surface-tint); color: var(--cx-accent-text);
+}
+.cx-d-card-media img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cx-d-card-media img[hidden] { display: none; }
+.cx-d-card-title { font: var(--cx-display-weight, 700) var(--pt-type-body-size)/1.25 var(--cx-font-display); text-wrap: balance; }
+.cx-d-compare[data-kind="moves"] .cx-d-card-media { aspect-ratio: 16 / 10; }
+.cx-d-card-facts { display: grid; gap: var(--pt-space-0-5); padding: 0; list-style: none; color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); line-height: 1.35; }
+.cx-d-none { display: grid; place-items: center; min-block-size: 100%; padding: var(--pt-space-4); border: 1px dashed var(--cx-rule-strong); border-radius: var(--cx-d-radius); color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); text-align: center; }
+
+/* The same in every option: one card across the columns, photo beside the text. */
+.cx-d-row[data-same] .cx-d-cell + .cx-d-cell { display: none; }
+.cx-d-row[data-same] .cx-d-cell { grid-column: 1 / -1; }
+.cx-d-row[data-same] .cx-d-card { grid-template-columns: calc(4 * var(--pt-space-6)) minmax(0, 1fr); column-gap: var(--pt-space-3); border-style: dashed; outline: 0; border-color: var(--cx-rule-strong); }
+.cx-d-row[data-same] .cx-d-card-media { grid-row: 1 / span 3; margin: 0; }
+
+/* ── Heritage atlas: arches, small caps, terracotta, hairline ledger ─────────────────────── */
+[data-customer-template="heritage-atlas"] .cx-d-alts { gap: 0; border-block-start-color: var(--cx-rule-strong); }
+.cx-itinerary[data-customer-template="heritage-atlas"] .cx-d-alt { border-radius: 0; background: transparent; padding-inline: 0; }
+.cx-itinerary[data-customer-template="heritage-atlas"] .cx-d-alt + .cx-d-alt { border-block-start: 1px solid var(--cx-rule); }
+.cx-itinerary[data-customer-template="heritage-atlas"] .cx-d-alt:hover { background: transparent; }
+[data-customer-template="heritage-atlas"] :is(.cx-d-alt-tier,.cx-d-same,.cx-d-row-label,.cx-d-tag,.cx-d-col-price) { font-variant: small-caps; letter-spacing: .04em; text-transform: none; }
+[data-customer-template="heritage-atlas"] .cx-d-thumb { inline-size: var(--pt-space-10); block-size: var(--pt-space-10); border-radius: var(--cx-arch); }
+.cx-d-sheet[data-customer-template="heritage-atlas"] { --cx-d-radius: 0; }
+[data-customer-template="heritage-atlas"] .cx-d-card { border: 0; border-block-end: 1px solid var(--cx-rule); border-radius: 0; padding: 0 0 var(--pt-space-3); }
+[data-customer-template="heritage-atlas"] .cx-d-cell[data-selected] .cx-d-card { outline: 0; border-block-end: 2px solid var(--cx-accent); }
+[data-customer-template="heritage-atlas"] .cx-d-compare[data-kind="stays"] .cx-d-card-media { aspect-ratio: 3 / 4; border-radius: var(--cx-arch); }
+[data-customer-template="heritage-atlas"] .cx-d-row[data-same] .cx-d-card { border-style: solid; }
+[data-customer-template="heritage-atlas"] .cx-d-tag { border-radius: var(--pt-radius-xs); }
+[data-customer-template="heritage-atlas"] .cx-d-tag[data-tone="choice"] { background: transparent; color: var(--cx-accent-text); border-color: var(--cx-accent); }
+
+/* ── Journey atlas · Rajasthan: ink rules, square corners, uppercase labels ──────────────── */
+[data-customer-template="journey-rajasthan"] .cx-d-alts { border-block-start: 1px dashed var(--cx-action); }
+.cx-itinerary[data-customer-template="journey-rajasthan"] .cx-d-alt { border: 1px solid var(--cx-ink); border-radius: 0; background: transparent; }
+.cx-itinerary[data-customer-template="journey-rajasthan"] .cx-d-alt:hover { background: var(--cx-surface-tint); }
+[data-customer-template="journey-rajasthan"] :is(.cx-d-alt-tier,.cx-d-same,.cx-d-tag,.cx-d-row-label) { text-transform: uppercase; letter-spacing: .06em; font-size: var(--pt-type-caption-size); }
+[data-customer-template="journey-rajasthan"] :is(.cx-d-alt-tier,.cx-d-row-label) { color: var(--cx-link); }
+[data-customer-template="journey-rajasthan"] :is(.cx-d-thumb,.cx-d-tag) { border-radius: 0; }
+.cx-d-sheet[data-customer-template="journey-rajasthan"] { --cx-d-radius: var(--pt-space-0-5); }
+[data-customer-template="journey-rajasthan"] .cx-d-head { border-block-end: 1px solid var(--cx-ink); }
+[data-customer-template="journey-rajasthan"] .cx-d-card { border-color: var(--cx-ink); border-radius: 0; }
+[data-customer-template="journey-rajasthan"] .cx-d-cell[data-selected] .cx-d-card { outline: 0; box-shadow: inset 0 calc(-1 * var(--pt-space-1)) 0 var(--cx-action); border-color: var(--cx-ink); }
+[data-customer-template="journey-rajasthan"] .cx-d-row + .cx-d-row { border-block-start: 1px dashed var(--cx-action); }
+[data-customer-template="journey-rajasthan"] .cx-d-tag[data-tone="choice"] { border-color: var(--cx-action); }
+
+/* ── Journey atlas · Bali: soft pills, round thumbs, tinted tray ─────────────────────────── */
+[data-customer-template="journey-bali"] .cx-d-alts { border-block-start-style: dashed; }
+.cx-itinerary[data-customer-template="journey-bali"] .cx-d-alt { border-radius: var(--pt-radius-pill); padding-inline: var(--pt-space-1-5) var(--pt-space-3); background: color-mix(in srgb, var(--cx-accent), var(--cx-surface) 90%); }
+[data-customer-template="journey-bali"] .cx-d-thumb { inline-size: var(--pt-space-10); border-radius: var(--pt-radius-pill); }
+[data-customer-template="journey-bali"] .cx-d-same { padding: var(--pt-space-0-5) var(--pt-space-2); border-radius: var(--pt-radius-pill); background: var(--cx-surface-tint); }
+.cx-d-sheet[data-customer-template="journey-bali"] { --cx-d-radius: var(--pt-radius-lg); }
+[data-customer-template="journey-bali"] .cx-d-compare { padding: var(--pt-space-2); border-radius: var(--pt-radius-xl); background: var(--cx-surface-tint); }
+[data-customer-template="journey-bali"] .cx-d-head { margin-block-start: calc(-1 * var(--pt-space-5) - var(--pt-space-2)); background: var(--cx-surface-tint); border-block-end: 0; }
+[data-customer-template="journey-bali"] .cx-d-card { border: 0; box-shadow: var(--pt-shadow-block); }
+[data-customer-template="journey-bali"] .cx-d-cell[data-selected] .cx-d-card { outline: 2px solid var(--cx-action); outline-offset: -2px; }
+[data-customer-template="journey-bali"] .cx-d-row + .cx-d-row { border-block-start: 0; padding-block-start: var(--pt-space-2); }
+[data-customer-template="journey-bali"] .cx-d-row-label { padding-inline: var(--pt-space-1); }
+
+@media print { .cx-d-alts, .cx-d-compare { display: none; } }

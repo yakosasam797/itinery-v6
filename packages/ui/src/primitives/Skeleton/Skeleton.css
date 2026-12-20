@@ -1,0 +1,41 @@
+.pt-skeleton {
+  display: block;
+  width: var(--pt-skeleton-width, 100%);
+  height: var(--pt-skeleton-height, 12px);
+  max-width: 100%;
+  background-color: var(--pt-color-bg-subtle);
+  background-image: linear-gradient(
+    90deg,
+    var(--pt-color-bg-subtle) 0%,
+    var(--pt-color-bg-muted-strong) 50%,
+    var(--pt-color-bg-subtle) 100%
+  );
+  background-size: 200% 100%;
+  animation: pt-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.pt-skeleton--sm { border-radius: var(--pt-radius-xs); }
+.pt-skeleton--md { border-radius: var(--pt-radius-sm); }
+.pt-skeleton--pill { border-radius: var(--pt-radius-pill); }
+
+.pt-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-2);
+  width: var(--pt-skeleton-width, 100%);
+}
+.pt-skeleton-lines .pt-skeleton {
+  width: 100%;
+}
+.pt-skeleton-lines .pt-skeleton[data-last] {
+  width: 60%;
+}
+
+@keyframes pt-skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-skeleton { animation: none; }
+}

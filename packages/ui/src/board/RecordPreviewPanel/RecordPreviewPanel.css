@@ -1,0 +1,96 @@
+/*
+  RecordPreviewPanel — drawer body: identity row (IdChip · status · meta · Open full record) under the Sheet
+  title, then ruled sections. Sections are separated by hairlines; flush sections cancel the drawer body
+  padding (--pt-space-5; --pt-space-4 below 640px) so ItemList rows run edge to edge with their own gutter.
+*/
+.pt-record-preview__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-5);
+}
+
+.pt-record-preview__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  margin-top: calc(var(--pt-space-1) * -1);
+}
+
+.pt-record-preview__status,
+.pt-record-preview__meta {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.pt-record-preview__open {
+  margin-left: auto;
+  font: var(--pt-type-label-weight) var(--pt-type-body-sm-size) / var(--pt-type-label-line) var(--pt-type-label-family);
+}
+
+.pt-record-preview__section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-2);
+}
+
+/* Hairlines between sections run edge to edge of the drawer, like the ItemList rows inside them. */
+.pt-record-preview__section + .pt-record-preview__section {
+  margin-inline: calc(var(--pt-space-5) * -1);
+  padding: var(--pt-space-5) var(--pt-space-5) 0;
+  border-top: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-record-preview__section + .pt-record-preview__section--flush > .pt-record-preview__section-body {
+  margin-inline: calc(var(--pt-space-5) * -1);
+}
+
+.pt-record-preview__section-head {
+  display: flex;
+  min-height: var(--pt-size-control-xs);
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.pt-record-preview__section-title {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font: var(--pt-type-subsection-title-weight) var(--pt-type-subsection-title-size) / var(--pt-type-subsection-title-line) var(--pt-type-subsection-title-family);
+  letter-spacing: var(--pt-type-subsection-title-tracking);
+}
+
+.pt-record-preview__section-actions {
+  display: inline-flex;
+  gap: var(--pt-space-1);
+  margin-left: auto;
+}
+
+.pt-record-preview__section--flush > .pt-record-preview__section-body {
+  margin-inline: calc(var(--pt-space-5) * -1);
+}
+
+.pt-record-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .pt-record-preview__section + .pt-record-preview__section {
+    margin-inline: calc(var(--pt-space-4) * -1);
+    padding-inline: var(--pt-space-4);
+  }
+
+  .pt-record-preview__section--flush > .pt-record-preview__section-body,
+  .pt-record-preview__section + .pt-record-preview__section--flush > .pt-record-preview__section-body {
+    margin-inline: calc(var(--pt-space-4) * -1);
+  }
+
+  .pt-record-preview__open {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,36 @@
+/* Drawer — Sheet's overlay and motion, no header/body chrome; the content owns its layout. */
+.pt-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--pt-z-overlay);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--pt-size-popover-lg), 100vw);
+  overflow: hidden;
+  border-left: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg) 0 0 var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-overlay);
+  color: var(--pt-color-text-primary);
+  outline: none;
+}
+
+.pt-drawer--md { width: min(var(--pt-size-sheet-sm), 100vw); }
+
+.pt-drawer[data-state="open"] { animation: pt-sheet-in var(--pt-motion-base) var(--pt-motion-ease); }
+.pt-drawer[data-state="closed"] { animation: pt-sheet-out var(--pt-motion-base) var(--pt-motion-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-drawer[data-state] { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .pt-drawer,
+  .pt-drawer--md {
+    width: 100vw;
+    border-left: 0;
+    border-radius: 0;
+  }
+}

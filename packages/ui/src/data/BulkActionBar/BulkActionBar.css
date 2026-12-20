@@ -1,0 +1,32 @@
+/* BulkActionBar — prototype pt-bulk: pink band, 56px, gutter-aligned, sticky above the footer. */
+.pt-bulk-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--pt-z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  min-height: var(--pt-space-14);
+  padding: var(--pt-space-2) var(--pt-page-pad, var(--pt-space-4));
+  border-top: 1px solid var(--pt-color-border-default);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-selected);
+}
+
+.pt-bulk-bar__label {
+  margin: 0;
+  color: var(--pt-color-text-selected);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: 1.35;
+}
+
+.pt-bulk-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+}

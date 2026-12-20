@@ -1,0 +1,195 @@
+@media (width > 48rem) {
+  .proposal-v5:is(:has(.proposal-v6-trip), .proposal-route-v7) .proposal-v5-section {
+    --proposal-section-rail-width: 8.5rem;
+
+    position: relative;
+    grid-template-columns: var(--proposal-section-rail-width) minmax(0, 1fr);
+    column-gap: var(--pt-space-6);
+    padding-block-end: calc(var(--pt-space-4) + var(--pt-space-0-5));
+  }
+
+  .proposal-v5:is(:has(.proposal-v6-trip), .proposal-route-v7) .proposal-v5-section::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--pt-page-pad) + var(--proposal-section-rail-width));
+    border-inline-start: 1px solid var(--pt-color-border-default);
+    pointer-events: none;
+  }
+}
+
+.proposal-v6-section-heading {
+  display: flex;
+  align-self: start;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.proposal-v6-section-heading > svg {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+}
+
+.proposal-v5-trip.proposal-v6-trip {
+  grid-template-columns: minmax(22.5rem, 24rem) minmax(0, 8rem);
+}
+
+.proposal-v6-trip .proposal-v5-duration {
+  display: grid;
+  align-items: start;
+  gap: var(--pt-space-1-5);
+}
+
+.proposal-v6-trip .proposal-v5-duration output {
+  min-block-size: var(--pt-size-input);
+  padding-inline: var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-size);
+}
+
+.proposal-v6-trip .proposal-v5-dates,
+.proposal-v6-route {
+  --pt-color-focus-soft: transparent;
+}
+
+.proposal-v5:has(.proposal-v6-trip) .proposal-v5-contact,
+.proposal-v6-trip {
+  column-gap: var(--pt-space-4);
+}
+
+@container proposal-fields (width > 33rem) {
+  .proposal-v6-trip .proposal-v5-dates {
+    column-gap: var(--pt-space-3);
+  }
+}
+
+.proposal-v6-travellers,
+.proposal-v6-rooms,
+.proposal-v6-route {
+  display: grid;
+  align-items: start;
+  gap: var(--pt-space-3);
+}
+
+.proposal-v6-travellers {
+  grid-template-columns: repeat(3, minmax(0, 7.5rem));
+  column-gap: var(--pt-space-3);
+}
+
+.proposal-v6-rooms,
+.proposal-v6-route {
+  column-gap: var(--pt-space-4);
+}
+
+.proposal-v6-ages {
+  display: grid;
+  grid-area: 2 / 2 / auto / -1;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 0 0 var(--pt-space-2);
+  border: 0;
+  border-inline-start: 1px solid var(--pt-color-border-strong);
+}
+
+.proposal-v6-ages > :not(legend) {
+  max-inline-size: 7rem;
+}
+
+.proposal-v6-infants {
+  grid-area: 1 / 3;
+}
+
+.proposal-v6-rooms {
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+}
+
+.proposal-v6-bedding-trigger {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  padding-block-start: calc(var(--pt-type-label-size) * var(--pt-type-label-line) + var(--pt-space-1-5));
+}
+
+.proposal-v6-bedding-panel {
+  grid-column: 1 / -1;
+  max-inline-size: 25rem;
+}
+
+.proposal-v6-bedding-fields {
+  display: grid;
+  gap: var(--pt-space-2);
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.proposal-v6-route {
+  grid-template-columns: repeat(2, minmax(0, 13rem));
+}
+
+.proposal-v6-assignee {
+  max-inline-size: 13rem;
+}
+
+.proposal-v6-assignee:has(.proposal-intake-assignees) {
+  max-inline-size: 24rem;
+}
+
+@container proposal-fields (max-width: 33rem) {
+  .proposal-v5-trip.proposal-v6-trip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proposal-v6-trip .proposal-v5-duration {
+    display: flex;
+    align-items: center;
+    gap: var(--pt-space-3);
+  }
+
+  .proposal-v6-trip .proposal-v5-duration output {
+    min-inline-size: 4.5rem;
+  }
+
+  .proposal-v6-route {
+    grid-template-columns: repeat(2, minmax(0, 11rem));
+  }
+}
+
+@container proposal-fields (max-width: 24rem) {
+  .proposal-v6-route {
+    grid-template-columns: minmax(0, 13rem);
+  }
+}
+
+@container proposal-fields (max-width: 21.5rem) {
+  .proposal-v6-travellers {
+    grid-template-columns: repeat(2, minmax(0, 7.5rem));
+  }
+
+  .proposal-v6-infants {
+    grid-area: 2 / 1;
+  }
+
+  .proposal-v6-ages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container proposal-fields (max-width: 18rem) {
+  .proposal-v6-rooms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proposal-v6-rooms > :first-child {
+    max-inline-size: 7.5rem;
+  }
+
+  .proposal-v6-bedding-trigger {
+    padding-block-start: 0;
+  }
+}

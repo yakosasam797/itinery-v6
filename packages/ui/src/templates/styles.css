@@ -1,0 +1,7 @@
+/* Styles for the templates area. */
+@import "./ListPageTemplate/ListPageTemplate.css";
+@import "./RecordPageTemplate/RecordPageTemplate.css";
+@import "./RecordOverviewLayout/RecordOverviewLayout.css";
+@import "./FormPageTemplate/FormPageTemplate.css";
+@import "./SettingsPageTemplate/SettingsPageTemplate.css";
+@import "./DashboardPageTemplate/DashboardPageTemplate.css";

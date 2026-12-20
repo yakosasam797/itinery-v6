@@ -1,0 +1,261 @@
+.costing-sheet {
+  container: costing-sheet / inline-size;
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-3);
+  padding-block-end: var(--pt-space-8);
+}
+
+.costing-sheet-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--pt-space-3);
+}
+
+.costing-sheet-heading[data-header-actions] {
+  align-items: center;
+}
+
+.costing-sheet-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+}
+
+.costing-sheet-heading h2 {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-record-title-family);
+  font-size: var(--pt-type-record-title-size);
+  font-weight: var(--pt-type-record-title-weight);
+  line-height: var(--pt-type-record-title-line);
+}
+
+.costing-sheet-tabs,
+.costing-sheet-columns,
+.costing-sheet-lines,
+.costing-sheet-summary {
+  min-inline-size: 0;
+}
+
+.costing-sheet-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-default);
+}
+
+.costing-sheet-options {
+  flex: none;
+  min-inline-size: 0;
+  max-inline-size: 48%;
+  padding-block: var(--pt-space-0-5);
+}
+
+.costing-sheet-columns {
+  display: grid;
+  align-items: start;
+  gap: var(--pt-space-4);
+}
+
+.costing-sheet-summary-focus {
+  scroll-margin-block-start: calc(var(--jb-head, 0px) + var(--pt-space-4));
+}
+
+.costing-sheet-service,
+.costing-sheet-rate {
+  display: grid;
+  gap: var(--pt-space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  align-content: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.costing-sheet-rate {
+  justify-items: end;
+}
+
+.costing-sheet-transport-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.costing-sheet-meta {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.costing-sheet-meta[data-needs-cost] {
+  color: var(--pt-color-status-warning-text);
+}
+
+.costing-sheet-error {
+  margin: var(--pt-space-3);
+  color: var(--pt-color-status-danger-text);
+}
+
+.costing-sheet-rate-form {
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: var(--pt-space-1);
+  padding-block: var(--pt-space-2);
+}
+
+.costing-sheet-rate-actions,
+.costing-sheet-price-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1);
+  justify-content: end;
+}
+
+.costing-sheet-totals {
+  display: grid;
+  gap: var(--pt-space-2);
+  margin: 0;
+}
+
+.costing-sheet-totals div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--pt-space-3);
+}
+
+.costing-sheet-totals :is(dt, dd) {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.costing-sheet-totals dd {
+  text-align: end;
+}
+
+.costing-sheet-base {
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.costing-sheet-markup {
+  display: grid;
+  gap: var(--pt-space-2);
+  margin-block-start: var(--pt-space-3);
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.costing-sheet-price-method {
+  display: grid;
+  min-inline-size: 0;
+  justify-items: start;
+  gap: var(--pt-space-1);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.costing-sheet-client {
+  margin-block-start: var(--pt-space-3);
+  padding: var(--pt-space-3);
+  background: var(--pt-color-bg-subtle);
+  border-radius: var(--pt-radius-sm);
+}
+
+.costing-sheet-client-total {
+  color: var(--pt-color-text-primary);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.costing-sheet-client-total dd {
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.costing-sheet-price-tools {
+  margin-block-start: var(--pt-space-4);
+}
+
+.costing-sheet-price-tools summary {
+  cursor: pointer;
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.costing-sheet-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.costing-sheet-service-page {
+  display: grid;
+  gap: var(--pt-space-4);
+  justify-items: start;
+}
+
+.costing-sheet-service-page > section {
+  inline-size: 100%;
+}
+
+@container costing-sheet (min-width: 56rem) {
+  .costing-sheet-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.4fr);
+  }
+
+  .costing-sheet-heading .costing-sheet-jump {
+    display: none;
+  }
+
+  .costing-sheet-heading[data-titleless]:not([data-header-actions]) {
+    display: none;
+  }
+}
+
+@container costing-sheet (56rem <= width < 82rem) {
+  .costing-sheet-columns[data-transport-columns] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .costing-sheet-heading[data-transport-columns] .costing-sheet-jump {
+    display: inline-flex;
+  }
+
+  .costing-sheet-heading[data-titleless][data-transport-columns]:not([data-header-actions]) {
+    display: flex;
+  }
+}
+
+@container costing-sheet (max-width: 40rem) {
+  .costing-sheet-heading[data-header-actions] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--pt-space-2);
+  }
+
+  .costing-sheet-heading[data-header-actions] > .costing-sheet-heading-actions {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .costing-sheet-service {
+    padding-inline-end: calc(var(--pt-size-control-md) + var(--pt-space-2));
+  }
+
+  .costing-sheet-rate {
+    justify-items: start;
+  }
+}

@@ -1,0 +1,76 @@
+/*
+  One line, never wraps (a wrapped cell breaks the 60px row rhythm). When the cell is too
+  narrow the LAST visible label ellipsises first (then the others), and the +N pill never
+  shrinks, so the overflow count is always visible. At size sm, 3 labels + pill need a
+  column of about 260px — size the column (or lower `max`) rather than letting it clip.
+*/
+.pt-service-type-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.pt-service-type-list--md { gap: var(--pt-space-3); }
+.pt-service-type-list--sm { gap: var(--pt-space-3); }
+
+.pt-service-type-list > li {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Flex shrink is weighted: the last visible label gives up its space long before the others. */
+.pt-service-type-list > li[data-last-visible] {
+  flex-shrink: 100;
+}
+
+.pt-service-type-list > li.pt-service-type-list__overflow {
+  flex: none;
+}
+
+/* Muted overflow pill, same anatomy as CountBadge. */
+.pt-service-type-list__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px; /* matches CountBadge */
+  padding: 0 var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* Inset ring: the list clips overflow, so an outset ring would be cut off. */
+.pt-service-type-list__more:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.pt-service-type-list__empty {
+  color: var(--pt-color-text-muted);
+}
+
+/* Set for one synchronous measurement pass (natural label widths). */
+.pt-service-type-list[data-measuring] {
+  inline-size: 100%;
+}
+
+.pt-service-type-list[data-measuring] > li {
+  flex: none;
+}

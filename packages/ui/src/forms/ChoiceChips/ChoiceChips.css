@@ -1,0 +1,89 @@
+/* ChoiceChips: soft-rect toggle chips (32px, radius sm). Pressed = pink soft with a 2px accent edge.
+   The edge uses --pt-color-action-accent so the selected chip meets WCAG 1.4.11 non-text contrast (≥ 3:1) against
+   the surface and the unselected chips in both themes (light 5.1:1 on surface, dark 5.8:1); the soft fill alone
+   was about 1.1:1. The second pixel is an inset shadow, so the chip keeps its size. */
+.pt-choice-chips {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+.pt-choice-chip {
+  display: inline-flex;
+  height: var(--pt-size-control-sm);
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  padding: 0 var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: 1;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-choice-chip .pt-icon {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-choice-chip:hover:not(:disabled) {
+  border-color: var(--pt-color-border-selected);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-choice-chip[data-state="on"] {
+  border-color: var(--pt-color-action-accent);
+  box-shadow: inset 0 0 0 1px var(--pt-color-action-accent);
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+}
+
+.pt-choice-chip[data-state="on"] .pt-icon {
+  color: currentColor;
+}
+
+.pt-choice-chip[data-state="on"]:hover:not(:disabled) {
+  border-color: var(--pt-color-action-accent);
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+}
+
+/* Invalid group (aria-invalid="true" on the group, e.g. a required single choice left empty): the chips take the
+   danger edge that invalid controls use, so the eye finds the unanswered row. */
+.pt-choice-chips[aria-invalid="true"] .pt-choice-chip[data-state="off"]:not(:disabled) {
+  border-color: var(--pt-color-status-danger-text);
+}
+
+.pt-choice-chip:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-choice-chip:disabled {
+  border-color: var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-choice-chip[data-state="on"]:disabled {
+  border-color: var(--pt-color-border-selected);
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-choice-chip {
+    transition: none;
+  }
+}

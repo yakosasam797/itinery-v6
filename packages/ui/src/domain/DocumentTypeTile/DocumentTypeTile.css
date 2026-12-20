@@ -1,0 +1,23 @@
+.pt-document-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--pt-size-control-sm); /* 32px tile */
+  height: var(--pt-size-control-sm);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  line-height: 1;
+  user-select: none;
+}
+
+/* 40px: DataTable media cell (EntityCell media={{ documentType }}). */
+.pt-document-tile--lg {
+  width: var(--pt-size-media-cell);
+  height: var(--pt-size-media-cell);
+}

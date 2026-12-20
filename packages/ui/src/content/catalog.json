@@ -1,0 +1,515 @@
+[
+  {
+    "name": "InboxWorkspace",
+    "kind": "pattern",
+    "status": "experimental",
+    "purpose": "Global contact-first Inbox: All/Read/Unread/With attachments, contact picker, full conversation history, member-attributed inline composer, controlled saved drafts and confirmed deletion. No shell, storage or delivery assumptions.",
+    "useWhen": [
+      "Agency Inbox across customer contacts",
+      "Owner-selected v1-C contact-first correspondence workspace"
+    ],
+    "avoidWhen": [
+      "Record Communication tab → EmailCommunication",
+      "Contact email links → ContactList",
+      "Notification triage → NotificationsDrawer"
+    ],
+    "props": "conversations; contacts; selectedId?; messages; draft; sender:{name;email?;agencyName}; templates?; illustrationSrc?; readOnly?; canDeleteConversation?; state?; detailState?; errorText?; detailErrorText?; context?; onRetry?; onDetailRetry?; onSelect; onCreate:async; onDraftChange; onSend:async; onDiscardDraft:async; onDeleteConversation:async; onMarkUnread?",
+    "example": "<InboxWorkspace conversations={conversations} contacts={contacts} selectedId={selectedId} messages={messages} draft={draft} sender={sender} onSelect={setSelectedId} onCreate={startConversation} onDraftChange={saveDraft} onSend={sendMessage} onDiscardDraft={discardDraft} onDeleteConversation={deleteConversation} />",
+    "synonyms": [
+      "global inbox",
+      "contact first inbox",
+      "agency inbox",
+      "conversation drafts",
+      "new message",
+      "email sender",
+      "inbox workspace"
+    ],
+    "related": [
+      "EmailCommunication",
+      "AppShell",
+      "PageHeader",
+      "SearchField",
+      "Modal",
+      "Menu",
+      "ConfirmDialog",
+      "TextField",
+      "TextArea"
+    ]
+  },
+  {
+    "name": "EmailCommunication",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "Full record Communication tab: rounded contact avatar and identity, Compose email, counted All mail/Inbox/Sent navigation, message list/thread detail and controlled To/Subject/Message composer. Real named file uploads/removal, templates, discard confirmation and provider-neutral async send. Inline mobile navigation; never a scrolling modal or drawer.",
+    "useWhen": ["Email communication for a customer, vendor, query or booking record", "Controlled record-scoped mailbox with a draft and provider callback"],
+    "avoidWhen": ["Contact email links only → ContactList", "General event history → ActivityTimeline", "Workspace-wide mailbox settings or provider authorization → a dedicated settings page"],
+    "props": "contact: {name;email?;avatarSrc?}; messages: EmailMessage[]; draft: EmailDraft; onDraftChange; onSend: async callback; templates?: EmailTemplate[]; initialCompose?; state?: ready|loading|error|no-access; errorText?; onRetry?; context?; onAttachmentOpen?; onMessageOpen?: visible message callback",
+    "example": "<EmailCommunication contact={contact} messages={messages} draft={draft} onDraftChange={setDraft} onSend={sendEmail} templates={templates} />",
+    "synonyms": ["email", "communication", "mailbox", "inbox", "sent mail", "compose email", "email thread", "email draft", "record communication", "read state", "selected message", "message opened"],
+    "related": ["RecordPageTemplate", "TabBar", "ContactList", "Avatar", "TextField", "TextArea", "Menu", "ConfirmDialog"]
+  },
+  {
+    "name": "PageHeader",
+    "kind": "component",
+    "purpose": "Page title row (Onest 24/700, optional mono count and status, right-aligned sm actions) plus an optional ONE-line description. Two lines maximum; there is no eyebrow/kicker/overline slot. On narrow workspaces (\u2264 620px) it reads title \u2192 description \u2192 actions (full-width row; 1\u20132 buttons share it equally, 3 keep natural widths). Experimental variant=\"greeting\" (workspace home): a centred greeting with a date caption above it \u2014 generated from `date`, so it can only be the date line, never a free-text eyebrow \u2014 and the quick actions (Buttons size md) centred under it.",
+    "useWhen": [
+      "Top of every list, form, settings and dashboard page (inside the template's header slot)",
+      "Page-level actions: Import (brand) + Add \u2026 (primary)",
+      "Workspace Home: variant=\"greeting\" title=\"Good morning, Asha\" date={now} with the role's quick actions"
+    ],
+    "avoidWhen": [
+      "Hand-built header with eyebrow + h1 + paragraph \u2192 PageHeader",
+      "Record detail pages \u2192 RecordHeader",
+      "Section titles inside a page \u2192 Panel title or KpiStrip title",
+      "More than 3 actions or two primaries \u2192 one primary, others brand/secondary, overflow in Menu (dev warning)",
+      "A kicker or category above a title \u2192 breadcrumbs; the greeting variant's caption is the date only (PageHeader variant=\"greeting\")"
+    ],
+    "props": "title: string; description?: string (one line, truncated); actions?: ReactNode (\u2264 1 primary + 2 others); default variant: count?: number; status?: ReactNode \u00b7 variant=\"greeting\" (experimental): date: string (civil or instant \u2192 \"Monday 5 October \u00b7 10:30\" caption above the title); actions centred, Buttons size md; no count/status",
+    "example": "<PageHeader title=\"Vendors\" actions={<><Button variant=\"brand\" leadingIcon=\"import\">Import</Button><Button variant=\"primary\" leadingIcon=\"plus\">Add vendor</Button></>} />",
+    "synonyms": [
+      "page title",
+      "h1",
+      "heading",
+      "page heading",
+      "title bar",
+      "header",
+      "greeting",
+      "welcome",
+      "good morning",
+      "home header",
+      "hero header",
+      "date line"
+    ],
+    "related": [
+      "ListPageTemplate",
+      "FormPageTemplate",
+      "RecordHeader",
+      "Button"
+    ]
+  },
+  {
+    "name": "RecordHeader",
+    "kind": "component",
+    "purpose": "Compact record identity: title and optional tags, then region/parent region and metadata. At card widths up to 520px, media/actions lead and the full-width title, tags and metadata wrap without truncation. No status slot. Detail edit actions use tertiary Buttons. Optional moreActions renders a contextual ghost kebab beside tertiary Edit; empty/all-disabled actions omit it.",
+    "useWhen": [
+      "Top of a vendor, service, booking, customer or package detail page (RecordPageTemplate header)"
+    ],
+    "avoidWhen": [
+      "Record page with a list-style PageHeader \u2192 RecordHeader",
+      "List/create pages \u2192 PageHeader",
+      "Extra description or eyebrow lines \u2192 put them in the Overview tab (KpiStrip/DescriptionList)",
+      "Pink initials for a family/individual via local CSS \u2192 media.tone=\"person\""
+    ],
+    "props": "title; region?; parentRegion?; media?; meta?: ReactNode[]; tags?; actions? (tertiary edit Button); moreActions?: MenuItem[]",
+    "example": "<RecordHeader title=\"Trailmakers Experiences\" region=\"Kochi\" parentRegion=\"Kerala\" meta={[<IdChip value=\"V-TRAILMAKERS\" />]} moreActions={[{id:\"copy-link\",label:\"Copy record link\",icon:\"link\",onSelect:copyRecordLink},{id:\"activity\",label:\"View activity\",icon:\"history\",onSelect:showActivity}]} actions={<Button variant=\"tertiary\" leadingIcon=\"pencil\">Edit vendor</Button>} />",
+    "synonyms": [
+      "record title",
+      "long title",
+      "mobile identity",
+      "detail header",
+      "profile header",
+      "entity header",
+      "hero"
+    ],
+    "related": [
+      "RecordPageTemplate",
+      "IdChip",
+      "StatusBadge",
+      "IconText",
+      "Menu",
+      "IconButton"
+    ]
+  },
+  {
+    "name": "IconText",
+    "kind": "component",
+    "purpose": "Inline context icon + complete wrapping text (inherits size and colour) for meta rows, party, location and dates; no implicit ellipsis.",
+    "useWhen": [
+      "RecordHeader meta items",
+      "Short context lines in panels"
+    ],
+    "avoidWhen": [
+      "Table cells \u2192 IconTextCell",
+      "Service types \u2192 ServiceTypeLabel",
+      "Status \u2192 StatusBadge"
+    ],
+    "props": "icon: IconName; children",
+    "example": "<IconText icon=\"map-pin\">Kochi, India</IconText>",
+    "synonyms": [
+      "icon label",
+      "meta item",
+      "party",
+      "wrapping metadata",
+      "location"
+    ],
+    "related": [
+      "RecordHeader",
+      "IconTextCell"
+    ]
+  },
+  {
+    "name": "Panel",
+    "kind": "component",
+    "purpose": "Bordered section card (radius lg) with a raised head (Onest 15/700 title, mono meta, actions), a 16/20 body or full-width body, and an optional footer disclosure. An EmptyState placed directly in the body (or as ItemList/DataTable `empty`) renders bare \u2014 the panel is the card.",
+    "useWhen": [
+      "Sections of a record overview: Profile, Vendor contacts, Recent activities",
+      "Dashboard widgets"
+    ],
+    "avoidWhen": [
+      "Sections of a form \u2192 FormSection",
+      "Page title \u2192 PageHeader",
+      "KPI rows \u2192 KpiStrip",
+      "Card inside a card \u2192 one Panel with padding=\"none\" and ruled content",
+      "EmptyState card-inside-card in a Panel \u2192 put the EmptyState straight in the Panel body; it renders bare automatically"
+    ],
+    "props": "title?: string; meta?: ReactNode (\"3 contacts\"); actions?: ReactNode; footer?: ReactNode; padding?: \"none\"|\"default\"",
+    "example": "<Panel title=\"Profile\" padding=\"none\"><DescriptionList items={profile} /></Panel>",
+    "synonyms": [
+      "card",
+      "section",
+      "box",
+      "widget",
+      "container",
+      "panel"
+    ],
+    "related": [
+      "DescriptionList",
+      "ContactList",
+      "ActivityTimeline",
+      "RecordOverviewLayout",
+      "ItemList",
+      "EmptyState"
+    ]
+  },
+  {
+    "name": "DescriptionList",
+    "kind": "component",
+    "purpose": "Ruled key/value grid (dl/dt/dd): quiet sentence-case keys and strong values that can be nodes (StatusBadge, Avatar + name, mono IDs).",
+    "useWhen": [
+      "Record profile fields in an Overview tab",
+      "Read-only summaries of a saved form"
+    ],
+    "avoidWhen": [
+      "Editable fields \u2192 FormSection + FormGrid",
+      "KPIs with icons \u2192 KpiStrip",
+      "Tabular data with many rows \u2192 DataTable",
+      "Label/value rows with icons or a per-row action in a rail (Important dates, bank details) \u2192 ItemList",
+      "Owner/assignee as a table cell (PersonCell) inside a value \u2192 PersonInline"
+    ],
+    "props": "items: { label: string; value: ReactNode; span?: \"full\"; mono?: boolean }[]; columns?: 1|2|3 (2)",
+    "example": "<DescriptionList items={[{ label: \"Vendor ID\", value: \"V-TRAILMAKERS\", mono: true }, { label: \"Status\", value: <StatusBadge domain=\"vendor\" status=\"active\" /> }]} />",
+    "synonyms": [
+      "key value",
+      "details",
+      "properties",
+      "profile fields",
+      "definition list",
+      "dl"
+    ],
+    "related": [
+      "Panel",
+      "KpiStrip",
+      "PersonInline"
+    ]
+  },
+  {
+    "name": "KpiStrip",
+    "kind": "component",
+    "purpose": "Canonical KPI and record summary: exactly two visible text lines (label and full value), monochrome icons, optional hint in a focus/hover tooltip and accessible description; whole tiles navigate to their related pages. No charts or sparklines. Optional heading/actions and responsive columns.",
+    "useWhen": [
+      "KPI counts and money figures that open their filtered lists",
+      "Record summaries that open the corresponding detail tabs"
+    ],
+    "avoidWhen": [
+      "Profile fields \u2192 use DescriptionList",
+      "Charts and trends \u2192 use ChartCard",
+      "An inert number that has no detail to open \u2192 use DescriptionList"
+    ],
+    "props": "label?; title?; actions?; items: { id?; label; value; icon?; tone? (value only); hint? (tooltip/accessibility, no third row); mono?; now?; href or onSelect required }[]; columns?: 2|3|4; loading?; loadingCount?",
+    "example": "<KpiStrip title=\"Finance summary\" items={[{ label: \"Outstanding\", value: <Money value={138800} />, icon: \"wallet\", href: \"/finance?status=open\" }, { label: \"Overdue\", value: <Money value={30000} />, icon: \"clock\", tone: \"danger\", href: \"/finance?status=overdue\" }]} />",
+    "synonyms": [
+      "kpi",
+      "kpi tiles",
+      "stat tiles",
+      "stats",
+      "metrics",
+      "numbers",
+      "drillable kpi",
+      "home numbers",
+      "scorecard",
+      "stat card"
+    ],
+    "related": [
+      "Money",
+      "DateText",
+      "DashboardPageTemplate",
+      "RecordOverviewLayout"
+    ],
+    "status": "experimental",
+    "since": "1.0.0-rc.0"
+  },
+  {
+    "name": "ActivityTimeline",
+    "kind": "component",
+    "purpose": "Table-like activity grouped by day: date only in quiet ruled headings; independent time, solid marker, wrapping event/context and rounded-avatar actor columns. Teal dots (explicit success is semantic green) share one size with a neutral connector. Rows are ruled, retain caller order and stack in narrow containers; no latest halo or floating actor card.",
+    "useWhen": [
+      "Recent activities on a record overview",
+      "Activity tab of a record"
+    ],
+    "avoidWhen": [
+      "Notes or comments \u2192 NotesPanel",
+      "Audit data that needs sorting/filtering \u2192 DataTable",
+      "Toasts for just-happened events \u2192 toast()"
+    ],
+    "props": "items: { id; at; title; description?; icon?; markerTone?: default|success; actor?: { name; subtitle?; avatarSrc? } }[]; groupByDay?: boolean (true); emptyText?; formatDate?: (value, style: date|dayMonth) => string (optional workspace date copy; default validated local day grouping stays authoritative)",
+    "example": "<Panel title=\"Recent activities\" meta=\"4 recent events\" padding=\"none\"><ActivityTimeline items={activity} /></Panel>",
+    "synonyms": [
+      "timeline",
+      "history",
+      "activity feed",
+      "activity table",
+      "audit log",
+      "events"
+    ],
+    "related": [
+      "Panel",
+      "NotesPanel"
+    ]
+  },
+  {
+    "name": "ContactList",
+    "kind": "component",
+    "purpose": "People to reach for a record: avatar, name, role, Primary tag and Call / Email / WhatsApp pills (tel:, mailto:, wa.me), with a 'View all N contacts' disclosure.",
+    "useWhen": [
+      "Vendor / customer contacts in a record rail Panel"
+    ],
+    "avoidWhen": [
+      "Selecting people \u2192 Combobox/MultiSelect",
+      "Team members with permissions \u2192 DataTable",
+      "Single owner line \u2192 PersonInline in a DescriptionList value"
+    ],
+    "props": "contacts: { id; name; role?; phone?; email?; whatsapp?; avatarSrc?; primary? }[]; max?: number; onViewAll?: () => void",
+    "example": "<Panel title=\"Vendor contacts\" meta=\"3 contacts\" padding=\"none\"><ContactList contacts={contacts} max={2} /></Panel>",
+    "synonyms": [
+      "contacts",
+      "people",
+      "phone",
+      "email",
+      "whatsapp",
+      "call"
+    ],
+    "related": [
+      "Panel",
+      "Avatar"
+    ]
+  },
+  {
+    "name": "FileDropzone",
+    "kind": "component",
+    "purpose": "Single-file drop target: dashed card with upload icon, 'Drop file or Browse' and accepted-types hint; selected state shows name, 'Ready to import \u00b7 size', Replace and remove. Rejects files outside accept.",
+    "useWhen": [
+      "Import flows (Steps inside an Import Popover)",
+      "Attaching one document to a record"
+    ],
+    "avoidWhen": [
+      "Image galleries / multiple uploads \u2192 a dedicated media uploader (not yet in the system; document the gap)",
+      "Pasting a URL \u2192 TextField"
+    ],
+    "props": "accept?: string; file?: { name; size } | null; onFile: (f: File) => void; onClear?: () => void; hint?: string; readyText?: string; label?: string; disabled?",
+    "example": "<FileDropzone accept=\".xlsx,.xls,.csv\" hint=\"XLSX or CSV \u00b7 maximum 10 MB\" file={file} onFile={setFile} onClear={() => setFile(null)} />",
+    "synonyms": [
+      "upload",
+      "file input",
+      "drop zone",
+      "attach",
+      "import file",
+      "browse"
+    ],
+    "related": [
+      "Steps",
+      "Popover"
+    ]
+  },
+  {
+    "name": "Steps",
+    "kind": "component",
+    "purpose": "Owner-selected bounded checklist rail (cards) is the default: numbered upcoming/current steps, checked completed steps, a completion count and the current upload/action area. Explicit numbered instructions, horizontal wizard and compact segmented variants remain available.",
+    "useWhen": [
+      "Import modal (download template \u2192 upload file \u2192 review)",
+      "Short how-to sequences"
+    ],
+    "avoidWhen": [
+      "Setup progress with done state \u2192 Checklist",
+      "Multi-page wizard navigation \u2192 not supported; use FormSections on one page"
+    ],
+    "props": "steps: { title; description?; content?; state?: upcoming|current|complete }[]; variant?: instructions|progress|cards|compact (default cards; owner-selected checklist); currentStep?: number (zero-based; cards starts at step 0 when omitted, unless explicit states are supplied)",
+    "example": "<Steps currentStep={1} steps={[{title:\"Download the template\"},{title:\"Upload your spreadsheet\",content:<FileDropzone accept=\".xlsx,.csv\" onFile={pick} />},{title:\"Review and import\"}]} />",
+    "synonyms": [
+      "stepper",
+      "numbered list",
+      "instructions",
+      "how to"
+    ],
+    "related": [
+      "FileDropzone",
+      "Checklist",
+      "Modal"
+    ]
+  },
+  {
+    "name": "Checklist",
+    "kind": "component",
+    "purpose": "Setup checklist: title with a right-aligned '2 of 5 done' count, full-width progress bar under the header, check-circle / circle-dashed items and an action per open item. Framed as its own card by default (no Panel needed); inside a Panel body the frame drops.",
+    "useWhen": [
+      "Finish-setup guidance on draft records",
+      "Onboarding tasks"
+    ],
+    "avoidWhen": [
+      "Selecting options \u2192 Checkbox / ChoiceChips",
+      "Assignable tasks with owners and due dates \u2192 DataTable (tasks)",
+      "Instructions without done state \u2192 Steps",
+      "Wrapping Checklist in an untitled Panel just to get a card \u2192 Checklist is framed by default"
+    ],
+    "props": "title?: string; description?: string; items: { id; label; done; description?; action?: ReactNode }[]; framed?: boolean (true)",
+    "example": "<Checklist title=\"Finish setup\" description=\"Complete these steps to activate the vendor.\" items={[{ id: \"profile\", label: \"Complete vendor profile\", done: true }, { id: \"service\", label: \"Add a service\", done: false, action: <Button variant=\"brand\" size=\"xs\">Add service</Button> }]} />",
+    "synonyms": [
+      "setup",
+      "onboarding",
+      "progress",
+      "todo",
+      "tasks"
+    ],
+    "related": [
+      "Steps",
+      "Meter",
+      "Panel"
+    ]
+  },
+  {
+    "name": "ItemList",
+    "kind": "component",
+    "purpose": "Header-less ruled rows for rails and panels: [16px muted icon] label 13.5/500 (+ quiet meta line) \u00b7 right-aligned value (mono optional, blank \u2192 '\u2014') \u00b7 one trailing action (IconButton xs ghost). 48px min rows, hairlines, 20px panel gutter; the value drops under the label below 320px. Values stay aligned when only some rows have actions. Long values (account numbers, e-mails) wrap inside a column capped at 60% of the row, so they never squeeze the label.",
+    "useWhen": [
+      "Important dates, bank details, travel documents summary in a record rail",
+      "Linked records (bookings, queries) with an open action",
+      "Short label/value lists inside Panel padding=\"none\""
+    ],
+    "avoidWhen": [
+      "Tabular data with sortable columns \u2192 DataTable",
+      "Profile fields in a two-column grid \u2192 DescriptionList",
+      "People to call/email \u2192 ContactList",
+      "KPIs \u2192 KpiStrip",
+      "Header-less DataTable density=\"compact\" in a rail just to list dates \u2192 ItemList"
+    ],
+    "props": "items: { id; icon?: IconName; label: ReactNode; value?: ReactNode; mono?: boolean; meta?: ReactNode; action?: ReactNode }[]; empty?: ReactNode",
+    "example": "<Panel title=\"Important dates\" padding=\"none\"><ItemList items={[{ id: \"birthday\", icon: \"cake\", label: \"Birthday\", value: <DateText value=\"1988-06-14\" />, mono: true, action: <IconButton icon=\"pencil\" label=\"Edit birthday\" size=\"xs\" variant=\"ghost\" /> }]} empty={<EmptyState size=\"sm\" icon=\"calendar\" title=\"No dates yet\" />} /></Panel>",
+    "synonyms": [
+      "list",
+      "rows",
+      "key value list",
+      "important dates",
+      "bank details",
+      "linked records",
+      "detail rows"
+    ],
+    "related": [
+      "Panel",
+      "DescriptionList",
+      "DataTable",
+      "IconButton",
+      "PersonInline"
+    ]
+  },
+  {
+    "name": "PersonInline",
+    "kind": "component",
+    "purpose": "Avatar (xs 20 / sm 26, person-pink by default) + name 13.5/600 (+ optional micro subtitle) inline, for detail lists: Owner, Assignee, Created by. Decorative avatar; the name is the text.",
+    "useWhen": [
+      "Owner / assignee / relationship manager values in a DescriptionList or ItemList",
+      "Inline mentions of a person in panel copy"
+    ],
+    "avoidWhen": [
+      "Table cells \u2192 PersonCell",
+      "Contacts with call/email/WhatsApp \u2192 ContactList",
+      "Avatar-only stacks \u2192 Avatar",
+      "Teams or organisations \u2192 PersonInline tone=\"work\" (or IconText with a building icon)"
+    ],
+    "props": "name: string; subtitle?: string; avatarSrc?: string; size?: \"xs\"|\"sm\" (sm); tone?: AvatarTone (person)",
+    "example": "<DescriptionList items={[{ label: \"Internal owner\", value: <PersonInline name=\"Meera Joseph\" subtitle=\"Relationship owner\" /> }]} />",
+    "synonyms": [
+      "owner",
+      "assignee",
+      "person",
+      "user",
+      "avatar and name",
+      "created by"
+    ],
+    "related": [
+      "DescriptionList",
+      "ItemList",
+      "PersonCell",
+      "Avatar"
+    ]
+  },
+  {
+    "name": "Money",
+    "kind": "component",
+    "purpose": "Money in mono tabular figures with Indian grouping via @paryatech/format (\u20b94,20,100); paise only when non-zero unless decimals=\"always\"; success/danger/muted tones; sizes sm (12) \u00b7 md (13.5, default) \u00b7 lg (15) \u00b7 xl (fluid 18\u201322) from the type scale; compact notation (\u20b94.2L, exact amount in the tooltip and for screen readers); struck for a previous price (<s>, announced \"was \u20b9\u2026\"). Experimental `masked`: \"\u2022\u2022\u2022\u2022\" announced \"Amount hidden\" for a hide-amounts eye button (privacy screen, not cost hiding).",
+    "useWhen": [
+      "Any amount outside a DataTable cell: KpiStrip values, DescriptionList values, totals",
+      "A headline or total amount larger than body text \u2192 size=\"lg\" / \"xl\" (never a local font-size)",
+      "Was-price / original price next to a discounted price \u2192 struck tone=\"muted\" size=\"sm\"",
+      "A hide-amounts (eye) toggle is on \u2192 masked (every amount on screen, same size)"
+    ],
+    "avoidWhen": [
+      "Table cells \u2192 MoneyCell",
+      "Editing an amount \u2192 MoneyField",
+      "Hand-formatting with toLocaleString or string concatenation \u2192 Money",
+      "Cost figures the viewer may not see \u2192 leave them out entirely (no Money masked, no lock): omit the field"
+    ],
+    "props": "value: number (major units); currency?: string (INR); tone?: \"default\"|\"success\"|\"danger\"|\"muted\"; size?: \"sm\"|\"md\"|\"lg\"|\"xl\" (md); struck?: boolean (previous price, announced \"was\"); decimals?: \"auto\"|\"always\"; notation?: \"standard\"|\"compact\"; masked?: boolean (experimental: \"\u2022\u2022\u2022\u2022\", sr \"Amount hidden\")",
+    "example": "<Money value={138800} /> <Money value={30000} tone=\"danger\" /> <Money value={125000} size=\"xl\" /> <Money value={148000} struck tone=\"muted\" size=\"sm\" />",
+    "synonyms": [
+      "currency",
+      "amount",
+      "price",
+      "rupees",
+      "inr",
+      "\u20b9",
+      "hide amounts",
+      "masked amount",
+      "privacy"
+    ],
+    "related": [
+      "MoneyCell",
+      "MoneyField",
+      "KpiStrip"
+    ]
+  },
+  {
+    "name": "DateText",
+    "kind": "component",
+    "purpose": "A civil date (YYYY-MM-DD, never timezone-shifted) or an instant (IST) in a <time> element: '12 Dec 2026', with optional time or relative ('3 months ago').",
+    "useWhen": [
+      "Dates in DescriptionList values, meta rows, panels"
+    ],
+    "avoidWhen": [
+      "Table cells \u2192 DateCell",
+      "Picking a date \u2192 DateField",
+      "Hand-formatting with toLocaleDateString \u2192 DateText"
+    ],
+    "props": "value: string; withTime?: boolean; relative?: boolean; mono?: boolean; now?: string (reference for relative: instant, or civil today read as 12:00 IST \u2014 pins '3 hours ago' in demos/tests)",
+    "example": "<DateText value=\"2026-12-12\" /> <DateText value={updatedAt} relative />",
+    "synonyms": [
+      "date",
+      "time",
+      "timestamp",
+      "relative time",
+      "ago"
+    ],
+    "related": [
+      "DateCell",
+      "DateField"
+    ]
+  }
+]

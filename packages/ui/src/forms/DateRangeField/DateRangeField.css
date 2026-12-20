@@ -1,0 +1,24 @@
+.pt-date-range__value { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; font-variant-numeric: tabular-nums; }
+.pt-date-range--compact { height: var(--pt-size-control-md); border-radius: var(--pt-radius-md); }
+/* DateField and DateRangeField share this portalled surface. Match Popover's
+   overlay layer so a calendar opened from Modal/Sheet appears above its parent. */
+.pt-date-picker { width: var(--pt-size-popover-sm); max-width: calc(100vw - var(--pt-space-4)); padding: var(--pt-space-3); border: 1px solid var(--pt-color-border-default); border-radius: var(--pt-radius-md); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); box-shadow: var(--pt-shadow-menu); z-index: var(--pt-z-overlay); }
+.pt-date-picker__instruction { padding: var(--pt-space-1) var(--pt-space-1) var(--pt-space-3); color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); }
+.pt-date-picker__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--pt-space-2); margin-top: var(--pt-space-3); padding-top: var(--pt-space-2); border-top: 1px solid var(--pt-color-border-subtle); color: var(--pt-color-text-muted); font-size: var(--pt-type-caption-size); }
+
+/* Native validation participates in form submission; the visible trigger owns focus and errors. */
+.pt-date-range__validation { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pt-date-range.pt-control--trigger { cursor: pointer; }
+.pt-date-picker--inline { margin: 0; min-width: 0; width: 100%; max-width: var(--pt-size-popover-sm); box-shadow: none; }
+.pt-date-picker__presets { display: flex; gap: var(--pt-space-2); margin-bottom: var(--pt-space-3); }
+.pt-date-range__endpoints { display: flex; min-width: 0; gap: var(--pt-space-2); }
+.pt-date-range__endpoints > button { flex: 1; min-width: 0; height: auto; min-height: calc(var(--pt-size-control-lg) + var(--pt-space-4)); text-align: start; }
+.pt-date-range__endpoints > button > span { display: grid; gap: var(--pt-space-0-5); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pt-date-range__endpoint-label { color: var(--pt-color-text-muted); font-size: var(--pt-type-caption-size); }
+
+/* Toolbar dates use their summary's natural width. The label remains accessible;
+   the surrounding ListToolbar supplies the visible filter context. */
+.pt-date-range-field--compact { width: max-content; max-width: 100%; align-self: center; }
+.pt-date-range-field--compact > .pt-field__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pt-date-range-field--compact > .pt-date-range { width: auto; max-width: 100%; gap: var(--pt-space-2); padding-inline: var(--pt-space-3); }
+.pt-date-range-field--compact .pt-date-range__value { flex: 0 1 auto; }

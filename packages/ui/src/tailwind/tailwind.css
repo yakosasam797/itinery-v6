@@ -1,0 +1,404 @@
+/*
+  @paryatech/ui/tailwind.css — Tailwind CSS v4 bridge for the Paryatech design system
+  ------------------------------------------------------------------
+  Exposes ONLY the semantic --pt-* tokens as Tailwind theme values and resets Tailwind's default
+  scales, so raw palette colours, arbitrary font sizes, radii and shadows cannot be generated from
+  the theme. tokens.css stays the single source of visual values; this file only renames them.
+
+  Load order (app entry CSS):
+    @import "@paryatech/ui/fonts.css";
+    @import "@paryatech/ui/styles.css";     tokens, reset, unlayered .pt-* component CSS
+    @import "tailwindcss";                  preflight in @layer base, utilities in @layer utilities
+    @import "@paryatech/ui/tailwind.css";   this bridge
+    @source "../node_modules/@paryatech/ui/dist";   only if you compose DS class names yourself
+
+  Cascade contract: .pt-* component rules are unlayered, so they beat every Tailwind utility no
+  matter the specificity. A utility on a design-system component silently does nothing for any
+  property the component owns. Use Tailwind for layout and for app-owned elements; style DS
+  components only through their props. Wrap a component to place it.
+
+  `@theme inline` makes each utility reference the --pt-* variable itself, so [data-theme] scopes
+  switch light/dark with no extra CSS.
+*/
+
+@theme inline {
+  /* ---------------------------------------------------------------- colour */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* surfaces (bg-*) */
+  --color-page: var(--pt-color-bg-page);
+  --color-surface: var(--pt-color-bg-surface);
+  --color-raised: var(--pt-color-bg-raised);
+  --color-raised-hover: var(--pt-color-bg-raised-hover);
+  --color-subtle: var(--pt-color-bg-subtle);
+  --color-muted: var(--pt-color-bg-muted);
+  --color-muted-strong: var(--pt-color-bg-muted-strong);
+  --color-selected: var(--pt-color-bg-selected);
+  --color-selection: var(--pt-color-bg-selection);
+  --color-scrim: var(--pt-color-bg-scrim);
+  --color-tooltip: var(--pt-color-bg-tooltip);
+
+  /* text (text-*) */
+  --color-foreground: var(--pt-color-text-primary);
+  --color-foreground-secondary: var(--pt-color-text-secondary);
+  --color-foreground-muted: var(--pt-color-text-muted);
+  --color-foreground-disabled: var(--pt-color-text-disabled);
+  --color-foreground-inverse: var(--pt-color-text-inverse);
+  --color-foreground-selected: var(--pt-color-text-selected);
+  --color-on-action: var(--pt-color-text-on-action);
+  --color-on-action-muted: var(--pt-color-text-on-action-muted);
+  --color-link: var(--pt-color-text-link);
+  --color-link-hover: var(--pt-color-text-link-hover);
+
+  /* borders (border-*, divide-*, ring-*) */
+  --color-border: var(--pt-color-border-default);
+  --color-border-subtle: var(--pt-color-border-subtle);
+  --color-border-strong: var(--pt-color-border-strong);
+  --color-border-control: var(--pt-color-border-control);
+  --color-border-selected: var(--pt-color-border-selected);
+  --color-border-work: var(--pt-color-border-work);
+  --color-focus: var(--pt-color-focus);
+  --color-focus-soft: var(--pt-color-focus-soft);
+
+  /* actions: teal = work (primary), pink = place/person/selection (accent) */
+  --color-primary: var(--pt-color-action-primary);
+  --color-primary-hover: var(--pt-color-action-primary-hover);
+  --color-primary-pressed: var(--pt-color-action-primary-pressed);
+  --color-primary-soft: var(--pt-color-action-primary-soft);
+  --color-primary-soft-hover: var(--pt-color-action-primary-soft-hover);
+  --color-primary-text: var(--pt-color-action-primary-text);
+  --color-accent: var(--pt-color-action-accent);
+  --color-accent-hover: var(--pt-color-action-accent-hover);
+  --color-accent-soft: var(--pt-color-action-accent-soft);
+  --color-accent-text: var(--pt-color-action-accent-text);
+  --color-destructive: var(--pt-color-action-danger);
+  --color-destructive-hover: var(--pt-color-action-danger-hover);
+  --color-destructive-soft: var(--pt-color-action-danger-soft);
+  --color-alert-dot: var(--pt-color-alert-dot);
+
+  /* status: never brand colours */
+  --color-info-bg: var(--pt-color-status-info-bg);
+  --color-info-bg-hover: var(--pt-color-status-info-bg-hover);
+  --color-info-fg: var(--pt-color-status-info-text);
+  --color-info-border: var(--pt-color-status-info-border);
+  --color-success-bg: var(--pt-color-status-success-bg);
+  --color-success-bg-hover: var(--pt-color-status-success-bg-hover);
+  --color-success-fg: var(--pt-color-status-success-text);
+  --color-success-border: var(--pt-color-status-success-border);
+  --color-warning-bg: var(--pt-color-status-warning-bg);
+  --color-warning-bg-hover: var(--pt-color-status-warning-bg-hover);
+  --color-warning-fg: var(--pt-color-status-warning-text);
+  --color-warning-border: var(--pt-color-status-warning-border);
+  --color-danger-bg: var(--pt-color-status-danger-bg);
+  --color-danger-bg-hover: var(--pt-color-status-danger-bg-hover);
+  --color-danger-fg: var(--pt-color-status-danger-text);
+  --color-danger-border: var(--pt-color-status-danger-border);
+
+  /* tones: categorical chips (neutral, person, work, channel, warm) */
+  --color-tone-neutral-bg: var(--pt-color-tone-neutral-bg);
+  --color-tone-neutral-fg: var(--pt-color-tone-neutral-text);
+  --color-tone-neutral-border: var(--pt-color-tone-neutral-border);
+  --color-tone-person-bg: var(--pt-color-tone-person-bg);
+  --color-tone-person-fg: var(--pt-color-tone-person-text);
+  --color-tone-person-border: var(--pt-color-tone-person-border);
+  --color-tone-work-bg: var(--pt-color-tone-work-bg);
+  --color-tone-work-fg: var(--pt-color-tone-work-text);
+  --color-tone-work-border: var(--pt-color-tone-work-border);
+  --color-tone-channel-bg: var(--pt-color-tone-channel-bg);
+  --color-tone-channel-fg: var(--pt-color-tone-channel-text);
+  --color-tone-channel-border: var(--pt-color-tone-channel-border);
+  --color-tone-warm-bg: var(--pt-color-tone-warm-bg);
+  --color-tone-warm-fg: var(--pt-color-tone-warm-text);
+  --color-tone-warm-border: var(--pt-color-tone-warm-border);
+
+  /* data visualisation */
+  --color-chart-1: var(--pt-color-chart-1);
+  --color-chart-2: var(--pt-color-chart-2);
+  --color-chart-3: var(--pt-color-chart-3);
+  --color-chart-4: var(--pt-color-chart-4);
+  --color-chart-5: var(--pt-color-chart-5);
+  --color-chart-6: var(--pt-color-chart-6);
+  --color-chart-7: var(--pt-color-chart-7);
+  --color-chart-8: var(--pt-color-chart-8);
+  --color-chart-grid: var(--pt-color-chart-grid);
+  --color-tier-bronze: var(--pt-color-tier-bronze);
+  --color-tier-silver: var(--pt-color-tier-silver);
+  --color-tier-gold: var(--pt-color-tier-gold);
+  --color-tier-platinum: var(--pt-color-tier-platinum);
+
+  /* ---------------------------------------------------------------- type */
+  --font-*: initial;
+  --font-sans: var(--pt-font-sans);
+  --font-display: var(--pt-font-display);
+  --font-mono: var(--pt-font-mono);
+
+  --text-*: initial;
+  --text-body: var(--pt-type-body-size);
+  --text-body--line-height: var(--pt-type-body-line);
+  --text-body-sm: var(--pt-type-body-sm-size);
+  --text-body-sm--line-height: var(--pt-type-body-line);
+  --text-meta: var(--pt-type-meta-size);
+  --text-meta--line-height: var(--pt-type-label-line);
+  --text-caption: var(--pt-type-caption-size);
+  --text-caption--line-height: var(--pt-type-label-line);
+  --text-micro: var(--pt-type-micro-size);
+  --text-micro--line-height: var(--pt-type-label-line);
+  --text-label: var(--pt-type-label-size);
+  --text-label--line-height: var(--pt-type-label-line);
+  --text-mono-id: var(--pt-type-mono-id-size);
+  --text-mono-id--line-height: var(--pt-type-label-line);
+  --text-mono-ref: var(--pt-type-mono-ref-size);
+  --text-mono-ref--line-height: var(--pt-type-label-line);
+  --text-mono-date: var(--pt-type-mono-date-size);
+  --text-mono-date--line-height: var(--pt-type-label-line);
+  --text-mono-money: var(--pt-type-mono-money-size);
+  --text-mono-money--line-height: var(--pt-type-label-line);
+
+  --font-weight-*: initial;
+  --font-weight-regular: var(--pt-type-body-weight);
+  /* 500 is the DS medium weight (BUILDING § 4: 400/500/600/700 only); not tied to a role token. */
+  --font-weight-medium: 500;
+  --font-weight-semibold: var(--pt-type-body-strong-weight);
+  --font-weight-bold: var(--pt-type-page-title-weight);
+
+  --leading-*: initial;
+  --leading-none: 1;
+  --leading-tight: var(--pt-type-page-title-line);
+  --leading-snug: var(--pt-type-section-title-line);
+  --leading-normal: var(--pt-type-body-line);
+
+  --tracking-*: initial;
+  --tracking-tight: var(--pt-type-section-title-tracking);
+  --tracking-tighter: var(--pt-type-page-title-tracking);
+  --tracking-mono: var(--pt-type-mono-tracking);
+  --tracking-overline: var(--pt-type-overline-tracking);
+
+  /* ---------------------------------------------------------------- shape */
+  --radius-*: initial;
+  --radius-xs: var(--pt-radius-xs);
+  --radius-sm: var(--pt-radius-sm);
+  --radius-md: var(--pt-radius-md);
+  --radius-lg: var(--pt-radius-lg);
+  --radius-xl: var(--pt-radius-xl);
+  --radius-pill: var(--pt-radius-pill);
+
+  --shadow-*: initial;
+  --shadow-block: var(--pt-shadow-block);
+  --shadow-panel: var(--pt-shadow-panel);
+  --shadow-menu: var(--pt-shadow-menu);
+  --shadow-tooltip: var(--pt-shadow-tooltip);
+  --shadow-overlay: var(--pt-shadow-overlay);
+  --shadow-sticky: var(--pt-shadow-sticky);
+
+  /* scales with no DS token: reset so they generate nothing */
+  --drop-shadow-*: initial;
+  --inset-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --animate-*: initial;
+  --animate-spin: spin 1s linear infinite;
+  --perspective-*: initial;
+
+  --ease-*: initial;
+  --ease-standard: var(--pt-motion-ease);
+
+  /* ---------------------------------------------------------------- space and size */
+  /* Tailwind multiplies --spacing: p-4 = 4 × --pt-space-1 = --pt-space-4 (16px). The token scale is
+     linear on a 4px base, so 0.5 / 1.5 / 2.5 / 3.5 map 1:1 to --pt-space-0-5 … --pt-space-3-5. */
+  --spacing: var(--pt-space-1);
+
+  /* named sizes (h-*, w-*, size-*, min-h-*, max-w-* …) */
+  --spacing-control-xs: var(--pt-size-control-xs);
+  --spacing-control-sm: var(--pt-size-control-sm);
+  --spacing-control-md: var(--pt-size-control-md);
+  --spacing-control-lg: var(--pt-size-control-lg);
+  --spacing-input: var(--pt-size-input);
+  --spacing-icon-xs: var(--pt-size-icon-xs);
+  --spacing-icon-sm: var(--pt-size-icon-sm);
+  --spacing-icon-md: var(--pt-size-icon-md);
+  --spacing-icon-lg: var(--pt-size-icon-lg);
+  --spacing-icon-xl: var(--pt-size-icon-xl);
+  --spacing-icon-tile: var(--pt-size-icon-tile);
+  --spacing-avatar-xs: var(--pt-size-avatar-xs);
+  --spacing-avatar-sm: var(--pt-size-avatar-sm);
+  --spacing-avatar-md: var(--pt-size-avatar-md);
+  --spacing-avatar-lg: var(--pt-size-avatar-lg);
+  --spacing-avatar-xl: var(--pt-size-avatar-xl);
+  --spacing-media-cell: var(--pt-size-media-cell);
+  --spacing-media-record: var(--pt-size-media-record);
+  --spacing-topbar: var(--pt-size-topbar);
+  --spacing-sidebar: var(--pt-size-sidebar);
+  --spacing-sidebar-collapsed: var(--pt-size-sidebar-collapsed);
+  --spacing-rail: var(--pt-size-rail);
+  --spacing-row: var(--pt-size-table-row);
+  --spacing-row-compact: var(--pt-size-table-row-compact);
+  --spacing-sheet-sm: var(--pt-size-sheet-sm);
+  --spacing-sheet-md: var(--pt-size-sheet-md);
+  --spacing-popover-sm: var(--pt-size-popover-sm);
+  --spacing-popover-md: var(--pt-size-popover-md);
+  --spacing-popover-lg: var(--pt-size-popover-lg);
+  --spacing-chart-sm: var(--pt-size-chart-sm);
+  --spacing-chart-md: var(--pt-size-chart-md);
+  --spacing-chart-lg: var(--pt-size-chart-lg);
+
+  --container-*: initial;
+  --container-modal-sm: var(--pt-size-modal-sm);
+  --container-modal-md: var(--pt-size-modal-md);
+  --container-modal-lg: var(--pt-size-modal-lg);
+  --container-content: var(--pt-size-content-max);
+  --container-prose: 68ch;
+}
+
+/*
+  Breakpoints. Media queries cannot read custom properties, so these mirror the widths
+  @paryatech/ui/styles.css switches layout at (640px narrow, 1000px sidebar drawer) plus the two
+  review widths (1280 laptop, 1440 desktop).
+*/
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 820px;
+  --breakpoint-lg: 1000px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+}
+
+/* dark: follows the design system's [data-theme="dark"] scope (html or any subtree). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ composite type roles
+   One utility per type role in tokens.css: family + size + weight + line height + tracking.
+   Prefer DS components (PageHeader, RecordHeader, Panel …) — these are for app-owned text. */
+@utility type-page-title {
+  font-family: var(--pt-type-page-title-family);
+  font-size: var(--pt-type-page-title-size);
+  font-weight: var(--pt-type-page-title-weight);
+  line-height: var(--pt-type-page-title-line);
+  letter-spacing: var(--pt-type-page-title-tracking);
+}
+@utility type-record-title {
+  font-family: var(--pt-type-record-title-family);
+  font-size: var(--pt-type-record-title-size);
+  font-weight: var(--pt-type-record-title-weight);
+  line-height: var(--pt-type-record-title-line);
+  letter-spacing: var(--pt-type-record-title-tracking);
+}
+@utility type-dialog-title {
+  font-family: var(--pt-type-dialog-title-family);
+  font-size: var(--pt-type-dialog-title-size);
+  font-weight: var(--pt-type-dialog-title-weight);
+  line-height: var(--pt-type-dialog-title-line);
+  letter-spacing: var(--pt-type-dialog-title-tracking);
+}
+@utility type-section-title {
+  font-family: var(--pt-type-section-title-family);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  line-height: var(--pt-type-section-title-line);
+  letter-spacing: var(--pt-type-section-title-tracking);
+}
+@utility type-subsection-title {
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+  line-height: var(--pt-type-subsection-title-line);
+  letter-spacing: var(--pt-type-subsection-title-tracking);
+}
+@utility type-value {
+  font-family: var(--pt-type-value-family);
+  font-size: var(--pt-type-value-size);
+  font-weight: var(--pt-type-value-weight);
+  line-height: var(--pt-type-value-line);
+  letter-spacing: var(--pt-type-value-tracking);
+}
+@utility type-label {
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+}
+@utility type-overline {
+  font-family: var(--pt-type-overline-family);
+  font-size: var(--pt-type-overline-size);
+  font-weight: var(--pt-type-overline-weight);
+  letter-spacing: var(--pt-type-overline-tracking);
+  text-transform: uppercase;
+}
+@utility type-table-head {
+  font-family: var(--pt-type-table-head-family);
+  font-size: var(--pt-type-table-head-size);
+  font-weight: var(--pt-type-table-head-weight);
+  letter-spacing: var(--pt-type-table-head-tracking);
+}
+@utility type-body {
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-size);
+  font-weight: var(--pt-type-body-weight);
+  line-height: var(--pt-type-body-line);
+}
+@utility type-mono {
+  font-family: var(--pt-type-mono-family);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  font-variant-numeric: tabular-nums;
+}
+@utility type-money {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ motion and layering */
+@utility duration-fast {
+  transition-duration: var(--pt-motion-fast);
+}
+@utility duration-base {
+  transition-duration: var(--pt-motion-base);
+}
+@utility duration-shell {
+  transition-duration: var(--pt-motion-shell);
+}
+@utility z-sticky {
+  z-index: var(--pt-z-sticky);
+}
+@utility z-chrome {
+  z-index: var(--pt-z-chrome);
+}
+@utility z-dropdown {
+  z-index: var(--pt-z-dropdown);
+}
+@utility z-overlay {
+  z-index: var(--pt-z-overlay);
+}
+@utility z-toast {
+  z-index: var(--pt-z-toast);
+}
+@utility z-tooltip {
+  z-index: var(--pt-z-tooltip);
+}
+
+/* record header band: --pt-color-bg-record is a gradient, so it is a background-image utility, not a colour */
+@utility bg-record {
+  background: var(--pt-color-bg-record);
+}
+
+/* focus ring identical to DS controls, for app-owned interactive elements */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--pt-color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* @paryatech/ui/styles.css owns the reset, body type, page background and focus ring. */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+}

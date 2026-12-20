@@ -1,0 +1,340 @@
+[
+  {
+    "name": "OverlayChoice",
+    "kind": "guideline",
+    "purpose": "Pick the right overlay: the task size and context decide, not taste.",
+    "useWhen": [
+      "Confirm one action → ConfirmDialog",
+      "Edit ≤ 4 fields of an existing record → Modal size=\"sm\"",
+      "Edit an existing record's full profile → Modal size=\"lg\" with nav + FormSections",
+      "Create a record with 5–15 fields from a list → Sheet",
+      "Create a record with many sections → FormPageTemplate page (not an overlay)",
+      "Small anchored task next to its trigger (Import, quick note) → Popover",
+      "List of actions on a row or record → Menu",
+      "Feedback after an action completes → toast()",
+      "Jump anywhere / search across the workspace → CommandPalette"
+    ],
+    "avoidWhen": [
+      "Stacking a Modal on a Modal → finish or close the first, or use a page (FormPageTemplate)",
+      "Showing errors of a form that is still open → field errors / an inline alert inside the overlay, not toast()"
+    ],
+    "synonyms": [
+      "which overlay",
+      "dialog vs drawer",
+      "modal or sheet",
+      "popup",
+      "overlay"
+    ],
+    "related": [
+      "Modal",
+      "Sheet",
+      "Popover",
+      "Menu",
+      "ConfirmDialog",
+      "toast",
+      "CommandPalette"
+    ]
+  },
+  {
+    "name": "Modal",
+    "kind": "component",
+    "purpose": "Centered dialog: subtle header (Onest title with optional titleContent composition, optional titleAction control beside it, optional description, close) · optional section jump nav · scrolling body · right-aligned footer. Focus is trapped and returned; Escape and scrim click close. FormSection titles inside become h3 (the dialog title is the h2). Escape in a non-empty SearchField or an open Combobox/Select list closes that first. Overlay hierarchy (owner, 2026-10-06): small → Popover; medium, no scrolling → Modal; anything that would scroll → a full page; Drawer → the notifications panel only. Scoped owner exception (2026-10-08): staged Add query uses size form (720; desktop height capped at 70dvh, mobile viewport minus gutters), an optional NEW QUERY chooser eyebrow, a fixed header/footer and an independently scrolling form body; ordinary page and dialog headers keep their existing anatomy.",
+    "useWhen": [
+      "Confirm or edit ≤ 4 fields (size sm)",
+      "Edit an existing record's full profile with section nav (size lg, children = FormSection with ids matching nav)",
+      "Read-only detail that must not leave the current list (size md)",
+      "Owner-approved staged Add query chooser and form (size form; eyebrow NEW QUERY on the chooser only)"
+    ],
+    "avoidWhen": [
+      "Content that would scroll, except the owner-approved staged Add query → a full page (FormPageTemplate / RecordPageTemplate)",
+      "Small anchored content → Popover",
+      "Creating a record with 5–15 fields from a list → Sheet",
+      "Sectioned or long creation → FormPageTemplate page",
+      "Destructive confirmation → ConfirmDialog",
+      "Anchored mini-task next to its trigger → Popover",
+      "Wrapping the body in your own <form> + a footer button with form=\"…\" → use onSubmit",
+      "Page or record context above a title → breadcrumbs in AppShell, with PageHeader / RecordHeader"
+    ],
+    "props": "open, onOpenChange, title (string; accessible dialog and heading name), titleContent? (ReactNode — visible h2 content such as a full-title Menu trigger; title remains its accessible name; disable while busy), titleAction? (ReactNode — labelled control beside the title; disable while busy), eyebrow? (owner-approved staged New query chooser only; omitted by default), description?, size? (\"sm\" 480 | \"md\" 640 | \"form\" 720 (desktop max-height 70dvh; mobile viewport minus gutters) | \"lg\" 1040; default md), children, footer? (Cancel then primary Button), nav? ({ id, label }[] — jump links; the body is unpadded so FormSections go full bleed; aria-current follows scroll), onSubmit? ((event) => void — wraps body + footer in <form noValidate>: Enter in a field and a footer <Button type=\"submit\"> submit; default already prevented), busy? (boolean — while saving: Escape, outside click and the close button cannot dismiss; pair with <Button loading>); onCloseAutoFocus?: (event: Event) => void (preventDefault for a connected intentional destination)",
+    "example": "<Modal open={open} onOpenChange={setOpen} size=\"lg\" title=\"Edit vendor\" onSubmit={save} nav={[{ id: \"identity\", label: \"Identity\" }, { id: \"contact\", label: \"Primary contact\" }]} footer={<><Button onClick={() => setOpen(false)}>Cancel</Button><Button variant=\"primary\" type=\"submit\" loading={saving}>Save changes</Button></>}><FormSection id=\"identity\" title=\"Identity\">…</FormSection><FormSection id=\"contact\" title=\"Primary contact\">…</FormSection></Modal>",
+    "synonyms": [
+      "dialog",
+      "modal dialog",
+      "popup",
+      "lightbox",
+      "edit dialog",
+      "edit modal",
+      "staged query",
+      "query type chooser",
+      "title action",
+      "header switcher",
+      "form dialog"
+    ],
+    "related": [
+      "Sheet",
+      "ConfirmDialog",
+      "FormSection",
+      "FormGrid",
+      "FormPageTemplate"
+    ]
+  },
+  {
+    "name": "Sheet",
+    "kind": "component",
+    "purpose": "Full-height side panel from the right edge with the Modal anatomy (header · scrolling body · footer). Keeps the list visible behind a scrim. FormSection titles inside become h3 (the dialog title is the h2). Escape in a non-empty SearchField or an open Combobox/Select list closes that first. Avoid in product screens: Overlay hierarchy (owner, 2026-10-06): small → Popover; medium, no scrolling → Modal; anything that would scroll → a full page; Drawer → the notifications panel only.",
+    "useWhen": [
+      "Creating a record with 5–15 fields from a list page (New rate card, Add contact)",
+      "Showing a record's details beside the list it came from (size md)"
+    ],
+    "avoidWhen": [
+      "Product screens (owner rule 2026-10-06) → Modal for medium content that fits without scrolling, a full page (FormPageTemplate) for anything that scrolls",
+      "Notifications → NotificationsDrawer",
+      "≤ 4 fields or a confirmation → Modal size=\"sm\" / ConfirmDialog",
+      "Editing a full record profile → Modal size=\"lg\" with nav",
+      "Long sectioned creation → FormPageTemplate page",
+      "Notes for a module/record → NotesPanel",
+      "Wrapping the body in your own <form> + a footer button with form=\"…\" → use onSubmit"
+    ],
+    "props": "open, onOpenChange, title, description?, size? (\"sm\" 480 | \"md\" 640; default sm), children, footer?, onSubmit? ((event) => void — wraps body + footer in <form noValidate>: Enter in a field and a footer <Button type=\"submit\"> submit; default already prevented), busy? (as Modal)",
+    "example": "<Sheet open={open} onOpenChange={setOpen} title=\"New rate card\" onSubmit={create} footer={<><Button onClick={() => setOpen(false)}>Cancel</Button><Button variant=\"primary\" type=\"submit\">Create rate card</Button></>}><FormGrid columns={1}>…</FormGrid></Sheet>",
+    "synonyms": [
+      "drawer",
+      "side panel",
+      "side sheet",
+      "slide-over",
+      "flyout",
+      "panel"
+    ],
+    "related": [
+      "Modal",
+      "FormGrid",
+      "NotesPanel"
+    ]
+  },
+  {
+    "name": "Popover",
+    "kind": "component",
+    "purpose": "Anchored panel for a small task beside its trigger, with optional title header (close button) and a footer band. Escape and outside click close; focus returns to the trigger.",
+    "useWhen": [
+      "Anchored mini-task like Import (Steps + FileDropzone), width=\"lg\" with title and footer",
+      "A compact editor or picker that belongs to one control (quick note, column chooser)"
+    ],
+    "avoidWhen": [
+      "Medium content (a short form, a list that needs the screen's attention) → Modal; anything that scrolls → a full page",
+      "A list of actions → Menu",
+      "Filtering a list → FilterMenu",
+      "Choosing a form value → SelectField / Combobox / DateField",
+      "Hover hint → Tooltip",
+      "More than ~6 fields or a multi-step form → Sheet or Modal"
+    ],
+    "props": "trigger (Button/IconButton element), children, title?, description?, footer?, width? (\"sm\" 300 | \"md\" 360 | \"lg\" 430; default md), align? (start|center|end; default end), side?, open?, onOpenChange?; pass aria-label when there is no title",
+    "example": "<Popover width=\"lg\" title=\"Import vendors\" trigger={<Button variant=\"brand\" leadingIcon=\"import\">Import</Button>} footer={<><Button>Cancel</Button><Button variant=\"primary\" disabled={!file}>Import file</Button></>}><Steps steps={…} /></Popover>",
+    "synonyms": [
+      "popover",
+      "flyout",
+      "anchored panel",
+      "popup panel",
+      "import panel",
+      "dropdown panel"
+    ],
+    "related": [
+      "Menu",
+      "FilterMenu",
+      "Steps",
+      "FileDropzone",
+      "Tooltip"
+    ]
+  },
+  {
+    "name": "Menu",
+    "kind": "component",
+    "purpose": "Action menu from a trigger. Items are data (MenuItem[]): icon + label, optional description (account-style rich rows), shortcut hint, trailing chevron for rows that open another page (`navigates`), labels as overline group headings, checkbox items and radio groups with a leading check column, and an optional non-interactive `header` (identity block). Destructive items are always moved to a final red group behind an automatic separator.",
+    "useWhen": [
+      "Row actions in a table (IconButton \"more-vertical\" → Menu); DataTable rowActions builds this for you",
+      "Overflow of page or record actions beyond one primary + two others",
+      "Account / profile menu with descriptions (width=\"md\")",
+      "Toggles or a one-of-many choice inside a menu (\"Show archived\", view density, workspace switcher) → checkbox items / radio-group",
+      "A menu that needs an identity or context block on top → header"
+    ],
+    "avoidWhen": [
+      "Choosing a form value → SelectField",
+      "Filtering → FilterMenu",
+      "Sorting a list → SortMenu",
+      "Navigating between sections of a page → TabBar",
+      "A small form or task → Popover",
+      "Building your own DropdownMenu for an identity header or check indicators → Menu `header` / checkbox / radio-group items"
+    ],
+    "props": "trigger, items: MenuItem[] ({ id, label, icon?, description?, shortcut?, navigates?, destructive?, disabled?, onSelect } | { type: \"checkbox\", id, label, icon?, description?, checked, onCheckedChange, disabled?, keepOpen? } | { type: \"radio-group\", id, label?, value, onValueChange, items: { value, label, icon?, description?, disabled? }[], keepOpen? } | { type: \"separator\", id } | { type: \"label\", id, label }), header?: ReactNode (non-interactive), align? (start|end; default end), side?, width? (\"sm\" min 180 | \"md\" 360), open?, onOpenChange?, aria-label? (replaces the trigger-derived name); footer?: ReactNode",
+    "example": "<Menu trigger={<IconButton icon=\"more-vertical\" label=\"Vendor actions\" size=\"xs\" variant=\"ghost\" />} items={[{ id: \"edit\", label: \"Edit vendor\", icon: \"pencil\", onSelect: edit }, { id: \"delete\", label: \"Delete vendor\", icon: \"trash\", destructive: true, onSelect: askDelete }]} />",
+    "synonyms": [
+      "dropdown",
+      "dropdown menu",
+      "kebab",
+      "kebab menu",
+      "more menu",
+      "overflow menu",
+      "context menu",
+      "actions menu",
+      "three dots",
+      "account menu",
+      "checkbox menu",
+      "radio menu",
+      "menu header"
+    ],
+    "related": [
+      "IconButton",
+      "DataTable",
+      "ConfirmDialog",
+      "SortMenu",
+      "FilterMenu",
+      "AccountMenu"
+    ]
+  },
+  {
+    "name": "ConfirmDialog",
+    "kind": "component",
+    "purpose": "Small alert dialog asking the user to confirm one action: title question, consequence, Cancel + danger/primary confirm. Awaits an async onConfirm with a loading button and blocks dismissal until it settles.",
+    "useWhen": [
+      "Before a destructive or irreversible action (delete, archive, cancel booking)",
+      "Before an action with external effects (publish, send to customer) with tone=\"primary\""
+    ],
+    "avoidWhen": [
+      "Collecting more than a reason field → Modal size=\"sm\"",
+      "Undoable actions → do it and offer Undo in toast()",
+      "Informational messages → an inline status message or toast()"
+    ],
+    "props": "open, onOpenChange, title, description?, confirmLabel (verb: \"Delete vendor\"), cancelLabel? (\"Cancel\"), tone? (\"danger\" default | \"primary\"), onConfirm: () => void | boolean | Promise<void | boolean> (only promises enter pending; closes after resolution; return/resolve false to stay open silently, e.g. a reason field fails validation; stays open if it rejects), onCloseAutoFocus?: (event: Event) => void (preventDefault to provide a connected destination after a transient menu opener disappears; otherwise restores original opener), children?",
+    "example": "<ConfirmDialog open={open} onOpenChange={setOpen} title=\"Delete Trailmakers Experiences?\" description=\"Its services and rate cards are removed. This cannot be undone.\" confirmLabel=\"Delete vendor\" onConfirm={async () => { await api.deleteVendor(id); toast({ title: \"Vendor deleted\", tone: \"success\" }); }} />",
+    "synonyms": [
+      "confirm",
+      "confirmation",
+      "are you sure",
+      "alert dialog",
+      "delete dialog",
+      "destructive confirm"
+    ],
+    "related": [
+      "Modal",
+      "Menu",
+      "toast"
+    ]
+  },
+  {
+    "name": "toast",
+    "kind": "component",
+    "purpose": "Imperative feedback after an action: toast({ title, description?, tone?, action? }). Renders in the Toaster (bottom-right, 360px), auto-dismisses after 5s, pauses on hover/focus, announced politely (danger assertively).",
+    "useWhen": [
+      "Confirming an action finished (\"Vendor saved\", tone success)",
+      "Background progress or outcome (\"Import started\", tone info)",
+      "A failure the user can retry (tone danger with action Retry)",
+      "Offering Undo after an undoable action"
+    ],
+    "avoidWhen": [
+      "Validation errors in an open form → field error props",
+      "Persistent page-level state (draft, expiring) → an inline status message",
+      "Asking before a destructive action → ConfirmDialog",
+      "Notifications inbox → NotificationsPanel"
+    ],
+    "props": "toast(input: { title: string; description?: string; tone?: \"success\" | \"info\" (default) | \"warning\" | \"danger\"; action?: { label: string; onClick: () => void } }): void",
+    "example": "toast({ title: \"Vendor saved\", description: \"Trailmakers Experiences is now active.\", tone: \"success\" })",
+    "synonyms": [
+      "toast",
+      "snackbar",
+      "notification",
+      "flash message",
+      "alert",
+      "success message"
+    ],
+    "related": [
+      "Toaster",
+      "Panel",
+      "ConfirmDialog"
+    ]
+  },
+  {
+    "name": "Toaster",
+    "kind": "component",
+    "purpose": "Mount point that renders toasts raised with toast(). Portalled bottom-right stack at --pt-z-toast.",
+    "useWhen": [
+      "Mount once at the app root — AppShell already mounts it; only mount it yourself outside AppShell"
+    ],
+    "avoidWhen": [
+      "Mounting it per page or inside AppShell pages → it is already there; call toast()"
+    ],
+    "props": "className? (placement only)",
+    "example": "<Toaster />",
+    "synonyms": [
+      "toast container",
+      "toast provider",
+      "snackbar host"
+    ],
+    "related": [
+      "toast",
+      "AppShell"
+    ]
+  },
+  {
+    "name": "CommandPalette",
+    "kind": "component",
+    "purpose": "Universal search (Cmd/Ctrl+K): dialog near the top with a 58px search input, results grouped under overline labels (icon tile, Onest label, description, \"Open\" hint on the active row), ↑↓ Enter Esc key hints. Filters label, description and keywords case-insensitively. v2 (additive): mono codes, key hints and a verb per row, Ctrl/⌘ Enter alternative action (open in background), scope chips (Tab cycles), a controlled query for app-built results, a preview pane of the active row and a loading state.",
+    "useWhen": [
+      "Topbar \"Search anything\" / Ctrl K: jump to pages, records and settings",
+      "Quick actions across the workspace",
+      "Agency apps: build groups from the query (empty state: open records → recent → create → go to; typed: best match, per-type groups with \"All 12 queries\", commands) and pass filter={false}"
+    ],
+    "avoidWhen": [
+      "Searching within one list → ListToolbar search (SearchField)",
+      "Picking a value for a form field → Combobox",
+      "A list of actions on one record → Menu"
+    ],
+    "props": "open; onOpenChange; groups: CommandGroup[] (items: code?, shortcut?, hint?, onSelectAlt?); placeholder?; query?; onQueryChange?; filter?; scopes?; scope?; onScopeChange?; renderPreview?; loading?",
+    "example": "<CommandPalette open={open} onOpenChange={setOpen} groups={[{ id: \"pages\", label: \"Pages\", items: [{ id: \"vendors\", label: \"Vendors\", description: \"Browse and manage vendor records\", icon: \"vendors\", onSelect: () => navigate(\"/vendors\") }] }]} />",
+    "synonyms": [
+      "cmd+k",
+      "ctrl+k",
+      "command palette",
+      "command menu",
+      "spotlight",
+      "universal search",
+      "global search",
+      "quick search",
+      "jump to"
+    ],
+    "related": [
+      "AppShell",
+      "SearchField",
+      "Combobox",
+      "Kbd"
+    ]
+  },
+  {
+    "name": "Drawer",
+    "kind": "component",
+    "status": "experimental",
+    "purpose": "Right-edge notifications surface with no built-in header, padding or footer. Default modal: scrim, focus trap, Esc/scrim close. Opt-in nonmodal: labelled region, focus enters, Tab leaves, page stays interactive without closing it, Esc/close returns focus to the opener. Full screen at 640px and below in both modes; supply a visible close button. Reduced motion skips the slide.",
+    "useWhen": [
+      "The notifications panel — nothing else"
+    ],
+    "avoidWhen": [
+      "Anything other than notifications (owner rule) → Popover (small), Modal (medium, no scrolling) or a full page (scrolls)",
+      "Create/edit forms → a full page, or Modal when short",
+      "Confirmations → ConfirmDialog"
+    ],
+    "props": "open; onOpenChange; label (accessible name); mode?: \"modal\" | \"nonmodal\" (default modal); size?: \"sm\" | \"md\"; children (include close button)",
+    "example": "<Drawer mode=\"nonmodal\" open={open} onOpenChange={setOpen} label=\"Notifications\"><Panel title=\"Notifications\" actions={<IconButton icon=\"x\" label=\"Close notifications\" onClick={() => setOpen(false)} />}>…</Panel></Drawer>",
+    "synonyms": [
+      "drawer",
+      "side panel",
+      "slide-over",
+      "flyout",
+      "nonmodal notifications",
+      "nonblocking inbox",
+      "labelled side region"
+    ],
+    "related": [
+      "Sheet",
+      "NotificationsDrawer",
+      "Modal"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+/* Credit usage and a primary plus action share one row; the collapsed rail stays compact. */
+.pt-credits {
+  --pt-credits-tile: var(--pt-size-control-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-width: 0;
+}
+
+.pt-credits--collapsed {
+  display: flex;
+  justify-content: center;
+}
+
+.pt-credits__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--pt-credits-tile);
+  height: var(--pt-credits-tile);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-raised-hover);
+  color: var(--pt-color-text-secondary);
+}
+.pt-credits__icon:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-credits__info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--pt-space-1);
+  min-width: 0;
+}
+
+.pt-credits__value {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pt-credits__meter {
+  width: 100%;
+}

@@ -1,0 +1,197 @@
+/* V4 · C only — "Where you'll stay" and "Getting around" photo cards.
+   Every class here is .cx-c-* and only rendered when version=o, so B and A never match these rules.
+   The base reads as the Trip guide; each template below restyles it in its own language. */
+
+.cx-c-stays,.cx-c-transport { --cx-c-radius: var(--pt-radius-lg); --cx-c-media-radius: var(--pt-radius-md); }
+.cx-itinerary .cx-c-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--pt-space-1) var(--pt-space-4); margin-block-end: var(--pt-space-4); }
+.cx-itinerary .cx-c-heading h2 { margin: 0; }
+.cx-c-heading p { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); font-weight: 600; }
+
+/* Shared media + placeholder */
+.cx-c-media { position: relative; min-width: 0; overflow: hidden; background: var(--cx-surface-tint); }
+.cx-c-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cx-c-media img[hidden] { display: none; }
+.cx-c-fleet-images { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pt-space-0-5); }
+.cx-c-fleet-images > span { position: relative; min-inline-size: 0; }
+.cx-c-placeholder {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--pt-space-2);
+  padding: var(--pt-space-3); text-align: center; color: var(--cx-accent-text);
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--cx-accent), transparent 82%), transparent 60%),
+    repeating-linear-gradient(135deg, transparent 0 var(--pt-space-3), color-mix(in srgb, var(--cx-accent), transparent 92%) var(--pt-space-3) calc(var(--pt-space-3) + 1px)),
+    var(--cx-surface-tint);
+}
+.cx-c-placeholder-mark {
+  display: grid; place-items: center; width: var(--pt-space-12); height: var(--pt-space-12);
+  border-radius: var(--pt-radius-pill); background: var(--cx-surface); box-shadow: var(--pt-shadow-block);
+}
+.cx-c-placeholder-label { font: var(--cx-display-weight, 600) var(--pt-type-body-size)/1.2 var(--cx-font-display); color: var(--cx-ink); }
+.cx-c-badge {
+  position: absolute; inset-block-start: var(--pt-space-3); inset-inline-start: var(--pt-space-3);
+  padding: var(--pt-space-1) var(--pt-space-2); border-radius: var(--pt-radius-pill);
+  background: var(--cx-surface); color: var(--cx-ink); font-size: var(--pt-type-caption-size); font-weight: 700;
+  box-shadow: var(--pt-shadow-block);
+}
+
+/* Shared body type */
+.cx-c-body { display: grid; align-content: start; gap: var(--pt-space-2); min-width: 0; }
+.cx-c-body > * { margin: 0; min-width: 0; }
+.cx-c-index { display: none; }
+.cx-c-place { display: flex; align-items: center; gap: var(--pt-space-1); color: var(--cx-accent-text); font-size: var(--pt-type-body-sm-size); font-weight: 600; }
+.cx-c-place svg { flex: none; }
+.cx-itinerary .cx-c-body h3 { font: var(--cx-display-weight, 700) var(--pt-space-6)/1.15 var(--cx-font-display); text-wrap: balance; }
+.cx-c-when { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); font-weight: 600; }
+.cx-c-chips,.cx-c-facts,.cx-c-rooms { list-style: none; margin: 0; padding: 0; }
+.cx-c-chips { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); }
+.cx-c-chips li {
+  display: inline-flex; align-items: center; gap: var(--pt-space-1); min-height: var(--pt-space-7);
+  padding-inline: var(--pt-space-2-5); border-radius: var(--pt-radius-pill);
+  background: var(--cx-surface-tint); color: var(--cx-ink); font-size: var(--pt-type-body-sm-size); font-weight: 600;
+}
+.cx-c-chips svg,.cx-c-facts svg,.cx-c-rooms svg { flex: none; color: var(--cx-accent-text); }
+.cx-c-rooms { display: grid; gap: var(--pt-space-1); padding-block-start: var(--pt-space-3); margin-block-start: var(--pt-space-1); border-block-start: 1px solid var(--cx-rule); font-size: var(--pt-type-body-sm-size); }
+.cx-c-rooms li { display: flex; align-items: center; gap: var(--pt-space-2); }
+.cx-c-rooms strong { font-weight: 700; }
+.cx-c-facts { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); font-size: var(--pt-type-body-sm-size); font-weight: 600; }
+.cx-c-facts li { display: inline-flex; align-items: center; gap: var(--pt-space-1); }
+.cx-c-facts li + li { position: relative; }
+.cx-c-note { display: grid; gap: var(--pt-space-1); color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); }
+.cx-c-note p { margin: 0; }
+
+/* Stays — base (Trip guide): rounded photo-top cards */
+.cx-c-stay-list { display: grid; gap: var(--pt-space-4); }
+.cx-c-stay {
+  display: grid; grid-template-rows: auto 1fr; min-width: 0; overflow: hidden;
+  background: var(--cx-surface); border: 1px solid var(--cx-rule); border-radius: var(--cx-c-radius);
+}
+.cx-itinerary .cx-c-stay:focus { outline: 2px solid var(--cx-focus); outline-offset: 2px; }
+.cx-c-stay .cx-c-media { aspect-ratio: 3 / 2; }
+.cx-c-stay .cx-c-body { padding: var(--pt-space-4); }
+
+/* Transport — base (Trip guide): MakeMyTrip-style layout, photo left */
+.cx-c-moves { display: grid; gap: var(--pt-space-3); list-style: none; margin: 0; padding: 0; }
+.cx-c-move {
+  display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: var(--pt-space-3); align-items: start;
+  padding: var(--pt-space-3); background: var(--cx-surface); border: 1px solid var(--cx-rule); border-radius: var(--cx-c-radius);
+}
+.cx-c-move .cx-c-media { aspect-ratio: 4 / 3; border-radius: var(--cx-c-media-radius); }
+.cx-c-move .cx-c-body { gap: var(--pt-space-1); }
+.cx-itinerary .cx-c-move .cx-c-body h3 { font-size: var(--pt-type-body-size); line-height: 1.3; font-family: inherit; font-weight: 700; }
+.cx-c-move .cx-c-when { font-size: var(--pt-type-caption-size); color: var(--cx-accent-text); letter-spacing: .02em; }
+.cx-c-move .cx-c-facts { margin-block-start: var(--pt-space-1); }
+.cx-c-move .cx-c-placeholder { gap: var(--pt-space-1); }
+.cx-c-move .cx-c-placeholder-mark { width: var(--pt-space-10); height: var(--pt-space-10); }
+.cx-c-move .cx-c-placeholder-label { font-size: var(--pt-type-caption-size); }
+
+@container itinerary (max-width: 599px) {
+  .cx-c-move .cx-c-body { display: contents; }
+  .cx-c-move { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); row-gap: var(--pt-space-1); }
+  .cx-c-move .cx-c-media { grid-row: 1 / span 3; align-self: start; }
+  .cx-c-move :is(.cx-c-when,h3,.cx-c-move-leg,.cx-c-facts) { grid-column: 2; }
+  .cx-c-move .cx-c-facts { margin-block-start: 0; gap: 0 var(--pt-space-1); }
+  /* Phone: the MakeMyTrip-style facts line, "Sedan · 4 seats · 2 bags · AC". */
+  .cx-c-move .cx-c-facts li + li > svg { display: none; }
+  .cx-c-move .cx-c-facts li + li::before { content: "·"; color: var(--cx-muted); }
+  .cx-c-move .cx-c-note { grid-column: 1 / -1; padding-block-start: var(--pt-space-2); border-block-start: 1px dashed var(--cx-rule); margin-block-start: var(--pt-space-1); }
+}
+@container itinerary (min-width: 600px) {
+  .cx-c-stay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-c-stay .cx-c-body { padding: var(--pt-space-5); }
+  .cx-c-move { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--pt-space-5); padding: var(--pt-space-4); }
+  .cx-c-move .cx-c-body { gap: var(--pt-space-2); padding-block: var(--pt-space-1); }
+  .cx-itinerary .cx-c-move .cx-c-body h3 { font: var(--cx-display-weight, 700) var(--pt-space-5)/1.2 var(--cx-font-display); }
+}
+@container itinerary (min-width: 1024px) {
+  /* Wide rows: photo | transfer and vehicle | the short note, so the row reads across the page. */
+  .cx-c-move { grid-template-columns: minmax(0, 12rem) minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; row-gap: var(--pt-space-2); align-items: start; }
+  .cx-c-move .cx-c-body { display: contents; }
+  .cx-c-move .cx-c-media { grid-row: 1 / -1; }
+  .cx-c-move :is(.cx-c-when,h3,.cx-c-move-leg,.cx-c-facts) { grid-column: 2; }
+  .cx-c-move .cx-c-when { padding-block-start: var(--pt-space-1); }
+  .cx-c-move .cx-c-note { grid-column: 3; grid-row: 1 / -1; align-self: center; padding-inline-start: var(--pt-space-5); border-inline-start: 1px solid var(--cx-rule); }
+}
+
+/* ── Heritage atlas: arches, small caps, terracotta, hairline ledger ───────────────────────── */
+[data-customer-template="heritage-atlas"] :is(.cx-c-stays,.cx-c-transport) { --cx-c-radius: 0; --cx-c-media-radius: var(--pt-radius-md); }
+[data-customer-template="heritage-atlas"] .cx-c-heading { border-block-end: 1px solid var(--cx-rule-strong); padding-block-end: var(--pt-space-3); }
+[data-customer-template="heritage-atlas"] .cx-c-heading p,
+[data-customer-template="heritage-atlas"] .cx-c-when { font-variant: small-caps; letter-spacing: .04em; color: var(--cx-accent-text); }
+[data-customer-template="heritage-atlas"] .cx-c-stay-list { gap: 0; }
+[data-customer-template="heritage-atlas"] .cx-c-stay {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: none; gap: var(--pt-space-4);
+  padding-block: var(--pt-space-5); background: transparent; border: 0; border-block-end: 1px solid var(--cx-rule); overflow: visible;
+}
+[data-customer-template="heritage-atlas"] .cx-c-stay .cx-c-media { aspect-ratio: 3 / 4; border-radius: var(--cx-arch); align-self: start; }
+[data-customer-template="heritage-atlas"] .cx-c-stay .cx-c-body { padding: 0; gap: var(--pt-space-2); }
+[data-customer-template="heritage-atlas"] .cx-c-badge { inset-block-start: auto; inset-block-end: var(--pt-space-2); inset-inline-start: 50%; translate: -50% 0; font-variant: small-caps; letter-spacing: .04em; white-space: nowrap; }
+[data-customer-template="heritage-atlas"] .cx-c-index { display: block; color: var(--cx-accent-text); font: var(--cx-display-weight, 700) var(--pt-space-8)/1 var(--cx-font-display); }
+[data-customer-template="heritage-atlas"] .cx-c-place { color: var(--cx-muted); font-variant: small-caps; letter-spacing: .04em; }
+[data-customer-template="heritage-atlas"] .cx-c-place svg { display: none; }
+[data-customer-template="heritage-atlas"] .cx-c-chips li { background: transparent; border: 1px solid var(--cx-rule-strong); border-radius: var(--pt-radius-xs); font-variant: small-caps; letter-spacing: .03em; }
+[data-customer-template="heritage-atlas"] .cx-c-rooms li > svg { display: none; }
+[data-customer-template="heritage-atlas"] .cx-c-rooms li::before { content: ""; flex: none; width: var(--pt-space-1); height: var(--pt-space-1); background: var(--cx-accent); rotate: 45deg; }
+[data-customer-template="heritage-atlas"] .cx-c-moves { gap: 0; }
+[data-customer-template="heritage-atlas"] .cx-c-move { background: transparent; border: 0; border-block-end: 1px solid var(--cx-rule); padding-inline: 0; }
+[data-customer-template="heritage-atlas"] .cx-c-facts { font-variant: small-caps; letter-spacing: .03em; }
+@container itinerary (min-width: 600px) {
+  [data-customer-template="heritage-atlas"] .cx-c-stay-list { column-gap: var(--pt-space-8); }
+  [data-customer-template="heritage-atlas"] .cx-c-stay { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--pt-space-5); padding-block: var(--pt-space-6); }
+  [data-customer-template="heritage-atlas"] .cx-c-move { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); padding-block: var(--pt-space-5); }
+}
+
+/* ── Journey atlas · Rajasthan: editorial chapters, ink rules, big numerals, square photos ── */
+[data-customer-template="journey-rajasthan"] :is(.cx-c-stays,.cx-c-transport) { --cx-c-radius: 0; --cx-c-media-radius: var(--pt-space-0-5); }
+[data-customer-template="journey-rajasthan"] .cx-c-heading p { color: var(--cx-link); text-transform: uppercase; letter-spacing: .06em; font-size: var(--pt-type-caption-size); }
+[data-customer-template="journey-rajasthan"] .cx-c-stay-list { gap: 0; }
+[data-customer-template="journey-rajasthan"] .cx-c-stay { background: transparent; border: 0; border-block-start: 1px solid var(--cx-ink); padding-block: var(--pt-space-5); gap: var(--pt-space-4); overflow: visible; }
+[data-customer-template="journey-rajasthan"] .cx-c-stay .cx-c-media { aspect-ratio: 4 / 3; border-radius: var(--cx-c-media-radius); }
+[data-customer-template="journey-rajasthan"] .cx-c-stay .cx-c-body { padding: 0; }
+[data-customer-template="journey-rajasthan"] .cx-c-badge { border-radius: 0; background: var(--cx-action); color: var(--cx-on-action); box-shadow: none; text-transform: uppercase; letter-spacing: .06em; }
+[data-customer-template="journey-rajasthan"] .cx-c-index { display: block; color: var(--cx-day-marker, var(--cx-accent-text)); font: var(--cx-display-weight, 700) calc(2 * var(--pt-space-6))/1 var(--cx-font-display); }
+[data-customer-template="journey-rajasthan"] .cx-c-place { color: var(--cx-ink); text-transform: uppercase; letter-spacing: .06em; font-size: var(--pt-type-caption-size); font-weight: 700; }
+[data-customer-template="journey-rajasthan"] .cx-c-place svg { color: var(--cx-link); }
+.cx-itinerary[data-customer-template="journey-rajasthan"] .cx-c-stay h3 { font-size: calc(var(--pt-space-6) + var(--pt-space-1)); }
+[data-customer-template="journey-rajasthan"] .cx-c-chips li { background: transparent; border: 1px solid var(--cx-ink); border-radius: 0; text-transform: uppercase; letter-spacing: .05em; font-size: var(--pt-type-caption-size); }
+[data-customer-template="journey-rajasthan"] .cx-c-chips svg,[data-customer-template="journey-rajasthan"] .cx-c-facts svg,[data-customer-template="journey-rajasthan"] .cx-c-rooms svg { color: var(--cx-link); }
+[data-customer-template="journey-rajasthan"] .cx-c-rooms { border-block-start: 1px dashed var(--cx-action); }
+[data-customer-template="journey-rajasthan"] .cx-c-moves { gap: 0; border-block-start: 1px solid var(--cx-ink); }
+[data-customer-template="journey-rajasthan"] .cx-c-move { background: transparent; border: 0; padding-inline: 0; border-radius: 0; }
+[data-customer-template="journey-rajasthan"] .cx-c-move + .cx-c-move { border-block-start: 1px dashed var(--cx-action); }
+[data-customer-template="journey-rajasthan"] .cx-c-move .cx-c-note { border-block-start: 0; }
+[data-customer-template="journey-rajasthan"] .cx-c-move .cx-c-when { color: var(--cx-link); text-transform: uppercase; letter-spacing: .06em; }
+@container itinerary (min-width: 600px) {
+  [data-customer-template="journey-rajasthan"] .cx-c-stay-list { grid-template-columns: minmax(0, 1fr); }
+  [data-customer-template="journey-rajasthan"] .cx-c-stay { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: none; gap: var(--pt-space-8); padding-block: var(--pt-space-8); align-items: center; }
+  [data-customer-template="journey-rajasthan"] .cx-c-stay .cx-c-media { aspect-ratio: 16 / 10; }
+  [data-customer-template="journey-rajasthan"] .cx-c-stay:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  [data-customer-template="journey-rajasthan"] .cx-c-stay:nth-child(even) .cx-c-media { order: 2; }
+  [data-customer-template="journey-rajasthan"] .cx-c-stay .cx-c-body { gap: var(--pt-space-3); }
+  [data-customer-template="journey-rajasthan"] .cx-c-index { font-size: calc(2 * var(--pt-space-8)); }
+  [data-customer-template="journey-rajasthan"] .cx-c-move { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); padding-block: var(--pt-space-5); }
+}
+
+/* ── Journey atlas · Bali: soft tinted band, xl radius, floating pills ─────────────────────── */
+[data-customer-template="journey-bali"] :is(.cx-c-stays,.cx-c-transport) { --cx-c-radius: var(--pt-radius-xl); --cx-c-media-radius: var(--pt-radius-lg); }
+[data-customer-template="journey-bali"] .cx-c-stay { border: 0; box-shadow: var(--pt-shadow-panel); }
+[data-customer-template="journey-bali"] .cx-c-stay .cx-c-media { aspect-ratio: 4 / 3; margin: var(--pt-space-2) var(--pt-space-2) 0; border-radius: var(--cx-c-media-radius); }
+[data-customer-template="journey-bali"] .cx-c-badge { inset-inline-start: auto; inset-inline-end: var(--pt-space-3); }
+[data-customer-template="journey-bali"] .cx-c-place { color: var(--cx-muted); font-weight: 600; }
+.cx-itinerary[data-customer-template="journey-bali"] .cx-c-body h3 { font-weight: var(--cx-templated-weight, 500); }
+[data-customer-template="journey-bali"] .cx-c-chips li { background: color-mix(in srgb, var(--cx-accent), transparent 88%); }
+[data-customer-template="journey-bali"] .cx-c-rooms { border-block-start-style: dashed; }
+[data-customer-template="journey-bali"] .cx-c-transport .cx-c-moves { padding: var(--pt-space-2); background: var(--cx-surface-tint); border-radius: var(--pt-radius-xl); }
+[data-customer-template="journey-bali"] .cx-c-move { border: 0; box-shadow: var(--pt-shadow-block); }
+@container itinerary (min-width: 600px) {
+  [data-customer-template="journey-bali"] .cx-c-facts li {
+    min-height: var(--pt-space-7); padding-inline: var(--pt-space-2-5); border-radius: var(--pt-radius-pill); background: var(--cx-surface-tint);
+  }
+  [data-customer-template="journey-bali"] .cx-c-stay-list { gap: var(--pt-space-6); }
+  [data-customer-template="journey-bali"] .cx-c-transport .cx-c-moves { padding: var(--pt-space-3); gap: var(--pt-space-3); }
+}
+
+@media print {
+  .cx-c-stay,.cx-c-move { break-inside: avoid; box-shadow: none; }
+  .cx-c-stay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .cx-c-move { grid-template-columns: 30mm minmax(0, 1fr); }
+  .cx-c-badge,.cx-c-placeholder-mark { box-shadow: none; }
+}

@@ -1,0 +1,69 @@
+/* V4 · C · Journey atlas Rajasthan cover. Only the C cover carries .cx-rajasthan-c, so A and B are untouched.
+   Order everywhere: title, intro, one row of trip facts, the option choice with "See your trip", then the photos.
+   On wide screens every row shares the photos' 2:1 grid, so text edges line up with the photo edges. */
+.cx-rajasthan-c { row-gap: var(--pt-space-6); }
+.cx-rajasthan-c .cx-rajasthan-title { gap: var(--pt-space-3); }
+.cx-rajasthan-c .cx-rajasthan-intro { max-width: 62ch; }
+.cx-rajasthan-c .cx-triptych { order: 0; }
+
+/* Trip facts: a ruled band, two columns on phones, one row on wide screens. */
+.cx-rajasthan-c .cx-rajasthan-key {
+  border-block: 1px solid var(--cx-rule); border-block-start-color: var(--cx-ink); padding-block: var(--pt-space-4);
+}
+.cx-rajasthan-c .cx-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pt-space-4) var(--pt-space-5); }
+.cx-rajasthan-c .cx-facts > div:first-child { grid-column: 1 / -1; }
+.cx-rajasthan-c .cx-facts dt { letter-spacing: .04em; text-transform: uppercase; font-size: var(--pt-size-icon-xs); font-weight: 600; }
+.cx-rajasthan-c .cx-facts dd { margin-block-start: var(--pt-space-1); font-size: var(--pt-size-icon-md); }
+
+/* Option choice: two proper cards, each with its own price, note and "Our pick" badge. */
+.cx-rajasthan-c .cx-rajasthan-choose { display: grid; gap: var(--pt-space-4); align-items: end; }
+.cx-rajasthan-c .cx-b-cover-options { margin: 0; }
+.cx-option-picker[data-detailed] .cx-option-label {
+  color: var(--cx-muted); font-size: var(--pt-size-icon-xs); letter-spacing: .04em; text-transform: uppercase;
+}
+.cx-option-picker[data-detailed] .cx-option-list { gap: var(--pt-space-3); }
+[data-customer-template="journey-rajasthan"] .cx-option-picker[data-detailed] .cx-option {
+  grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "dot name money" ". detail detail";
+  align-content: start; gap: var(--pt-space-0-5) var(--pt-space-2); padding: var(--pt-space-3) var(--pt-space-4);
+  border: 1px solid var(--cx-rule-strong); border-radius: var(--pt-space-0-5); background: transparent;
+}
+[data-customer-template="journey-rajasthan"] .cx-option-picker[data-detailed] .cx-option[data-selected] {
+  border-color: var(--cx-action); outline: 1px solid var(--cx-action); outline-offset: -2px; background: var(--cx-surface);
+}
+.cx-option-picker[data-detailed] .cx-option-dot { grid-area: dot; }
+.cx-option-picker[data-detailed] .cx-option-name { grid-area: name; font-size: var(--pt-size-icon-md); }
+.cx-option-picker[data-detailed] .cx-option-money { grid-area: money; color: var(--cx-ink); font-weight: 600; font-size: var(--pt-size-icon-md); }
+.cx-option-picker[data-detailed] .cx-option-detail { grid-area: detail; color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); line-height: 1.35; }
+.cx-option-badge {
+  display: inline-block; margin-inline-start: var(--pt-space-2); color: var(--cx-accent-text);
+  font-size: var(--pt-size-icon-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: .1em;
+}
+
+/* "See your trip": a clear outlined action at the end of the option row. */
+.cx-rajasthan-c .cx-cover-cta { justify-content: flex-start; }
+.cx-itinerary .cx-rajasthan-c .cx-cover-jump {
+  padding-inline: var(--pt-space-5); border: 1px solid var(--cx-ink); border-radius: var(--pt-space-0-5);
+  font-weight: 600; text-decoration: none;
+}
+.cx-itinerary .cx-rajasthan-c .cx-cover-jump:hover { background: var(--cx-ink); color: var(--cx-page); }
+
+@container itinerary (max-width: 599px) {
+  .cx-option-picker[data-detailed] .cx-option-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container itinerary (min-width: 768px) {
+  .cx-rajasthan-c .cx-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cx-rajasthan-c .cx-facts > div:first-child { grid-column: auto; }
+}
+
+@container itinerary (min-width: 1024px) {
+  .cx-rajasthan-c { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--pt-space-3); row-gap: var(--pt-space-6); }
+  .cx-rajasthan-c > * { grid-column: 1 / -1; }
+  .cx-rajasthan-c .cx-rajasthan-intro { grid-column: 1; }
+  .cx-rajasthan-c .cx-facts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 0; }
+  .cx-rajasthan-c .cx-facts > div + div { border-inline-start: 1px solid var(--cx-rule); padding-inline-start: var(--pt-space-4); }
+  .cx-rajasthan-c .cx-facts > div { padding-inline-end: var(--pt-space-4); }
+  .cx-rajasthan-c .cx-rajasthan-choose { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--pt-space-3); }
+  .cx-rajasthan-c .cx-cover-cta { justify-content: flex-end; }
+  [data-customer-template="journey-rajasthan"] .cx-option-picker[data-detailed] .cx-option { padding: var(--pt-space-4); }
+}

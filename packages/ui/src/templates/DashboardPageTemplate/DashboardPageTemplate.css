@@ -1,0 +1,45 @@
+/* DashboardPageTemplate: header → 16 → KPIs (bled strip) → 20 → [main 2fr | rail 1fr]. */
+.pt-dashboard-page {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-bottom: var(--pt-space-8);
+}
+
+.pt-dashboard-page__header,
+.pt-dashboard-page__kpis {
+  flex: none;
+  min-width: 0;
+}
+
+.pt-dashboard-page__kpis {
+  margin-top: var(--pt-space-4);
+}
+
+.pt-dashboard-page__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: var(--pt-space-5);
+  min-width: 0;
+  margin-top: var(--pt-space-5);
+}
+
+.pt-dashboard-page__columns--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pt-dashboard-page__main,
+.pt-dashboard-page__rail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-5);
+}
+
+@container pt-workspace (max-width: 1000px) {
+  .pt-dashboard-page__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

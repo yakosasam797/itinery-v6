@@ -1,0 +1,18 @@
+/* The grid shares RateMatrix's established geometry and tokens; only its edit toolbar is new. */
+.pt-minor-rate-matrix__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-3);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+.pt-minor-rate-matrix__toolbar .pt-field {
+  flex: 1;
+  min-width: var(--pt-size-control-lg);
+}
+
+/* Full precision amounts stay legible inside the grid's own horizontal scroller. */
+.pt-minor-rate-matrix .pt-rate-matrix__grid {
+  --pt-rate-matrix-cell: calc(var(--pt-minor-rate-matrix-chars) * 1ch + var(--pt-space-6));
+}

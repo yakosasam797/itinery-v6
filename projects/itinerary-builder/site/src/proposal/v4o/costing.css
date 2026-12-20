@@ -1,0 +1,692 @@
+.o-costing {
+  container: o-costing / inline-size;
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-5);
+  padding-block-end: var(--pt-space-8);
+}
+
+.o-costing-head,
+.o-costing-editor-head,
+.o-costing-source-head,
+.o-costing-progress-row,
+.o-costing-option,
+.o-costing-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-3) var(--pt-space-5);
+}
+
+.o-costing-head,
+.o-costing-editor-head,
+.o-costing-source-head,
+.o-costing-progress-row {
+  justify-content: space-between;
+}
+
+.o-costing-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1) var(--pt-space-2);
+  margin-block-start: var(--pt-space-2);
+}
+
+.o-costing-head h2,
+.o-costing-editor-head h3 {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-record-title-family);
+  font-size: var(--pt-type-record-title-size);
+  font-weight: var(--pt-type-record-title-weight);
+  line-height: var(--pt-type-record-title-line);
+  letter-spacing: var(--pt-type-record-title-tracking);
+}
+
+.o-costing-editor-head h3 {
+  font-size: var(--pt-type-page-title-size);
+  scroll-margin-block-start: calc(var(--jb-head, 0px) + var(--pt-space-4));
+}
+
+.o-costing-muted,
+.o-costing-error {
+  margin: var(--pt-space-1) 0 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+  overflow-wrap: anywhere;
+}
+
+.o-costing-error {
+  color: var(--pt-color-status-danger-text);
+}
+
+.o-costing-option {
+  flex-wrap: nowrap;
+  gap: var(--pt-space-3);
+}
+
+.o-costing-option h3,
+.o-costing-service-group h3,
+.o-costing-source h4 {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-section-title-family);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  line-height: var(--pt-type-section-title-line);
+}
+
+.o-costing-option h3 {
+  margin-block-end: var(--pt-space-1);
+  overflow-wrap: anywhere;
+}
+
+.o-costing-option-icon {
+  display: grid;
+  flex: none;
+  inline-size: var(--pt-size-control-lg);
+  aspect-ratio: 1;
+  place-items: center;
+  background: var(--pt-color-tone-work-bg);
+  color: var(--pt-color-tone-work-text);
+  border-radius: var(--pt-radius-md);
+}
+
+.o-costing-meter {
+  flex: 1 1 15rem;
+  max-inline-size: 28rem;
+  min-inline-size: 0;
+}
+
+/* The legacy native meter shares the DS meter class and sets the wrapper's height. */
+.o-costing .o-costing-meter-widget {
+  height: auto;
+  background: transparent;
+}
+
+.o-costing-columns,
+.o-costing-lines,
+.o-costing-rail,
+.o-costing-editor-body,
+.o-costing-form {
+  display: grid;
+  min-inline-size: 0;
+  align-items: start;
+  align-content: start;
+  gap: var(--pt-space-5);
+}
+
+.o-costing-rail {
+  gap: var(--pt-space-2);
+}
+
+.o-costing-filters {
+  display: grid;
+  min-inline-size: 0;
+  align-items: end;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-3) var(--pt-space-5);
+}
+
+.o-costing-service-group h3,
+.o-costing-source h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.o-costing-service-group h3 {
+  padding: var(--pt-space-3) var(--pt-space-5);
+  border-block: 1px solid var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-raised);
+}
+
+.o-costing-row-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.o-costing-narrow-status {
+  display: block;
+  margin-block-start: var(--pt-space-1);
+}
+
+.o-costing-wide-status {
+  display: none;
+}
+
+.o-costing-editor-body {
+  margin-block-start: var(--pt-space-5);
+}
+
+.o-costing-source {
+  display: grid;
+  min-inline-size: 0;
+  align-content: start;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+}
+
+.o-costing-source-detail {
+  display: grid;
+  justify-items: start;
+  gap: var(--pt-space-1);
+  min-inline-size: 0;
+  padding-block-end: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.costing-stay-rate-dialog [data-room-rate-detail],
+.costing-stay-rate-dialog .costing-room-rate-back {
+  justify-self: start;
+}
+
+.costing-stay-rate-dialog .q-costing-charge-list[data-compact] .q-costing-charge-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.costing-stay-rate-dialog .q-costing-charge-list[data-compact] .q-costing-charge-summary {
+  grid-column: 1 / -1;
+}
+
+.costing-stay-rate-dialog .costing-room-rate-inspection {
+  gap: var(--pt-space-3);
+}
+
+.costing-stay-rate-dialog [data-room-rate-edit] {
+  padding: 0;
+  border: 0;
+}
+
+.costing-stay-rate-dialog [data-room-rate-edit]:has([data-charge-details]) .costing-room-rate-back {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .costing-stay-rate-dialog [data-room-rate-edit] .o-costing-form {
+    gap: var(--pt-space-3);
+  }
+
+  .costing-stay-rate-dialog .q-stay-room-editor {
+    gap: var(--pt-space-2);
+    padding-block-end: var(--pt-space-2);
+  }
+
+  .costing-stay-rate-dialog .q-stay-room-group-title {
+    margin-block-start: 0;
+  }
+}
+
+.costing-room-rate-modal-body {
+  padding-block-end: 0;
+}
+
+.costing-service-rates,
+.costing-room-rates,
+.costing-room-rate-selling {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-3);
+}
+
+:is(.costing-room-rates, .costing-service-rates) > .q-costing-editor-tabs,
+:is(.costing-room-rates, .costing-service-rates) > .o-costing-editor-body,
+.costing-room-rate-selling > .q-costing-margin-form {
+  margin-block-start: 0;
+}
+
+:is(.costing-room-rates, .costing-service-rates) > .q-costing-editor-tabs,
+.costing-room-rate-selling > button {
+  justify-self: start;
+}
+
+:is(.costing-room-rates, .costing-service-rates[data-direct-rates]) .o-costing-source {
+  border: 0;
+  padding: 0;
+}
+
+.costing-room-rates > .o-costing-editor-body > details {
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.costing-room-rates :is(.q-costing-room-quote-head, .q-costing-charge-heading) {
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 26cqi, 10rem) var(--pt-size-control-sm);
+}
+
+.costing-room-worksheet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  padding-block-end: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.costing-room-worksheet-toolbar .q-costing-editor-tabs {
+  margin-block-start: 0;
+}
+
+.costing-room-worksheet-toolbar > .o-costing-form-actions,
+.costing-room-toolbar-action {
+  margin-inline-start: auto;
+}
+
+.costing-room-inline-section:not([hidden]) {
+  display: grid;
+  gap: var(--pt-space-2);
+  padding-block-end: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.costing-room-quote-request {
+  max-inline-size: 48rem;
+}
+
+.costing-room-quote-message {
+  padding: var(--pt-space-3) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: var(--pt-type-body-line);
+}
+
+.costing-room-quote-request > [role="status"]:empty {
+  position: absolute;
+}
+
+.costing-room-inline-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  justify-content: space-between;
+}
+
+.costing-room-inline-heading h3 {
+  margin: 0;
+  font-size: var(--pt-type-body-size);
+}
+
+.q-costing-inline-markup {
+  inline-size: min(100%, 52rem);
+  container: room-markup / inline-size;
+}
+
+.q-costing-inline-markup-fields,
+.q-costing-inline-markup-controls,
+.q-costing-inline-markup-totals {
+  display: grid;
+  align-items: start;
+  min-inline-size: 0;
+}
+
+.q-costing-inline-markup-fields {
+  gap: var(--pt-space-3);
+}
+
+.q-costing-inline-markup-controls {
+  grid-template-columns: max-content minmax(0, 11rem);
+  gap: var(--pt-space-3);
+}
+
+.q-costing-inline-markup-mode {
+  align-self: start;
+}
+
+.q-costing-inline-markup-totals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: var(--pt-space-2);
+  margin: 0;
+  padding-block-start: var(--pt-space-2);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.q-costing-inline-markup-totals > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: var(--pt-space-1-5);
+  min-inline-size: 0;
+}
+
+.q-costing-inline-markup-totals dt {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+.q-costing-inline-markup-totals dd {
+  display: grid;
+  align-content: center;
+  min-block-size: var(--pt-size-control-sm);
+  margin: 0;
+}
+
+.q-costing-inline-markup-money {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.q-costing-inline-markup-proposed dt,
+.q-costing-inline-markup-package {
+  color: var(--pt-color-text-primary);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.q-costing-inline-markup-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: var(--pt-space-2) var(--pt-space-3);
+}
+
+.q-costing-inline-markup-feedback {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--pt-space-1);
+  min-inline-size: 0;
+}
+
+.q-costing-inline-markup-feedback:empty {
+  display: none;
+}
+
+.q-costing-inline-markup-feedback > p {
+  margin: 0;
+}
+
+@container room-markup (min-width: 42rem) {
+  .q-costing-inline-markup-fields {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--pt-space-5);
+  }
+
+  .q-costing-inline-markup-totals {
+    gap: var(--pt-space-3);
+    padding-block-start: 0;
+    padding-inline-start: var(--pt-space-5);
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--pt-color-border-subtle);
+  }
+}
+
+@container room-markup (max-width: 18rem) {
+  .q-costing-inline-markup-controls {
+    grid-template-columns: minmax(0, 11rem);
+    gap: var(--pt-space-2);
+  }
+}
+
+.costing-room-inline-section > p {
+  margin: 0;
+}
+
+:is(.costing-room-rates, .costing-service-rates)[data-worksheet] :is(.o-costing-editor-body, .o-costing-source, .costing-room-worksheet-quote) {
+  gap: 0;
+}
+
+.costing-room-rates[data-worksheet] .o-costing-source-detail {
+  padding-block-end: 0;
+  border: 0;
+}
+
+.costing-room-fields-group {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-3);
+  padding-block: var(--pt-space-3);
+}
+
+.costing-room-fields-group + .costing-room-fields-group {
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.costing-service-rates .costing-room-fields-group:empty {
+  display: none;
+}
+
+.costing-service-rates .costing-room-fields-group:has(> .r-costing-disclosure) {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.costing-room-supplier-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--pt-space-2) var(--pt-space-4);
+}
+
+.costing-room-quote-format {
+  justify-self: start;
+}
+
+.costing-room-worksheet-assignments .q-stay-room-rate {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  text-align: end;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+}
+
+.costing-room-charge-grid {
+  --room-rate-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(8rem, 1fr) var(--pt-size-control-sm);
+}
+
+.costing-room-rates[data-direct-rates] .costing-room-charge-grid {
+  --room-rate-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(8rem, 12rem) var(--pt-size-control-sm);
+}
+
+.costing-room-amount-field {
+  max-inline-size: 12rem;
+}
+
+.costing-room-currency-field {
+  max-inline-size: 8rem;
+}
+
+.costing-service-billing-method {
+  max-inline-size: 16rem;
+}
+
+.costing-transport-plan {
+  display: grid;
+  gap: var(--pt-space-1);
+  padding-block-end: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.costing-transport-plan > p { margin: 0; }
+
+.costing-transport-plan__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1) var(--pt-space-3);
+}
+
+.costing-transport-billing { padding-block-start: var(--pt-space-3); }
+
+.costing-transport-rate-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--pt-space-4) var(--pt-space-3);
+}
+
+@media (max-width: 22rem) {
+  .costing-transport-rate-inputs { grid-template-columns: minmax(0, 1fr); }
+}
+
+.costing-transport-quote-fields {
+  display: grid;
+  gap: var(--pt-space-3);
+  max-inline-size: 32rem;
+}
+
+.costing-transport-total > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  font-weight: var(--pt-type-body-strong-weight);
+  color: var(--pt-color-text-primary);
+}
+
+.costing-transport-total > summary > span:first-child { margin-inline-end: auto; }
+
+.costing-transport-total[open] > summary > svg { rotate: 180deg; }
+
+.costing-room-charge-fields,
+.costing-room-quote-details-fields,
+.costing-service-rate-fields,
+.costing-service-rate-requirements > :not(summary) {
+  max-inline-size: 32rem;
+}
+
+.costing-room-charge-columns,
+.costing-room-rates .q-costing-charge[data-worksheet-room] .q-costing-charge-heading {
+  display: grid;
+  grid-template-columns: var(--room-rate-columns);
+  gap: var(--pt-space-2);
+}
+
+.costing-room-charge-columns {
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  padding-block-end: var(--pt-space-2);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.costing-room-charge-travellers {
+  min-inline-size: 0;
+  padding-block-start: var(--pt-space-2);
+  overflow-wrap: anywhere;
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.costing-room-charge-travellers > span {
+  display: block;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+}
+
+.costing-room-charge-travellers > .room-rates-worksheet-warning {
+  color: var(--pt-color-status-warning-text);
+}
+
+@container o-costing (max-width: 34rem) {
+  .costing-room-rates .q-costing-room-quote-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .costing-room-rates .q-costing-room-quote-head > span {
+    display: none;
+  }
+
+  .costing-room-rates .q-costing-charge-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .costing-room-rates .q-costing-charge-summary {
+    grid-column: 1 / -1;
+  }
+
+  .costing-room-rates .q-costing-charge[data-worksheet-room] .q-costing-charge-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .costing-room-charge-columns {
+    display: none;
+  }
+
+  .costing-room-charge-travellers {
+    grid-column: 1 / -1;
+    padding-block-start: 0;
+  }
+
+  .costing-room-charge-unassigned {
+    display: none;
+  }
+}
+
+.s-transport-cost-breakdown {
+  /* ItemList is an inline-size container inside a start-aligned details grid. */
+  inline-size: 100%;
+}
+
+.o-costing-evidence {
+  inline-size: 100%;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.o-costing-evidence summary {
+  padding-block: var(--pt-space-2);
+  cursor: pointer;
+}
+
+.o-costing-form {
+  gap: var(--pt-space-3);
+}
+
+.o-costing-form-actions {
+  gap: var(--pt-space-2);
+}
+
+.o-costing-final-price {
+  display: grid;
+  gap: var(--pt-space-1);
+  padding: var(--pt-space-4) var(--pt-space-5);
+  background: var(--pt-color-tone-work-bg);
+  color: var(--pt-color-tone-work-text);
+}
+
+.o-costing-final-price > span:first-child {
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.o-costing-package-action {
+  display: grid;
+  justify-items: start;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-4) var(--pt-space-5);
+}
+
+.o-costing-package-editor {
+  inline-size: 100%;
+}
+
+@container o-costing (min-width: 19rem) {
+  .o-costing-filters {
+    grid-template-columns: minmax(0, 3fr) minmax(8.5rem, 2fr);
+  }
+}
+
+@container o-costing (min-width: 34rem) {
+  .o-costing-narrow-status {
+    display: none;
+  }
+
+  .o-costing-wide-status {
+    display: inline;
+  }
+}
+
+@container o-costing (min-width: 51rem) {
+  .o-costing-columns {
+    grid-template-columns: minmax(0, 2fr) minmax(18.5rem, 1fr);
+  }
+
+  .o-costing-editor-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

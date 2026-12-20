@@ -1,0 +1,523 @@
+/* J: a working travel brief, with raised surfaces and a clear quote hierarchy.
+   Existing Parya palette: white #fff, canvas #f5f7f8, ink #16181d,
+   teal #0f6e63, selected pink #853f64, rules #e4e7ec. */
+.pj-shell .pi-record-header {
+  padding: 16px 24px 20px;
+}
+.pj-shell .pi-record-header .pi-title-card {
+  position: relative;
+  padding: 24px;
+  gap: 20px;
+  border: 1px solid var(--pt-color-border-default);
+  border-left: 4px solid var(--pt-color-action-primary);
+  border-radius: 12px;
+  box-shadow:
+    0 2px 3px color-mix(in srgb, var(--pt-color-text-primary) 3%, transparent),
+    0 8px 24px color-mix(in srgb, var(--pt-color-text-primary) 5%, transparent);
+}
+.pj-shell .pi-record-mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--pt-color-action-primary);
+  color: var(--pt-color-text-on-action);
+  border: 1px solid
+    color-mix(in srgb, var(--pt-color-text-on-action) 18%, transparent);
+  box-shadow:
+    0 4px 10px
+      color-mix(in srgb, var(--pt-color-action-primary) 18%, transparent),
+    inset 0 1px 0
+      color-mix(in srgb, var(--pt-color-text-on-action) 20%, transparent);
+}
+.pj-shell .pi-record-title h1 {
+  font-size: 24px;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+.pj-shell .pi-record-title p {
+  gap: 10px 20px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--pt-color-text-secondary);
+}
+.pj-shell .pi-record-title p .pt-icon {
+  color: var(--pt-color-text-muted);
+}
+.pj-shell .pi-mode {
+  padding: 2px 7px;
+  border: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-muted);
+}
+.pj-header-quote {
+  padding: 0 22px;
+  border-left: 1px solid var(--pt-color-border-default);
+  min-width: 150px;
+}
+.pj-header-quote > span,
+.pj-header-quote > small {
+  display: block;
+  font-size: 10px;
+  color: var(--pt-color-text-secondary);
+}
+.pj-header-quote > strong {
+  display: block;
+  font:
+    550 24px/1.35 Onest,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--pt-color-text-link);
+  margin-block: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.pj-shell .pi-title-card > .pt-icon-button {
+  align-self: flex-start;
+  background: var(--pt-color-bg-muted);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: 8px;
+}
+.pj-shell .pi-navigation {
+  background: var(--pt-color-bg-surface);
+  padding-inline: 24px;
+  gap: 20px;
+}
+.pj-shell .pi-navigation nav > button {
+  padding-inline: 14px;
+  padding-block: 15px;
+}
+.pj-shell .pi-navigation nav > button[aria-current="page"] {
+  background: color-mix(in srgb, var(--pt-color-bg-selected) 65%, transparent);
+  border-radius: 7px 7px 0 0;
+}
+.pj-shell .pj-overview {
+  background: var(--pt-color-bg-muted);
+  padding: 26px;
+}
+.pj-overview .pi-page-heading {
+  margin-bottom: 24px;
+}
+.pj-shell .pj-overview .pi-page-heading h2 {
+  font-size: 25px;
+  font-weight: 550;
+  margin-bottom: 5px;
+}
+.pj-overview .pi-owner {
+  padding: 7px 10px;
+  background: var(--pt-color-bg-surface);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: 7px;
+  color: var(--pt-color-text-secondary);
+}
+.pj-overview .pi-overview-grid {
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 24px;
+}
+.pj-overview .pi-overview-grid > .pi-stack:first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.pj-trip-brief,
+.pj-overview .pi-trip-panel,
+.pj-overview .pi-versions-panel,
+.pj-overview .pi-record-details {
+  grid-column: 1/-1;
+}
+.pj-overview .pi-panel {
+  border-radius: 12px;
+  border: 1px solid var(--pt-color-border-default);
+  box-shadow:
+    0 2px 3px color-mix(in srgb, var(--pt-color-text-primary) 2%, transparent),
+    0 5px 16px color-mix(in srgb, var(--pt-color-text-primary) 3%, transparent);
+}
+.pj-overview .pi-panel > header {
+  padding: 16px 20px;
+  min-height: 58px;
+  background: var(--pt-color-bg-surface);
+  border-bottom-color: var(--pt-color-border-default);
+}
+.pj-shell .pj-overview .pi-panel > header h3 {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.pj-overview .pi-panel > header h3 > .pt-icon {
+  padding: 7px;
+  box-sizing: content-box;
+  border-radius: 8px;
+  background: var(--pt-color-action-primary-soft);
+  color: var(--pt-color-text-link);
+}
+.pj-overview .pi-trip-panel .pi-facts {
+  padding: 22px;
+  gap: 22px 32px;
+}
+.pj-overview .pi-fact dt {
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+.pj-overview .pi-fact dd {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pj-overview .pi-panel-foot {
+  background: color-mix(
+    in srgb,
+    var(--pt-color-bg-muted) 65%,
+    var(--pt-color-bg-surface)
+  );
+  padding: 11px 20px;
+}
+.pj-trip-brief {
+  background: var(--pt-color-bg-surface);
+  border: 1px solid var(--pt-color-border-work);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px
+    color-mix(in srgb, var(--pt-color-action-primary) 6%, transparent);
+}
+.pj-trip-brief-heading {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 22px 24px 18px;
+}
+.pj-destination-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--pt-color-action-primary-soft);
+  color: var(--pt-color-text-link);
+  flex-shrink: 0;
+}
+.pi-shell .pj-trip-brief-heading p {
+  color: var(--pt-color-text-secondary);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+.pi-shell .pj-trip-brief-heading h3 {
+  font-size: 23px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.pj-trip-brief-heading > .pt-button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.pj-trip-route {
+  padding: 0 24px 20px 86px;
+}
+.pj-trip-route > span {
+  font-size: 10px;
+  color: var(--pt-color-text-secondary);
+}
+.pj-trip-route ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.pj-trip-route li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pj-route-dot {
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--pt-color-action-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--pt-color-action-primary-soft);
+}
+.pj-trip-route li > .pt-icon {
+  color: var(--pt-color-text-muted);
+  margin-inline: 6px;
+}
+.pj-trip-brief > footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 13px 24px;
+  background: var(--pt-color-action-primary-soft);
+  border-top: 1px solid var(--pt-color-border-work);
+}
+.pj-trip-brief > footer > span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--pt-color-text-link);
+}
+.pj-overview .pi-party {
+  padding: 20px;
+  gap: 8px;
+}
+.pj-overview .pi-party > div {
+  padding-left: 12px;
+}
+.pj-overview .pi-party > div:first-child {
+  padding-left: 0;
+}
+.pj-overview .pi-party strong {
+  font-size: 24px;
+  color: var(--pt-color-text-link);
+}
+.pj-overview .pi-room-list {
+  padding: 0 20px 18px;
+}
+.pj-overview .pi-room-list > div {
+  padding: 12px;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: 8px;
+  background: var(--pt-color-bg-muted);
+}
+.pj-overview .pi-transport {
+  padding: 20px;
+}
+.pj-overview .pi-overview-aside {
+  position: sticky;
+  top: 0;
+}
+.pj-overview .pi-quote {
+  background: var(--pt-color-action-primary);
+  border: 1px solid var(--pt-color-action-primary);
+  color: var(--pt-color-text-on-action);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 6px 20px
+    color-mix(in srgb, var(--pt-color-action-primary) 16%, transparent);
+}
+.pj-shell .pj-overview .pi-quote > .pt-icon,
+.pj-shell .pj-overview .pi-quote > p,
+.pj-overview .pi-quote dt,
+.pj-overview .pi-quote > small {
+  color: var(--pt-color-text-on-action);
+}
+.pj-overview .pi-quote > .pt-icon {
+  padding: 9px;
+  border: 1px solid
+    color-mix(in srgb, var(--pt-color-text-on-action) 25%, transparent);
+  border-radius: 9px;
+  box-sizing: content-box;
+  margin-bottom: 18px;
+}
+.pj-overview .pi-quote .pi-amount {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.pj-overview .pi-quote dl {
+  border-color: color-mix(
+    in srgb,
+    var(--pt-color-text-on-action) 24%,
+    transparent
+  );
+  gap: 13px;
+  margin-top: 24px;
+}
+.pj-overview .pi-quote > .pt-button {
+  color: var(--pt-color-text-link);
+  border: 0;
+  margin-top: 6px;
+  min-height: 38px;
+}
+.pj-overview .pi-engagement {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 6px 12px;
+  text-align: left;
+  align-items: start;
+  padding: 20px;
+}
+.pj-overview .pi-engagement .pi-mini-icon {
+  grid-row: 1/4;
+  width: 36px;
+  height: 36px;
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+}
+.pj-overview .pi-engagement > p,
+.pj-overview .pi-engagement > small {
+  grid-column: 2;
+}
+.pj-overview .pi-readiness {
+  padding: 20px;
+}
+.pj-overview .pi-readiness ul {
+  max-height: 260px;
+  overflow-y: auto;
+}
+.pj-overview .pi-record-details {
+  padding: 0 4px;
+}
+.pj-operational-costing {
+  background: var(--pt-color-bg-muted);
+}
+.pj-operational-costing .pi-panel {
+  box-shadow: 0 2px 6px
+    color-mix(in srgb, var(--pt-color-text-primary) 3%, transparent);
+}
+@media (max-width: 1250px) {
+  .pj-overview .pi-overview-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 18px;
+  }
+  .pj-overview .pi-overview-grid > .pi-stack:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pj-trip-brief-heading {
+    flex-wrap: wrap;
+  }
+  .pj-trip-brief-heading > .pt-button {
+    margin-left: 62px;
+  }
+  .pj-shell .pi-record-title h1 {
+    font-size: 22px;
+  }
+  .pj-header-quote {
+    min-width: 130px;
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 980px) {
+  .pj-overview .pi-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pj-overview .pi-overview-aside {
+    position: static;
+  }
+  .pj-shell .pi-record-header .pi-title-card {
+    flex-wrap: wrap;
+  }
+  .pj-header-quote {
+    margin-left: 80px;
+    border-left: 0;
+    padding-left: 0;
+    flex: 1;
+  }
+  .pj-shell .pi-title-card > .pt-icon-button {
+    margin-left: auto;
+  }
+}
+@media (max-width: 600px) {
+  .pj-shell .pi-record-header {
+    padding: 12px 14px 16px;
+  }
+  .pj-shell .pi-record-header .pi-title-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  .pj-shell .pi-record-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+  .pj-shell .pi-record-title h1 {
+    font-size: 18px;
+  }
+  .pj-shell .pi-record-title > div {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .pj-shell .pi-record-title p {
+    margin-top: 9px;
+    font-size: 10px;
+    gap: 7px;
+  }
+  .pj-header-quote {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--pt-color-border-default);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    order: 3;
+  }
+  .pj-header-quote > strong {
+    font-size: 22px;
+    margin: 0 0 0 auto;
+  }
+  .pj-header-quote > small {
+    flex-basis: 100%;
+    text-align: right;
+  }
+  .pj-shell .pi-title-card > .pt-icon-button {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+  }
+  .pj-shell .pi-navigation {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .pj-shell .pi-navigation nav > button {
+    padding: 13px 10px;
+    font-size: 12px;
+  }
+  .pj-shell .pj-overview {
+    padding: 20px 14px;
+  }
+  .pj-overview .pi-page-heading {
+    align-items: start;
+  }
+  .pj-overview .pi-owner {
+    padding: 6px;
+    font-size: 10px;
+  }
+  .pj-overview .pi-overview-aside {
+    display: flex;
+  }
+  .pj-trip-brief-heading {
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .pi-shell .pj-trip-brief-heading h3 {
+    font-size: 21px;
+  }
+  .pj-trip-brief-heading > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .pj-trip-brief-heading > .pt-button {
+    grid-column: 2;
+    margin-left: 0;
+    justify-self: start;
+  }
+  .pj-trip-route {
+    padding: 0 18px 18px;
+  }
+  .pj-trip-brief > footer {
+    padding: 12px 18px;
+  }
+  .pj-overview .pi-panel > header {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  .pj-shell .pj-overview .pi-panel > header h3 {
+    font-size: 13px;
+  }
+  .pj-overview .pi-panel > header h3 > .pt-icon {
+    padding: 5px;
+    width: 14px;
+    height: 14px;
+  }
+  .pj-overview .pi-trip-panel .pi-facts {
+    padding: 18px;
+    gap: 18px;
+  }
+  .pj-overview .pi-fact dd {
+    font-size: 12px;
+  }
+}

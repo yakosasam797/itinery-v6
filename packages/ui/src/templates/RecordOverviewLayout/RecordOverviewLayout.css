@@ -1,0 +1,44 @@
+/* RecordOverviewLayout: summary (bled) → 20 → [main 2fr | rail 320–360px], stacked < 1000px. */
+.pt-record-overview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-5);
+}
+
+/* Summary strips bleed: the grid spans the workspace; the first column aligns to the gutter. */
+.pt-record-overview__summary .pt-summary-strip,
+.pt-dashboard-page__kpis .pt-summary-strip {
+  --pt-summary-inset: var(--pt-page-pad);
+}
+
+.pt-record-overview__summary .pt-summary-strip__grid,
+.pt-dashboard-page__kpis .pt-summary-strip__grid {
+  margin-inline: calc(var(--pt-page-pad) * -1);
+}
+
+.pt-record-overview__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, var(--pt-size-rail));
+  align-items: start;
+  gap: var(--pt-space-5);
+  min-width: 0;
+}
+
+.pt-record-overview__columns--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pt-record-overview__main,
+.pt-record-overview__rail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-5);
+}
+
+@container pt-workspace (max-width: 1000px) {
+  .pt-record-overview__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

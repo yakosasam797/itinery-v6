@@ -1,0 +1,21 @@
+.room-rates-worksheet-note {
+  margin: 0 0 var(--pt-space-2);
+}
+
+.room-rates-worksheet-cell {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.room-rates-worksheet-meta,
+.room-rates-worksheet-warning {
+  display: block;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+}
+
+.room-rates-worksheet-warning {
+  margin-block-start: var(--pt-space-1);
+  color: var(--pt-color-status-warning-text);
+}

@@ -1,0 +1,21 @@
+.pt-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: inherit;
+}
+
+.pt-spinner .pt-icon {
+  animation: pt-spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes pt-spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-spinner .pt-icon {
+    animation-duration: 2.4s;
+  }
+}

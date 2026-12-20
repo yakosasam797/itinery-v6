@@ -1,0 +1,311 @@
+.mb[data-journey] :is(.mt-day, .route-first-accommodation):is([data-journey-layout="rail"], [data-journey-layout="compact"]) {
+  container: journey-rail-day / inline-size;
+}
+
+.journey-rail-day-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "identity actions" "copy photo";
+  align-items: start;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  min-inline-size: 0;
+  padding: var(--pt-space-3) var(--pt-space-4);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--pt-color-bg-raised);
+}
+
+.journey-rail-day-header:not([data-photo]) {
+  grid-template-areas: "identity actions" "copy copy";
+}
+
+.journey-rail-day-header[data-photo]:has(.journey-rail-day-weather:not(:empty)) {
+  grid-template-areas: "identity actions" "copy photo" "weather photo";
+}
+
+.journey-rail-day-header[data-photo][data-weather-editing]:has(.journey-rail-day-weather:not(:empty)) {
+  grid-template-areas: "identity actions" "copy photo" "weather weather";
+}
+
+.journey-rail-day-header:not([data-photo]):has(.journey-rail-day-weather:not(:empty)) {
+  grid-template-areas: "identity actions" "copy copy" "weather weather";
+}
+
+.journey-rail-day-header[data-hotel] {
+  grid-template-areas: "identity photo" "copy photo";
+  align-items: center;
+}
+
+.journey-rail-day-header[data-hotel]:not([data-photo]) {
+  grid-template-areas: "identity identity" "copy copy";
+}
+
+.journey-rail-day-header:not(:has(.journey-rail-day-copy, .journey-rail-day-route)) {
+  grid-template-areas: "identity actions";
+}
+
+.mb .journey-rail-day-line {
+  grid-area: identity;
+  align-self: center;
+  align-items: baseline;
+  gap: var(--pt-space-1) var(--pt-space-2);
+}
+
+.journey-rail-day-number {
+  color: var(--pt-color-action-primary-text);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.journey-rail-day-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--pt-space-0-5) var(--pt-space-1-5);
+  min-inline-size: 0;
+  color: var(--pt-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.journey-rail-day-meta time {
+  white-space: nowrap;
+}
+
+.journey-rail-day-city {
+  color: var(--pt-color-text-primary);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.journey-rail-day-copy {
+  grid-area: copy;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.mb .journey-rail-day-copy .lb-title-text {
+  font-size: var(--pt-type-record-title-size);
+}
+
+.journey-rail-day-copy .lb-intro-button {
+  padding-block: var(--pt-space-1);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.journey-rail-day-weather {
+  grid-area: weather;
+  min-inline-size: 0;
+}
+
+.journey-rail-day-weather:empty {
+  display: none;
+}
+
+.journey-rail-day-weather .lb-weather-chip {
+  min-block-size: var(--pt-size-control-xs);
+  border-color: var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+}
+
+.journey-rail-day-weather .lb-weather-chip > span {
+  line-height: var(--pt-type-label-line);
+  text-align: start;
+  white-space: normal;
+}
+
+.journey-rail-day-header .journey-rail-day-photo {
+  grid-area: photo;
+  justify-self: end;
+  inline-size: clamp(4.5rem, 17cqi, 9rem);
+  aspect-ratio: 8 / 5;
+  border-radius: var(--pt-radius-md);
+  object-fit: cover;
+}
+
+.journey-rail-day-actions {
+  grid-area: actions;
+  justify-self: end;
+}
+
+.journey-rail-day-route {
+  grid-area: copy;
+  display: flex;
+  align-items: baseline;
+  gap: var(--pt-space-1-5);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  overflow-wrap: anywhere;
+}
+
+.journey-rail-day-route > svg {
+  flex: none;
+  align-self: center;
+}
+
+.journey-rail-plan-footer,
+.journey-rail-plan-empty {
+  padding: var(--pt-space-2-5) var(--pt-space-4);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.journey-rail-plan-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+.journey-rail-plan-empty {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.mb[data-journey] .mt-trip[data-tab="itinerary"] .mt-day[data-journey-layout="compact"] {
+  row-gap: var(--pt-space-3);
+  border: 0;
+  background: transparent;
+}
+
+.mt-day[data-journey-layout="compact"] .journey-rail-day-header {
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+}
+
+.mt-day[data-journey-layout="compact"] .journey-rail-day-header .journey-rail-day-photo {
+  inline-size: clamp(4.5rem, 15cqi, 8rem);
+}
+
+.journey-compact-visit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--pt-space-2);
+}
+
+.mb[data-journey] .mt-trip[data-tab="itinerary"] .mt-day[data-journey-layout="compact"] .mt-line,
+.mt-day[data-journey-layout="compact"] .journey-rail-plan-empty {
+  border-block-start: 0;
+}
+
+.mb[data-journey] .mt-trip[data-tab="itinerary"] .mt-day:is([data-journey-layout="rail"], [data-journey-layout="compact"]) .mt-line,
+.mb[data-journey] .route-first-accommodation[data-journey-layout="rail"] .mt-line {
+  --mt-thumb: calc(var(--pt-space-14) + var(--pt-space-2));
+  --mt-row-pad: var(--pt-space-3);
+  padding-inline: var(--pt-space-4);
+}
+
+.mb[data-journey] .mt-trip[data-tab="itinerary"] :is([data-journey-layout="rail"], [data-journey-layout="compact"]) .mt-media:not([data-empty]),
+.mb[data-journey] .route-first-accommodation[data-journey-layout="rail"] .mt-media:not([data-empty]) {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--pt-radius-md);
+}
+
+.mb[data-journey] .mt-trip[data-tab="itinerary"] :is([data-journey-layout="rail"], [data-journey-layout="compact"]) .mt-item:has(.mt-media[data-empty]) .mt-node {
+  block-size: calc(var(--mt-thumb) * 0.75);
+  border-radius: var(--pt-radius-md);
+}
+
+.mb .route-first-accommodation[data-journey-layout="rail"] .mt-item {
+  grid-template-columns: var(--mt-thumb) minmax(0, 1fr);
+  gap: 0;
+}
+
+.mb .route-first-accommodation[data-journey-layout="rail"] .mt-row {
+  --mt-c: 2;
+  grid-area: 1 / 1 / auto / -1;
+  grid-template-columns: var(--mt-thumb) minmax(0, 1fr) auto;
+  column-gap: var(--pt-space-3);
+}
+
+.mb .route-first-accommodation[data-journey-layout="rail"] .mt-node {
+  display: none;
+}
+
+.mb .route-first-accommodation[data-journey-layout="rail"] .mt-item:has(.mt-media[data-empty]) .mt-node {
+  display: grid;
+  grid-area: 1 / 1;
+  inline-size: var(--mt-thumb);
+  block-size: calc(var(--mt-thumb) * 0.75);
+  margin-block-start: var(--mt-row-pad);
+  border-radius: var(--pt-radius-md);
+  box-shadow: none;
+}
+
+.mb .route-first-accommodation[data-journey-layout="rail"] .mt-name {
+  font-size: var(--pt-type-body-size);
+}
+
+.journey-rail-stay-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+}
+
+.journey-rail-stay-dates > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pt-space-1-5);
+}
+
+.journey-rail-stay-dates dd {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-weight: var(--pt-type-label-weight);
+  white-space: nowrap;
+}
+
+.mb .route-first-accommodation[data-journey-layout="rail"] .mt-more {
+  margin: 0;
+  opacity: 1;
+}
+
+.mb[data-journey] :is([data-journey-layout="rail"], [data-journey-layout="compact"]) .mt-meta:not(.mt-meta-rating) > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@container journey-rail-day (min-width: 36rem) {
+  .journey-rail-day-header:not([data-weather-editing]):has(.journey-rail-day-weather:not(:empty)) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "identity weather actions" "copy copy photo";
+  }
+
+  .journey-rail-day-header:not([data-photo], [data-weather-editing]):has(.journey-rail-day-weather:not(:empty)) {
+    grid-template-areas: "identity weather actions" "copy copy copy";
+  }
+
+  .journey-rail-day-weather {
+    align-self: center;
+  }
+}
+
+@container journey-rail-day (max-width: 30rem) {
+  .journey-rail-day-header,
+  .journey-rail-plan-footer,
+  .journey-rail-plan-empty {
+    padding-inline: var(--pt-space-3);
+  }
+
+  .journey-rail-day-header[data-photo]:not([data-weather-editing]):has(.journey-rail-day-weather:not(:empty)) {
+    grid-template-areas: "identity photo" "copy copy" "weather actions";
+    align-items: center;
+  }
+
+  .mb[data-journey] .mt-trip[data-tab="itinerary"] .mt-day:is([data-journey-layout="rail"], [data-journey-layout="compact"]) .mt-line,
+  .mb[data-journey] .route-first-accommodation[data-journey-layout="rail"] .mt-line {
+    --mt-thumb: var(--pt-space-14);
+    padding-inline: var(--pt-space-3);
+  }
+}

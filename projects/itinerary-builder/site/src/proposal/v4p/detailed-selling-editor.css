@@ -1,0 +1,79 @@
+.p-selling-form,
+.p-selling-control,
+.p-selling-review,
+.p-selling-service,
+.p-selling-line {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-4);
+}
+
+.p-selling-control {
+  justify-items: start;
+  gap: var(--pt-space-2);
+}
+
+.p-selling-review {
+  padding-block: var(--pt-space-3);
+  border-block: 1px solid var(--pt-color-border-subtle);
+  gap: var(--pt-space-2);
+}
+
+.p-selling-service-head,
+.p-selling-line-head,
+.p-selling-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2) var(--pt-space-4);
+}
+
+.p-selling-service-head,
+.p-selling-line-head {
+  justify-content: space-between;
+}
+
+.p-selling-service-head h3,
+.p-selling-line-head h4 {
+  margin: 0;
+}
+
+.p-selling-line {
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+  gap: var(--pt-space-2);
+}
+
+.p-selling-help,
+.p-selling-error {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.p-selling-error {
+  color: var(--pt-color-status-danger-text);
+}
+
+.p-selling-fields--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-3) var(--pt-space-4);
+}
+
+.p-selling-description-field {
+  inline-size: min(100%, 20rem);
+}
+
+.p-selling-amount-field {
+  inline-size: min(100%, 12rem);
+}
+
+.p-selling-travellers-field {
+  inline-size: min(calc(100% - var(--pt-size-control-sm) - var(--pt-space-4)), 18rem);
+}
+
+.p-selling-remove-field {
+  margin-block-start: calc(var(--pt-type-label-size) * var(--pt-type-label-line) + var(--pt-space-1-5));
+}

@@ -1,0 +1,31 @@
+.pt-money {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+/* Sizes reuse the type scale: mono ref (12) for was-prices and meta lines; section-title (15) and
+   record-title (fluid 18–22, as ChartCard headlines) for totals and headline amounts. md is the base rule. */
+.pt-money--sm { font-size: var(--pt-type-mono-ref-size); }
+.pt-money--lg { font-size: var(--pt-type-section-title-size); }
+.pt-money--xl {
+  font-size: var(--pt-type-record-title-size);
+  line-height: var(--pt-type-record-title-line);
+}
+
+.pt-money--success { color: var(--pt-color-status-success-text); }
+.pt-money--danger { color: var(--pt-color-status-danger-text); }
+.pt-money--muted { color: var(--pt-color-text-muted); }
+
+/* Was-price: the line follows the text colour; a muted tone keeps it quiet. */
+.pt-money--struck s {
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Masked ("hide amounts"): dots in the amount's size, quiet so the screen reads as hidden. */
+.pt-money--masked { color: var(--pt-color-text-muted); }

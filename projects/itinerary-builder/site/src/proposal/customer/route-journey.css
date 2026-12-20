@@ -1,0 +1,214 @@
+/* V4 · C route ("Your route" / "Your stops"). Rendered only on ?version=o, so these rules never reach V4 · A or B.
+   One markup, three template languages: Trip guide (practical, rounded), Journey atlas Rajasthan (editorial),
+   Journey atlas Bali (soft postcards). Phones read top to bottom; wide screens read left to right. */
+.cx-route {
+  --cx-route-line: var(--cx-rule-strong);
+  --cx-route-line-width: 2px;
+  --cx-route-rail: 88px;
+  --cx-route-visit-size: var(--pt-space-14);
+  --cx-route-gap: var(--pt-space-4);
+}
+.cx-route-head { display: grid; gap: var(--pt-space-1); margin-block-end: var(--pt-space-5); }
+.cx-itinerary .cx-route-head h2 { margin: 0; }
+.cx-route-summary { color: var(--cx-muted); font-size: var(--pt-type-body-sm-size); font-weight: 500; }
+.cx-route-list { display: grid; min-width: 0; }
+.cx-route-stop { position: relative; min-width: 0; }
+.cx-itinerary .cx-route-link {
+  display: grid; grid-template-columns: var(--cx-route-rail) auto minmax(0, 1fr); grid-template-areas: "photo num copy";
+  align-items: center; column-gap: var(--pt-space-3); padding-block: var(--pt-space-2); color: inherit; text-decoration: none;
+}
+.cx-route-link:hover .cx-route-name { text-decoration: underline; text-underline-offset: var(--pt-space-1); }
+.cx-route-number { grid-area: num; }
+.cx-route-photo {
+  grid-area: photo; position: relative; z-index: 1; display: block; overflow: hidden;
+  aspect-ratio: 4/3; background: var(--cx-surface-tint);
+}
+.cx-route-photo .cx-picture { height: 100%; }
+.cx-route-art { display: grid; place-items: center; height: 100%; color: var(--cx-accent-text); }
+.cx-route-dot { display: none; }
+.cx-route-copy { grid-area: copy; display: grid; align-content: start; min-width: 0; line-height: 1.35; }
+.cx-route-name { font-weight: 700; }
+.cx-route-kind { font-size: var(--pt-type-body-sm-size); font-weight: 600; }
+.cx-route-when { font-size: var(--pt-type-body-sm-size); color: var(--cx-muted); }
+.cx-route-stop[data-kind="visit"] .cx-route-photo {
+  justify-self: center; width: var(--cx-route-visit-size); aspect-ratio: 1; border-radius: var(--pt-radius-pill);
+}
+.cx-route-stop[data-kind="visit"] :is(.cx-route-name,.cx-route-kind) { font-weight: 500; }
+.cx-route-stop[data-kind="visit"] .cx-route-kind { color: var(--cx-muted); }
+
+/* Phone rail: one vertical line through the centre of the photo column, from the first stop to the last. */
+.cx-route-stop::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--cx-route-rail) / 2 - var(--cx-route-line-width) / 2);
+  border-inline-start: var(--cx-route-line-width) solid var(--cx-route-line);
+}
+.cx-route-stop:first-child::before { inset-block-start: 50%; }
+.cx-route-stop:last-child::before { inset-block-end: 50%; }
+.cx-route-stop:only-child::before { content: none; }
+.cx-route-stop[data-kind="visit"]::before,.cx-route-stop[data-kind="visit"] + .cx-route-stop::before { border-inline-start-style: dashed; }
+
+/* Trip guide: numbered chips, rounded photos, day visits as small round waypoints. */
+.cx-route[data-route="guide"] .cx-route-photo { border-radius: var(--pt-radius-lg); }
+.cx-route[data-route="guide"] .cx-route-stop[data-kind="visit"] .cx-route-photo { border-radius: var(--pt-radius-pill); box-shadow: 0 0 0 var(--pt-space-1) var(--cx-page); }
+.cx-route[data-route="guide"] .cx-route-number {
+  display: grid; place-items: center; width: var(--pt-space-7); height: var(--pt-space-7); border-radius: var(--pt-radius-pill);
+  background: var(--cx-action); color: var(--cx-on-action); font-size: var(--pt-size-icon-xs); font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cx-route[data-route="guide"] .cx-route-stop[data-kind="visit"] .cx-route-number {
+  box-sizing: border-box; background: var(--cx-page); color: var(--cx-muted); border: 1px solid var(--cx-rule-strong);
+}
+.cx-route[data-route="guide"] .cx-route-kind { color: var(--cx-accent-text); }
+.cx-route[data-route="guide"] .cx-route-stop[data-kind="visit"] .cx-route-kind { color: var(--cx-muted); }
+
+/* Journey atlas · Rajasthan: editorial numerals, square-cornered portraits, a bold route rule. */
+.cx-route[data-route="rajasthan"] {
+  --cx-route-line: var(--cx-action); --cx-route-rail: 104px; --cx-route-visit-size: 72px;
+  --cx-route-stay: minmax(9rem, 3fr); --cx-route-visit: minmax(6.5rem, 2fr);
+}
+.cx-route[data-route="rajasthan"] .cx-route-head { border-block-start: 1px solid var(--cx-ink); padding-block-start: var(--pt-space-4); }
+.cx-route[data-route="rajasthan"] .cx-route-head h2 { font-size: var(--pt-space-8); }
+.cx-route[data-route="rajasthan"] .cx-route-photo { aspect-ratio: 4/5; border-radius: var(--pt-space-0-5); }
+.cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-photo { border-radius: var(--pt-space-0-5); aspect-ratio: 1; }
+.cx-route[data-route="rajasthan"] .cx-route-number {
+  min-width: var(--pt-space-8); color: var(--cx-day-marker);
+  font: var(--cx-display-weight) var(--pt-space-6)/1 var(--cx-font-display); font-variant-numeric: tabular-nums;
+}
+.cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-number { color: var(--cx-muted); }
+.cx-route[data-route="rajasthan"] .cx-route-name { font: var(--cx-display-weight) var(--pt-space-5)/1.15 var(--cx-font-display); }
+.cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-name { font-size: var(--pt-type-body-size, var(--cx-body-size)); }
+.cx-route[data-route="rajasthan"] .cx-route-kind { color: var(--cx-accent-text); }
+.cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-kind { color: var(--cx-muted); }
+
+/* Journey atlas · Bali: postcard frames, a dashed island path, day visits as round waypoints. */
+.cx-route[data-route="bali"] {
+  --cx-route-line: var(--cx-secondary); --cx-route-rail: 112px; --cx-route-visit-size: var(--pt-space-14);
+  --cx-route-stay: minmax(10rem, 3fr); --cx-route-visit: minmax(7.5rem, 2fr);
+}
+.cx-route[data-route="bali"] .cx-route-stop::before { border-inline-start-style: dashed; }
+.cx-route[data-route="bali"] .cx-route-photo {
+  border: var(--pt-space-1) solid var(--cx-surface); border-radius: var(--pt-radius-xl);
+  box-shadow: var(--pt-shadow-panel); aspect-ratio: 4/3;
+}
+.cx-route[data-route="bali"] .cx-route-photo .cx-picture { border-radius: var(--pt-radius-lg); }
+.cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"] .cx-route-photo { border-radius: var(--pt-radius-pill); aspect-ratio: 1; }
+.cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"] .cx-route-photo .cx-picture { border-radius: var(--pt-radius-pill); }
+.cx-route[data-route="bali"] .cx-route-number {
+  padding: 0 var(--pt-space-2); border-radius: var(--pt-radius-pill); background: var(--cx-surface-tint);
+  color: var(--cx-link); font-size: var(--pt-size-icon-xs); font-weight: 700; line-height: 1.8; font-variant-numeric: tabular-nums;
+}
+.cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"] .cx-route-number { background: transparent; color: var(--cx-muted); outline: 1px solid var(--cx-rule); outline-offset: -1px; }
+.cx-route[data-route="bali"] .cx-route-name { font: var(--cx-templated-weight, 600) var(--pt-space-5)/1.2 var(--cx-font-display); }
+.cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"] .cx-route-name { font-size: var(--pt-type-body-size, var(--cx-body-size)); font-family: var(--cx-font-body); }
+.cx-route[data-route="bali"] .cx-route-kind { color: var(--cx-secondary-text, var(--cx-accent-text)); }
+.cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"] .cx-route-kind { color: var(--cx-muted); }
+
+/* Phones: Rajasthan sets the numeral above the name; Bali shows overnight stops as full-width postcards. */
+@container itinerary (max-width: 1023px) {
+  .cx-route[data-route="rajasthan"] .cx-route-link {
+    grid-template-columns: var(--cx-route-rail) minmax(0, 1fr); grid-template-areas: "photo num" "photo copy";
+    align-content: center; row-gap: var(--pt-space-1);
+  }
+  .cx-route[data-route="rajasthan"] .cx-route-number { align-self: end; }
+  .cx-route[data-route="rajasthan"] .cx-route-copy { align-self: start; }
+}
+@container itinerary (max-width: 767px) {
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="stay"] .cx-route-link {
+    grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "photo photo" "num copy"; align-items: start; row-gap: var(--pt-space-3);
+  }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="stay"] .cx-route-photo { aspect-ratio: 16/9; }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="stay"] .cx-route-number { margin-block-start: var(--pt-space-0-5); }
+  .cx-route[data-route="bali"] .cx-route-list { row-gap: var(--pt-space-2); }
+  /* The dashed path runs down the number column, joining each postcard's number to the round waypoints. */
+  .cx-route[data-route="bali"] { --cx-route-rail: var(--pt-space-8); --cx-route-visit-size: var(--pt-space-12); }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="stay"]::before { content: none; }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"]::before {
+    inset-block: calc(-1 * var(--pt-space-3)) calc(-1 * var(--pt-space-3)); z-index: 0;
+  }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"]:last-child::before { inset-block-end: 50%; }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="visit"] .cx-route-photo { border-width: var(--pt-space-0-5); }
+  .cx-route[data-route="bali"] .cx-route-stop[data-kind="stay"] .cx-route-number { position: relative; z-index: 1; }
+}
+
+/* Trip guide sits beside its own day-filter column, so it needs no outer padding. */
+[data-customer-template="trip-guide"] .cx-route { --cx-route-stay: minmax(9rem, 3fr); --cx-route-visit: minmax(6.5rem, 2fr); }
+
+/* Wide screens: one row that reads left to right. Each stop is a column; rows are shared through subgrid
+   so every photo, number and name lines up. The route line runs through the middle of the photo row. */
+@container itinerary (min-width: 768px) {
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-list {
+    grid-template-columns: var(--cx-route-columns); grid-template-rows: auto auto; column-gap: var(--cx-route-gap);
+    overflow-x: auto; scrollbar-width: thin;
+  }
+  .cx-route:is([data-route="guide"],[data-route="bali"]) :is(.cx-route-stop,.cx-route-link) {
+    display: grid; grid-row: span 2; grid-template-rows: subgrid;
+  }
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-link {
+    grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "photo photo" "num copy";
+    align-items: start; row-gap: var(--pt-space-3); padding: 0;
+  }
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-stop::before { content: none; }
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-photo { align-self: center; }
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-stop[data-kind="visit"] .cx-route-photo { width: min(100%, 7.5rem); }
+  /* The route line sits in the photo cell, under the photo, from this photo's centre to the next one's. */
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-dot {
+    grid-area: photo; align-self: center; position: relative; display: block; width: 100%; height: 0;
+  }
+  .cx-route:is([data-route="guide"],[data-route="bali"]) .cx-route-stop:not(:last-child) .cx-route-dot::after {
+    content: ""; position: absolute; inset-inline: 50% calc(-1 * var(--cx-route-gap) - 50%);
+    inset-block-start: calc(var(--cx-route-line-width) / -2); border-block-start: var(--cx-route-line-width) solid var(--cx-route-line);
+  }
+  .cx-route[data-route="guide"] .cx-route-stop:is([data-kind="visit"], :has(+ [data-kind="visit"])) .cx-route-dot::after,
+  .cx-route[data-route="bali"] .cx-route-stop:not(:last-child) .cx-route-dot::after { border-block-start-style: dashed; }
+  .cx-route[data-route="guide"] .cx-route-number { margin-block-start: var(--pt-space-0-5); }
+}
+
+@container itinerary (min-width: 1024px) {
+  .cx-route[data-route="rajasthan"] .cx-route-head { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .cx-route[data-route="rajasthan"] .cx-route-list {
+    grid-template-columns: var(--cx-route-columns); grid-template-rows: repeat(4, auto); column-gap: var(--pt-space-5);
+    overflow-x: auto; scrollbar-width: thin;
+  }
+  .cx-route[data-route="rajasthan"] :is(.cx-route-stop,.cx-route-link) { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .cx-route[data-route="rajasthan"] .cx-route-link {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "num" "photo" "dot" "copy"; align-items: start; row-gap: var(--pt-space-3); padding: 0;
+  }
+  .cx-route[data-route="rajasthan"] .cx-route-stop::before { content: none; }
+  .cx-route[data-route="rajasthan"] .cx-route-number { font-size: var(--pt-space-8); }
+  /* Overnight stops stand tall; day visits sit on the same baseline, smaller. */
+  .cx-route[data-route="rajasthan"] .cx-route-photo { align-self: end; }
+  .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-photo { justify-self: start; width: 100%; }
+  .cx-route[data-route="rajasthan"] .cx-route-dot { grid-area: dot; position: relative; display: block; width: 100%; height: var(--pt-space-3); }
+  .cx-route[data-route="rajasthan"] .cx-route-dot::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: var(--pt-space-3);
+    border-radius: var(--pt-radius-pill); background: var(--cx-action);
+  }
+  .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-dot::before {
+    background: var(--cx-surface-warm); box-shadow: inset 0 0 0 var(--cx-route-line-width) var(--cx-action);
+  }
+  .cx-route[data-route="rajasthan"] .cx-route-stop:not(:last-child) .cx-route-dot::after {
+    content: ""; position: absolute; inset-block-start: calc(50% - var(--cx-route-line-width) / 2);
+    inset-inline: calc(var(--pt-space-3) + var(--pt-space-1)) calc(-1 * var(--pt-space-5) + var(--pt-space-1));
+    border-block-start: var(--cx-route-line-width) solid var(--cx-route-line);
+  }
+  .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-dot::after,
+  .cx-route[data-route="rajasthan"] .cx-route-stop:has(+ [data-kind="visit"]) .cx-route-dot::after { border-block-start-style: dashed; }
+}
+
+@media print {
+  .cx-route { break-inside: avoid; }
+  .cx-route-photo { box-shadow: none; }
+}
+
+/* V4 · F (designer feedback 2026-11-26): Journey atlas · Rajasthan shows every stop's photo at the same size and ratio;
+   day visits keep their hollow dot and muted copy, not a smaller photo. */
+[data-version="f"] .cx-route[data-route="rajasthan"] { --cx-route-visit: var(--cx-route-stay); --cx-route-visit-size: var(--cx-route-rail); }
+[data-version="f"] .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-photo {
+  justify-self: stretch; width: auto; aspect-ratio: 4/5;
+}
+@container itinerary (max-width: 1023px) {
+  [data-version="f"] .cx-route[data-route="rajasthan"] .cx-route-stop[data-kind="visit"] .cx-route-photo { width: var(--cx-route-rail); justify-self: start; }
+}
+/* Print: equal-size stops must still fit the A4 text width, or Chrome shrinks every page to fit. */
+@media print {
+  [data-version="f"] .cx-route[data-route="rajasthan"] { --cx-route-stay: minmax(0, 1fr); --cx-route-visit: minmax(0, 1fr); }
+}

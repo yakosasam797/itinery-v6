@@ -1,0 +1,162 @@
+/*
+  FilterMenu — prototype directory-filters: 300px panel, "Filters" heading (Onest 14.5/700)
+  with Clear all, fieldset groups with overline legends, 36px option rows.
+*/
+
+.pt-filter-menu__badge {
+  margin-left: var(--pt-space-1-5);
+}
+
+.pt-filter-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-1) var(--pt-space-1-5) var(--pt-space-2-5);
+}
+
+.pt-filter-menu__title {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+  line-height: var(--pt-type-subsection-title-line);
+  letter-spacing: var(--pt-type-subsection-title-tracking);
+}
+
+.pt-filter-menu__clear {
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.pt-filter-menu__group {
+  min-width: 0;
+  margin: 0;
+  padding: var(--pt-space-2) 0 var(--pt-space-1);
+  border: 0;
+  border-top: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-filter-menu__group--toggle + .pt-filter-menu__group--toggle {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pt-filter-menu__legend {
+  padding: var(--pt-space-1) var(--pt-space-1-5) var(--pt-space-1);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-overline-family);
+  font-size: var(--pt-type-overline-size);
+  font-weight: var(--pt-type-overline-weight);
+  letter-spacing: var(--pt-type-overline-tracking);
+  text-transform: uppercase;
+}
+
+.pt-filter-menu__option,
+.pt-filter-menu__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  min-height: var(--pt-size-control-md);
+  padding: 0 var(--pt-space-1-5);
+  border-radius: var(--pt-radius-sm);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-filter-menu__option:hover {
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-filter-menu__toggle {
+  justify-content: space-between;
+  cursor: default;
+}
+
+.pt-filter-menu__option-icon {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-filter-menu__option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pt-filter-menu__option-count {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+}
+
+/* Native radio restyled to match Checkbox geometry (18px, pink when on). */
+.pt-filter-menu__radio {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--pt-color-border-control);
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-bg-surface);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-filter-menu__radio::after {
+  content: "";
+  width: 8px; /* radio dot */
+  height: 8px;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-action-accent);
+  transform: scale(0);
+  transition: transform var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-filter-menu__radio:hover {
+  border-color: var(--pt-color-action-accent);
+}
+
+.pt-filter-menu__radio:checked {
+  border-color: var(--pt-color-action-accent);
+}
+
+.pt-filter-menu__radio:checked::after {
+  transform: scale(1);
+}
+
+.pt-filter-menu__radio:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+/* Icon-only trigger in a very narrow ListToolbar */
+@container pt-list-toolbar (max-width: 479px) {
+  .pt-filter-menu__trigger-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .pt-filter-menu__trigger:not([data-active]) {
+    justify-content: center;
+    width: var(--pt-size-control-md);
+    padding-inline: 0;
+    gap: 0;
+  }
+}

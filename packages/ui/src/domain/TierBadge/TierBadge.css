@@ -1,0 +1,36 @@
+/* Agency-selected colours use semantic tokens in both themes. */
+.pt-tier-badge--person { --pt-tier-dot: var(--pt-color-tone-person-text); }
+.pt-tier-badge--work { --pt-tier-dot: var(--pt-color-tone-work-text); }
+.pt-tier-badge--warm { --pt-tier-dot: var(--pt-color-tone-warm-text); }
+.pt-tier-badge--channel { --pt-tier-dot: var(--pt-color-tone-channel-text); }
+.pt-tier-badge--neutral { --pt-tier-dot: var(--pt-color-tone-neutral-text); }
+.pt-tier-badge--success { --pt-tier-dot: var(--pt-color-status-success-text); }
+.pt-tier-badge--warning { --pt-tier-dot: var(--pt-color-status-warning-text); }
+.pt-tier-badge--danger { --pt-tier-dot: var(--pt-color-status-danger-text); }
+
+.pt-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-label-family);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pt-tier-badge--md { font-size: var(--pt-type-label-size); }
+.pt-tier-badge--sm { font-size: var(--pt-type-caption-size); }
+
+.pt-tier-badge__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-tier-dot);
+}
+/* Validated agency record colour only: an outline keeps white/black dots visible in either theme. */
+.pt-tier-badge--custom .pt-tier-badge__dot { width: var(--pt-space-2); height: var(--pt-space-2); border: 1px solid var(--pt-color-border-strong); }
+.pt-tier-badge { max-width: 100%; min-width: 0; }
+.pt-tier-badge__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

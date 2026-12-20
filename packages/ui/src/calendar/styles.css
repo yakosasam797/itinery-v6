@@ -1,0 +1,5 @@
+/* Styles for the calendar area: @import each component stylesheet here. */
+@import "./EventRow/EventRow.css";
+@import "./MiniCalendar/MiniCalendar.css";
+@import "./Agenda/Agenda.css";
+@import "./AgendaSummary/AgendaSummary.css";

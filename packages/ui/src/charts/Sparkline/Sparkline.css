@@ -1,0 +1,12 @@
+/* Sparkline: fills its container's width; height from tokens. No axes, no interaction. */
+.pt-sparkline {
+  display: block;
+  width: 100%;
+  min-width: calc(var(--pt-size-sparkline-md) * 4); /* ≥ 144px: a shape, not a squiggle */
+  height: var(--pt-size-sparkline-md);
+}
+
+.pt-sparkline--sm {
+  min-width: calc(var(--pt-size-sparkline-sm) * 4); /* ≥ 96px in table cells */
+  height: var(--pt-size-sparkline-sm);
+}

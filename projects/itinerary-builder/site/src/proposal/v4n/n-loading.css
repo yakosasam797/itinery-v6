@@ -1,0 +1,30 @@
+.n-loading__panel,
+.n-loading__settings,
+.n-loading__costing {
+  display: grid;
+  align-items: start;
+  gap: var(--pt-space-5);
+}
+
+@media (min-width: 64rem) {
+  .n-loading__costing {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.n-loading__preview {
+  display: grid;
+  align-content: start;
+  gap: var(--pt-space-5);
+  padding-block: var(--pt-space-5);
+}
+
+.n-loading__preview-image {
+  aspect-ratio: 2 / 1;
+}
+
+@container n-overview (min-width: 48rem) {
+  .n-loading__settings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+}

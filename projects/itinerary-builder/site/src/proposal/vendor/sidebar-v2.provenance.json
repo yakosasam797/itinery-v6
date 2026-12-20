@@ -1,0 +1,10 @@
+{
+  "reference": "https://pr-27-paryatech-studio.vimaksh.workers.dev/ds/explorer/components/Sidebar",
+  "module": "https://pr-27-paryatech-studio.vimaksh.workers.dev/ds/assets/AppShell-E42fqLxC.js",
+  "stylesheet": "https://pr-27-paryatech-studio.vimaksh.workers.dev/ds/assets/index-L7LVNSwl.css",
+  "sha256": {
+    "module": "139e88fa5550c836422df6cb5e2c86126f217cc0cade0edfa30a4b8225fbff5f",
+    "stylesheet": "219fe806640b5789baa02525a6c6706938d733ec34ae59d3d50091f97799412f"
+  },
+  "integration": "Original Sidebar component bodies, pinned local brand assets, scoped original CSS, host React and primitive adapters; host font family aliases refer to the same loaded font files."
+}

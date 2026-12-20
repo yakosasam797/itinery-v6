@@ -1,0 +1,235 @@
+/* V4 · J: Add hotel, contact the hotel, hotel status and options. Semantic tokens only. */
+.j-muted { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); margin: 0; }
+.j-danger { color: var(--pt-color-status-danger-text); }
+.j-mono { font-family: var(--pt-type-mono-family); letter-spacing: var(--pt-type-mono-tracking); }
+/* Sentence-case sub-heading inside a modal (the DS subsection-title role, not an overline). */
+.j-subhead {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+  line-height: var(--pt-type-subsection-title-line);
+}
+.j-stack { display: grid; gap: var(--pt-space-4); }
+.j-label {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+}
+.j-field { display: grid; gap: var(--pt-space-1-5); justify-items: start; min-width: 0; }
+
+/* Modal: never scrolls. The results list is a fixed-height, paged region. */
+.j-modal-footer { display: flex; align-items: center; gap: var(--pt-space-2); inline-size: 100%; }
+.j-modal-footer > :first-child { margin-inline-end: auto; }
+.j-search { display: grid; gap: var(--pt-space-3); }
+.j-results { block-size: calc(var(--pt-size-table-row) * 6.6); min-block-size: 0; overflow: hidden; }
+.j-results ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.j-result {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-block-size: var(--pt-size-table-row);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  padding-inline-end: var(--pt-space-1);
+}
+.j-result:last-child { border-block-end: 0; }
+.j-result-pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-3);
+  align-self: stretch;
+  padding: var(--pt-space-2);
+  border: 0;
+  border-radius: var(--pt-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.j-result-pick:hover { background: var(--pt-color-bg-subtle); }
+.j-result-pick:focus-visible { outline: 2px solid var(--pt-color-border-focus); outline-offset: -2px; }
+.j-result-icon {
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  inline-size: var(--pt-size-control-md);
+  block-size: var(--pt-size-control-md);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-secondary);
+}
+.j-result-name { flex: 1; min-width: 0; display: grid; gap: var(--pt-space-0-5); }
+.j-result-name strong { font-weight: var(--pt-type-body-strong-weight); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.j-result-name small { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.j-results-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--pt-space-3); min-block-size: var(--pt-size-control-sm); }
+
+/* Step 2 */
+.j-details { display: grid; gap: var(--pt-space-4); }
+.j-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  padding-block-end: var(--pt-space-3);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+.j-picked .j-result-name { flex: 1 1 12rem; }
+.j-details-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--pt-space-5); align-items: start; }
+.j-fields { display: grid; gap: var(--pt-space-3-5); min-width: 0; }
+.j-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--pt-space-3); }
+.j-rooms { display: flex; align-items: center; gap: var(--pt-space-2); margin: 0; min-block-size: var(--pt-size-control-sm); color: var(--pt-color-text-secondary); }
+/* V4 · K: each child's bed from the rate card, under the rooms line. */
+.j-child-beds { display: grid; gap: var(--pt-space-0-5); margin: 0; padding: 0 0 0 var(--pt-space-6); list-style: none; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.j-price {
+  display: grid;
+  gap: var(--pt-space-2);
+  align-content: start;
+  padding: var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-subtle);
+  min-width: 0;
+}
+.j-price-main {
+  margin: 0;
+  font-family: var(--pt-type-value-family);
+  font-size: var(--pt-type-value-size);
+  font-weight: var(--pt-type-value-weight);
+  line-height: var(--pt-type-value-line);
+  letter-spacing: var(--pt-type-value-tracking);
+  color: var(--pt-color-text-primary);
+}
+.j-price-main small { font-family: var(--pt-type-body-family); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-body-weight); color: var(--pt-color-text-muted); }
+.j-price-sub { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-2); margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); }
+.j-confirm { display: grid; gap: var(--pt-space-1-5); padding-block-start: var(--pt-space-2); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.j-confirm ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pt-space-1); }
+.j-confirm li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--pt-space-1-5);
+  align-items: baseline;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+}
+.j-confirm li span { overflow-wrap: anywhere; }
+/* The reasons list is a bounded region inside the panel so the modal itself never scrolls. */
+.j-confirm-scroll { max-block-size: calc(var(--pt-size-table-row) * 4.4); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--pt-radius-sm); }
+.j-confirm-scroll:focus-visible { outline: 2px solid var(--pt-color-border-focus); outline-offset: 2px; }
+.j-confirm ul.j-confirm-details { display: grid; gap: var(--pt-space-0-5); margin: var(--pt-space-1) 0 0; padding-inline-start: var(--pt-space-4); list-style: disc; color: var(--pt-color-text-secondary); }
+.j-confirm ul.j-confirm-details li { display: list-item; }
+.j-confirm li.j-danger { color: var(--pt-color-status-danger-text); }
+.j-confirm-all { margin: 0; padding-inline-start: var(--pt-space-4); display: grid; gap: var(--pt-space-1-5); font-size: var(--pt-type-body-sm-size); }
+.j-subhead-sm { font-size: var(--pt-type-label-size); }
+.j-muted-inline { color: var(--pt-color-text-muted); font-family: var(--pt-type-body-family); font-size: var(--pt-type-meta-size); font-weight: var(--pt-type-body-weight); }
+.j-warn {
+  display: flex;
+  gap: var(--pt-space-2);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--pt-space-2) var(--pt-space-3);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-status-warning-bg);
+  color: var(--pt-color-status-warning-text);
+  font-size: var(--pt-type-body-sm-size);
+}
+.j-warn > :first-child { flex: none; margin-block-start: var(--pt-space-0-5); }
+.j-footer-reason { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); text-align: end; max-inline-size: 22rem; }
+.j-ok { display: flex; gap: var(--pt-space-1-5); align-items: center; margin: 0; padding-block-start: var(--pt-space-2); color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+
+@media (max-width: 640px) {
+  .j-details-grid, .j-row { grid-template-columns: minmax(0, 1fr); }
+  .j-results { block-size: auto; overflow: visible; }
+}
+
+/* Contact popover */
+.j-contact { display: grid; gap: var(--pt-space-2); }
+.j-contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pt-space-0-5); }
+.j-contact-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-3);
+  inline-size: 100%;
+  padding: var(--pt-space-2);
+  border: 0;
+  border-radius: var(--pt-radius-md);
+  background: transparent;
+  color: var(--pt-color-text-primary);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.j-contact-row:hover { background: var(--pt-color-bg-subtle); }
+.j-contact-row:focus-visible { outline: 2px solid var(--pt-color-border-focus); outline-offset: -2px; }
+.j-contact-row > span { display: grid; gap: var(--pt-space-0-5); min-width: 0; }
+.j-contact-row small { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); overflow: hidden; text-overflow: ellipsis; }
+.j-contact-footer, .j-popover-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--pt-space-2); inline-size: 100%; }
+.j-contact-footer .j-muted { margin-inline-end: auto; }
+
+/* Hotel status */
+.j-status-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-0-5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-pill);
+  background: transparent;
+  color: var(--pt-color-text-muted);
+  cursor: pointer;
+}
+.j-status-trigger:focus-visible { outline: 2px solid var(--pt-color-border-focus); outline-offset: 2px; }
+.j-status-trigger:disabled { cursor: default; }
+.j-status { display: grid; gap: var(--pt-space-3); }
+.j-status-fields { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--pt-space-3); align-items: start; }
+@media (max-width: 520px) { .j-status-fields { grid-template-columns: minmax(0, 1fr); } }
+.j-history { display: grid; gap: var(--pt-space-1-5); padding-block-start: var(--pt-space-2); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.j-history ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pt-space-1); font-size: var(--pt-type-body-sm-size); }
+.j-history li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: var(--pt-space-2); }
+.j-stay-controls { display: inline-flex; align-items: center; gap: var(--pt-space-1); flex: none; }
+
+/* Options */
+.j-options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pt-space-3); }
+.j-option-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--pt-space-3); align-items: end; }
+.j-option-index {
+  display: inline-grid;
+  place-content: center;
+  inline-size: var(--pt-size-control-sm);
+  block-size: var(--pt-size-input);
+  color: var(--pt-color-text-muted);
+}
+.j-option-pick, .j-option-tools { display: inline-flex; align-items: center; gap: var(--pt-space-0-5); min-block-size: var(--pt-size-input); }
+@media (max-width: 480px) {
+  .j-option-row { grid-template-columns: auto minmax(0, 1fr); }
+  .j-option-pick, .j-option-tools { grid-column: 2; }
+  .j-options[data-compact] .j-option-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--pt-space-1) var(--pt-space-2);
+  }
+  .j-options[data-compact] .j-option-name { grid-column: 2 / -1; }
+  .j-options[data-compact] .j-option-tools { grid-column: 3; }
+}
+.j-marker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-1) var(--pt-space-2);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+}
+.j-marker strong { font-weight: var(--pt-type-body-strong-weight); color: var(--pt-color-text-secondary); }
+.j-marker [data-current] strong { color: var(--pt-color-action-primary-text); }
+
+/* H itinerary on J: the service list spans the day body (H places it in an implicit second column). */
+.h-services[data-j] .v4-cards { grid-column: 1 / -1; }
+.h-services[data-j] .v4-service-identity { gap: var(--pt-space-0-5); }
+
+/* DS fields draw their own focus ring (the search box's wrapper, the control's border); the older global
+   input:focus-visible rule in proposal.css would add a second outline inside this modal. */
+.j-hotel-modal.j-hotel-modal :is(input, textarea):focus-visible { outline: none; }

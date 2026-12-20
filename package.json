@@ -1,0 +1,26 @@
+{
+  "name": "itinery-v6",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/format",
+    "packages/ui",
+    "projects/itinerary-builder"
+  ],
+  "scripts": {
+    "postinstall": "npm run build:shared",
+    "build:shared": "npm run build --workspace @paryatech/format && npm run build --workspace @paryatech/ui",
+    "dev": "npm run dev:proposal --workspace @parya/design-system",
+    "build": "npm run build:shared && npm run build --workspace @parya/design-system",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "preview": "npm exec --workspace @parya/design-system -- vite preview --config site/vite.config.ts --host 127.0.0.1 --port 4194 --open /proposal.html?version=am"
+  },
+  "devDependencies": {
+    "@cloudflare/puppeteer": "^2.0.1"
+  }
+}

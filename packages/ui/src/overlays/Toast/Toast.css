@@ -1,0 +1,129 @@
+/* Toaster — bottom-right stack of 360px toasts. Tone is carried by the leading icon. */
+
+.pt-toaster {
+  position: fixed;
+  right: var(--pt-space-6);
+  bottom: var(--pt-space-6);
+  z-index: var(--pt-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-2);
+  width: min(var(--pt-size-popover-md), calc(100vw - 2 * var(--pt-space-4)));
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+}
+
+/* Empty viewport must not block clicks on the page behind it. */
+.pt-toaster:empty {
+  pointer-events: none;
+}
+
+.pt-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-3) var(--pt-space-2) var(--pt-space-3) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-menu);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-toast:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-toast__icon {
+  margin-top: var(--pt-space-0-5);
+}
+
+.pt-toast--success .pt-toast__icon { color: var(--pt-color-status-success-text); }
+.pt-toast--info .pt-toast__icon { color: var(--pt-color-status-info-text); }
+.pt-toast--warning .pt-toast__icon { color: var(--pt-color-status-warning-text); }
+.pt-toast--danger .pt-toast__icon { color: var(--pt-color-status-danger-text); }
+
+.pt-toast__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+  min-width: 0;
+  padding-top: var(--pt-space-0-5);
+}
+
+.pt-toast__title {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: 1.35;
+}
+
+.pt-toast__description {
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  line-height: 1.45;
+}
+
+.pt-toast__actions {
+  display: flex;
+  gap: var(--pt-space-3);
+  margin-top: var(--pt-space-1-5);
+}
+
+.pt-toast__close {
+  margin-top: calc(-1 * var(--pt-space-1));
+}
+
+/* ---------- motion (enter from the right, swipe right to dismiss) ---------- */
+@keyframes pt-toast-in {
+  from { opacity: 0; transform: translateX(calc(100% + var(--pt-space-6))); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pt-toast-swipe-out {
+  from { transform: translateX(var(--radix-toast-swipe-end-x)); }
+  to { transform: translateX(calc(100% + var(--pt-space-6))); }
+}
+
+.pt-toast[data-state="open"] {
+  animation: pt-toast-in var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-toast[data-state="closed"] {
+  animation: pt-overlay-fade-out var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-toast[data-swipe="move"] {
+  transform: translateX(var(--radix-toast-swipe-move-x));
+}
+
+.pt-toast[data-swipe="cancel"] {
+  transform: translateX(0);
+  transition: transform var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-toast[data-swipe="end"] {
+  animation: pt-toast-swipe-out var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-toast[data-state],
+  .pt-toast[data-swipe] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pt-toaster {
+    right: var(--pt-space-4);
+    bottom: var(--pt-space-4);
+  }
+}

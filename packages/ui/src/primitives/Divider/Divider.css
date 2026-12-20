@@ -1,0 +1,17 @@
+.pt-divider {
+  flex: none;
+  margin: 0;
+  border: 0;
+  background: var(--pt-color-border-default);
+}
+.pt-divider--horizontal {
+  display: block;
+  width: 100%;
+  height: 1px;
+}
+.pt-divider--vertical {
+  display: inline-block;
+  align-self: stretch;
+  width: 1px;
+  min-height: 1em;
+}

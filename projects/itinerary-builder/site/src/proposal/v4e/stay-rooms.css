@@ -1,0 +1,75 @@
+/* V4 · E staff Rooms table (Edit service → Rooms). Semantic tokens only. */
+.v4e-rooms {
+  display: grid;
+  gap: var(--pt-space-4);
+  min-inline-size: 0;
+}
+.v4e-rooms-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+}
+.v4e-rooms-heading h3 {
+  margin: 0;
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  line-height: var(--pt-type-subsection-title-line);
+  font-weight: var(--pt-type-subsection-title-weight);
+  color: var(--pt-color-text-primary);
+}
+.v4e-rooms-heading p { margin: var(--pt-space-1) 0 0; }
+.v4e-rooms-muted,
+.v4e-rooms-name small,
+.v4e-rooms-price small {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+}
+.v4e-rooms-name,
+.v4e-rooms-price {
+  display: grid;
+  gap: var(--pt-space-0-5);
+  min-inline-size: 0;
+}
+.v4e-rooms-price { justify-items: end; text-align: end; }
+.v4e-rooms-beds {
+  display: grid;
+  gap: var(--pt-space-2);
+  padding-block: var(--pt-space-1-5);
+}
+.v4e-rooms-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+.v4e-rooms-total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  margin: 0;
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-default);
+  font-weight: var(--pt-type-label-weight);
+}
+.v4e-rooms-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.v4e-rooms-table .pt-field__label:has(> .v4e-rooms-hidden) { position: absolute; }
+
+/* Trip details: each family's rooms per option. */
+.v4e-family-rooms {
+  display: grid;
+  gap: var(--pt-space-0-5);
+  margin: 0;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+}
+.v4e-family-rooms strong { color: var(--pt-color-text-primary); font-weight: var(--pt-type-label-weight); }
+.v4e-rooms-price small { white-space: normal; }
+.v4e-rooms-table { max-block-size: none; }

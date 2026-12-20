@@ -1,0 +1,630 @@
+[
+  {
+    "name": "Field",
+    "kind": "component",
+    "purpose": "Label above a custom control, with hint or error (alert icon) below. Every labelled form component already renders one.",
+    "useWhen": [
+      "Labelling a control that has no labelled wrapper of its own (ChoiceChips, Switch group, FileDropzone)",
+      "Giving a custom widget the standard label / hint / error anatomy"
+    ],
+    "avoidWhen": [
+      "Text, select, date, phone or amount inputs \u2192 TextField, SelectField, DateField, PhoneField, MoneyField (they include the label)",
+      "A label beside the control in a settings row \u2192 SettingsPageTemplate rows or DescriptionList",
+      "Search boxes \u2192 SearchField (no visible label)"
+    ],
+    "props": "label: ReactNode; htmlFor?: string (hint/error ids = `${htmlFor}-hint` / `${htmlFor}-error`); labelId?: string (for aria-labelledby on non-labelable controls); hint?; error?; optional? (renders \"(optional)\"); required? (semantics only); span?: \"full\"",
+    "example": "<Field label=\"Service categories\" labelId=\"cat-label\" error={errors.categories}><ChoiceChips aria-label=\"Service categories\" aria-labelledby=\"cat-label\" options={categories} value={value} onValueChange={setValue} /></Field>",
+    "synonyms": [
+      "form field",
+      "label",
+      "form label",
+      "field wrapper",
+      "helper text",
+      "error message",
+      "validation message"
+    ],
+    "related": [
+      "TextField",
+      "FormGrid",
+      "ChoiceChips"
+    ]
+  },
+  {
+    "name": "TextField",
+    "kind": "component",
+    "purpose": "Labelled single-line text input, 38px, radius sm, optional leading icon, prefix/suffix, mono value for codes.",
+    "useWhen": [
+      "Names, emails, references, short free text in a form",
+      "A read-only generated value such as a vendor code (readOnly + mono)",
+      "A value with a fixed unit (suffix=\"nights\", \"%\")"
+    ],
+    "avoidWhen": [
+      "Searching or filtering a list \u2192 SearchField (no label, 36px, clear button)",
+      "Money amounts \u2192 MoneyField",
+      "Phone numbers \u2192 PhoneField",
+      "Dates \u2192 DateField / DateRangeField",
+      "Multi-line notes or addresses \u2192 TextArea",
+      "Picking from known values \u2192 SelectField or Combobox"
+    ],
+    "props": "label; hint?; error?; optional?; span?: \"full\"; leadingIcon?: IconName; prefix?: string; suffix?: ReactNode; size?: \"md\" 38|\"sm\" 32 (md); mono?; readOnly?; onValueChange?: (v: string) => void; \u2026input attributes (go to the <input>; className places the field)",
+    "example": "<TextField label=\"Vendor or business name\" leadingIcon=\"building\" placeholder=\"e.g. Coral Bay Hospitality\" value={name} onValueChange={setName} error={errors.name} required />",
+    "synonyms": [
+      "input",
+      "text input",
+      "text box",
+      "textbox",
+      "field",
+      "form input",
+      "email field",
+      "read-only field"
+    ],
+    "related": [
+      "Field",
+      "TextArea",
+      "MoneyField",
+      "PhoneField",
+      "FormGrid"
+    ]
+  },
+  {
+    "name": "TextArea",
+    "kind": "component",
+    "purpose": "Labelled multi-line text input (vertically resizable), same frame as TextField.",
+    "useWhen": [
+      "Addresses, notes, descriptions, cancellation terms"
+    ],
+    "avoidWhen": [
+      "One-line values \u2192 TextField",
+      "Threaded internal notes with authors \u2192 NotesPanel",
+      "Rich formatted content \u2192 not supported; propose a component"
+    ],
+    "props": "label; hint?; error?; optional?; span?: \"full\"; rows? (3); onValueChange?; \u2026textarea attributes",
+    "example": "<TextArea label=\"Street address\" span=\"full\" rows={2} value={address} onValueChange={setAddress} optional />",
+    "synonyms": [
+      "textarea",
+      "multiline",
+      "multi-line input",
+      "notes field",
+      "description field",
+      "address field"
+    ],
+    "related": [
+      "TextField",
+      "Field"
+    ]
+  },
+  {
+    "name": "SelectField",
+    "kind": "component",
+    "purpose": "Labelled single choice from a short fixed list: Radix Select styled as a 38px input with chevron; options show icon, description and a check. Exports type SelectOption = { value, label, icon?, description?, disabled? } shared with Combobox and MultiSelect.",
+    "useWhen": [
+      "Choosing one of ~3\u201315 known values inside a form (status, country, vendor type)",
+      "Replacing any native <select> in product code"
+    ],
+    "avoidWhen": [
+      "Filtering a list/table \u2192 FilterMenu in ListToolbar (never a labelled SelectField row)",
+      "Sorting a list \u2192 SortMenu",
+      "More than ~15 options or needs typing to find \u2192 Combobox",
+      "Several values at once \u2192 MultiSelect (long list) or ChoiceChips (\u2264 8 options)",
+      "2\u20134 options that should stay visible \u2192 ChoiceChips (multiple={false}) or RadioGroup",
+      "Changing a record's status inline \u2192 StatusBadge + Menu"
+    ],
+    "props": "label; options: SelectOption[]; value?: string (\"\" = placeholder); defaultValue?; onValueChange?: (v: string) => void; placeholder? (\"Select\u2026\"); hint?; error?; disabled?; required?; optional?; name?; span?",
+    "example": "<SelectField label=\"Vendor type\" options={vendorTypeOptions} value={type} onValueChange={setType} placeholder=\"Choose a type\" />",
+    "synonyms": [
+      "select",
+      "dropdown",
+      "drop-down",
+      "picker",
+      "select box",
+      "native select",
+      "option list",
+      "choose one"
+    ],
+    "related": [
+      "Combobox",
+      "MultiSelect",
+      "ChoiceChips",
+      "FilterMenu"
+    ]
+  },
+  {
+    "name": "Combobox",
+    "kind": "component",
+    "purpose": "Labelled single choice from a long list with a type-to-filter popover (Radix Popover). The trigger is a select-only combobox (role=combobox, aria-haspopup=listbox, aria-expanded, aria-controls) named by its label. Arrow keys move, Enter selects, Escape closes the list (not the surrounding dialog). Filtering matches label or description and ranks label-starts-with, then label-contains, then description-only matches.",
+    "useWhen": [
+      "Choosing one of many values: city, country, vendor, customer, hotel",
+      "The user knows what they are looking for and wants to type it"
+    ],
+    "avoidWhen": [
+      "Short fixed list (\u2264 15) \u2192 SelectField",
+      "Several values \u2192 MultiSelect",
+      "Searching records in a list \u2192 SearchField in ListToolbar",
+      "Global search / jump-to \u2192 CommandPalette",
+      "Free text with suggestions the user may ignore \u2192 TextField"
+    ],
+    "props": "label; options: SelectOption[]; value?: string; onValueChange: (v: string) => void; placeholder?; searchPlaceholder? (\"Search\u2026\"); emptyText? (\"No matches\"); leadingIcon?: IconName; hint?; error?; disabled?; required?; optional?; name?; span?; onCreate?: (query: string) => void (experimental: \"+ createLabel\" action under the list, gets the typed text); createLabel? (\"Create new\")",
+    "example": "<Combobox label=\"City\" leadingIcon=\"map-pin\" options={cityOptions} value={city} onValueChange={setCity} placeholder=\"Search city\u2026\" />",
+    "synonyms": [
+      "autocomplete",
+      "typeahead",
+      "type-ahead",
+      "searchable select",
+      "searchable dropdown",
+      "combo box",
+      "lookup",
+      "picker"
+    ],
+    "related": [
+      "SelectField",
+      "MultiSelect",
+      "SearchField"
+    ]
+  },
+  {
+    "name": "MultiSelect",
+    "kind": "component",
+    "purpose": "Labelled multiple choice from a long list. Selected values appear as removable tags up to max. Options with a common group appear under a searchable heading. The trigger is named by the field label. Filtering ranks label prefixes, label matches, then matches in descriptions or group names.",
+    "useWhen": [
+      "Choosing several values from more than 8 options (destinations, languages, regions, team members)"
+    ],
+    "avoidWhen": [
+      "\u2264 8 options that should stay visible \u2192 ChoiceChips",
+      "One value \u2192 SelectField or Combobox",
+      "Filtering a list/table \u2192 FilterMenu in ListToolbar",
+      "Free-form labels typed by the user \u2192 TextField with a comma hint"
+    ],
+    "props": "label; options: (SelectOption & { group?: string; selectedLabel?: string })[]; value: string[]; onValueChange: (v: string[]) => void; placeholder?; max? (3 tags shown); searchPlaceholder?; emptyText?; hint?; error?; disabled?; required?; optional?; span?",
+    "example": "<MultiSelect label=\"Operating regions\" options={regionOptions} value={regions} onValueChange={setRegions} placeholder=\"Add regions\" />",
+    "synonyms": [
+      "multi select",
+      "multi-select",
+      "multiselect",
+      "tag picker",
+      "tags input",
+      "multiple choice dropdown",
+      "checkbox dropdown"
+    ],
+    "related": [
+      "ChoiceChips",
+      "Combobox",
+      "Tag"
+    ]
+  },
+  {
+    "name": "DateField",
+    "kind": "component",
+    "purpose": "Labelled civil date (YYYY-MM-DD), editable dd/mm/yyyy input, text or numeric date display at rest and the shared DS MiniCalendar popover; no timezone conversion.",
+    "useWhen": [
+      "Travel date, due date, date of birth, passport expiry \u2014 any calendar date without a time"
+    ],
+    "avoidWhen": [
+      "Start and end dates \u2192 DateRangeField",
+      "Displaying a date \u2192 DateText or DateCell",
+      "A local appointment date and time \u2192 compose DateField and TimeField; store its timezone separately",
+      "Filtering a list by date \u2192 FilterMenu"
+    ],
+    "props": "label; displayFormat?: text|numeric (text default; numeric dd/mm/yyyy after blur and in bounds errors); value?: string (YYYY-MM-DD or \"\"); onValueChange?: (v: string) => void; min?; max?; hint?; error?; optional?; required?; disabled?; readOnly?; span?",
+    "example": "<DateField label=\"Passport expiry\" value={expiry} onValueChange={setExpiry} min={today} />",
+    "synonyms": [
+      "date picker",
+      "datepicker",
+      "calendar input",
+      "date input",
+      "date field",
+      "numeric date display",
+      "dob"
+    ],
+    "related": [
+      "DateRangeField",
+      "TimeField",
+      "DateText"
+    ]
+  },
+  {
+    "name": "TimeField",
+    "kind": "component",
+    "status": "experimental",
+    "since": "2.0.0",
+    "purpose": "Labelled civil local time HH:mm. Type an exact time or choose Hours (00\u201323) and Minutes (00\u201359) in two DS dropdowns with shared SelectField anatomy; bound/step-invalid choices are disabled; hour selection keeps the popover open and minute selection closes; 24-hour HH:mm display in every locale; hidden native validation retains min/max (including overnight windows), step and form name.",
+    "useWhen": [
+      "Appointment, meeting, pickup or follow-up time entered separately from its date"
+    ],
+    "avoidWhen": [
+      "Picking a calendar date \u2192 DateField",
+      "Picking a stay window \u2192 DateRangeField",
+      "Displaying an instant in the agency timezone \u2192 DateText withTime"
+    ],
+    "props": "label; value?: string (HH:mm); onValueChange?: (v: string) => void; min?; max?; step? (seconds); hint?; error?; optional?; required?; disabled?; readOnly?; span?; \u2026input attributes",
+    "example": "<TimeField label=\"Follow-up time\" value={time} onValueChange={setTime} min=\"09:00\" max=\"18:00\" />",
+    "synonyms": [
+      "time",
+      "time picker",
+      "time input",
+      "appointment time",
+      "meeting time",
+      "clock",
+      "pickup time"
+    ],
+    "related": [
+      "DateField",
+      "DateRangeField",
+      "DateText",
+      "FormGrid"
+    ]
+  },
+  {
+    "name": "DateRangeField",
+    "kind": "component",
+    "purpose": "Owner-selected presets/stay popover is the default whole civil-date range. ONE DS calendar picks start then end with equally selected endpoints, quick Weekend/1 week presets, clear action and min/max bounds. Inline nights summary, two-endpoint, plain field and content-width compact toolbar variants remain available.",
+    "useWhen": [
+      "Stay dates, travel window, rate-card validity, contract period"
+    ],
+    "avoidWhen": [
+      "A single date \u2192 DateField",
+      "General multi-criteria filters above a table \u2192 FilterMenu",
+      "Displaying a range \u2192 DateText pair or StackCell"
+    ],
+    "props": "label; value: { from?: string; to?: string }; onValueChange: (v) => void; fromLabel? (\"Start date\"); toLabel? (\"End date\"); min?; max?; orderError?; hint?; error? (wins over orderError); disabled?; required?; optional?; span?. Helper: isDateRangeReversed(value); variant?: \"field\"|\"compact\"|\"inline\"|\"presets\"|\"endpoints\" (default presets; owner-selected)",
+    "example": "<DateRangeField label=\"Validity\" value={validity} onValueChange={setValidity} hint=\"Rates apply on these dates, inclusive\" />",
+    "synonyms": [
+      "date range",
+      "date range picker",
+      "from to dates",
+      "start end date",
+      "period",
+      "check-in check-out"
+    ],
+    "related": [
+      "DateField"
+    ]
+  },
+  {
+    "name": "PhoneField",
+    "kind": "component",
+    "purpose": "Labelled phone number: searchable country-name and dial-code popover (+91 India default; UAE, Singapore, UK, US, Australia, Thailand, Malaysia, Nepal, Sri Lanka, Maldives) + tel input in one 38px control.",
+    "useWhen": [
+      "Phone or WhatsApp number of a contact, vendor or customer"
+    ],
+    "avoidWhen": [
+      "Displaying a phone number \u2192 ContactList or TextLink (tel:)",
+      "Numeric amounts \u2192 MoneyField",
+      "Free text \u2192 TextField"
+    ],
+    "props": "label; countryCode: string (\"+91\"); onCountryCodeChange; value: string; onValueChange; countries?: {code,label}[] (PHONE_COUNTRY_CODES); countryCodeLabel?; hint?; error?; optional?; required?; disabled?; span?; searchPlaceholder? (\"Search country or code\"); emptyText?",
+    "example": "<PhoneField label=\"Phone\" countryCode={code} onCountryCodeChange={setCode} value={phone} onValueChange={setPhone} />",
+    "synonyms": [
+      "phone",
+      "phone number",
+      "mobile",
+      "telephone",
+      "whatsapp number",
+      "country code",
+      "dial code"
+    ],
+    "related": [
+      "TextField",
+      "ContactList"
+    ]
+  },
+  {
+    "name": "MoneyField",
+    "kind": "component",
+    "purpose": "Labelled amount in major units (number | null): currency symbol prefix from Intl (\u20b9 for INR), right-aligned mono value, digits + one decimal point only, lakh grouping (12,34,567.5) via @paryatech/format as digits are typed, with caret-preserving editing and decimal drafts.",
+    "useWhen": [
+      "Prices, costs, deposits, credit limits, markups in currency"
+    ],
+    "avoidWhen": [
+      "Displaying an amount \u2192 Money or MoneyCell",
+      "Percentages or counts \u2192 TextField with suffix=\"%\" / type=\"number\"",
+      "Parsing formatted text yourself \u2192 never; keep value as a number"
+    ],
+    "props": "label; value: number | null; onValueChange: (v: number | null) => void; currency? (\"INR\"); locale? (\"en-IN\"); hint?; error?; optional?; required?; disabled?; readOnly?; span?",
+    "example": "<MoneyField label=\"Contract value\" value={amount} onValueChange={setAmount} hint=\"Before taxes\" />",
+    "synonyms": [
+      "currency",
+      "currency input",
+      "amount",
+      "price",
+      "money input",
+      "rupee",
+      "inr",
+      "cost field"
+    ],
+    "related": [
+      "Money",
+      "MoneyCell",
+      "TextField"
+    ]
+  },
+  {
+    "name": "SearchField",
+    "kind": "component",
+    "purpose": "Unlabelled search box (placeholder doubles as aria-label): 36px (md) or 44px (lg), radius md, leading icon, clear \u00d7 when non-empty, default / Kbd shortcut to focus the first visible search (ignores editable targets; respects active dialogs); Escape clears first \u2014 inside a Modal/Sheet/Popover the first Escape clears, the next one closes.",
+    "useWhen": [
+      "List toolbars (ListToolbar search)",
+      "Topbar search trigger / command-palette-like search (size=\"lg\")",
+      "A scoped location search next to the list search (icon=\"map-pin\")",
+      "Filtering items inside a panel or popover"
+    ],
+    "avoidWhen": [
+      "Form input that needs a label \u2192 TextField",
+      "Choosing one value from a long list \u2192 Combobox",
+      "A labelled \"Search\" row above a table \u2192 ListToolbar"
+    ],
+    "props": "value: string; onValueChange: (v: string) => void; placeholder: string (also the accessible name); shortcut?: string (\"/\" default; \"\" opts out; other values are display-only); size?: \"md\" 36|\"lg\" 44 (md); icon?: IconName (\"search\"); clearLabel?; autoFocus?; \u2026input attributes",
+    "example": "<SearchField value={q} onValueChange={setQ} placeholder=\"Search vendors\" />",
+    "synonyms": [
+      "search",
+      "search bar",
+      "search box",
+      "search input",
+      "filter input",
+      "find",
+      "quick search"
+    ],
+    "related": [
+      "ListToolbar",
+      "CommandPalette",
+      "Combobox"
+    ]
+  },
+  {
+    "name": "ChoiceChips",
+    "kind": "component",
+    "purpose": "Soft-rect toggle chips (32px, radius sm, 12.5/600, optional icon). Pressed = pink soft bg + 2px accent edge (≥ 3:1 non-text contrast) + pink text. multiple (default) = group of aria-pressed buttons; multiple={false} = radiogroup with arrow keys.",
+    "useWhen": [
+      "\u2264 8 options that should all stay visible: service categories, trip type, meal plan",
+      "Quick single choice among 2\u20136 visible options inside a form (multiple={false})"
+    ],
+    "avoidWhen": [
+      "More than 8 options \u2192 MultiSelect",
+      "Switching the view of the current content (List | Grid) \u2192 SegmentedControl",
+      "Filtering a table \u2192 FilterMenu + FilterChips",
+      "Showing read-only categories \u2192 Tag or ServiceTypeList",
+      "Native <input type=checkbox> lists \u2192 ChoiceChips or Checkbox"
+    ],
+    "props": "options: { value; label; icon?: IconName; disabled? }[]; value: string[]; onValueChange: (v: string[]) => void; multiple? (true); name the group with \"aria-label\": string and/or \"aria-labelledby\": string (at least one required, type-enforced; labelledby wins); disabled?",
+    "example": "<Field label=\"Service categories\" labelId=\"svc\"><ChoiceChips aria-label=\"Service categories\" aria-labelledby=\"svc\" options={serviceOptions} value={services} onValueChange={setServices} /></Field>",
+    "synonyms": [
+      "toggle chips",
+      "chips",
+      "choice chips",
+      "chip select",
+      "pill toggles",
+      "toggle buttons",
+      "multi toggle",
+      "category picker"
+    ],
+    "related": [
+      "MultiSelect",
+      "SegmentedControl",
+      "Field",
+      "Checkbox"
+    ]
+  },
+  {
+    "name": "SegmentedControl",
+    "kind": "component",
+    "purpose": "2\u20135 mutually exclusive modes in one subtle track (radius md, 2px inset); active segment white + shadow block; optional icon and mono count. radiogroup semantics, arrow keys select.",
+    "useWhen": [
+      "Switching how the current content is shown: List | Grid, Day | Week | Month",
+      "A compact exclusive setting in a toolbar or panel header",
+      "A view switch beside a 36px SearchField → size=\"toolbar\""
+    ],
+    "avoidWhen": [
+      "Page sections or record tabs \u2192 TabBar",
+      "Selecting data values in a form \u2192 ChoiceChips (multiple={false}) or RadioGroup",
+      "More than 5 options \u2192 SelectField",
+      "On/off setting \u2192 Switch"
+    ],
+    "props": "options: { value; label; icon?: IconName; count?: number; disabled? }[]; value: string; onValueChange: (v: string) => void; \"aria-label\": string and/or \"aria-labelledby\": string (at least one required, type-enforced); size?: \"sm\" 28|\"md\" 32|\"toolbar\" 36 (md); disabled?",
+    "example": "<SegmentedControl aria-label=\"View\" value={view} onValueChange={setView} options={[{ value: \"list\", label: \"List\", icon: \"list\" }, { value: \"grid\", label: \"Grid\", icon: \"layout-grid\" }]} />",
+    "synonyms": [
+      "segmented",
+      "segmented control",
+      "segmented buttons",
+      "tabs-like switch",
+      "toggle group",
+      "view switcher",
+      "button group"
+    ],
+    "related": [
+      "TabBar",
+      "ChoiceChips",
+      "Switch"
+    ]
+  },
+  {
+    "name": "FormSection",
+    "kind": "pattern",
+    "purpose": "One section of a sectioned form: intro column (--pt-size-form-intro) with a 34px (--pt-size-form-intro-tile) teal icon tile, Onest 15/700 title and 12.5px description, beside the fields. Hairline between sections; stacks to one column under 760px of its own width. Title is h2 on pages and h3 inside Modal/Sheet automatically.",
+    "useWhen": [
+      "Create pages (inside FormPageTemplate) with more than ~6 fields: Identity, Primary contact, Location, Business details",
+      "Edit modals (Modal size=\"lg\" with nav) reusing the same sections"
+    ],
+    "avoidWhen": [
+      "\u2264 4 fields in a small modal \u2192 FormGrid alone in Modal size=\"sm\"",
+      "Read-only record details \u2192 Panel + DescriptionList",
+      "A section heading with an eyebrow/kicker above it \u2192 not supported; title + description only",
+      "Settings pages with a left nav \u2192 SettingsPageTemplate"
+    ],
+    "props": "title: string; description?: string; icon?: IconName; headingLevel?: 2 | 3 (default: 2 on pages, 3 inside Modal/Sheet); id? (anchor for Modal nav); children (FormGrid\u2026)",
+    "example": "<FormSection title=\"Primary contact\" description=\"Add the person your team should contact first.\" icon=\"user\"><FormGrid columns={3}>\u2026</FormGrid></FormSection>",
+    "synonyms": [
+      "form section",
+      "form layout",
+      "fieldset",
+      "form group",
+      "section",
+      "sectioned form",
+      "form block"
+    ],
+    "related": [
+      "FormGrid",
+      "FormFooter",
+      "FormPageTemplate",
+      "Modal"
+    ]
+  },
+  {
+    "name": "FormGrid",
+    "kind": "pattern",
+    "purpose": "Responsive grid of fields: 1/2/3 columns (row gap 16, column gap 20). Fields with span=\"full\" span every column. Collapses 3\u21922 under 720px and to 1 under 480px of available width (container query).",
+    "useWhen": [
+      "Laying out fields inside a FormSection, Modal, Sheet or Popover"
+    ],
+    "avoidWhen": [
+      "Page-level layout \u2192 templates (FormPageTemplate, RecordOverviewLayout)",
+      "Read-only label/value pairs \u2192 DescriptionList",
+      "Custom CSS grids of inputs in product code \u2192 FormGrid"
+    ],
+    "props": "columns?: 1|2|3 (2); children (fields; span=\"full\" to span)",
+    "example": "<FormGrid columns={2}><TextField label=\"Contact name\" /><TextField label=\"Email\" type=\"email\" /><TextArea label=\"Address\" span=\"full\" /></FormGrid>",
+    "synonyms": [
+      "form layout",
+      "form grid",
+      "field grid",
+      "columns",
+      "form columns",
+      "two column form"
+    ],
+    "related": [
+      "FormSection",
+      "Field"
+    ]
+  },
+  {
+    "name": "FormFooter",
+    "kind": "pattern",
+    "purpose": "Action row at the end of a form: right-aligned actions (Cancel, then primary), optional start slot. sticky (default) = 72px translucent bar with shadow sticky at the bottom of the page; sticky={false} on settings pages and inside Modal/Sheet footers. Under 560px of its own width the start slot stacks above the actions; actions keep natural width (a Cancel + primary pair splits the row).",
+    "useWhen": [
+      "Create/edit pages (FormPageTemplate footer)",
+      "Modal or Sheet footer for a form that needs a start slot (sticky={false}); plain Cancel + primary can go straight into Modal/Sheet `footer`",
+      "Settings forms (sticky={false}, start=\"You have unsaved changes.\")"
+    ],
+    "avoidWhen": [
+      "Page-level actions not tied to a form \u2192 PageHeader actions",
+      "Bulk actions on selected rows \u2192 BulkActionBar",
+      "Confirming a destructive action \u2192 ConfirmDialog",
+      "Squeezing a long status sentence next to the buttons with local CSS \u2192 put it in `start`; the footer stacks it when narrow"
+    ],
+    "props": "sticky?: boolean (true); start?: ReactNode; children (Buttons: secondary Cancel, then primary)",
+    "example": "<FormFooter start=\"Saved as draft 2 min ago\"><Button onClick={cancel}>Cancel</Button><Button variant=\"primary\" type=\"submit\">Create vendor</Button></FormFooter>",
+    "synonyms": [
+      "form actions",
+      "form footer",
+      "sticky footer",
+      "action bar",
+      "save bar",
+      "submit bar"
+    ],
+    "related": [
+      "FormPageTemplate",
+      "Button",
+      "Modal"
+    ]
+  },
+  {
+    "name": "Form anatomy",
+    "kind": "guideline",
+    "purpose": "How labelled inputs look and behave across Paryatech forms.",
+    "useWhen": [
+      "Labels sit above inputs (Public Sans 12.5/600); inputs are 38px with radius sm everywhere (pages and modals)",
+      "Mark optional fields with optional (\"(optional)\"); required fields get no asterisk, only aria-required",
+      "Show errors under the field (error prop) and summarise submit errors as inline alert text in the form header",
+      "Use sentence-case labels without colons; placeholders show an example, never the label"
+    ],
+    "avoidWhen": [
+      "Native <select> / <input type=checkbox> / <input type=date> in product code \u2192 SelectField / Checkbox / DateField",
+      "Uppercase overline labels on inputs \u2192 Field label (overlines are only for DescriptionList keys and KPI labels)",
+      "Local CSS on inputs \u2192 use the component props; propose a variant if something is missing"
+    ],
+    "props": "",
+    "example": "<TextField label=\"Website\" optional placeholder=\"https://example.com\" />",
+    "synonyms": [
+      "form",
+      "form design",
+      "form guidelines",
+      "validation",
+      "required fields",
+      "optional fields",
+      "labels"
+    ],
+    "related": [
+      "Field",
+      "FormSection",
+      "FormFooter"
+    ]
+  },
+  {
+    "name": "QuantityField",
+    "kind": "component",
+    "purpose": "Labelled whole-number stepper: \u2212 / mono value / + with min, max and step. The input is a spinbutton (arrows, PageUp/Down, Home/End) and accepts typed digits, clamped on blur.",
+    "useWhen": [
+      "Counts in a form: travellers, rooms, nights per city, vehicles, seats",
+      "Rows inside a picker popover (layout=\"inline\": label + hint left, stepper right)"
+    ],
+    "avoidWhen": [
+      "Money amounts \u2192 MoneyField",
+      "Free numbers without small steps (phone, reference, percentage) \u2192 TextField (suffix for units)",
+      "Adults / children / infants together \u2192 PaxSelector",
+      "Choosing one of a few fixed numbers (star rating 3/4/5) \u2192 ChoiceChips"
+    ],
+    "props": "label; value: number; onValueChange: (v: number) => void; min? (0); max? (99); step? (1); unit?: { one; other } (spoken value + button names); layout?: \"stacked\"|\"inline\" (stacked); hint?; error?; optional?; required?; disabled?; readOnly?; span?",
+    "example": "<QuantityField label=\"Nights in Munnar\" unit={{ one: \"night\", other: \"nights\" }} min={1} max={30} value={nights} onValueChange={setNights} />",
+    "synonyms": [
+      "stepper",
+      "number stepper",
+      "quantity",
+      "counter",
+      "spinbutton",
+      "number input",
+      "plus minus",
+      "increment"
+    ],
+    "related": [
+      "PaxSelector",
+      "TextField",
+      "MoneyField",
+      "FormGrid"
+    ],
+    "status": "experimental",
+    "since": "1.0.0-rc.0"
+  },
+  {
+    "name": "PaxSelector",
+    "kind": "component",
+    "purpose": "Traveller-count field: a 38px trigger summarising the party (\"2 adults \u00b7 1 child (7) \u00b7 1 room\") that opens a popover with steppers for adults (min 1), children with one age select each (2\u201311), infants, and optionally rooms and extra beds.",
+    "useWhen": [
+      "Pax on a query, booking, package or quote form",
+      "Any form that needs adults / children / infants with child ages or room counts"
+    ],
+    "avoidWhen": [
+      "A single count (rooms only, seats) \u2192 QuantityField",
+      "Naming the travellers themselves \u2192 a traveller DataTable or Combobox of travellers",
+      "Showing pax read-only \u2192 paxSummary(value) in an ItemList / DescriptionList"
+    ],
+    "props": "label; value: PaxValue { adults; children; infants; childAges: (number|null)[]; rooms?; extraBeds? }; onValueChange; fields?: PaxField[] (children, childAges, infants; add rooms, extraBeds; flights: [\"infants\"]); maxTotal? (99); labels?: PaxLabels ({ rooms: { label: \"Cabins\", one: \"cabin\", other: \"cabins\", hint? } } \u2014 renames a row everywhere: label, stepper names, summary, description); placeholder?; hint?; error? (also flags unanswered ages); optional?; required?; disabled?; span?. Helpers: paxSummary(value, fields?, labels?), paxTotal(value), syncChildAges(ages, n), CHILD_AGE_MIN/MAX",
+    "example": "<PaxSelector label=\"Travellers\" value={pax} onValueChange={setPax} fields={[\"children\", \"childAges\", \"infants\", \"rooms\", \"extraBeds\"]} error={errors.pax} />",
+    "synonyms": [
+      "pax",
+      "travellers",
+      "guests",
+      "passengers",
+      "occupancy",
+      "adults children infants",
+      "group size",
+      "traveller count",
+      "room picker"
+    ],
+    "related": [
+      "QuantityField",
+      "Popover",
+      "SelectField",
+      "FormSection"
+    ],
+    "status": "experimental",
+    "since": "1.0.0-rc.0"
+  }
+]

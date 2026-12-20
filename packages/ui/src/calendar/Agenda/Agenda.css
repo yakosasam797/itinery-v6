@@ -1,0 +1,323 @@
+/* Agenda: its own card (Panel border/radius) with NO overflow clipping, so day headings stick to the
+   top of the page scroller (the shell <main>) while their day is on screen.
+   head (kind chips; week strip when narrow) → Overdue → days → end line. */
+.pt-agenda {
+  min-width: 0;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+}
+
+.pt-agenda__head {
+  /* Also a pt-list-toolbar container, so a FilterMenu/SortMenu in `filters` goes icon-only below
+     480px exactly as it does inside ListToolbar. */
+  container: pt-agenda-head pt-list-toolbar / inline-size;
+  display: grid;
+  min-width: 0;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-3) var(--pt-space-4);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg) var(--pt-radius-lg) 0 0;
+}
+
+.pt-agenda__navigator {
+  padding-bottom: var(--pt-space-3);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+/* Chips row: kind chips (wrap; scroll sideways when narrow) + a trailing Filters trigger. */
+.pt-agenda__toolbar {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: var(--pt-space-2);
+}
+
+.pt-agenda__toolbar > .pt-agenda__kinds {
+  flex: 1;
+}
+
+.pt-agenda__filters {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+}
+
+.pt-agenda__chips:empty {
+  display: none;
+}
+
+/* Kind chips: the ChoiceChips shape (32px, radius sm) with a kind-tinted icon and a mono count. */
+.pt-agenda__kinds {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+.pt-agenda__kind {
+  --pt-agenda-kind-fg: var(--pt-color-text-muted);
+  display: inline-flex;
+  height: var(--pt-size-control-sm);
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  padding: 0 var(--pt-space-2-5) 0 var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-secondary);
+  cursor: pointer;
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: 1;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-agenda__kind[data-tone="work"] {
+  --pt-agenda-kind-fg: var(--pt-color-tone-work-text);
+}
+.pt-agenda__kind[data-tone="channel"] {
+  --pt-agenda-kind-fg: var(--pt-color-tone-channel-text);
+}
+.pt-agenda__kind[data-tone="person"] {
+  --pt-agenda-kind-fg: var(--pt-color-tone-person-text);
+}
+.pt-agenda__kind[data-tone="warm"] {
+  --pt-agenda-kind-fg: var(--pt-color-tone-warm-text);
+}
+.pt-agenda__kind[data-tone="neutral"] {
+  --pt-agenda-kind-fg: var(--pt-color-tone-neutral-text);
+}
+
+.pt-agenda__kind-icon {
+  color: var(--pt-agenda-kind-fg);
+}
+
+.pt-agenda__kind-count {
+  min-width: var(--pt-space-4);
+  padding: var(--pt-space-0-5) var(--pt-space-1);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--pt-type-mono-weight);
+  text-align: center;
+}
+
+.pt-agenda__kind:hover {
+  border-color: var(--pt-color-border-selected);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-agenda__kind[aria-pressed="true"] {
+  border-color: var(--pt-color-border-selected);
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+}
+
+.pt-agenda__kind[aria-pressed="true"] .pt-agenda__kind-count {
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-selected);
+}
+
+.pt-agenda__kind:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+/* Contained scroll: the list fits the viewport under the page header; headings stick inside it. */
+.pt-agenda[data-scroll="contained"]:not([data-narrow]) .pt-agenda__body {
+  max-height: max(24rem, calc(100dvh - 20rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0 0 var(--pt-radius-lg) var(--pt-radius-lg);
+}
+
+/* Day groups */
+.pt-agenda__day + .pt-agenda__day .pt-agenda__day-head {
+  border-top: 1px solid var(--pt-color-border-default);
+}
+
+.pt-agenda__day-head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  min-width: 0;
+  min-height: var(--pt-size-control-lg);
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-1-5) var(--pt-space-4);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-raised);
+}
+
+/* Without a chips head the first heading carries the card's top corners. */
+.pt-agenda__body:first-child .pt-agenda__day:first-child .pt-agenda__day-head {
+  border-radius: var(--pt-radius-lg) var(--pt-radius-lg) 0 0;
+}
+
+.pt-agenda__day-title {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  margin: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+  letter-spacing: var(--pt-type-subsection-title-tracking);
+  line-height: var(--pt-type-subsection-title-line);
+  white-space: nowrap;
+}
+
+.pt-agenda__relative {
+  color: var(--pt-color-action-accent-text);
+}
+
+.pt-agenda__sep {
+  color: var(--pt-color-text-muted);
+  font-weight: var(--pt-type-body-weight);
+}
+
+.pt-agenda__day[data-overdue] .pt-agenda__day-head {
+  border-bottom-color: var(--pt-color-status-danger-border);
+  background: var(--pt-color-status-danger-bg);
+}
+
+.pt-agenda__day[data-overdue] .pt-agenda__day-title,
+.pt-agenda__day[data-overdue] .pt-agenda__count {
+  color: var(--pt-color-status-danger-text);
+}
+
+.pt-agenda__marker {
+  min-width: 0;
+  flex: none;
+  overflow: hidden;
+  padding: var(--pt-space-0-5) var(--pt-space-1-5);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-tone-neutral-bg);
+  color: var(--pt-color-tone-neutral-text);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-micro-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-agenda__marker[data-kind="holiday"] {
+  background: var(--pt-color-tone-person-bg);
+  color: var(--pt-color-tone-person-text);
+}
+
+.pt-agenda__marker[data-kind="peak"] {
+  background: var(--pt-color-tone-warm-bg);
+  color: var(--pt-color-tone-warm-text);
+}
+
+.pt-agenda__marker[data-kind="blackout"] {
+  background: var(--pt-color-status-danger-bg);
+  color: var(--pt-color-status-danger-text);
+}
+
+.pt-agenda__count {
+  margin-left: auto;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--pt-type-mono-weight);
+}
+
+.pt-agenda__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-agenda__item + .pt-agenda__item {
+  border-top: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-agenda__none {
+  margin: 0;
+  padding: var(--pt-space-4);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.pt-agenda__end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pt-space-1-5);
+  margin: 0;
+  padding: var(--pt-space-4);
+  border-top: 1px solid var(--pt-color-border-default);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+}
+
+.pt-agenda__state {
+  padding: var(--pt-space-6) var(--pt-space-4);
+}
+
+/* The agenda is already the card, so its empty states render bare (same rule Panel applies to its body). */
+.pt-agenda__state > .pt-empty-state {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pt-agenda__skeleton {
+  display: grid;
+  gap: var(--pt-space-6);
+  padding: var(--pt-space-4);
+}
+
+.pt-agenda__skeleton-group {
+  display: grid;
+  gap: var(--pt-space-4);
+}
+
+.pt-agenda__skeleton-row {
+  display: grid;
+  grid-template-columns: var(--pt-space-14) var(--pt-space-7) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pt-space-3);
+}
+
+/* Narrow (week strip visible): chips scroll sideways on one line instead of wrapping. */
+.pt-agenda[data-narrow] .pt-agenda__toolbar {
+  align-items: center;
+}
+
+.pt-agenda[data-narrow] .pt-agenda__kinds {
+  flex-wrap: nowrap;
+  margin: calc(-1 * var(--pt-space-1)) 0 calc(-1 * var(--pt-space-1)) calc(-1 * var(--pt-space-4));
+  padding: var(--pt-space-1) var(--pt-space-2) var(--pt-space-1) var(--pt-space-4); /* room for the focus ring inside the scroller */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-agenda__kind {
+    transition: none;
+  }
+}

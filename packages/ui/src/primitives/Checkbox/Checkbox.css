@@ -1,0 +1,91 @@
+.pt-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--pt-space-2);
+  min-width: 0;
+}
+
+.pt-checkbox__box {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px; /* checkbox geometry, no control token at this size */
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--pt-color-border-control);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-on-action);
+  cursor: pointer;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-checkbox__box:hover:not(:disabled) {
+  border-color: var(--pt-color-action-accent);
+}
+
+.pt-checkbox__box[data-state="checked"],
+.pt-checkbox__box[data-state="indeterminate"] {
+  background: var(--pt-color-action-accent);
+  border-color: var(--pt-color-action-accent);
+}
+
+.pt-checkbox__box[data-state="checked"]:hover:not(:disabled),
+.pt-checkbox__box[data-state="indeterminate"]:hover:not(:disabled) {
+  background: var(--pt-color-action-accent-hover);
+  border-color: var(--pt-color-action-accent-hover);
+}
+
+.pt-checkbox__box:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-checkbox__box:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pt-checkbox__indicator {
+  display: grid;
+  place-items: center;
+}
+
+.pt-checkbox__indicator .pt-icon {
+  stroke-width: 3;
+}
+
+.pt-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+  min-width: 0;
+  /* optically centre the first line against the 18px box */
+  padding-top: 1px;
+}
+
+.pt-checkbox__label {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.pt-checkbox__description {
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  line-height: 1.4;
+}
+
+.pt-checkbox[data-disabled] .pt-checkbox__text {
+  opacity: 0.5;
+}
+.pt-checkbox[data-disabled] .pt-checkbox__label {
+  cursor: not-allowed;
+}

@@ -1,0 +1,97 @@
+.n-activity {
+  container: n-activity / inline-size;
+  display: grid;
+  gap: var(--pt-space-4);
+  min-inline-size: 0;
+}
+
+.n-activity__head,
+.n-activity__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  min-inline-size: 0;
+}
+
+.n-activity__head h2 {
+  margin: 0;
+  max-inline-size: fit-content;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-page-title-family);
+  font-size: var(--pt-type-page-title-size);
+  font-weight: var(--pt-type-page-title-weight);
+  line-height: var(--pt-type-page-title-line);
+  letter-spacing: var(--pt-type-page-title-tracking);
+}
+
+.n-activity__heading p {
+  margin: var(--pt-space-1) 0 0;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+.n-activity__tools > :first-child {
+  inline-size: 16rem;
+  min-inline-size: 0;
+}
+
+.n-activity__timeline-toolbar {
+  padding: var(--pt-space-3) var(--pt-space-5);
+  border-block-end: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+}
+
+.n-activity__file-navigation {
+  display: flex;
+}
+
+.n-activity__attachment-status {
+  padding: var(--pt-space-4) var(--pt-space-5);
+}
+
+.n-activity__attach-dialog {
+  display: grid;
+  gap: var(--pt-space-3);
+  min-inline-size: 0;
+}
+
+@container n-activity (max-width: 30rem) {
+  .n-activity__tools {
+    inline-size: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .n-activity__tools > :first-child {
+    flex: 1;
+  }
+}
+
+.n-activity__formats,
+.n-activity__storage-note,
+.n-activity__error {
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+.n-activity__storage-note,
+.n-activity__error,
+.n-activity__filename {
+  overflow-wrap: anywhere;
+}
+
+.n-activity__formats,
+.n-activity__storage-note {
+  color: var(--pt-color-text-muted);
+}
+
+.n-activity__formats {
+  margin: 0;
+}
+
+.n-activity__error {
+  margin: 0;
+  color: var(--pt-color-status-danger-text);
+}

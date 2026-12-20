@@ -1,0 +1,19 @@
+/* Styles for the content area. */
+@import "./PageHeader/PageHeader.css";
+@import "./RecordHeader/RecordHeader.css";
+@import "./IconText/IconText.css";
+@import "./Panel/Panel.css";
+@import "./DescriptionList/DescriptionList.css";
+@import "./KpiStrip/KpiStrip.css";
+@import "./ActivityTimeline/ActivityTimeline.css";
+@import "./ContactList/ContactList.css";
+@import "./EmailCommunication/EmailCommunication.css";
+@import "./FileDropzone/FileDropzone.css";
+@import "./Steps/Steps.css";
+@import "./Checklist/Checklist.css";
+@import "./ItemList/ItemList.css";
+@import "./PersonInline/PersonInline.css";
+@import "./Money/Money.css";
+@import "./DateText/DateText.css";
+
+@import "./InboxWorkspace/InboxWorkspace.css";

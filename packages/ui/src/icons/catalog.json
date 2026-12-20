@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Icon",
+    "kind": "foundation",
+    "purpose": "Closed Paryatech icon set : 24×24 grid, round caps/joins, stroked in currentColor at --pt-icon-stroke (1.7), sized by --pt-size-icon-* tokens. Components take icons by name (icon=\"map-pin\"), never as SVG nodes.",
+    "description": "Names by category — Navigation / modules: home, inbox, news, tasks, queries, packages, bookings, customers, vendors, finance, team, automations, reports, settings, help, bell, notes, credits | Chevrons / arrows: chevron-left, chevron-right, chevron-down, chevron-up, chevrons-left, chevrons-right, arrow-left, arrow-right, arrow-up, arrow-down, arrow-up-down, brand-caret, external-link | Actions: plus, minus, x, check, check-double, search, filter, sort, columns, sliders, more-vertical, more-horizontal, pencil, trash, copy, download, upload, import, export, refresh, rotate-ccw, eye, eye-off, link, send, paperclip, print, share, archive, duplicate, grip, menu, logout, lock, unlock, star, pin, sparkles, zap | Layout / data: layout-grid, list, board, table, calendar, calendar-check, clock, history, map-pin, globe, map, route, bookmark, tag, hash, chart, trending-up, trending-down | Files / comms: file, file-text, file-plus, file-check, image, camera, mail, phone, message, whatsapp, at-sign, megaphone | People / orgs: user, user-circle, users, user-plus, building, store, briefcase, shield, shield-check, devices, id-card, passport, handshake, fingerprint, cake, heart | Finance: wallet, credit-card, receipt, rupee, landmark, hand-coins, percent, invoice | Status / feedback: info, alert-triangle, alert-circle, check-circle, x-circle, circle-dashed, ban, loader | Travel domain: bed, hotel, car, bus, van, plane, plane-takeoff, train, ship, compass, ticket, utensils, package-plus, luggage, mountain, sun, flag, warehouse, map-pinned. Experimental weather glyphs: cloud, cloud-sun, cloud-rain, cloud-lightning, snowflake, haze. Semantic notes: help and info share the info-circle; pin is a push pin (use map-pin for places); home is the four-square module grid; finance is the bank landmark; hotel is the Accommodation glyph, bed is for rooms; loader is a spinner arc that components animate; brand-caret is only for the brand switcher. Board is the three-column outline used by the list/board switcher.",
+    "useWhen": [
+      "Reinforcing a visible text label (buttons, nav, menu items, cells, form section intros) — icons are decorative by default (aria-hidden)",
+      "The only content of an IconButton, which requires a label (aria-label + tooltip)",
+      "Standalone meaning with no visible text (rare) — pass label so it renders role=img",
+      "Choosing a glyph for a travel concept: take it from the domain maps (SERVICE_TYPES, VENDOR_TYPES) rather than picking one"
+    ],
+    "avoidWhen": [
+      "Never import lucide, heroicons, react-icons or inline <svg> in product code → Icon with a name from this set (propose a new name if one is missing)",
+      "Icon-only clickable control → IconButton (label required), not a bare Icon inside a button",
+      "Service type shown as an icon → ServiceTypeLabel (icon + label, never icon alone)",
+      "Status shown as a coloured icon → StatusBadge",
+      "Loading indicator built from the loader icon → Spinner, or Button loading",
+      "Resizing or recolouring with inline style/width → size=\"xs\"|\"sm\"|\"md\"|\"nav\"|\"lg\"|\"xl\"; colour follows currentColor from the parent"
+    ],
+    "props": "name: IconName; size?: \"xs\" 12|\"sm\" 14|\"md\" 16|\"nav\" 17|\"lg\" 18|\"xl\" 20 (md); label?: string (makes it role=img; omit when next to text)",
+    "example": "<Icon name=\"map-pin\" size=\"sm\" />  // decorative, next to a location label",
+    "synonyms": [
+      "icon",
+      "glyph",
+      "svg",
+      "pictogram",
+      "symbol",
+      "lucide",
+      "icon set",
+      "iconography",
+      "overdue",
+      "error icon",
+      "weather",
+      "rain",
+      "snow"
+    ],
+    "related": [
+      "IconButton",
+      "Button",
+      "ServiceTypeLabel",
+      "Spinner",
+      "ICON_NAMES",
+      "ICON_CATEGORIES"
+    ]
+  }
+]

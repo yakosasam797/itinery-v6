@@ -1,0 +1,76 @@
+/* V4 · K travellers: room cards with adult and child steppers and age chips. Semantic tokens only. */
+.k-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.k-label {
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: var(--pt-type-label-line);
+}
+.k-error { margin: 0; color: var(--pt-color-status-danger-text); font-size: var(--pt-type-meta-size); }
+[data-k-error]:focus-visible { outline: 2px solid var(--pt-color-border-selected); outline-offset: 2px; }
+
+.k-np-travellers { margin-block-start: var(--pt-space-5); }
+.k-travellers { display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.k-travellers-head { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); align-items: center; }
+.k-travellers-head > .k-label { margin-inline-end: auto; }
+.k-summary {
+  display: inline-flex;
+  gap: var(--pt-space-1-5);
+  align-items: center;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  font-variant-numeric: tabular-nums;
+}
+.k-summary svg { color: var(--pt-color-text-muted); }
+.k-travellers-switch { display: inline-flex; }
+
+.k-rooms { display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.k-room {
+  display: grid;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  padding: var(--pt-space-3) var(--pt-space-4);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised);
+}
+.k-room-head { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); align-items: center; min-block-size: var(--pt-size-control-sm); }
+.k-room-name {
+  display: inline-flex;
+  gap: var(--pt-space-1-5);
+  align-items: center;
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+}
+.k-room-name svg { color: var(--pt-color-text-muted); }
+.k-room-line { flex: 1 1 auto; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); font-variant-numeric: tabular-nums; }
+.k-room-actions { display: inline-flex; gap: var(--pt-space-1); align-items: center; margin-inline-start: auto; }
+.k-empty { margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); }
+.k-room-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: var(--pt-space-2) var(--pt-space-8); }
+.k-ages { display: grid; gap: var(--pt-space-2); padding-block-start: var(--pt-space-2); border-block-start: 1px solid var(--pt-color-border-subtle); }
+/* Scrolled to on a failed submit: keep the row and its message clear of the page header and the sticky form footer. */
+.k-age { display: grid; gap: var(--pt-space-1-5); min-inline-size: 0; border-radius: var(--pt-radius-sm); scroll-margin-block: var(--pt-space-14); }
+.k-age[data-k-error] > .k-label { color: var(--pt-color-status-danger-text); }
+
+/* Families: a name field over the family's rooms, families divided by a rule (no card around room cards). */
+.k-family { display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.k-family + .k-family { padding-block-start: var(--pt-space-4); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.k-family-head { display: grid; grid-template-columns: minmax(0, 22rem) auto; gap: var(--pt-space-2); align-items: end; justify-content: start; }
+.k-family-head > button { margin-block-end: var(--pt-space-1); }
+
+@container (max-width: 34rem) {
+  .k-room { padding: var(--pt-space-3); }
+  .k-room-counts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 34rem) {
+  .k-room { padding: var(--pt-space-3); }
+  .k-room-counts { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,52 @@
+/*
+  FormPageTemplate (23-add-vendor): the page bleeds past the AppShell content padding
+  (16px top, --pt-page-pad sides) so the raised header band, the FormSections and the
+  sticky FormFooter all run edge to edge.
+*/
+.pt-form-page {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin: calc(var(--pt-space-4) * -1) calc(var(--pt-page-pad) * -1) 0;
+}
+
+.pt-form-page__form {
+  display: contents;
+}
+
+.pt-form-page__header {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  min-height: calc(var(--pt-space-14) + var(--pt-space-2)); /* 64px band */
+  align-items: center;
+  padding: var(--pt-space-4) var(--pt-page-pad);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+}
+
+.pt-form-page__header > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Banner sits in the gutter under the band, in its own 16px strip closed by a hairline so
+   the first FormSection (whose intro column is raised edge to edge) starts on a rule. */
+.pt-form-page__banner {
+  flex: none;
+  min-width: 0;
+  padding: var(--pt-space-4) var(--pt-page-pad);
+  border-bottom: 1px solid var(--pt-color-border-default);
+}
+
+.pt-form-page__body {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.pt-form-page__footer {
+  display: contents;
+}

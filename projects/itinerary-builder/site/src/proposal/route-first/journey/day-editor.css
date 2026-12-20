@@ -1,0 +1,128 @@
+.journey-day-editor {
+  display: grid;
+  gap: var(--pt-space-4);
+  min-inline-size: 0;
+}
+
+.journey-day-editor-field,
+.journey-day-editor-weather {
+  display: grid;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+}
+
+.journey-day-editor-context,
+.journey-day-editor-source {
+  margin: 0;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+  overflow-wrap: anywhere;
+}
+
+.journey-day-editor-context {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pt-space-1);
+}
+
+.journey-day-editor-context > svg {
+  flex: none;
+  align-self: center;
+}
+
+.journey-day-editor-suggestions {
+  padding: var(--pt-space-2) var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-sm);
+}
+
+.journey-day-editor-suggestions > summary,
+.journey-day-editor-photo-link > summary {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-label-size);
+  cursor: pointer;
+}
+
+.journey-day-editor-suggestions > summary {
+  font-weight: var(--pt-type-label-weight);
+}
+
+.journey-day-editor-photo-link > summary {
+  inline-size: fit-content;
+}
+
+.journey-day-editor-suggestions[open] > summary,
+.journey-day-editor-photo-link[open] > summary {
+  margin-block-end: var(--pt-space-2);
+}
+
+.journey-day-suggestion {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-1) var(--pt-space-1) var(--pt-space-1) var(--pt-space-2);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-subtle);
+}
+
+.journey-day-suggestion > button {
+  flex: none;
+}
+
+.journey-day-suggestion-copy {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+  overflow-wrap: anywhere;
+}
+
+.journey-day-suggestion-copy img {
+  flex: none;
+  inline-size: var(--pt-space-10);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--pt-radius-xs);
+  object-fit: cover;
+}
+
+.journey-day-editor-preview {
+  inline-size: var(--pt-space-14);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--pt-radius-md);
+  object-fit: cover;
+  background: var(--pt-color-bg-subtle);
+}
+
+.journey-day-editor-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.journey-day-editor-weather {
+  padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.journey-day-editor-weather-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+}
+
+.journey-day-editor-weather-heading h3 {
+  margin: 0;
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.journey-day-editor-weather .journey-day-editor-field > button {
+  justify-self: start;
+}

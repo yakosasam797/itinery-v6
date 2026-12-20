@@ -1,0 +1,4 @@
+/* BackButton is an outline IconButton (36px, radius md); no extra styling needed. */
+.pt-back-button {
+  flex: none;
+}

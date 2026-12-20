@@ -1,0 +1,55 @@
+/* RateVersionBar: a slim raised strip (radius lg) — version menu, status, summary, issues | actions. */
+.pt-rate-version-bar {
+  container: pt-rate-version-bar / inline-size;
+  display: flex;
+  min-width: 0;
+  min-height: var(--pt-space-14);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2) var(--pt-space-4);
+  padding: var(--pt-space-2-5) var(--pt-space-3) var(--pt-space-2-5) var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised);
+}
+
+.pt-rate-version-bar__start {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+}
+
+.pt-rate-version-bar__summary {
+  min-width: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  line-height: 1.4;
+}
+
+.pt-rate-version-bar__muted {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-rate-version-bar__issue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-label-weight);
+  line-height: 1.4;
+}
+
+.pt-rate-version-bar__issue[data-level="error"] { color: var(--pt-color-status-danger-text); }
+.pt-rate-version-bar__issue[data-level="warning"] { color: var(--pt-color-status-warning-text); }
+
+.pt-rate-version-bar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-2);
+  margin-left: auto;
+}

@@ -1,0 +1,11 @@
+/* MoneyField: "₹" prefix, right-aligned tabular mono amount. */
+.pt-money-control .pt-control__input {
+  font-size: var(--pt-type-mono-money-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-money-control .pt-control__affix {
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+}

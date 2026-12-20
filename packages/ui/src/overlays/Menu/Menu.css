@@ -1,0 +1,209 @@
+/*
+  Menu — prototype row kebab / profile menus.
+  Items 36px, 13.5px, radius 8, gap 10; icon 16px muted → primary on highlight.
+  z-index: overlay layer so menus inside a Modal/Sheet stack above it (portal order decides).
+*/
+
+.pt-menu {
+  z-index: var(--pt-z-overlay);
+  min-width: var(--pt-size-menu-min);
+  max-width: calc(100vw - 2 * var(--pt-space-3));
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  overflow-y: auto;
+  padding: var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-menu);
+  color: var(--pt-color-text-primary);
+  outline: none;
+}
+
+/* md = account-style panel: fixed width, larger radius */
+.pt-menu--md {
+  width: var(--pt-size-popover-md);
+  padding: var(--pt-space-2);
+  border-radius: var(--pt-radius-lg);
+}
+
+.pt-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  min-height: var(--pt-size-control-md);
+  padding: 0 var(--pt-space-2-5);
+  border-radius: var(--pt-radius-sm);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: 1.35;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-menu__icon {
+  color: var(--pt-color-text-muted);
+  transition: color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-menu__item[data-highlighted] {
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-menu__item[data-highlighted] .pt-menu__icon {
+  color: var(--pt-color-text-primary);
+}
+
+.pt-menu__item[data-disabled] {
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pt-menu__item[data-disabled] .pt-menu__icon {
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-menu__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+  min-width: 0;
+}
+
+.pt-menu__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-menu__description {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+  line-height: 1.4;
+}
+
+.pt-menu__shortcut {
+  flex: none;
+  margin-left: auto;
+  padding-left: var(--pt-space-3);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: var(--pt-type-mono-weight);
+}
+
+/* Checkable rows (checkbox items, radio groups): leading 16px check column, accent check. */
+.pt-menu__check {
+  display: inline-grid;
+  flex: none;
+  width: var(--pt-size-icon-md);
+  height: var(--pt-size-icon-md);
+  place-items: center;
+  color: var(--pt-color-action-accent);
+}
+
+.pt-menu__item--checkable[data-state="checked"] .pt-menu__title {
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+/* Trailing chevron for rows that open another page or panel (`navigates`). */
+.pt-menu__chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-menu--rich .pt-menu__check,
+.pt-menu--rich .pt-menu__chevron {
+  margin-top: var(--pt-space-0-5);
+}
+
+/* Non-interactive header block (identity, context) above the items. */
+.pt-menu__header {
+  min-width: 0;
+  margin: 0 0 var(--pt-space-1-5);
+  padding: var(--pt-space-2-5) var(--pt-space-2-5) var(--pt-space-3);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+/* Destructive: red text + red icon, soft red highlight */
+.pt-menu__item--destructive,
+.pt-menu__item--destructive .pt-menu__icon,
+.pt-menu__item--destructive[data-highlighted] .pt-menu__icon {
+  color: var(--pt-color-status-danger-text);
+}
+
+.pt-menu__item--destructive[data-highlighted] {
+  background: var(--pt-color-status-danger-bg);
+}
+
+/* Rich rows (any item has a description): 58px, title 600, icon aligned to the title line */
+.pt-menu--rich .pt-menu__item {
+  align-items: flex-start;
+  padding: var(--pt-space-2-5) var(--pt-space-3);
+}
+
+.pt-menu--rich .pt-menu__title {
+  font-weight: var(--pt-type-body-strong-weight);
+  white-space: normal;
+}
+
+.pt-menu--rich .pt-menu__icon {
+  margin-top: var(--pt-space-0-5);
+}
+
+.pt-menu__label {
+  padding: var(--pt-space-2) var(--pt-space-2-5) var(--pt-space-1);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-overline-family);
+  font-size: var(--pt-type-overline-size);
+  font-weight: var(--pt-type-overline-weight);
+  letter-spacing: var(--pt-type-overline-tracking);
+  text-transform: uppercase;
+}
+
+.pt-menu__separator {
+  height: 1px;
+  margin: var(--pt-space-1) calc(-1 * var(--pt-space-1-5));
+  background: var(--pt-color-border-subtle);
+}
+
+.pt-menu--md .pt-menu__separator {
+  margin-inline: calc(-1 * var(--pt-space-2));
+}
+
+.pt-menu__footer {
+  min-width: 0;
+  margin: var(--pt-space-1-5) calc(-1 * var(--pt-space-1-5)) calc(-1 * var(--pt-space-1-5));
+  padding: var(--pt-space-2) var(--pt-space-2-5);
+  border-top: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+}
+.pt-menu--md .pt-menu__footer {
+  margin: var(--pt-space-2) calc(-1 * var(--pt-space-2)) calc(-1 * var(--pt-space-2));
+}
+
+/* ---------- motion ---------- */
+.pt-menu[data-state="open"][data-side="bottom"] { animation: pt-float-in-down var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-menu[data-state="open"][data-side="top"] { animation: pt-float-in-up var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-menu[data-state="open"][data-side="left"] { animation: pt-float-in-left var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-menu[data-state="open"][data-side="right"] { animation: pt-float-in-right var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-menu[data-state="closed"] { animation: pt-overlay-fade-out var(--pt-motion-fast) var(--pt-motion-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-menu[data-state] {
+    animation: none;
+  }
+}
+
+/* Keep labels aligned: when any item in the menu has an icon, items without one
+   reserve the icon slot (16px icon + item gap). */
+.pt-menu:has(.pt-menu__icon) .pt-menu__item:not(:has(.pt-menu__icon)):not(.pt-menu__item--checkable) {
+  padding-inline-start: calc(var(--pt-space-2-5) + var(--pt-size-icon-md) + var(--pt-space-2-5));
+}

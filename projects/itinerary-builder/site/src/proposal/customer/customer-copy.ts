@@ -1,0 +1,140 @@
+export const copy = {
+  breakdown: {
+    open: "See full price breakdown",
+    close: "Hide price breakdown",
+    pendingOpen: "What we're still confirming",
+    title: "Here's exactly what you're paying for",
+    lede: (total: string) => `Every rupee of your ${total}, person by person and part by part.`,
+    people: "Each person's share",
+    you: "Your share",
+    parts: "What's in each part of the trip",
+    included: "Included",
+    printContinued: "Your price, in detail (continued)",
+    taxes: "Taxes",
+    tripPrice: "Your trip price",
+    tcsHelp: "We collect this for the Income Tax Department under your PAN. You can claim it back when you file your tax return.",
+    toPay: "Total to pay",
+    pending: (list: string, planner: string) => `We're confirming the price for: ${list}. ${planner === "your planner" ? "Your planner" : planner} will send the full breakdown when it's ready.`,
+    pendingGeneric: (planner: string) => `${planner === "your planner" ? "Your planner" : planner} will send the full breakdown when it's ready.`,
+    rounding: "Amounts are in whole rupees, so people on the same plan can differ by ₹1.",
+    method: "Shared costs like rooms and cars are split equally between the people using them. Children pay only for their own bed, seat and tickets.",
+    fixedQuote: (planner: string) => `Ask ${planner} for a line-by-line breakdown.`,
+  },
+  pdf: "Save as PDF", pdfBusy: "Preparing your PDF…",
+  pdfError: (name: string) => `We couldn't make the PDF. Try again, or ask ${name} to send it.`,
+  preparedFor: "Prepared for", seeTrip: "See your trip",
+  dates: "Dates", length: "Length", travellers: "Travellers", route: "Starts and ends",
+  places: { guide: "Where you'll stay", heritage: "Places along the way", rajasthan: "Your route", bali: "Your stops" },
+  days: { guide: "Your day-by-day plan", heritage: "The day-by-day journey", rajasthan: "Day by day", bali: "Your days" },
+  allDays: "All days", day: (number: number) => `Day ${number}`,
+  continued: (number: number) => `Day ${number}, continued`,
+  noDays: (name: string) => `Your day-by-day plan is on its way. ${name} will add it soon.`,
+  pendingDay: "Details for this day are coming soon.",
+  free: (name: string) => `Free time. Explore at your own pace, or ask ${name} for ideas.`,
+  weather: (high: number, low: number, condition: string) => `Typically ${high}° / ${low}° · ${condition}`,
+  weatherFooter: "Weather shown is typical for the month, not a forecast.",
+  moreMedia: (count: number, videos: number) => `${count} more ${videos === count
+    ? count === 1 ? "video" : "videos"
+    : videos ? "photos and videos" : count === 1 ? "photo" : "photos"}`,
+  lessMedia: "Show fewer photos",
+  printMedia: (day: number) => `See all photos and videos from Day ${day} in your online itinerary:`,
+  optional: (price: string, name: string) => price ? `Optional · ${price} per person` : `Optional · ask ${name} for the price`,
+  /** V4 · E: the day plan never shows prices; optional extras are priced only in "Your trip price". */
+  optionalNoPrice: "Optional extra · its price is in Your trip price",
+  price: "Your trip price", priceFor: (travellers: string, hasTax: boolean) => `For ${travellers}${hasTax ? ", including taxes" : ""}`,
+  pricePending: "Your planner is finalising the price.", notInPrice: "Not in the price",
+  accept: "Accept this trip", accepted: "You've accepted this trip",
+  acceptTitle: (destination: string) => `Accept your ${destination} trip?`,
+  acceptDescription: (name: string) => `${name} will confirm your booking and send payment details.`,
+  changesPrompt: "Want to change something?", messagePlanner: (name: string) => `Message ${name} on WhatsApp`,
+  changesHelp: "Want to change something? Message your travel planner.",
+  terms: "Before you book", included: "What's included", excluded: "What's not included",
+  payment: "Payment and cancellation", goodToKnow: "Good to know",
+  planner: "Your travel planner", plannerNone: "We'll be in touch soon.",
+  plannerIntro: (name: string) => `Questions, or want to change something? ${name} is here to help.`,
+  whatsapp: "Chat on WhatsApp",
+  tripTotal: "Trip total", whatsappAria: (name: string) => `Chat with ${name} on WhatsApp`,
+  whatsappTrip: (name: string, destination: string, dates: string) => `Hi ${name}, I'm looking at my ${destination} trip (${dates}).`,
+  whatsappDay: (name: string, day: number, destination: string) => `Hi ${name}, about Day ${day} of my ${destination} trip:`,
+  whatsappChanges: (name: string, destination: string) => `Hi ${name}, I'd like to change something in my ${destination} trip:`,
+  expired: "This trip offer has expired.", freshQuote: "Ask for a fresh quote",
+  online: "Open your itinerary online", credits: "Photo credits",
+  guests: "Guests who travelled here with us", pause: "Pause photos", play: "Play photos",
+} as const;
+
+export const optionCopy = {
+  choose: "Choose your option",
+  recommended: "Our pick",
+  pending: "Price coming",
+  announce: (name: string, total?: string) => `Showing ${name}. ${total ? `Trip price ${total}.` : "Price coming soon."}`,
+  glance: "Your option at a glance",
+  compare: "Compare options",
+  compareTitle: "Compare your options",
+  compareLede: (name: string) => `You're reading ${name}. Here's how the options differ.`,
+  same: (list: string) => `Everything else is the same in every option: ${list}.`,
+  switchHint: (planner: string) => `To switch, tell ${planner} which option you'd like.`,
+  show: "Show this option",
+  accept: (name?: string) => name ? `Accept ${name}` : copy.accept,
+  accepted: (name: string) => `You accepted ${name}`,
+  acceptTitle: (name: string) => `Accept ${name} for everyone?`,
+} as const;
+
+export const familyCopy = {
+  split: "Split by family",
+  /** V4 · E */
+  eachPrice: "Price for each family",
+  together: "Trip price",
+  plusTcs: (amount: string) => `+ ${amount} TCS`,
+  shares: "Each family's share",
+  perFamily: "Each family pays its own share.",
+  leadPays: (lead: string) => `${lead} pays for everyone.`,
+  how: "See how you'll pay",
+  fixed: (planner: string) => `Ask ${planner} how this splits between families.`,
+  tcs: (rate: number, amount: string) => `TCS ${rate}% · ${amount}, collected from each family. You can claim it back.`,
+  leadNote: (lead: string, count: number) => `${lead} accepts for ${count === 2 ? "both families" : `all ${count} families`}.`,
+} as const;
+
+export const paymentCopy = {
+  title: "How you'll pay",
+  lede: (count: number) => `Pay in ${count} ${count === 1 ? "part" : "parts"}. We'll send payment details before ${count === 1 ? "it's due" : "each one"}.`,
+  ledeFamilies: (count: number) => `Each family pays its own share, in ${count} ${count === 1 ? "part" : "parts"}.`,
+  ledeAccepted: (date: string) => `Accepted on ${date}. Here's what's due and when.`,
+  familyTotal: (name: string) => `${name} pays in total`,
+  yourTotal: "You pay in total",
+  tripShare: (amount: string, tcs: string) => `${amount} trip share + ${tcs} TCS`,
+  noPayHere: (planner: string) => `You don't pay anything on this page. ${planner} will send the payment details for each part.`,
+  pending: (planner: string) => `${planner === "your planner" ? "Your planner" : planner} will share the payment plan with the final price.`,
+} as const;
+
+/** V4 · E: "How you'll pay" is one whole-trip schedule; families are only a price breakdown. */
+export const paymentSplitCopy = {
+  tripHeading: "Whole trip",
+  tripTotal: "Whole trip in total",
+  tripTcs: (amount: string, tcs: string) => `${amount} trip price + ${tcs} TCS`,
+  sharesLink: "See each family's share in Your trip price",
+  /** Under "Price for each family": the shares are information, not separate payments. */
+  sharesNote: "Each family's share of the trip price, for your information. You pay for the whole trip together.",
+} as const;
+
+export const journeyCopy = {
+  stays: "Where you'll stay",
+  moves: "Getting around",
+  tonight: "Tonight:",
+  nights: (count: number) => `${count} ${count === 1 ? "night" : "nights"}`,
+  rooms: (count: number) => `${count} ${count === 1 ? "room" : "rooms"}`,
+  extraBed: (name: string) => `extra bed for ${name}`,
+  flightTimes: "Times confirmed with your tickets",
+  vehicle: (vehicle: string, seats: number) => `${vehicle}, up to ${seats} people`,
+} as const;
+
+export const readyCopy = {
+  title: "Ready to go?",
+  lede: (planner: string, option?: string) => `${optionCopy.accept(option)}${option ? " for everyone" : ""} and ${planner} will hold your rooms and send the first payment details.`,
+  accepted: "You're all set",
+  acceptedLede: (lead: string, planner: string, option?: string, date?: string) => `${lead} accepted ${option ?? "this trip"}${date ? ` on ${date}` : ""}. ${planner} will be in touch with the first payment.`,
+  expired: "This offer has expired",
+  askFresh: (planner: string) => `Ask ${planner} for a fresh quote`,
+  pricePending: "Price coming soon",
+  barPrice: (option?: string) => option ? `${option} · trip price` : "Trip price",
+  cancellation: "Cancellation and terms",
+} as const;

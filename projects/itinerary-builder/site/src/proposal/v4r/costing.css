@@ -1,0 +1,104 @@
+.r-costing {
+  gap: var(--pt-space-3);
+}
+
+.r-costing .o-costing-filters {
+  padding-block: var(--pt-space-4);
+}
+
+.r-costing .o-costing-service-group h3 {
+  padding-block: var(--pt-space-3);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.r-costing-missing {
+  color: var(--pt-color-text-secondary);
+}
+
+.r-costing-missing[data-expired] {
+  color: var(--pt-color-status-warning-text);
+}
+
+.r-costing-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: var(--pt-space-1);
+}
+
+.r-costing .r-costing-service-link {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
+.r-costing-request {
+  margin-block-start: var(--pt-space-3);
+}
+
+.r-costing-price-region {
+  min-inline-size: 0;
+  scroll-margin-block-start: calc(var(--jb-head, 0px) + var(--pt-space-4));
+}
+
+.r-costing-mobile-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.r-costing-selling-action {
+  display: grid;
+  justify-items: start;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-3) var(--pt-space-5);
+}
+
+.r-costing-disclosure {
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.r-costing-disclosure > summary {
+  padding-block: var(--pt-space-3);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  cursor: pointer;
+}
+
+.r-costing-price-details > summary {
+  padding-inline: var(--pt-space-5);
+}
+
+.r-costing-rooming-review {
+  padding-inline: var(--pt-space-5);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.r-costing-rooming-review > summary {
+  color: var(--pt-color-status-warning-text);
+}
+
+.r-costing-rooming-review ul {
+  margin-block: var(--pt-space-2);
+  padding-inline-start: var(--pt-space-5);
+}
+
+.r-costing-price-editor {
+  inline-size: min(100%, 46rem);
+}
+
+@container o-costing (min-width: 51rem) {
+  .r-costing .o-costing-columns:not([data-q-editor]) {
+    grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
+  }
+}
+
+@container o-costing (width < 34rem) {
+  .r-costing-row-actions {
+    display: grid;
+    justify-items: end;
+  }
+}

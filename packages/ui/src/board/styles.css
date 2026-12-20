@@ -1,0 +1,7 @@
+/* Styles for the board area: @import each component stylesheet here. */
+@import "./StageLabel/StageLabel.css";
+@import "./PriorityDot/PriorityDot.css";
+@import "./KanbanSignal/KanbanSignal.css";
+@import "./KanbanCard/KanbanCard.css";
+@import "./KanbanBoard/KanbanBoard.css";
+@import "./RecordPreviewPanel/RecordPreviewPanel.css";

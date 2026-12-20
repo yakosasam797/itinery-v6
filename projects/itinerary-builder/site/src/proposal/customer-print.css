@@ -1,0 +1,366 @@
+.customer-itinerary-print-frame {
+  position: fixed;
+  inset-inline-end: 100%;
+  inline-size: 210mm;
+  block-size: 297mm;
+  border: 0;
+}
+
+@media print {
+  /* The named page keeps these settings local to customer proposals. Zero
+     page margins suppress Chromium's browser headers and footers. */
+  @page customer-proposal { size: A4; margin: 0; }
+
+  html:has(.customer-print-document:not(:has(.cx-itinerary)), .customer-preview-full [data-layout], .pl-shared :is([data-layout], .fcp-root)) {
+    page: customer-proposal;
+    background: var(--customer-print-paper, var(--pt-color-bg-surface));
+    color-scheme: light;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html:has(.journey-atlas) { --customer-print-paper: var(--ja-paper); }
+  html:has(.heritage-atlas) { --customer-print-paper: var(--atlas-paper); }
+  .customer-print-document,
+  .customer-preview-full,
+  .customer-preview-full .customer-preview-canvas,
+  .customer-preview-full .customer-preview-canvas__frame,
+  .pl-shared:has(:is([data-layout], .fcp-root)) {
+    margin: 0;
+    padding: 0;
+    max-inline-size: none;
+    min-block-size: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .customer-preview-full .customer-preview-canvas[data-device="mobile"] .customer-preview-canvas__frame {
+    max-inline-size: none;
+  }
+
+  :is(.customer-trip, .heritage-atlas, .journey-atlas, .fcp-root) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 14mm;
+    orphans: 3;
+    widows: 3;
+  }
+  :is(.customer-print-document, .pl-shared) .fcp-root { padding: 14mm !important; }
+
+  :is(.customer-trip, .heritage-atlas, .journey-atlas, .fcp-root) :is(h1, h2, h3, h4, summary) {
+    break-after: avoid;
+  }
+  :is(.customer-trip, .heritage-atlas, .journey-atlas, .fcp-root) :is(figure, img, .customer-print-photo) {
+    break-inside: avoid;
+  }
+  :is(.customer-trip, .heritage-atlas, .journey-atlas, .fcp-root) img {
+    max-inline-size: 100%;
+    max-block-size: 130mm;
+    transform: none;
+  }
+  :is(.customer-trip, .heritage-atlas, .journey-atlas, .fcp-root) a[href]::after { content: none; }
+  :is(.customer-trip, .heritage-atlas, .journey-atlas, .fcp-root) details::details-content {
+    content-visibility: visible;
+  }
+
+  .customer-preview-full > header,
+  .customer-preview-canvas__toolbar,
+  .pl-shared:has(:is([data-layout], .fcp-root)) > .ph-frozen-banner,
+  .customer-print-document button,
+  :is(.customer-trip, .journey-atlas, .heritage-atlas, .fcp-root) :is(dialog, [role="dialog"], [role="tablist"]),
+  .customer-photo-viewer__controls,
+  .customer-trip__pdf,
+  .customer-trip__jump,
+  .customer-trip__title > a,
+  .customer-trip__gallery-choices,
+  [data-layout] .customer-trip__days-nav,
+  .customer-trip__quote-actions,
+  .customer-trip__quote-details > a,
+  .customer-trip__decision,
+  .ja-masthead nav,
+  .ja-utility,
+  .ja-price .ja-accept,
+  .ja-response,
+  .ja-itinerary .ja-heading p,
+  .atlas-masthead nav,
+  .atlas-utility,
+  .atlas-cover-link,
+  .atlas-price :is(.atlas-confirm, .atlas-response),
+  .postcard-album__navigation,
+  .postcard-album__photo-icon,
+  .travel-editorial__feature-note a,
+  .traveller-view__filter,
+  .traveller-view__pager,
+  .traveller-view__card-footer > a,
+  .fcp-journal-photo > i,
+  .fcp-finish,
+  .fcp-root .pb-backdrop {
+    display: none !important;
+  }
+
+  :is(.customer-print-document, .customer-preview-full, .pl-shared) {
+    .customer-trip__frame,
+    .journey-atlas > .ja-page,
+    .heritage-atlas > .atlas-paper {
+      max-inline-size: none;
+      padding: 0;
+    }
+    .customer-trip__brand,
+    .ja-masthead,
+    .atlas-masthead { min-block-size: 0; padding-block: 0 var(--pt-space-4); break-after: avoid; }
+    .customer-trip__cover,
+    .customer-trip__day,
+    .customer-trip__chapter,
+    .customer-trip__service,
+    .customer-trip__quote,
+    .customer-trip__planner,
+    .customer-trip__terms,
+    .customer-trip__terms-list > div,
+    .customer-trip__included,
+    .route-story__overview li,
+    .route-story__day,
+    .postcard-album__day,
+    .postcard-album__day-intro,
+    .travel-editorial__spread,
+    .traveller-view__card,
+    .traveller-view__quote-card {
+      break-inside: avoid;
+    }
+    .customer-trip__chapter,
+    .postcard-album__day-intro,
+    .travel-editorial__spread,
+    .route-story__stop-label,
+    .route-story__day > summary {
+      break-after: avoid;
+    }
+
+    .customer-trip__columns,
+    .customer-trip__body,
+    .customer-trip__journal-story,
+    [data-layout="daybook"] .customer-trip__plan {
+      display: block;
+    }
+    .customer-trip__cover,
+    .customer-trip__body > *,
+    .customer-trip__journal-story > *,
+    .customer-trip__days > div + div,
+    .customer-trip__rail,
+    .customer-trip__brief-details { margin-block-start: var(--pt-space-4); }
+    .customer-trip__rail { position: static; }
+    .customer-trip__rail,
+    .customer-trip__brief-details { display: block; }
+    .customer-trip__rail > * + *,
+    .customer-trip__brief-details > * + * { margin-block-start: var(--pt-space-3); }
+    .customer-trip__rail > :last-child { break-after: avoid; }
+    /* Allow the guide's terms to start on a fresh page as one section. */
+    [data-layout="guide"] .customer-trip__rail > :last-child { break-after: auto; }
+    .customer-trip__brief-details { break-inside: avoid; }
+    .customer-trip__journal-price { break-after: avoid; }
+    .customer-trip__quote { max-inline-size: 28rem; }
+    [data-layout="guide"] .customer-trip__quote { box-shadow: none; }
+    .customer-trip__quote-details:not(:has(> p)) { display: none; }
+    .customer-trip__terms { margin-block-start: var(--pt-space-5); break-after: avoid; }
+    .customer-trip__terms-list { display: block; }
+    .customer-trip__terms-list > div:first-child { break-before: avoid; }
+    .customer-trip__terms-list > div + div { margin-block-start: var(--pt-space-4); }
+    .customer-trip .customer-trip__planner {
+      display: inline-grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      inline-size: 100%;
+      vertical-align: top;
+    }
+    .customer-trip__planner,
+    .customer-trip__credits { margin-block-start: var(--pt-space-4); }
+    .customer-trip__credits { padding-block-start: var(--pt-space-2); }
+
+    .customer-trip__cover:has(> .customer-trip__gallery),
+    .customer-trip__cover:has(> .customer-trip__photo) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .customer-trip__cover > .customer-trip__photo,
+    .customer-trip__gallery-lead > .customer-trip__photo,
+    [data-layout="guide"] .customer-trip__gallery-lead > .customer-trip__photo {
+      min-block-size: 0;
+      block-size: 54mm;
+      aspect-ratio: auto;
+    }
+    .customer-trip__cover > .customer-trip__photo { border-radius: 0 var(--pt-radius-xl) var(--pt-radius-xl) 0; }
+    .customer-trip .customer-trip__gallery { display: block; }
+    [data-layout="guide"] .customer-trip__cover:has(> .customer-trip__gallery),
+    .customer-trip__journal-cover:has(> .customer-trip__photo) { grid-template-columns: minmax(0, 1fr); }
+    .customer-trip__journal-cover:has(> .customer-trip__photo) > .customer-trip__title {
+      grid-area: 1 / 1;
+      max-inline-size: 62%;
+      margin: var(--pt-space-4);
+      background: var(--pt-color-bg-surface);
+    }
+    .customer-trip__journal-cover:has(> .customer-trip__photo) > .customer-trip__photo {
+      grid-area: 1 / 1;
+      block-size: 83mm;
+      border-radius: var(--pt-radius-xl);
+    }
+    .customer-trip__chapter:has(> .customer-trip__photo),
+    [data-layout="journal"] .customer-trip__chapter:has(> .customer-trip__photo) {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+    .customer-trip__chapter > .customer-trip__photo,
+    [data-layout="daybook"] .customer-trip__chapter > .customer-trip__photo {
+      min-block-size: 0;
+      block-size: 31mm;
+      aspect-ratio: auto;
+    }
+    .customer-trip__chapter > .customer-trip__photo { grid-column: 2; grid-row: 1; }
+    .customer-trip__service-photo { inline-size: 31mm; }
+    .customer-trip__service-photo img { aspect-ratio: 1.6; }
+    [data-layout="guide"] .customer-trip__service-photo img { block-size: 25mm; aspect-ratio: auto; }
+    [data-layout="guide"] .customer-trip__days > div + div .customer-trip__day { margin-block-start: var(--pt-space-4); }
+
+    /* Atlas covers and route indexes fit on the opening page. */
+    .ja-page .ja-cover, .atlas-paper .atlas-cover { padding-block: 5mm; }
+    .ja-cover-row { column-gap: 6mm; margin-block-start: 4mm; }
+    .journey-atlas h1, .heritage-atlas h1 { font-size: 40pt; }
+    .journey-atlas h1 { max-inline-size: none; }
+    .ja-cover .ja-cover-photos {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      block-size: 85mm;
+      margin-block-start: 5mm;
+      break-inside: avoid;
+    }
+    .ja-cover-photo :is(button, .customer-print-photo),
+    .ja-day-photo :is(button, .customer-print-photo),
+    .ja-strip-photo :is(button, .customer-print-photo) {
+      display: block;
+      inline-size: 100%;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      border-radius: var(--ja-radius);
+    }
+    .ja-cover-photo :is(button, .customer-print-photo) { flex: 1; min-block-size: 0; }
+    .ja-day-photo :is(button, .customer-print-photo) { aspect-ratio: 4 / 3; }
+    .ja-strip-photo :is(button, .customer-print-photo) { aspect-ratio: 2 / 1; }
+    .ja-strip-photo figcaption { white-space: normal; overflow: visible; }
+    .ja-page .ja-places { padding-block: 4mm; }
+    .ja-heading, .atlas-section-heading { break-after: avoid; margin-block-end: 3mm; }
+    .ja-places .ja-place-list, .ja-day-body .ja-strip {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+    .ja-place-list { grid-template-columns: repeat(auto-fit, minmax(26mm, 1fr)); }
+    .ja-place-list .ja-place-image { aspect-ratio: auto; block-size: 20mm; }
+    .ja-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ja-page .ja-itinerary, .atlas-paper .atlas-itinerary { break-before: page; padding-block: 0; margin-block: 0 5mm; }
+    .ja-itinerary .ja-day, .atlas-itinerary .atlas-day { display: flow-root; }
+    .ja-day .ja-day-body, .atlas-day .atlas-day-main { margin-inline-start: 20mm; padding-block: 3mm; gap: 2mm 4mm; }
+    .ja-day .ja-day-when, .atlas-day .atlas-day-column { float: inline-start; inline-size: 20mm; padding-block: 3mm; }
+    .ja-day .ja-day-body[data-photo="true"] { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    .ja-entries li, .atlas-entries li { grid-template-columns: 17mm minmax(0, 1fr); gap: 1mm 3mm; padding-block: 1.5mm; }
+    .ja-day-photo .customer-print-photo, .atlas-day-photo img { max-block-size: 38mm; }
+    .ja-strip-photo .customer-print-photo { max-block-size: 23mm; }
+    .ja-day .ja-strip { gap: 2.5mm; margin-block-start: 1mm; padding-block-end: 0; }
+    .ja-print-day-photos { grid-area: 1 / 2 / span 2; }
+    .ja-print-day-photos .ja-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ja-print-day-photos .ja-strip-photo figcaption { overflow-wrap: normal; }
+    .journey-atlas, .heritage-atlas { font-size: 10pt; }
+    .ja-day, .atlas-day, .ja-places li, .atlas-places li, .ja-strip li,
+    .ja-entries li, .atlas-entries li, .ja-booking, .atlas-booking, .ja-planner, .atlas-planner,
+    .ja-terms dl > div, .atlas-terms dl > div, .ja-footer li, .atlas-footer li {
+      break-inside: avoid;
+    }
+    .ja-day-copy, .atlas-day-copy, .ja-day-when, .atlas-day-column { break-after: avoid; }
+    .ja-page .ja-booking, .atlas-paper .atlas-booking {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 6mm;
+      padding-block: 0;
+      margin-block: 5mm;
+    }
+    .ja-terms dl div { grid-template-columns: minmax(0, 1fr); gap: 1mm; padding-block: 2mm; }
+    .ja-price, .atlas-price { break-inside: avoid; }
+    .ja-planner, .atlas-planner { padding: 4mm; }
+    .ja-footer, .atlas-footer { padding-block: 4mm 0; }
+    .ja-footer details, .atlas-footer details { break-inside: avoid; }
+    .ja-footer ul, .atlas-footer ul { columns: 2; }
+    .ja-footer ul { columns: 3; column-gap: 4mm; }
+    .atlas-cover[data-photo="true"] { grid-template-areas: "copy image" "facts facts"; grid-template-columns: 1.5fr 1fr; }
+    .atlas-cover-photo { max-inline-size: 53mm; }
+    .atlas-cover-photo img { max-block-size: 69mm; }
+    .atlas-route { padding: 3mm; }
+    .atlas-route .atlas-places { grid-template-columns: repeat(auto-fit, minmax(23mm, 1fr)); }
+    .atlas-places img { block-size: 27mm; aspect-ratio: auto; }
+    .atlas-place-name strong { font-size: 1.05rem; }
+
+    .customer-trip[data-layout="route-story"] .route-story__head { display: grid; padding: 4mm; }
+    .route-story__stop, .route-story__days { display: block; }
+    .route-story__stop-media { block-size: 30mm; }
+    .route-story__stop-label { padding-block: var(--pt-space-2); }
+    .route-story__days { padding-block-end: var(--pt-space-3); }
+    .route-story__stop-label::before,
+    .route-story__stop-summary > svg,
+    .route-story__day > summary > svg { display: none; }
+
+    .postcard-album__mosaic {
+      block-size: auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto;
+      break-inside: avoid;
+    }
+    .postcard-album__mosaic[data-photo-count="1"] { grid-template-columns: minmax(0, 1fr); }
+    .postcard-album__mosaic[data-photo-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .postcard-album__mosaic[data-photo-count] > .postcard-album__picture { grid-area: auto; }
+    .postcard-album__picture > .customer-print-photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--pt-radius-xl);
+    }
+    .postcard-album__mosaic .postcard-album__picture > :is(button, .customer-print-photo) { block-size: 35mm; }
+    .postcard-album__day-intro .postcard-album__picture { block-size: 38mm; }
+    .postcard-album__day-intro .customer-print-photo { block-size: 100%; }
+
+    .travel-editorial__cover { break-inside: avoid; }
+    .travel-editorial__headline { padding-block-start: 0; }
+    .travel-editorial__feature .travel-editorial__main-image { block-size: 66mm; }
+    .travel-editorial__feature-note { position: static; inline-size: auto; max-block-size: none; }
+    .travel-editorial__feature-note p { display: block; }
+    .travel-editorial__inset { block-size: 37mm; }
+    .travel-editorial__day-image { block-size: 38mm; }
+    .travel-editorial__cover .customer-print-photo,
+    .travel-editorial__day-image .customer-print-photo {
+      block-size: 100%;
+      overflow: hidden;
+      border-radius: var(--pt-radius-xl);
+    }
+    .travel-editorial__inset .customer-print-photo { border-radius: 29% 12% 34% 8% / 31% 10% 39% 12%; }
+    .traveller-view__card-media img { max-block-size: 36mm; }
+    .traveller-view__photo-tile img { block-size: 31mm; aspect-ratio: auto; }
+    .traveller-view__photos > .traveller-view__sample { break-after: avoid; }
+    .traveller-view__photo-grid > :first-child { break-before: avoid; }
+
+    /* Older shared proposals may still use the reference presentation. */
+    .fcp-root :is(.fcp-hero, .fcp-day, .fcp-inclusions > *, .fcp-footer) { break-inside: avoid; }
+    .fcp-day-header { break-after: avoid; }
+    .fcp-root .reference-day-read { padding: 4mm; }
+    .fcp-root .fcp-day-photo { margin-block-end: 4mm; }
+    .fcp-root .fcp-day-logistics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin-block-end: 4mm; }
+    .fcp-day-logistics > div:last-child:nth-child(3) { grid-column: auto; }
+    .fcp-root .fcp-service { padding-block-end: 3mm; }
+    .fcp-root .fcp-service-content { padding: 3mm; }
+    .fcp-print-contact { display: grid; align-content: start; font-style: normal; }
+    .fcp-root .fcp-destination-journal { display: block !important; }
+    .fcp-destination-journal .fcp-photo-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      overflow: visible;
+    }
+    .fcp-destination-journal .fcp-journal-photo { block-size: 34mm; }
+  }
+}

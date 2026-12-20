@@ -1,0 +1,277 @@
+{
+  "date": "2026-11-04",
+  "scope": "Version L Bali family golden-trip functional retest",
+  "proposalId": "b12bd97a-01aa-41c6-8b92-f9b90f389611",
+  "method": "Fresh enquiry and proposal through shared preview UI; storage read only for snapshot comparisons. No application code changed.",
+  "automated": {
+    "browserPassed": 6,
+    "lBrowserTests": 5,
+    "kCompatibilityTests": 1,
+    "lModelPassed": 10
+  },
+  "v1": [
+    {
+      "dayIds": [
+        "f675e01e-37cd-49d8-80e3-ca0e291f7768",
+        "89fd1288-34e1-4503-a6c1-4d568b486d23",
+        "87834851-4178-4a69-ba2d-88021f2472b0",
+        "d1bbdf98-7318-4840-85a3-1873f81127dd",
+        "108f4b43-5af1-49bb-8d62-70f0e494e150",
+        "6cd99fd4-1818-42f4-a169-a1c99a4ea3a0",
+        "403bd979-d475-4b86-b157-233c0f513391"
+      ],
+      "id": "167b7b9a-e3f0-4775-83bf-39e2141e30fe",
+      "number": 1,
+      "price": 305195,
+      "sellingTotal": 305195,
+      "supplierTotal": 276339,
+      "travellers": [
+        {
+          "age": 38,
+          "category": "Adult",
+          "id": "d0125dc7-a222-4ccf-bfe6-47807e5906d0",
+          "name": "Rahul Sharma",
+          "needs": "Vegetarian"
+        },
+        {
+          "age": 36,
+          "category": "Adult",
+          "id": "e22808fd-15e0-46bd-9b0b-38b4ff4525f5",
+          "name": "Priya Sharma",
+          "needs": "Vegetarian"
+        },
+        {
+          "age": 62,
+          "category": "Adult",
+          "id": "3f1e03ea-24af-43df-b4da-ba0055a63d89",
+          "name": "Rahul's mother",
+          "needs": "Vegetarian; avoid climbing, rough journeys and difficult waterfalls"
+        },
+        {
+          "age": 8,
+          "category": "Child",
+          "id": "faa90a48-a593-4a55-850b-a7f3c169547c",
+          "name": "Aarav Sharma",
+          "needs": "Vegetarian; proper extra bed"
+        }
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "dayIds": [
+        "f675e01e-37cd-49d8-80e3-ca0e291f7768",
+        "89fd1288-34e1-4503-a6c1-4d568b486d23",
+        "87834851-4178-4a69-ba2d-88021f2472b0",
+        "d1bbdf98-7318-4840-85a3-1873f81127dd",
+        "108f4b43-5af1-49bb-8d62-70f0e494e150",
+        "6cd99fd4-1818-42f4-a169-a1c99a4ea3a0",
+        "403bd979-d475-4b86-b157-233c0f513391"
+      ],
+      "hotels": [
+        "Seminyak Family Resort",
+        "Ubud Nature Retreat"
+      ],
+      "id": "167b7b9a-e3f0-4775-83bf-39e2141e30fe",
+      "number": 1,
+      "price": 305195,
+      "response": {
+        "at": "2026-11-04T07:18:55.922Z",
+        "name": "Rahul Sharma",
+        "note": "Keep the relaxed plan and avoid difficult waterfalls for my mother. Upgrade Ubud to a valley-view property, add a family craft activity for Aarav, retain a completely free afternoon, and keep V2 below INR 460000.",
+        "status": "Changes requested"
+      },
+      "rooms": [
+        {
+          "childBeds": {
+            "faa90a48-a593-4a55-850b-a7f3c169547c": "With bed"
+          },
+          "id": "283a9944-9402-462e-93ca-5f9a91722541",
+          "travellerIds": [
+            "d0125dc7-a222-4ccf-bfe6-47807e5906d0",
+            "e22808fd-15e0-46bd-9b0b-38b4ff4525f5",
+            "faa90a48-a593-4a55-850b-a7f3c169547c"
+          ]
+        },
+        {
+          "childBeds": {},
+          "id": "a7e73c3c-5b48-4513-a86c-43dd3676a4ed",
+          "travellerIds": [
+            "3f1e03ea-24af-43df-b4da-ba0055a63d89"
+          ]
+        }
+      ],
+      "selling": 305195,
+      "supersededBy": "0c752e30-81c8-4cb1-a4b8-8c82d8787fb0",
+      "supplier": 276339,
+      "travellers": [
+        {
+          "age": 38,
+          "category": "Adult",
+          "id": "d0125dc7-a222-4ccf-bfe6-47807e5906d0",
+          "name": "Rahul Sharma",
+          "needs": "Vegetarian"
+        },
+        {
+          "age": 36,
+          "category": "Adult",
+          "id": "e22808fd-15e0-46bd-9b0b-38b4ff4525f5",
+          "name": "Priya Sharma",
+          "needs": "Vegetarian"
+        },
+        {
+          "age": 62,
+          "category": "Adult",
+          "id": "3f1e03ea-24af-43df-b4da-ba0055a63d89",
+          "name": "Rahul's mother",
+          "needs": "Vegetarian; avoid climbing, rough journeys and difficult waterfalls"
+        },
+        {
+          "age": 8,
+          "category": "Child",
+          "id": "faa90a48-a593-4a55-850b-a7f3c169547c",
+          "name": "Aarav Sharma",
+          "needs": "Vegetarian; proper extra bed"
+        }
+      ]
+    },
+    {
+      "dayIds": [
+        "f675e01e-37cd-49d8-80e3-ca0e291f7768",
+        "89fd1288-34e1-4503-a6c1-4d568b486d23",
+        "87834851-4178-4a69-ba2d-88021f2472b0",
+        "d1bbdf98-7318-4840-85a3-1873f81127dd",
+        "108f4b43-5af1-49bb-8d62-70f0e494e150",
+        "6cd99fd4-1818-42f4-a169-a1c99a4ea3a0",
+        "403bd979-d475-4b86-b157-233c0f513391"
+      ],
+      "hotels": [
+        "Seminyak Family Resort",
+        "Ubud Valley View Retreat"
+      ],
+      "id": "0c752e30-81c8-4cb1-a4b8-8c82d8787fb0",
+      "number": 2,
+      "parentVersionId": "167b7b9a-e3f0-4775-83bf-39e2141e30fe",
+      "price": 352024,
+      "rooms": [
+        {
+          "childBeds": {
+            "faa90a48-a593-4a55-850b-a7f3c169547c": "With bed"
+          },
+          "id": "283a9944-9402-462e-93ca-5f9a91722541",
+          "travellerIds": [
+            "d0125dc7-a222-4ccf-bfe6-47807e5906d0",
+            "e22808fd-15e0-46bd-9b0b-38b4ff4525f5",
+            "faa90a48-a593-4a55-850b-a7f3c169547c"
+          ]
+        },
+        {
+          "childBeds": {},
+          "id": "a7e73c3c-5b48-4513-a86c-43dd3676a4ed",
+          "travellerIds": [
+            "3f1e03ea-24af-43df-b4da-ba0055a63d89"
+          ]
+        }
+      ],
+      "selling": 352024,
+      "supplier": 318150,
+      "travellers": [
+        {
+          "age": 38,
+          "category": "Adult",
+          "id": "d0125dc7-a222-4ccf-bfe6-47807e5906d0",
+          "name": "Rahul Sharma",
+          "needs": "Vegetarian"
+        },
+        {
+          "age": 36,
+          "category": "Adult",
+          "id": "e22808fd-15e0-46bd-9b0b-38b4ff4525f5",
+          "name": "Priya Sharma",
+          "needs": "Vegetarian"
+        },
+        {
+          "age": 62,
+          "category": "Adult",
+          "id": "3f1e03ea-24af-43df-b4da-ba0055a63d89",
+          "name": "Rahul's mother",
+          "needs": "Vegetarian; avoid climbing, rough journeys and difficult waterfalls"
+        },
+        {
+          "age": 8,
+          "category": "Child",
+          "id": "faa90a48-a593-4a55-850b-a7f3c169547c",
+          "name": "Aarav Sharma",
+          "needs": "Vegetarian; proper extra bed"
+        }
+      ]
+    }
+  ],
+  "booking": {
+    "bookingCount": 1,
+    "bookingKeys": [
+      "id",
+      "acceptedVersionId",
+      "proposalId",
+      "version",
+      "created",
+      "status",
+      "snapshot"
+    ],
+    "exactSnapshot": true,
+    "kUntouched": true,
+    "lineCount": 14,
+    "snapshotKeys": [
+      "proposal",
+      "supplierTotal",
+      "sellingTotal",
+      "customerTax",
+      "sourceCards",
+      "captured"
+    ],
+    "versions": [
+      {
+        "number": 1,
+        "price": 305195,
+        "response": {
+          "at": "2026-11-04T07:18:55.922Z",
+          "name": "Rahul Sharma",
+          "note": "Keep the relaxed plan and avoid difficult waterfalls for my mother. Upgrade Ubud to a valley-view property, add a family craft activity for Aarav, retain a completely free afternoon, and keep V2 below INR 460000.",
+          "status": "Changes requested"
+        },
+        "supersededBy": "0c752e30-81c8-4cb1-a4b8-8c82d8787fb0"
+      },
+      {
+        "number": 2,
+        "parentVersionId": "167b7b9a-e3f0-4775-83bf-39e2141e30fe",
+        "price": 352024,
+        "response": {
+          "at": "2026-11-04T07:22:03.092Z",
+          "name": "Rahul Sharma",
+          "note": "Looks good. Please proceed.",
+          "status": "Accepted"
+        }
+      }
+    ]
+  },
+  "afterSourceChange": {
+    "acceptedSelling": 352024,
+    "bookingCount": 1,
+    "bookingSelling": 352024,
+    "exactSnapshot": true,
+    "originalRate": 7800,
+    "sourceVersion": 1,
+    "supplierTotal": 318150
+  },
+  "pendingQuote": {
+    "cost": 0,
+    "price": 0,
+    "text": "Version L · Workspace sample vendor contracts and rates · Changes save in this browser\n\nBali Family Holiday — 6N/7D — L retest\nDraft\n\nRahul Sharma\n17 Jan 2027 – 23 Jan 2027\n4 travelers · 2 rooms\nAdvanced\nAwaiting rates\n\nEdit proposal\nOverview\nItinerary\n7\nCosting\nPreview\nActivity\nService rates\nHotels\nTransport\nFlights\nActivities\nCustom\nSeminyak Family Resort\n\nBali Family Stays · Needs quote / review\n\nSupplier ₹80,304 · Selling ₹89,940\nEdit costing\nUbud Valley View Retreat\n\nValley Family Hospitality · Calculated from source\n\nSupplier ₹92,064 · Selling ₹1,03,112\nEdit costing\nBali hotel alternative — supplier quote pending\n\nSupplier needed · Needs quote / review\n\nSupplier ₹0 · Selling ₹0\nEdit costing\nPricing and terms\nAdditional proposal markup (%)\nCustomer tax (%)\nInclusions\nExclusions\nPayment and cancellation terms\nI reviewed the saved rates, dates, party and terms\nSave pricing & terms\nCustomer quote\nAwaiting rates\nSupplier cost incl. supplier tax\n₹3,44,358\nService selling\n₹3,81,376\nAdditional markup\n₹0\nCustomer tax\n₹0\nProfit before customer tax\n₹37,018\nMargin on selling before tax\n9.71%\n\nBudget: ₹4,50,000\n\nInternal costs and margin stay out of the customer document.",
+    "title": "Bali hotel alternative — supplier quote pending"
+  },
+  "limits": [
+    "Local sample contracts, no live supplier or reservation system.",
+    "Screenshot capture repeatedly timed out; initial blurred captures rejected. Functional DOM evidence, no complete visual audit.",
+    "Repeated acceptance retry verified by existing automated test; staff UI tested once plus repeated booking conversion."
+  ]
+}

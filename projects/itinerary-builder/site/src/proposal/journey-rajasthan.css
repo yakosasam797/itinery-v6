@@ -1,0 +1,80 @@
+.cx-rajasthan-cover { display: grid; gap: var(--pt-space-5); }
+.cx-rajasthan-cover h1 { font-size: var(--pt-space-10); font-weight: var(--cx-display-weight); line-height: 1; text-wrap: initial; }
+.cx-rajasthan-cover h1 span { display: block; color: var(--cx-link); }
+.cx-rajasthan-title { gap: var(--pt-space-2); }
+.cx-mobile-dates { color: var(--cx-muted); font-weight: 600; }
+.cx-rajasthan-facts { order: 2; border-block-start: 1px solid var(--cx-ink); padding-block-start: var(--pt-space-4); }
+.cx-rajasthan-cover .cx-triptych { order: 1; display: grid; gap: var(--pt-space-2); grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cx-triptych figure { border-radius: var(--pt-space-0-5); min-width: 0; }
+.cx-triptych .cx-picture { aspect-ratio: 1; }
+.cx-triptych figure:first-child { grid-column: 1/-1; }
+.cx-triptych figure:first-child .cx-picture { aspect-ratio: 4/5; }
+[data-customer-template="journey-rajasthan"] .cx-places { background: var(--cx-surface-warm); }
+[data-customer-template="journey-rajasthan"] .cx-stops { --cx-stop-width: 104px; }
+[data-customer-template="journey-rajasthan"] .cx-stop-photo { display: none; }
+[data-customer-template="journey-rajasthan"] .cx-stops li { position: relative; }
+[data-customer-template="journey-rajasthan"] .cx-stops li:not(:last-child)::before {
+  content: ""; position: absolute; inset: calc(var(--pt-space-3) + var(--pt-space-2)) calc(-1 * var(--pt-space-3)) auto var(--pt-space-4);
+  border-block-start: var(--pt-space-1) solid var(--cx-secondary); pointer-events: none;
+}
+[data-customer-template="journey-rajasthan"] .cx-stop-number {
+  position: relative; display: grid; place-items: center; width: var(--pt-space-7); height: var(--pt-space-7);
+  color: var(--cx-on-action); background: var(--cx-action); border-radius: var(--pt-radius-pill); font-size: var(--pt-size-icon-xs);
+}
+@container itinerary (max-width: 600px) {
+  [data-customer-template="journey-rajasthan"] .cx-stops {
+    grid-auto-flow: row; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible;
+  }
+  [data-customer-template="journey-rajasthan"] .cx-stops li:nth-child(3n)::before { content: none; }
+}
+.cx-chapter {
+  display: grid; gap: var(--pt-space-4); border-block-start: 1px solid var(--cx-ink); padding-block: var(--pt-space-10);
+}
+.cx-chapter-rail { align-self: start; }
+.cx-day-number { display: block; color: var(--cx-day-marker); font: var(--cx-display-weight) calc(2 * var(--pt-space-8))/1 var(--cx-font-display); }
+.cx-chapter-story { display: contents; }
+.cx-chapter-entries { order: 2; }
+.cx-chapter-strip { order: 3; }
+[data-customer-variant="B"] .cx-chapter-strip:empty { display: none; }
+.cx-chapter-photo,.cx-chapter-strip .cx-picture { border-radius: var(--pt-space-0-5); }
+.cx-chapter-photo { min-inline-size: 0; }
+.cx-chapter-gallery .cx-day-lead { border-radius: 50% 50% 0 0 / 20% 20% 0 0; overflow: hidden; }
+.cx-chapter-gallery .cx-day-lead:has(.cx-picture:focus-visible) { outline: 2px solid var(--cx-focus); outline-offset: 2px; }
+.cx-chapter-gallery .cx-day-thumbs { padding-inline: var(--pt-space-1); }
+.cx-chapter-gallery .cx-day-gallery[data-captioned] .cx-day-lead .cx-picture { aspect-ratio: 16 / 9; max-block-size: none; }
+.cx-chapter-gallery .cx-day-gallery[data-captioned] .cx-photo-name {
+  white-space: normal; overflow-wrap: anywhere; text-align: start;
+}
+.cx-chapter-story h3 { font-size: calc(var(--pt-space-6) + var(--pt-space-0-5)); }
+[data-customer-template="journey-rajasthan"] .cx-price { --cx-price-bg: var(--cx-action); --cx-price-ink: var(--cx-on-action); }
+[data-customer-template="journey-rajasthan"] .cx-price .cx-primary {
+  color: var(--cx-link); background: var(--cx-surface); border-color: var(--cx-surface);
+}
+[data-customer-template="journey-rajasthan"] .cx-price .cx-primary:hover { background: var(--cx-page); }
+[data-customer-template="journey-rajasthan"] .cx-price .cx-primary:focus-visible { outline-color: var(--cx-on-action); }
+@container itinerary (min-width: 1024px) {
+  .cx-rajasthan-cover { grid-template-columns: 7fr 5fr; gap: var(--pt-space-6); }
+  .cx-rajasthan-title,.cx-rajasthan-cover .cx-triptych { grid-column: 1/-1; }
+  .cx-rajasthan-cover h1 { font-size: clamp(var(--pt-space-14), 6cqi, calc(2 * var(--pt-space-10))); max-width: 22ch; text-wrap: balance; }
+  .cx-rajasthan-cover h1 span { display: inline; }
+  .cx-rajasthan-cover .cx-mobile-dates { display: none; }
+  .cx-rajasthan-lede { grid-column: 1; grid-row: 2; }
+  .cx-rajasthan-facts { grid-column: 2; grid-row: 2; order: 0; }
+  [data-customer-variant="B"] .cx-rajasthan-cover:not(:has(.cx-rajasthan-lede)) .cx-rajasthan-facts { grid-column: 1/-1; }
+  .cx-rajasthan-facts .cx-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cx-rajasthan-cover .cx-triptych { grid-template-columns: 2fr 1fr; gap: var(--pt-space-3); }
+  .cx-triptych figure:first-child { grid-column: 1; grid-row: span 2; }
+  .cx-triptych[data-photo-count="1"] figure:first-child { grid-column: 1/-1; }
+  .cx-triptych figure:first-child .cx-picture { aspect-ratio: 16/10; }
+  .cx-triptych figure:not(:first-child) .cx-picture { aspect-ratio: 16/10; }
+  [data-customer-template="journey-rajasthan"] .cx-stop-photo { display: block; width: 120px; }
+  [data-customer-template="journey-rajasthan"] .cx-stops li:not(:last-child)::before { inset-block-start: 114px; }
+  .cx-chapter { grid-template-columns: 2fr 6fr 4fr; gap: var(--pt-space-6); }
+  [data-customer-variant="B"] .cx-chapter:not(:has(.cx-chapter-photo)) { grid-template-columns: 2fr 10fr; }
+  .cx-chapter-rail { position: sticky; inset-block-start: var(--pt-space-6); }
+  .cx-chapter-story { display: grid; }
+  .cx-chapter-entries { order: 0; }
+  .cx-chapter-photo .cx-picture { aspect-ratio: 4/5; }
+  .cx-chapter-strip { grid-column: 2/-1; }
+  .cx-chapter-strip .cx-day-strip .cx-picture { aspect-ratio: 4/3; }
+}

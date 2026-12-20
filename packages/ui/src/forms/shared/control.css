@@ -1,0 +1,403 @@
+/* Shared form-control box (TextField, DateField, MoneyField, Select/Combobox triggers). */
+.pt-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: var(--pt-size-input);
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: 0 var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-size);
+  cursor: text;
+  transition:
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    box-shadow var(--pt-motion-fast) var(--pt-motion-ease),
+    background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-control--sm {
+  height: var(--pt-size-control-sm);
+  padding: 0 var(--pt-space-2-5);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.pt-control--multiline {
+  height: auto;
+  align-items: stretch;
+  padding: 0;
+}
+
+.pt-control:hover {
+  border-color: var(--pt-color-border-strong);
+}
+
+.pt-control:focus-within {
+  border-color: var(--pt-color-focus);
+  box-shadow: 0 0 0 3px var(--pt-color-focus-soft);
+}
+
+.pt-control[data-invalid] {
+  border-color: var(--pt-color-status-danger-text);
+}
+
+.pt-control[data-invalid]:focus-within {
+  box-shadow: 0 0 0 3px var(--pt-color-status-danger-bg);
+}
+
+.pt-control[data-readonly] {
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-control[data-readonly]:focus-within {
+  border-color: var(--pt-color-border-strong);
+  box-shadow: none;
+}
+
+.pt-control[data-disabled] {
+  border-color: var(--pt-color-border-default);
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pt-control__icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  transition: color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-control:focus-within > .pt-control__icon {
+  color: var(--pt-color-action-primary-text);
+}
+
+.pt-control[data-disabled] > .pt-control__icon,
+.pt-control[data-readonly] > .pt-control__icon {
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-control__affix {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-body-sm-size);
+  white-space: nowrap;
+}
+
+.pt-control__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.pt-control__input::placeholder {
+  color: var(--pt-color-text-disabled);
+  opacity: 1;
+}
+
+.pt-control__input:disabled {
+  cursor: not-allowed;
+}
+
+.pt-control[data-mono] .pt-control__input {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-date-size);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+}
+
+.pt-control[data-align="end"] .pt-control__input {
+  text-align: end;
+}
+
+/* Textarea */
+.pt-control--multiline .pt-control__input {
+  min-height: calc(var(--pt-size-input) * 2);
+  padding: var(--pt-space-2-5) var(--pt-space-3);
+  line-height: var(--pt-type-body-line);
+  resize: vertical;
+}
+
+/* Button-type controls (Select / Combobox / MultiSelect triggers) */
+.pt-control--trigger {
+  cursor: pointer;
+  text-align: start;
+}
+
+.pt-control--trigger:focus-visible {
+  outline: none;
+  border-color: var(--pt-color-focus);
+  box-shadow: 0 0 0 3px var(--pt-color-focus-soft);
+}
+
+.pt-control--trigger:disabled {
+  border-color: var(--pt-color-border-default);
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pt-control--trigger[aria-invalid="true"] {
+  border-color: var(--pt-color-status-danger-text);
+}
+
+.pt-control__value {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--pt-space-2);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pt-control__value > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-control__value > .pt-icon {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-control__placeholder {
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-control__chevron {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  transition: transform var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+/*
+  Flip only when the chevron's OWN trigger is open. Never key off a bare [data-state="open"]:
+  Modal/Sheet content, popovers and tabs also carry data-state="open", which would flip every
+  closed chevron inside an open dialog.
+*/
+.pt-control--trigger[data-state="open"] > .pt-control__chevron,
+.pt-multiselect__trigger[data-state="open"] > .pt-control__chevron,
+.pt-phone__code[data-state="open"] > .pt-control__chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown surface + options (Select, Combobox, MultiSelect, PhoneField codes) */
+.pt-listbox-popover {
+  z-index: calc(var(--pt-z-overlay) + 1); /* above Modal/Sheet: fields live inside them */
+  display: flex;
+  min-width: var(--radix-popover-trigger-width, var(--radix-select-trigger-width));
+  max-width: min(var(--pt-size-popover-lg), calc(100vw - var(--pt-space-4)));
+  max-height: min(var(--radix-popover-content-available-height, var(--pt-size-dropdown-max)), var(--pt-size-dropdown-max));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-menu);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+}
+
+.pt-listbox-popover[data-side="bottom"] { transform-origin: top; }
+.pt-listbox-popover[data-side="top"] { transform-origin: bottom; }
+
+.pt-listbox-popover__search {
+  display: flex;
+  flex: none;
+  height: var(--pt-size-control-md);
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: 0 var(--pt-space-3);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+  color: var(--pt-color-text-muted);
+}
+
+.pt-listbox-popover__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.pt-listbox-popover__search input::placeholder {
+  color: var(--pt-color-text-disabled);
+}
+
+/* Combobox `onCreate`: one action docked under the list. */
+.pt-listbox-popover__footer {
+  flex: none;
+  padding: var(--pt-space-1);
+  border-top: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-listbox-popover__footer > .pt-button {
+  justify-content: flex-start;
+}
+
+.pt-listbox {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+  margin: 0;
+  padding: var(--pt-space-1);
+  overflow-y: auto;
+  list-style: none;
+  outline: none;
+}
+
+.pt-listbox__empty {
+  padding: var(--pt-space-3);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-body-sm-size);
+  text-align: center;
+}
+
+.pt-listbox__group + .pt-listbox__group {
+  margin-block-start: var(--pt-space-1);
+  padding-block-start: var(--pt-space-1);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-listbox__group-label {
+  padding: var(--pt-space-1-5) var(--pt-space-2-5);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  overflow-wrap: anywhere;
+}
+
+.pt-listbox__group-options {
+  display: grid;
+  gap: var(--pt-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-option {
+  display: flex;
+  min-height: var(--pt-size-control-md);
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  padding: var(--pt-space-1-5) var(--pt-space-2-5);
+  border-radius: var(--pt-radius-sm);
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-label-line);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.pt-option > .pt-icon {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-option[data-highlighted],
+.pt-option[data-active="true"] {
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-option[aria-selected="true"],
+.pt-option[data-state="checked"] {
+  color: var(--pt-color-text-selected);
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.pt-option[aria-selected="true"] > .pt-icon,
+.pt-option[data-state="checked"] > .pt-icon {
+  color: var(--pt-color-text-selected);
+}
+
+.pt-option[data-disabled],
+.pt-option[aria-disabled="true"] {
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pt-option__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pt-option__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-option__description {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+  font-weight: var(--pt-type-body-weight);
+}
+
+.pt-option__meta {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+}
+
+.pt-option__check {
+  display: grid;
+  flex: none;
+  width: var(--pt-size-icon-md);
+  place-items: center;
+  color: var(--pt-color-text-selected);
+}
+
+/* Checkbox indicator for multi-select options */
+.pt-option__box {
+  display: grid;
+  flex: none;
+  width: var(--pt-size-icon-md);
+  height: var(--pt-size-icon-md);
+  place-items: center;
+  border: 1px solid var(--pt-color-border-control);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-on-action);
+}
+
+.pt-option[aria-selected="true"] > .pt-option__box {
+  border-color: var(--pt-color-action-accent);
+  background: var(--pt-color-action-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-control,
+  .pt-control__icon,
+  .pt-control__chevron {
+    transition: none;
+  }
+}
+
+.pt-select__content {
+  max-height: min(var(--radix-select-content-available-height, var(--pt-size-dropdown-max)), var(--pt-size-dropdown-max));
+}

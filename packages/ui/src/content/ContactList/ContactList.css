@@ -1,0 +1,132 @@
+/* ContactList: prototype .vo-contacts. Put it in a Panel with padding="none". */
+.pt-contact-list {
+  --pt-contact-inset: var(--pt-space-5);
+  min-width: 0;
+}
+
+.pt-contact-list__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-contact-list__item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-2-5);
+  padding: var(--pt-space-3) var(--pt-contact-inset);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-contact-list__item:last-child {
+  border-bottom: 0;
+}
+
+.pt-contact-list__who {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+}
+
+.pt-contact-list__copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-contact-list__name-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.pt-contact-list__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-contact-list__role {
+  overflow: hidden;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pills line up under the name: avatar 26 + gap 10. */
+.pt-contact-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1-5);
+  padding-left: calc(var(--pt-size-avatar-sm) + var(--pt-space-2-5));
+}
+
+.pt-contact-list__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  height: var(--pt-size-control-xs);
+  padding: 0 var(--pt-space-2);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  font-weight: var(--pt-type-label-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-contact-list__action .pt-icon {
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-contact-list__action:hover {
+  border-color: var(--pt-color-border-strong);
+  background: var(--pt-color-bg-muted);
+}
+
+.pt-contact-list__action:focus-visible,
+.pt-contact-list__toggle:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-contact-list__disclosure {
+  display: flex;
+  min-height: var(--pt-space-12);
+  align-items: center;
+  padding: var(--pt-space-2) calc(var(--pt-contact-inset) - var(--pt-space-2));
+  border-top: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-contact-list__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  height: var(--pt-size-control-sm);
+  padding: 0 var(--pt-space-2);
+  border-radius: var(--pt-radius-sm);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.pt-contact-list__toggle:hover {
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-primary);
+}

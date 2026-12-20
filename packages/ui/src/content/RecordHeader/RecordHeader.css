@@ -1,0 +1,177 @@
+/* RecordHeader: teal-tinted record card (prototype .record-header). The card is its own
+   container so the meta row can respond to the card width (rail, modal, phone). */
+.pt-record-header {
+  container: pt-record-header / inline-size;
+  min-width: 0;
+  padding: var(--pt-space-4) calc(var(--pt-space-5) + var(--pt-space-0-5)); /* 16px 22px */
+  border: 1px solid var(--pt-color-border-work);
+  border-radius: var(--pt-radius-xl);
+  background: var(--pt-color-bg-record);
+}
+
+/* The queried element cannot query itself. Keep the responsive composition
+   inside the card so standalone headers do not depend on an AppShell workspace. */
+.pt-record-header__layout {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-3-5) var(--pt-space-6);
+}
+
+.pt-record-header__media {
+  flex: none;
+}
+
+.pt-record-header__media--image {
+  width: var(--pt-size-media-record);
+  height: var(--pt-size-media-record);
+  border-radius: var(--pt-radius-md);
+  object-fit: cover;
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-record-header__media--icon {
+  display: grid;
+  width: var(--pt-size-avatar-xl);
+  height: var(--pt-size-avatar-xl);
+  place-items: center;
+  border: 1px solid var(--pt-color-tone-work-border);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-tone-work-bg);
+  color: var(--pt-color-tone-work-text);
+}
+
+.pt-record-header__main {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: var(--pt-space-2);
+}
+
+.pt-record-header__title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+}
+
+.pt-record-header__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-record-title-family);
+  font-size: var(--pt-type-record-title-size);
+  font-weight: var(--pt-type-record-title-weight);
+  line-height: var(--pt-type-record-title-line);
+  letter-spacing: var(--pt-type-record-title-tracking);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-record-header__tags {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+}
+
+.pt-record-header__meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-1) var(--pt-space-2);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-label-line);
+}
+
+/* Each item after the first carries its own leading "·", so separators wrap with their item
+   and never dangle at the end of a line. */
+.pt-record-header__meta-item {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.pt-record-header__separator {
+  flex: none;
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-record-header__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  margin-left: auto;
+}
+
+@container pt-record-header (max-width: 760px) {
+  .pt-record-header__layout {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .pt-record-header__main {
+    flex-basis: 0;
+  }
+
+  .pt-record-header__actions {
+    width: 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}
+
+/* A narrow record keeps its entire identity readable. Media and actions share
+   the leading row when present; neither takes width away from title or meta. */
+@container pt-record-header (max-width: 520px) {
+  .pt-record-header__layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .pt-record-header__main {
+    order: 2;
+    grid-column: 1 / -1;
+  }
+
+  .pt-record-header__title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pt-record-header__title {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-record-header__tags {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .pt-record-header__meta {
+    column-gap: var(--pt-space-3);
+  }
+
+  .pt-record-header__separator {
+    display: none;
+  }
+
+  .pt-record-header__actions {
+    order: 1;
+    grid-column: 2;
+    width: auto;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+}

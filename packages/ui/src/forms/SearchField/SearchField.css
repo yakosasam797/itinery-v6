@@ -1,0 +1,104 @@
+/* SearchField (Booking parity): 36px, radius md, leading icon, clear × / Kbd hint. */
+.pt-search {
+  display: flex;
+  min-width: 0;
+  height: var(--pt-size-control-md);
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: 0 var(--pt-space-1-5) 0 var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  cursor: text;
+  transition:
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    box-shadow var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-search--lg {
+  height: calc(var(--pt-space-10) + var(--pt-space-1)); /* 44px */
+  gap: var(--pt-space-2-5);
+  padding-left: var(--pt-space-3-5);
+}
+
+.pt-search:hover {
+  border-color: var(--pt-color-border-strong);
+}
+
+/* 2px pink ring (1px border + 1px spread), like the prototype location focus. */
+.pt-search:focus-within {
+  border-color: var(--pt-color-focus);
+  box-shadow: 0 0 0 1px var(--pt-color-focus);
+}
+
+.pt-search[data-disabled] {
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pt-search__icon {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-search__input {
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-weight);
+  appearance: none;
+}
+
+.pt-search--lg .pt-search__input {
+  font-size: var(--pt-type-body-size);
+}
+
+.pt-search__input::placeholder {
+  color: var(--pt-color-text-muted);
+  opacity: 1;
+}
+
+.pt-search__input::-webkit-search-cancel-button,
+.pt-search__input::-webkit-search-decoration {
+  appearance: none;
+}
+
+.pt-search__clear {
+  display: grid;
+  width: var(--pt-space-6);
+  height: var(--pt-space-6);
+  flex: none;
+  place-items: center;
+  border-radius: var(--pt-radius-xs);
+  color: var(--pt-color-text-muted);
+}
+
+.pt-search__clear:hover {
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-search__clear:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 0;
+}
+
+.pt-search__kbd {
+  margin-right: var(--pt-space-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-search {
+    transition: none;
+  }
+}

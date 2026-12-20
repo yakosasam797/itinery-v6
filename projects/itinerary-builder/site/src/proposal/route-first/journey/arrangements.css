@@ -1,0 +1,394 @@
+.journey-worksheet {
+  max-inline-size: var(--pt-size-content-max);
+  margin-inline: auto;
+}
+
+.journey-arrangement-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2) var(--pt-space-4);
+  min-block-size: var(--pt-space-14);
+  padding: var(--pt-space-3) var(--pt-space-5);
+  border-block-end: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+}
+
+.journey-arrangement-header__start,
+.journey-arrangement-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.journey-arrangement-header__actions { margin-inline-start: auto; }
+
+.journey-arrangement-header__heading {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-section-title-family);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  line-height: var(--pt-type-section-title-line);
+  letter-spacing: var(--pt-type-section-title-tracking);
+}
+
+.journey-arrangement-options {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+}
+
+.journey-arrangement-options__choices {
+  display: flex;
+  gap: var(--pt-space-0-5);
+  min-inline-size: 0;
+  padding: var(--pt-space-0-5) var(--pt-space-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.journey-arrangement-options__label {
+  display: inline-block;
+  border-block-end: 1px solid transparent;
+  color: var(--pt-color-text-muted);
+  line-height: var(--pt-type-label-line);
+}
+
+.journey-arrangement-options__label[data-selected="true"] {
+  border-block-end-color: var(--pt-color-text-secondary);
+  color: var(--pt-color-text-primary);
+}
+
+.journey-arrangement-options__add {
+  flex: none;
+  padding-inline: var(--pt-space-0-5);
+  border-inline-start: 1px solid var(--pt-color-border-subtle);
+}
+
+.journey-worksheet-actions,
+.journey-worksheet-add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.worksheet-hotel-picker {
+  display: grid;
+  gap: var(--pt-space-3);
+}
+
+.worksheet-hotel-picker .ls-card[data-compact] {
+  grid-template-columns: var(--pt-space-14) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: var(--pt-space-2);
+}
+
+.worksheet-hotel-picker .ls-photo {
+  inline-size: 100%;
+  block-size: var(--pt-space-14);
+}
+
+.worksheet-hotel-picker .ls-area { display: none; }
+.worksheet-hotel-picker .ls-name { white-space: normal; overflow-wrap: anywhere; }
+.worksheet-hotel-picker .ls-elsewhere { margin: 0; }
+
+/* SearchField provides its own visible focus ring on the control wrapper. */
+.worksheet-hotel-picker .ls-search input:focus-visible { outline: none; }
+
+.journey-worksheet__name {
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.journey-worksheet__name,
+.journey-worksheet__text {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.journey-worksheet__quantity {
+  font-family: var(--pt-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-worksheet__editor-fields .journey-worksheet__short-trip-fields {
+  row-gap: var(--pt-space-1-5);
+}
+
+.journey-worksheet__editor {
+  display: grid;
+  gap: var(--pt-space-4);
+  padding: var(--pt-space-4) var(--pt-space-5) 0;
+  border-block-end: 1px solid var(--pt-color-border-default);
+}
+
+.journey-worksheet__editor h3 {
+  margin: 0;
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+}
+
+.journey-worksheet__editor-fields,
+.journey-cell__choice-body,
+.journey-cell__picker {
+  display: grid;
+  gap: var(--pt-space-3);
+  min-inline-size: 0;
+}
+
+.journey-worksheet__fleet-fields {
+  display: grid;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+}
+
+.journey-worksheet__vehicle-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  flex-wrap: wrap;
+}
+
+.journey-worksheet__title-action { align-self: end; }
+
+@media (min-width: 54rem) {
+  .journey-worksheet__editor-fields[data-transport-form] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--pt-space-5);
+  }
+
+  .journey-worksheet__editor-fields[data-transport-form] .journey-worksheet__fleet-fields {
+    padding-inline-start: var(--pt-space-5);
+    border-inline-start: 1px solid var(--pt-color-border-subtle);
+  }
+}
+
+.journey-vehicle-picker {
+  display: grid;
+  justify-items: start;
+  gap: var(--pt-space-3);
+}
+
+.journey-vehicle-picker > :first-child { inline-size: 100%; }
+
+.journey-vehicle-picker__list,
+.journey-vehicle-picker__custom {
+  display: grid;
+  gap: var(--pt-space-3);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.journey-vehicle-picker__units-heading {
+  justify-self: end;
+  inline-size: calc(var(--pt-size-control-xs) * 4);
+  text-align: center;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+}
+
+.journey-vehicle-picker__option {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.journey-vehicle-picker__photo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--pt-space-12);
+  block-size: var(--pt-space-9);
+  border-radius: var(--pt-radius-sm);
+  overflow: hidden;
+  background: var(--pt-color-bg-muted);
+}
+
+.journey-vehicle-picker__photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.journey-vehicle-picker__details {
+  display: grid;
+  gap: var(--pt-space-0-5);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.journey-vehicle-picker__details > span {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-caption-size);
+}
+
+.journey-cell__fleet {
+  display: grid;
+  gap: var(--pt-space-2);
+}
+
+.journey-worksheet__error {
+  margin: 0;
+  color: var(--pt-color-status-danger-text);
+}
+
+.journey-cell__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-1);
+  inline-size: 100%;
+  min-block-size: var(--pt-size-control-xs);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.journey-cell__button[data-align="end"] {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.journey-cell__button[data-align="end"] .journey-cell__affordance {
+  order: -1;
+}
+
+.journey-cell__button:hover {
+  background: var(--pt-color-bg-raised-hover);
+}
+
+.journey-cell__button[data-picker][aria-expanded="true"] {
+  background: var(--pt-color-action-primary-soft);
+}
+
+.journey-cell__button:focus-visible,
+.journey-cell__input:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.journey-cell__value,
+.journey-cell__media > span:last-child {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.journey-cell__affordance {
+  display: inline-flex;
+  flex: none;
+  opacity: 0;
+  color: var(--pt-color-text-muted);
+}
+
+.journey-cell__button:is(:hover, :focus-visible, [data-hotel-cell], [data-picker]) .journey-cell__affordance {
+  opacity: 1;
+}
+
+.journey-cell__media {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+}
+
+.journey-cell__thumbnail {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--pt-size-control-md);
+  block-size: var(--pt-size-avatar-sm);
+  overflow: hidden;
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-muted);
+}
+
+.journey-cell__thumbnail img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.journey-cell__form {
+  display: grid;
+  gap: var(--pt-space-1);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.journey-cell__input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--pt-size-control-xs);
+  padding-inline: var(--pt-space-1);
+  border: 1px solid var(--pt-color-border-control);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  font: inherit;
+}
+
+.journey-cell__input[aria-invalid="true"] {
+  border-color: var(--pt-color-status-danger-text);
+}
+
+.journey-cell__picker-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  border-block-start: 1px solid var(--pt-color-border-default);
+  padding-block-start: var(--pt-space-3);
+}
+
+.journey-cell__picker-tool {
+  display: flex;
+  justify-content: flex-start;
+  border-block-start: 1px solid var(--pt-color-border-default);
+  padding-block-start: var(--pt-space-2);
+}
+
+/* QuantityField already draws a focus ring around the whole control. */
+.journey-cell__quantity input[role="spinbutton"]:focus-visible { outline: none; }
+
+.journey-cell__actions {
+  display: flex;
+  justify-content: end;
+}
+
+.journey-cell__error {
+  margin: 0;
+  color: var(--pt-color-status-danger-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: none) {
+  .journey-cell__affordance { opacity: 1; }
+}
+
+.mb[data-journey-worksheet] .jb-main > .lb-panel[data-mode="inline"] {
+  inline-size: 100%;
+  max-inline-size: var(--pt-size-modal-md);
+  margin-inline: auto;
+}

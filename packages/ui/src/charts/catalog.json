@@ -1,0 +1,157 @@
+[
+  {
+    "name": "ChartCard",
+    "kind": "pattern",
+    "purpose": "Card for one chart on a dashboard or report: Onest title + one-line description, optional period SegmentedControl slot and actions, a compact mono headline value with quiet trend text (arrow icon + %, coloured by goodWhen); metric labels stay sentence case and controls wrap together on narrow cards, the chart, an optional footer. Same border/radius/surface as Panel without the raised head. The chart inside takes the card title as its accessible name and the card's loading state (skeletons).",
+    "useWhen": [
+      "Any chart on a page (Reports, dashboard main/rail columns)",
+      "A chart that needs a headline number, a period switch or an Export action"
+    ],
+    "avoidWhen": [
+      "KPI numbers without a chart → KpiStrip",
+      "Non-chart dashboard widgets (task lists, activity) → Panel",
+      "Two charts in one card → two ChartCards side by side in the template's main/rail",
+      "A page-wide period switch → put the SegmentedControl in PageHeader actions, not in every card"
+    ],
+    "props": "title: string; description?: string; period?: ReactNode (<SegmentedControl size=\"sm\" aria-label=\"Period\" …/>); actions?: ReactNode; value?: ReactNode (<Money/> or number); valueLabel?: string; trend?: { value: number /*% change*/; label?: string; goodWhen?: \"up\"|\"down\" }; loading?: boolean; footer?: ReactNode; headingLevel?: 2|3; children: one chart",
+    "example": "<ChartCard title=\"Revenue vs cost\" description=\"Monthly, last 12 months\" value={<Money value={62495000} />} valueLabel=\"Revenue, last 12 months\" trend={{ value: 17.6, label: \"vs previous 12 months\" }} loading={isLoading}><AreaChart data={series} valueFormat=\"money\" height=\"lg\" /></ChartCard>",
+    "synonyms": ["chart card", "chart panel", "graph card", "analytics card", "report card", "dashboard chart", "widget", "kpi chart"],
+    "related": ["AreaChart", "LineChart", "BarChart", "DonutChart", "SegmentedControl", "Money", "DashboardPageTemplate"]
+  },
+  {
+    "name": "AreaChart",
+    "kind": "component",
+    "purpose": "Volume over time (monthly \"YYYY-MM\" or daily \"YYYY-MM-DD\" periods) on TanStack Charts, themed to Paryatech: token palette, subtle grid, compact INR axis (₹4.2L, ₹1.2Cr), en-IN period ticks (\"Oct 2025 · Nov …\"), crosshair + grouped surface-card tooltip with mono values, keyboard focus, screen-reader data table. Overlapping by default (first series filled, later series as lines); stacked for part-to-whole.",
+    "useWhen": [
+      "Revenue, cost, bookings or collections per month",
+      "Stacked part-to-whole over time (bookings by channel) → stacked"
+    ],
+    "avoidWhen": [
+      "Rates or values that do not add up (margin %, conversion) → LineChart",
+      "Comparing categories (service types, destinations) → BarChart",
+      "KPI numbers without a trend → KpiStrip",
+      "Comparing ≤ 3 numbers → KpiStrip, not a chart",
+      "Tables of exact values → DataTable",
+      "Two measures on different scales → two charts (never a dual axis)"
+    ],
+    "props": "data: { id; label; points: { x: \"YYYY-MM\"|\"YYYY-MM-DD\"; y: number|null }[] }[] (≤ 8); valueFormat: \"money\"|\"number\"|\"percent\"; stacked?: boolean; height?: \"sm\"|\"md\"|\"lg\" (160/240/320); showLegend?; title? (defaults to ChartCard title); description?; loading?; emptyText?; currency?; onSelect?: ({ x, seriesId }) => void (experimental: click / Enter on a point drills down); maskValues?: boolean (experimental: hide amounts — no axis labels, tooltip/table/summary values hidden)",
+    "example": "<AreaChart data={[{ id: \"revenue\", label: \"Revenue\", points: months.map((m) => ({ x: m.month, y: m.revenue })) }, { id: \"cost\", label: \"Supplier cost\", points: months.map((m) => ({ x: m.month, y: m.cost })) }]} valueFormat=\"money\" height=\"lg\" />",
+    "synonyms": ["area chart", "chart", "graph", "trend", "time series", "revenue chart", "analytics", "report", "stacked area", "mountain chart"],
+    "related": ["LineChart", "ChartCard", "Sparkline", "BarChart"]
+  },
+  {
+    "name": "LineChart",
+    "kind": "component",
+    "purpose": "Trend of 1–8 series over time; same data shape, axes, tooltip, keyboard and screen-reader table as AreaChart but lines only — for values compared by position rather than area (percentages, averages, rates). null y values render as gaps.",
+    "useWhen": [
+      "Gross margin %, conversion rate, average booking value over time",
+      "Several series whose sum is meaningless"
+    ],
+    "avoidWhen": [
+      "Money or counts that accumulate → AreaChart",
+      "Categories rather than time → BarChart",
+      "A tiny inline trend in a KPI tile or table cell → Sparkline",
+      "KPI numbers without a trend → KpiStrip",
+      "Tables of exact values → DataTable"
+    ],
+    "props": "data: ChartSeries[] (points x \"YYYY-MM\"|\"YYYY-MM-DD\"); valueFormat: \"money\"|\"number\"|\"percent\" (percent = percentage points, 18.4 → \"18.4%\"); height?: \"sm\"|\"md\"|\"lg\"; showLegend?; title?; description?; loading?; emptyText?; currency?; onSelect?: ({ x, seriesId }) => void (experimental); maskValues?: boolean (experimental: hide amounts)",
+    "example": "<LineChart data={[{ id: \"domestic\", label: \"Domestic\", points: margin.map((m) => ({ x: m.month, y: m.pct })) }]} valueFormat=\"percent\" />",
+    "synonyms": ["line chart", "line graph", "chart", "graph", "trend", "time series", "analytics", "report", "percent over time"],
+    "related": ["AreaChart", "ChartCard", "Sparkline"]
+  },
+  {
+    "name": "BarChart",
+    "kind": "component",
+    "purpose": "Compare values across categories on TanStack Charts: vertical or horizontal, single, grouped or stacked, rounded value ends, 2px surface gaps, hover band + grouped tooltip, keyboard focus, screen-reader table (with Total when stacked). The category axis is HTML so categories can carry an IconName (service types, customer types); narrow bands show the icon only. colorScheme=\"ordinal\" paints ordered series (ageing buckets) as one teal ramp.",
+    "useWhen": [
+      "Bookings by service type (icons from SERVICE_TYPES), revenue by destination ranked, supplier spend",
+      "Collections ageing: horizontal, stacked, colorScheme=\"ordinal\" with 0–30/31–60/61–90/90+ day buckets",
+      "Domestic vs International per category → grouped"
+    ],
+    "avoidWhen": [
+      "Change over months → AreaChart or LineChart",
+      "Share of one total with ≤ 6 parts → DonutChart",
+      "Comparing ≤ 3 numbers → KpiStrip, not a chart",
+      "Tables of exact values → DataTable",
+      "Colouring single-series bars by value → one series (slot 1); length already shows value",
+      "A histogram of raw values → bin them first, then BarChart with bin categories",
+      "A ranked list where every row drills into records (pipeline by stage, ageing buckets) → BarList"
+    ],
+    "props": "categories: { id; label; icon?: IconName }[]; data: ChartSeries[] (points x = category id; ≤ 8, ordinal ≤ 5); valueFormat; orientation?: \"vertical\"|\"horizontal\"; layout?: \"grouped\"|\"stacked\"; colorScheme?: \"categorical\"|\"ordinal\"; height?: \"sm\"|\"md\"|\"lg\"; showLegend?; title?; description?; loading?; emptyText?; currency?; onSelect?: ({ categoryId, seriesId }) => void (experimental: click / Enter on a bar drills down); maskValues?: boolean (experimental: hide amounts — bars stay, no readable values)",
+    "example": "<BarChart categories={rows.map((r) => ({ id: r.type, label: SERVICE_TYPES[r.type].label, icon: SERVICE_TYPES[r.type].icon }))} data={[{ id: \"domestic\", label: \"Domestic\", points: rows.map((r) => ({ x: r.type, y: r.domestic })) }, { id: \"international\", label: \"International\", points: rows.map((r) => ({ x: r.type, y: r.international })) }]} valueFormat=\"number\" />",
+    "synonyms": ["bar chart", "column chart", "bar graph", "histogram", "chart", "graph", "stacked bar", "grouped bar", "horizontal bar", "ageing", "aging", "ranking", "analytics", "report", "by service type"],
+    "related": ["ChartCard", "DonutChart", "AreaChart", "SERVICE_TYPES", "CUSTOMER_TYPES", "BarList"]
+  },
+  {
+    "name": "BarList",
+    "kind": "component",
+    "purpose": "Ranked or ordered horizontal bar list where every row can drill: label (truncates) · 8px pill bar (share of the largest value) · mono value (money compact \"₹48L\", exact in the row's name) · optional secondary column (count or <Money notation=\"compact\"/>). Plain semantic HTML (a <ul> named by the ChartCard title), not a TanStack chart; fits a third-width ChartCard and hides the secondary column below 280px. onSelect turns rows into buttons (zero rows disabled); maskValues hides amounts for the Home privacy screen.",
+    "useWhen": [
+      "Pipeline by stage with trip counts and quoted value, each stage opening its filtered list",
+      "Receivables ageing buckets (0–30 / 31–60 / 61–90 / 90+ days) with colorScheme=\"ordinal\"",
+      "What's holding trips (awaiting payment, documents, supplier confirmation) on a dashboard rail"
+    ],
+    "avoidWhen": [
+      "Trends over time → AreaChart or LineChart",
+      "Part-to-whole with ≤ 6 parts → DonutChart",
+      "Comparing several series per category → BarChart (grouped or stacked)",
+      "Comparing ≤ 3 numbers → KpiStrip",
+      "Progress of one value toward a limit → Meter",
+      "Tables of exact values with several columns → DataTable"
+    ],
+    "props": "items: { id; label; value: number; secondary?: ReactNode; icon?: IconName }[] (display order); valueFormat?: \"number\"|\"money\"|\"percent\" (number); currency?; colorScheme?: \"categorical\"|\"ordinal\" (ordinal ≤ 5 rows); onSelect?: (item) => void; maskValues?: boolean; title? (defaults to ChartCard title); loading? (defaults to ChartCard loading); emptyText?",
+    "example": "<ChartCard title=\"Pipeline by stage\"><BarList items={stages.map((s) => ({ id: s.id, label: s.label, value: s.trips, secondary: <Money value={s.quoted} notation=\"compact\" size=\"sm\" masked={hideAmounts} /> }))} onSelect={(item) => navigate({ to: \"/trips\", search: { stage: item.id } })} /></ChartCard>",
+    "synonyms": ["bar list", "ranked bars", "ranked list", "funnel", "pipeline by stage", "ageing", "aging", "horizontal bars", "top list", "leaderboard", "breakdown list", "drill down"],
+    "related": ["ChartCard", "BarChart", "DonutChart", "Money", "Meter"],
+    "status": "experimental",
+    "since": "1.0.0-rc.0"
+  },
+  {
+    "name": "DonutChart",
+    "kind": "component",
+    "purpose": "Share of one total: donut (TanStack polar pie + radialArc) with the compact total in the centre, a list legend with exact value and share per slice (icons allowed), 2px slice gaps. More than 6 slices → the 6 largest stay (in caller order, colour follows the entity) and the rest fold into a neutral \"Other\". Hover/arrow keys move the centre readout to the focused slice (announced politely).",
+    "useWhen": [
+      "Revenue by destination, bookings by channel, services by type — one total, ≤ 6 meaningful parts",
+      "Rail widgets where a composition matters more than exact comparison"
+    ],
+    "avoidWhen": [
+      "Comparing parts precisely or more than 6 parts → BarChart horizontal",
+      "Change over time → AreaChart",
+      "Two numbers (paid vs due) → KpiStrip or Meter, not a chart",
+      "Tables of exact values → DataTable"
+    ],
+    "props": "data: { id; label; value; icon?: IconName }[]; valueFormat; centerLabel?: string (\"Total\"); otherLabel?: string (\"Other\"); height?: \"sm\"|\"md\"|\"lg\" (= diameter); showLegend? (true); title?; description?; loading?; emptyText?; currency?",
+    "example": "<DonutChart data={destinations.map((d) => ({ id: d.id, label: d.label, value: d.revenue }))} valueFormat=\"money\" centerLabel=\"Revenue\" />",
+    "synonyms": ["donut", "doughnut", "pie", "pie chart", "share", "composition", "breakdown", "split", "chart", "graph", "analytics", "report"],
+    "related": ["ChartCard", "BarChart", "KpiStrip"]
+  },
+  {
+    "name": "Sparkline",
+    "kind": "component",
+    "purpose": "Tiny inline trend without axes or interaction (TanStack Charts line + soft area + end dot), filling its container: md 36px for standalone ChartCard trends, sm 24px for DataTable cells. Accessible name = label + spoken first → last summary (\"₹38L to ₹53L, up 39%\").",
+    "useWhen": [
+      "A compact trend in a standalone ChartCard or a DataTable cell; never inside KpiStrip",
+      "A trend column in a DataTable (size=\"sm\")"
+    ],
+    "avoidWhen": [
+      "Anyone needs values, axes or tooltips → LineChart in a ChartCard",
+      "KPI numbers without a trend → KpiStrip alone",
+      "Progress toward a limit → Meter"
+    ],
+    "props": "data: (number|null)[] (oldest → newest); label: string; valueFormat?: \"money\"|\"number\"|\"percent\"; tone?: \"brand\"|\"success\"|\"danger\"|\"neutral\"; size?: \"sm\"|\"md\"; currency?; maskValues?: boolean (experimental: spoken summary becomes \"values hidden\")",
+    "example": "<Sparkline data={months.map((m) => m.revenue)} label=\"Revenue, last 12 months\" valueFormat=\"money\" />",
+    "synonyms": ["sparkline", "spark line", "mini chart", "micro chart", "inline trend", "trend", "kpi trend", "tiny graph"],
+    "related": ["KpiStrip", "DataTable", "LineChart"]
+  },
+  {
+    "name": "Charts",
+    "kind": "guideline",
+    "purpose": "How to show data: pick the form first (time → AreaChart/LineChart, categories → BarChart, a ranked list whose rows drill → BarList, share of one total → DonutChart, inline trend → Sparkline, ≤ 3 numbers → KpiStrip, exact values → DataTable); one chart per ChartCard; never a dual axis; colours come from --pt-color-chart-1..8 in fixed order (colour follows the series, never its rank; > 8 series → fold to Other or split); ordered buckets use colorScheme=\"ordinal\"; status colours are not series colours; money via valueFormat=\"money\" (never pre-formatted strings). Charts are closed components: no raw chart options, colours or fonts.",
+    "useWhen": ["Choosing whether and which chart to use on a report or dashboard"],
+    "avoidWhen": ["Importing a chart library directly (recharts, chart.js, @tanstack/charts) in product code → the @paryatech/ui chart components"],
+    "props": "—",
+    "example": "<DashboardPageTemplate main={<ChartCard title=\"Revenue vs cost\"><AreaChart data={series} valueFormat=\"money\" /></ChartCard>} />",
+    "synonyms": ["chart", "charts", "graph", "data visualization", "dataviz", "analytics", "report", "reports", "dashboard", "visualise"],
+    "related": ["ChartCard", "AreaChart", "LineChart", "BarChart", "BarList", "DonutChart", "Sparkline", "KpiStrip"]
+  }
+]

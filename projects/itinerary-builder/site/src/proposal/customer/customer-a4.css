@@ -1,0 +1,313 @@
+@media print {
+  @page cx-a4 {
+    size: A4;
+    margin: 0;
+    background: var(--cx-print-paper);
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      margin-top: -9mm;
+      padding-right: 14mm;
+      vertical-align: top;
+      font: 9pt system-ui;
+    }
+  }
+  @page cx-a4:first { @bottom-right { content: none; } }
+  html:has(.cx-itinerary) { page: cx-a4; print-color-adjust: exact; }
+  html:has(.cx-itinerary) :is(body,#root,.ps-version-workspace,.cx-public,.pl-shared,.customer-preview-full,.customer-preview-canvas,.customer-preview-canvas__frame) {
+    margin: 0; padding: 0; min-height: 0; max-width: none; width: auto; overflow: visible;
+    border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  }
+  /* Paged media paints the paper to the edge. Clone the safe inset on each fragment. */
+  .cx-itinerary,.cx-itinerary[data-has-customer-chrome] {
+    box-decoration-break: clone;
+    padding: 12mm 14mm 15mm;
+    background: transparent;
+  }
+  .cx-itinerary { --cx-section-gap: var(--pt-space-8); container: none; isolation: auto; color-scheme: light; font-size: 10pt; line-height: 1.33; }
+  html:has(.cx-itinerary) :is(.customer-preview-full > header,.customer-preview-canvas__toolbar,.customer-photo-viewer__image,[role="dialog"]),
+  .cx-itinerary :is(.cx-screen,[data-kind="video"],.cx-rail-dots,.cx-bali-rail-end,.cx-more,.cx-cover-whatsapp) { display: none !important; }
+  .cx-itinerary .cx-paper { display: block; }
+  .cx-bound { width: 100%; max-width: none; padding-inline: 0; }
+  .cx-facts[data-cover-dates] [data-dates] { display: block; }
+  .cx-itinerary :is(h1,h2,h3,h4,summary) { break-after: avoid; }
+  .cx-itinerary .cx-day-opening { display: block; break-inside: avoid; }
+  .cx-itinerary :is(figure,img,.cx-entry,.cx-price,.cx-planner,.cx-day-header,details,.cx-print-planner) { break-inside: avoid; }
+  .cx-itinerary p { orphans: 3; widows: 3; }
+  .cx-itinerary details::details-content { content-visibility: visible; }
+  .cx-itinerary a { text-decoration: none; color: inherit; }
+  .cx-cover { --cx-logo-height: calc(2 * var(--pt-space-12)); }
+  .cx-stops { overflow: visible; grid-auto-flow: row; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2mm; }
+  .cx-stops a { min-height: 0; }
+  .cx-stops .cx-stop-photo { width: auto; }
+  .cx-places { break-inside: avoid; }
+  [data-customer-template="heritage-atlas"] .cx-stops { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .cx-cover,.cx-print-contents { break-inside: avoid; }
+  .cx-print-contents { padding-block: 3mm; }
+  .cx-print-contents h2 { margin-block-end: var(--cx-heading-gap); }
+  .cx-print-contents li { padding-block: 1.3mm; break-inside: avoid; }
+  .cx-itinerary .cx-day[data-filtered] { display: grid; }
+  .cx-itinerary :is(.cx-day-header,.cx-ledger-intro,.cx-entry-groups h4) { break-after: avoid; }
+  .cx-itinerary :is(.cx-day-strip,.cx-extra-grid,.cx-chapter-rail,.cx-ledger-count) { break-inside: avoid; }
+  .cx-itinerary :is(.cx-guide-day,.cx-ledger-row,.cx-chapter) { border-block-start: 0; }
+  .cx-itinerary .cx-day-header h3 { font-size: 16pt; }
+  .cx-itinerary .cx-entry { border-block-start: 0; padding-block: 1.5mm; }
+  .cx-itinerary .cx-entry p,.cx-itinerary .cx-meta,.cx-itinerary .cx-weather,.cx-itinerary .cx-entry-time { font-size: 9pt; }
+  .cx-itinerary .cx-weather-chip { min-height: 0; padding-block: 1mm; }
+  .cx-print-extras { margin-block-start: 1mm; }
+  .cx-print-extras p { color: var(--cx-muted); font-size: 8pt; margin-block-start: 1mm; }
+  .cx-closing-sections {
+    display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+    column-gap: 5mm; row-gap: 3mm; align-items: start; padding-block-start: 4mm;
+    break-inside: avoid;
+  }
+  .cx-checkout,.cx-closing { display: contents; }
+  .cx-price { grid-column: 1; padding: 3mm; }
+  .cx-price-lines > div { padding-block: 1mm; }
+  .cx-terms { grid-column: 2; grid-row: 1/3; }
+  .cx-terms details { border-block-start: 0; }
+  .cx-terms-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+  .cx-terms summary,.cx-credits summary { min-height: 0; padding-block: 2mm; }
+  .cx-terms summary svg,.cx-credits summary::after { display: none; }
+  .cx-terms :is(p, .cx-terms-items) { padding-block-end: 2mm; }
+  .cx-planner { padding: 3mm; gap: 2mm; }
+  .cx-planner-identity { gap: 2mm; }
+  .cx-planner-avatar { width: 7mm; height: 7mm; }
+  .cx-planner-contact { gap: 1mm; }
+  .cx-itinerary .cx-quiet-contact.cx-paper { display: flex; flex-wrap: wrap; gap: 0 2mm; font-size: 8pt; }
+  .cx-print-planner {
+    display: grid; grid-template-columns: minmax(0,1fr) auto auto;
+    gap: 3mm; align-items: center;
+  }
+  .cx-print-logo { --cx-logo-height: var(--pt-space-14); }
+  .cx-qr { display: block; width: 17mm; height: 17mm; }
+  .cx-itinerary .cx-print-online { display: grid; justify-items: center; gap: 1mm; font-size: 8pt; text-align: center; }
+  .cx-print-signoff { grid-column: 1/-1; margin-block-start: 3mm; break-before: avoid; break-inside: avoid; }
+  .cx-print-climate { margin-block: 1mm; color: var(--cx-muted); font-size: 7pt; }
+  .cx-print-credits { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1mm 4mm; font-size: 7pt; line-height: 1.2; break-inside: avoid; }
+  .cx-print-credits p { grid-column: 1/-1; }
+  .cx-print-credits li { break-inside: avoid; }
+  .cx-guests-viewport { overflow: visible; }
+  .cx-guests-track { animation: none; justify-content: space-between; width: 100%; }
+  .cx-guests-track li { flex: 1 1 0; }
+  .cx-guests-track li:nth-child(n+7) { display: none; }
+  .cx-guests-track .cx-picture { width: 100%; height: 32mm; }
+
+  .cx-guide-cover { gap: 4mm; padding-block: 3mm; }
+  .cx-guide-cover:has(.cx-guide-gallery) { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .cx-guide-cover h1 { font-size: 27pt; }
+  .cx-guide-cover-image .cx-picture { height: 112mm; aspect-ratio: auto; }
+  .cx-guide-title { gap: 3mm; }
+  .cx-guide-title .cx-facts { gap: 3mm; }
+  .cx-guide-title .cx-lede { line-height: 1.4; }
+  .cx-guide-heading :is(.cx-logo,.cx-wordmark) { margin-block-end: 1mm; }
+  .cx-mini-price { min-height: auto; }
+  .cx-guide-contents {
+    display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); column-gap: 6mm;
+    break-inside: avoid; padding-block: 2mm;
+  }
+  .cx-guide-contents > :only-child { grid-column: 1/-1; }
+  .cx-guide-contents :is(.cx-places,.cx-print-contents) { padding-block: 0; }
+  .cx-guide-contents .cx-print-contents li { padding-block: .7mm; }
+  .cx-guide-contents .cx-stops { grid-template-columns: repeat(auto-fit,minmax(29mm,1fr)); max-inline-size: none; }
+  .cx-guide-contents .cx-places { padding-inline: 0; }
+  .cx-guide-itinerary { padding-block-start: 1mm; }
+  .cx-guide-days { display: block; }
+  .cx-guide-days > :not(:last-child) { margin-block-end: 3mm; }
+  .cx-guide-itinerary .cx-day-opening { break-inside: auto; }
+  .cx-guide-itinerary .cx-day-opening .cx-day-lead .cx-picture { height: 44mm; }
+  .cx-guide-day,.cx-itinerary .cx-guide-day[data-filtered] { display: block; padding-block: calc(4mm + 1px) 4mm; }
+  .cx-guide-day > :not(:last-child) { margin-block-end: 2mm; }
+  .cx-guide-day-content { grid-template-columns: 65mm minmax(0,1fr); gap: 3mm; }
+  .cx-guide-day-content:not(:has(.cx-guide-day-photos)) { grid-template-columns: 1fr; }
+  .cx-guide-day .cx-day-lead .cx-picture { height: 69mm; aspect-ratio: auto; }
+  .cx-guide-day .cx-day-strip,.cx-bali-card .cx-day-strip { display: none; }
+
+  .cx-heritage-cover { gap: 7mm; align-items: center; padding-block: 5mm; }
+  .cx-heritage-cover:has(.cx-heritage-cover-image) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cx-heritage-title { justify-items: start; text-align: start; }
+  .cx-heritage-title h1 { font-size: 38pt; }
+  .cx-heritage-early { display: none; }
+  .cx-heritage-cover + .cx-places { margin-inline: -14mm; padding-inline: 14mm; }
+  .cx-heritage-cover-image { width: 100%; }
+  .cx-heritage-cover-image .cx-picture { height: 152mm; aspect-ratio: auto; }
+  .cx-ledger { break-before: page; padding-block-start: 0; }
+  .cx-ledger-row { grid-template-columns: 20mm minmax(0,1fr) 56mm; gap: 4mm; min-block-size: 76mm; padding-block: calc(3mm + 1px) 3mm; }
+  .cx-ledger-row .cx-entry { grid-template-columns: 16mm minmax(0,1fr); padding-block: 0.7mm; }
+  .cx-ledger-row .cx-entry-time { padding-block-start: 0; }
+  .cx-ledger-count { display: grid; grid-row: auto; align-content: start; }
+  .cx-ledger-story,.cx-ledger-media { display: grid; align-content: start; min-width: 0; gap: 2mm; }
+  .cx-ledger-story > *,.cx-ledger-media > * { grid-column: auto; gap: 2mm; }
+  .cx-ledger-photos .cx-day-lead .cx-picture { height: 58mm; aspect-ratio: auto; }
+  .cx-ledger-media .cx-print-extras p { font-size: 7pt; }
+
+  .cx-rajasthan-cover { grid-template-columns: 7fr 5fr; gap: 4mm; padding-block: 4mm; }
+  .cx-rajasthan-title,.cx-rajasthan-cover .cx-triptych { grid-column: 1/-1; }
+  .cx-rajasthan-cover h1 { font-size: 42pt; max-width: 17ch; }
+  .cx-rajasthan-cover h1 span { display: inline; }
+  .cx-rajasthan-cover .cx-mobile-dates { display: none; }
+  .cx-rajasthan-lede { grid-column: 1; grid-row: 2; }
+  .cx-rajasthan-facts { grid-column: 2; grid-row: 2; order: 0; }
+  .cx-rajasthan-cover .cx-triptych { height: 122mm; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2,minmax(0,1fr)); }
+  .cx-triptych figure { min-height: 0; }
+  .cx-triptych figure:first-child { grid-column: 1; grid-row: span 2; }
+  .cx-triptych[data-photo-count="1"] figure:first-child { grid-column: 1/-1; }
+  .cx-rajasthan-cover .cx-triptych .cx-picture { height: 100%; aspect-ratio: auto; }
+  [data-customer-template="journey-rajasthan"] .cx-places { padding-inline: 4mm; }
+  [data-customer-template="journey-rajasthan"] .cx-stops {
+    --cx-print-stop-photo-height: 37mm;
+    --cx-print-stop-gap: 2mm;
+    grid-template-columns: repeat(6,minmax(0,1fr)); grid-auto-flow: row;
+    overflow: visible; gap: var(--cx-print-stop-gap);
+  }
+  [data-customer-template="journey-rajasthan"] .cx-stops:has(li:not(:has(.cx-stop-photo))) { --cx-print-stop-photo-height: 0mm; }
+  [data-customer-template="journey-rajasthan"] .cx-stop-photo { display: block; width: 100%; height: var(--cx-print-stop-photo-height); }
+  [data-customer-template="journey-rajasthan"] .cx-stops:has(li:not(:has(.cx-stop-photo))) .cx-stop-photo { display: none; }
+  [data-customer-template="journey-rajasthan"] .cx-stops a { min-height: 0; gap: var(--cx-print-stop-gap); }
+  [data-customer-template="journey-rajasthan"] .cx-stops li:not(:last-child, :nth-child(6n))::before {
+    content: "";
+    inset-block-start: calc(var(--cx-print-stop-photo-height) + var(--cx-print-stop-gap) + var(--pt-space-3));
+    inset-inline-end: calc(-1 * (var(--cx-print-stop-gap) + var(--pt-space-4)));
+  }
+  [data-customer-template="journey-rajasthan"] .cx-stops li:nth-child(6n)::before { content: none; }
+  [data-customer-template="journey-rajasthan"] .cx-stops:has(li:not(:has(.cx-stop-photo))) li::before { inset-block-start: var(--pt-space-3); }
+  .cx-chapter { grid-template-columns: 25mm minmax(0,1fr) 48mm; gap: 4mm; min-block-size: 109mm; padding-block: calc(4mm + 1px) 4mm; align-content: start; }
+  .cx-chapter:not(:has(.cx-chapter-photo)) { min-block-size: auto; }
+  .cx-chapter:not(:has(.cx-chapter-photo)) .cx-chapter-story { grid-column: 2/-1; }
+  .cx-rajasthan-days > .cx-chapter:last-child:not(:has(.cx-chapter-photo)) { break-inside: avoid; padding-block-end: 2mm; }
+  .cx-chapter:not(:has(.cx-chapter-photo)) .cx-entry { padding-block: 0.7mm; }
+  .cx-chapter-strip:empty { display: none; }
+  .cx-chapter-rail { position: relative; }
+  .cx-chapter-rail .cx-day-meta > span { display: block; }
+  .cx-chapter-story { display: grid; gap: 2mm; }
+  .cx-chapter-entries { order: 0; }
+  .cx-chapter-photo .cx-day-lead .cx-picture { height: 61mm; aspect-ratio: auto; }
+  .cx-chapter:not(:has(.cx-chapter-strip .cx-picture)) .cx-chapter-photo .cx-day-lead .cx-picture { height: var(--cx-print-chapter-image, 110mm); }
+  .cx-chapter-strip { grid-column: 2/-1; gap: 2mm; }
+  .cx-chapter-strip .cx-day-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .cx-chapter-strip .cx-day-strip .cx-picture { aspect-ratio: 4/3; }
+  .cx-rajasthan-days > .cx-chapter:last-child:has(.cx-chapter-photo) {
+    --cx-print-chapter-image: 138mm;
+    grid-template-columns: 25mm minmax(0,1fr) 70mm; min-block-size: 0;
+  }
+
+  .cx-bali-cover { min-height: 100mm; }
+  [data-customer-template="journey-bali"]:not(:has(.cx-guests)) .cx-bali-cover[data-photo] { min-height: 145mm; }
+  .cx-bali-cover-copy { padding: 8mm; }
+  .cx-bali-cover-copy h1 { font-size: 32pt; max-width: 22ch; }
+  .cx-bali-cover-bottom { display: flex; align-items: center; }
+  .cx-bali-flow { display: block; page: cx-a4; }
+  [data-customer-template="journey-bali"] .cx-stops { grid-template-columns: repeat(auto-fit,minmax(28mm,1fr)); gap: var(--pt-space-3); }
+  [data-customer-template="journey-bali"] .cx-stops a { grid-template-rows: 24mm auto auto auto; }
+  [data-customer-template="journey-bali"] .cx-stop-photo { display: block; width: 32mm; border-radius: var(--pt-radius-lg); }
+  .cx-bali-stop-marker { grid-row: 2; }
+  [data-customer-template="journey-bali"] .cx-stops strong { grid-row: 3; }
+  [data-customer-template="journey-bali"] .cx-stop-nights { grid-row: 4; }
+  [data-customer-template="journey-bali"] .cx-print-contents { display: none; }
+  .cx-bali-days { padding-block: 0; }
+  .cx-bali-day-grid,.cx-bali-day-grid[data-list],.cx-bali-day-grid:has(.cx-bali-rail-end) {
+    grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-columns: auto; grid-auto-flow: row;
+    height: auto; overflow: visible; gap: 3mm; align-items: stretch;
+  }
+  .cx-bali-day-grid .cx-bali-card { box-shadow: none; break-inside: avoid; }
+  .cx-bali-day-grid .cx-bali-card:nth-child(3n + 1):has(+ .cx-bali-card + .cx-bali-card) { min-block-size: 228mm; }
+  .cx-bali-day-grid .cx-bali-card:nth-child(3n + 1):not(:has(+ .cx-bali-card)):has(.cx-day-lead) {
+    display: grid; grid-column: 1/-1; grid-template-columns: 1fr 1fr;
+  }
+  .cx-bali-day-grid .cx-bali-card:nth-child(3n + 1):not(:has(+ .cx-bali-card)):has(.cx-day-lead) .cx-bali-card-image .cx-picture {
+    height: 154mm; border-start-end-radius: 0; border-end-start-radius: var(--pt-radius-xl);
+  }
+  .cx-bali-card-image .cx-day-lead .cx-picture { aspect-ratio: auto; height: 54mm; }
+  .cx-bali-card-copy { gap: 2mm; padding: 3mm; }
+  .cx-bali-card-copy .cx-day-header h3 { font-size: 12pt; }
+  .cx-bali-card-copy .cx-entry-groups { gap: 1mm; }
+  .cx-bali-card-copy .cx-entry { padding-block: 1.6mm; }
+  .cx-bali-card .cx-print-extras p { margin-block-end: 2mm; }
+}
+
+@media print {
+  @page cx-b-a4 {
+    size: A4;
+    margin: 12mm 14mm 15mm;
+    background: var(--cx-print-paper);
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      vertical-align: top;
+      padding-top: 4mm;
+      font: 9pt system-ui;
+    }
+  }
+  @page cx-b-a4:first { @bottom-right { content: none; } }
+  html:has(.cx-itinerary[data-customer-variant="B"]) { page: cx-b-a4; }
+  .cx-itinerary[data-customer-variant="B"] { padding: 0; box-decoration-break: slice; }
+  .cx-itinerary[data-customer-variant="B"] .cx-bali-flow { page: auto; }
+  .cx-itinerary[data-customer-variant="B"] .cx-bound { max-width: none; }
+  .cx-itinerary[data-customer-variant="B"] :is(.cx-b-compare-print,.cx-b-print-ready,.cx-b-print-option) { display: block; }
+  .cx-b-ready-wrap { display: none; }
+  .cx-b-print-option { margin-block: 1mm 0; }
+  .cx-b-print-ready { margin-block: 4mm 3mm; break-inside: avoid; }
+  .cx-b-print-ready a { overflow-wrap: anywhere; }
+  .cx-b-closing .cx-section { padding-block: 3mm; }
+  .cx-b-closing .cx-b-checkout { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 4mm; }
+  .cx-b-closing .cx-b-glance { display: grid; gap: 1mm; padding: 3mm; border-block-start: 1px solid var(--cx-rule); }
+  .cx-itinerary[data-customer-variant="B"] .cx-b-closing .cx-breakdown { break-before: auto; margin-block: 3mm; }
+  .cx-b-closing :is(.cx-breakdown-lede,.cx-b-payments > .cx-b-lede) { break-after: avoid; }
+  .cx-itinerary[data-customer-variant="B"] .cx-breakdown-part[data-print-continuation] { break-before: auto; }
+  .cx-itinerary[data-customer-variant="B"] .cx-breakdown-continuation { display: none; }
+  .cx-itinerary[data-customer-variant="B"] .cx-breakdown-detail { display: block; }
+  .cx-b-closing .cx-breakdown:not([data-compact-print]) .cx-breakdown-item { padding-block: 1.8mm; }
+  .cx-b-closing .cx-terms { display: block; break-inside: avoid; }
+  .cx-b-closing .cx-terms--long,
+  .cx-b-closing .cx-terms--long details { break-inside: auto; }
+  .cx-b-closing .cx-terms-grid { display: block; }
+  .cx-b-closing .cx-terms summary { padding-block: 1mm; }
+  .cx-b-closing .cx-terms :is(p, .cx-terms-items) { padding-block-end: 1mm; }
+  .cx-b-closing .cx-price :is(.cx-price-total,.cx-price-lines,.cx-b-family-totals) { margin: 0; }
+  .cx-itinerary[data-customer-variant="B"] .cx-price { gap: 1mm; padding: 3mm; }
+  .cx-itinerary[data-customer-variant="B"] .cx-price h2 { margin: 0; }
+  .cx-itinerary[data-customer-variant="B"] .cx-price-total { font-size: 23pt; }
+  .cx-itinerary[data-customer-variant="B"] .cx-price-lines > div { padding-block: 1mm; }
+  .cx-b-family-totals { padding-block-start: 2mm; }
+  .cx-b-family-totals dl > div { padding-block: .6mm; }
+  .cx-b-stay-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3mm; }
+  .cx-b-stay { break-inside: avoid; }
+  .cx-b-stay img { aspect-ratio: 3 / 2; }
+  .cx-b-stay-copy { padding: 2mm; gap: .7mm; }
+  .cx-b-closing [data-filtered] { opacity: 1; }
+  .cx-b-transport { break-inside: auto; }
+  .cx-b-moves { break-inside: auto; }
+  .cx-b-move { grid-template-columns: 1fr 1.6fr 1.4fr; padding-block: 5.2mm; gap: 2mm; break-inside: avoid; }
+  .cx-b-move-icon { width: 5mm; height: 5mm; }
+  .cx-b-move-icon svg { width: 3.5mm; height: 3.5mm; }
+  .cx-b-move-detail { padding: 0; }
+  .cx-b-payment-cards { display: block; columns: 2; column-gap: 3mm; }
+  .cx-b-payment-cards[data-payers="1"] { columns: 1; }
+  .cx-b-payment-card,.cx-b-payment-card:not([data-picked]) { display: block; padding: 3mm; break-inside: avoid; }
+  .cx-b-payment-card h3 { margin-block-end: 2mm; }
+  .cx-b-payment-steps { grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; }
+  .cx-b-payment-steps li { padding: 6mm 1.5mm 2mm 0; }
+  .cx-b-payment-steps li:not(:last-child)::before { inset: 2mm 0 auto; border: 0; border-block-start: 1px solid var(--cx-b-timeline); }
+  .cx-b-payment-steps li::after { inset-block-start: 1mm; width: 2.5mm; height: 2.5mm; border-width: 1px; }
+  .cx-b-payment-steps p,.cx-b-payment-total p,.cx-b-payment-foot { font-size: 9pt; }
+  .cx-b-payment-label { display: flex; flex-direction: column; }
+  .cx-b-payment-total { padding-block-start: 2mm; }
+  .cx-b-compare-print { break-inside: avoid; margin-block: 4mm 0; }
+  .cx-b-compare-print table { font-size: 10pt; table-layout: fixed; }
+  .cx-b-compare-print :is(th,td) { min-width: 0; padding: 1.2mm 1.5mm; }
+  .cx-b-compare-print th small { font-size: 8pt; }
+  .cx-b-compare-print tr[data-money] td { font-size: 10pt; }
+  .cx-b-compare-print .cx-b-compare-scroll { overflow: visible; }
+  [data-customer-template="heritage-atlas"] .cx-b-compare-print :is(th,td) { padding-block: .9mm; }
+  [data-customer-template="journey-rajasthan"] .cx-b-compare-print :is(table,tr[data-money] td) { font-size: 9pt; line-height: 1.25; }
+  [data-customer-template="journey-rajasthan"] .cx-b-compare-print :is(th,td) { padding-block: .8mm; }
+
+  .cx-itinerary[data-customer-variant="B"] .cx-b-stays { break-inside: avoid; }
+  .cx-bali-day-grid:has(> .cx-b-print-postcards) { display: block; }
+  .cx-b-print-postcards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3mm; break-inside: avoid; }
+  .cx-b-print-postcards + .cx-b-print-postcards { margin-block-start: 3mm; }
+  .cx-itinerary[data-customer-variant="B"] .cx-b-print-postcards > .cx-bali-card { display: block; min-block-size: 0; }
+  .cx-itinerary[data-customer-variant="B"] .cx-b-print-postcards .cx-bali-card-image .cx-day-lead .cx-picture { height: 122mm; }
+  .cx-b-print-postcards:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cx-b-print-postcards:has(> :only-child) { grid-template-columns: minmax(0,1fr); }
+  .cx-itinerary[data-customer-variant="B"] .cx-b-print-postcards .cx-bali-card:only-child:has(.cx-day-lead) { display: grid; grid-template-columns: 1fr 1fr; }
+  .cx-itinerary[data-customer-variant="B"] .cx-b-print-postcards .cx-bali-card:only-child .cx-bali-card-image .cx-day-lead .cx-picture { height: 44mm; }
+}

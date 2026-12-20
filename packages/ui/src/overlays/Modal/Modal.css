@@ -1,0 +1,150 @@
+/* Modal — token-sized centered dialog with overlay shadow and scrim. */
+
+.pt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--pt-z-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--pt-space-6) var(--pt-space-4);
+  overflow-y: auto;
+  background: var(--pt-color-bg-scrim);
+}
+
+.pt-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(var(--pt-size-modal-md), 100%);
+  max-height: calc(100vh - 2 * var(--pt-space-6));
+  max-height: calc(100dvh - 2 * var(--pt-space-6));
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-overlay);
+  color: var(--pt-color-text-primary);
+  outline: none;
+}
+
+.pt-modal--sm { width: min(var(--pt-size-modal-sm), 100%); }
+.pt-modal--form {
+  width: min(var(--pt-size-modal-form), 100%);
+  max-height: min(var(--pt-size-modal-form-max-height), calc(100dvh - 2 * var(--pt-space-6)));
+}
+.pt-modal--lg { width: min(var(--pt-size-modal-lg), 100%); }
+
+/* Optional title control stays outside the h2, preserving the dialog's accessible name. */
+.pt-modal__title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.pt-modal__title-action {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* Sectioned (nav) modals: FormSections are full-bleed and draw their own padding/rules. */
+.pt-modal--sectioned .pt-modal__body {
+  padding: 0;
+}
+
+/* ---------- section jump nav ---------- */
+.pt-modal__nav {
+  display: flex;
+  flex: none;
+  gap: 0 var(--pt-space-5);
+  padding: 0 var(--pt-space-5);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-surface);
+  scrollbar-width: none;
+}
+
+.pt-modal__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pt-modal__nav-link {
+  position: relative;
+  flex: none;
+  min-height: var(--pt-size-control-lg);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+/* 2px active underline sitting on the nav hairline */
+.pt-modal__nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: transparent;
+  content: "";
+}
+
+.pt-modal__nav-link:hover,
+.pt-modal__nav-link[aria-current="true"] {
+  color: var(--pt-color-action-accent-text);
+}
+
+.pt-modal__nav-link[aria-current="true"]::after {
+  background: var(--pt-color-action-accent);
+}
+
+.pt-modal__nav-link:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+  border-radius: var(--pt-radius-xs);
+}
+
+/* ---------- motion ---------- */
+.pt-modal-overlay[data-state="open"] {
+  animation: pt-overlay-fade-in var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-modal-overlay[data-state="closed"] {
+  animation: pt-overlay-fade-out var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-modal[data-state="open"] {
+  animation: pt-overlay-zoom-in var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-modal[data-state="closed"] {
+  animation: pt-overlay-zoom-out var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-modal-overlay[data-state],
+  .pt-modal[data-state] {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pt-modal-overlay {
+    padding: var(--pt-space-3);
+  }
+
+  .pt-modal,
+  .pt-modal--form {
+    max-height: calc(100dvh - 2 * var(--pt-space-3));
+  }
+
+  .pt-modal__nav {
+    padding-inline: var(--pt-space-4);
+  }
+}

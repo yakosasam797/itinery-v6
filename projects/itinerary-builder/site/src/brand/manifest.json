@@ -1,0 +1,355 @@
+{
+  "name": "Paryatech logo library",
+  "variants": [
+    {
+      "id": "teal",
+      "name": "Teal",
+      "color": "#115553",
+      "background": "light",
+      "usage": "Our teal logo for white and light backgrounds.",
+      "source": "paryatech logog.zip / Group 42",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-teal.svg",
+          "bytes": 10164,
+          "sha256": "e8fa08894040db53d5aa4b6f797664bc1aa26ad72d9cf1d55371d6902e08f888",
+          "width": 1193,
+          "height": 259
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-teal.png",
+          "bytes": 42913,
+          "sha256": "470c669fe4189be4457dcfcac0066102bdc2997b3e49ffd6ca69339c1b2db074",
+          "width": 2385,
+          "height": 517
+        }
+      },
+      "group": "horizontal",
+      "width": 1193,
+      "height": 259,
+      "transparent": true
+    },
+    {
+      "id": "black",
+      "name": "Black",
+      "color": "#000000",
+      "background": "light",
+      "usage": "A single-color option for monochrome documents and printing.",
+      "source": "paryatech logog.zip / Group 40",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-black.svg",
+          "bytes": 10128,
+          "sha256": "e5078ca2f420074cdddc6d3b8101ac5ca200ff856bc40212ffe756ce77cd6bff",
+          "width": 1193,
+          "height": 259
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-black.png",
+          "bytes": 33447,
+          "sha256": "009b1f37d86d4446b151650497ad1e85e4290190a7a5c2f6fbd7d78ee3c763ee",
+          "width": 2385,
+          "height": 517
+        }
+      },
+      "group": "horizontal",
+      "width": 1193,
+      "height": 259,
+      "transparent": true
+    },
+    {
+      "id": "white",
+      "name": "White",
+      "color": "#FFFFFF",
+      "background": "dark",
+      "usage": "A reversed logo for dark backgrounds and photography with a clear, dark area.",
+      "source": "paryatech logog.zip / Group 39",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-white.svg",
+          "bytes": 10114,
+          "sha256": "5070f8b7ecff888619a7f650b59e76b653ee639c5fecbb2bb5597c07cb0aa099",
+          "width": 1193,
+          "height": 259
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-white.png",
+          "bytes": 34463,
+          "sha256": "648949b8866d901332ffffbaf03c221a2a6aafda76eabe682ae272122af0bf30",
+          "width": 2385,
+          "height": 517
+        }
+      },
+      "group": "horizontal",
+      "width": 1193,
+      "height": 259,
+      "transparent": true
+    },
+    {
+      "id": "pink",
+      "name": "Pale pink",
+      "color": "#F8DEE8",
+      "background": "dark",
+      "usage": "An alternative color treatment for dark brand surfaces.",
+      "source": "paryatech logog.zip / Group 41",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-pink.svg",
+          "bytes": 10153,
+          "sha256": "0734e0b10767a24f7ad2722957f11baa316abbb5657707506cc0ff23101f1069",
+          "width": 1193,
+          "height": 259
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-pink.png",
+          "bytes": 44157,
+          "sha256": "001c0ab8e8f029c0d73d04a782ffd63c81b6022a1c8db62b0aa3b0058d67ab8d",
+          "width": 2385,
+          "height": 517
+        }
+      },
+      "group": "horizontal",
+      "width": 1193,
+      "height": 259,
+      "transparent": true
+    },
+    {
+      "id": "paryatech-logo-stacked-black",
+      "name": "Stacked \u00b7 Black",
+      "color": "#000000",
+      "background": "light",
+      "usage": "For centered layouts and taller spaces. Keep the symbol and wordmark together.",
+      "group": "stacked",
+      "width": 1200,
+      "height": 700,
+      "transparent": true,
+      "source": "C/21.svg, B/21.png",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-stacked-black.svg",
+          "bytes": 10261,
+          "sha256": "7b6d45c932ddae8573f8ba6e6b9041e3ee5a60f7b9ca7c874d14c6d51a31c9c6"
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-stacked-black.png",
+          "bytes": 17786,
+          "sha256": "b1beb3172691f1e3f01c6d221647ded2d649862baa10776f35f2db6324a8fb2d"
+        }
+      }
+    },
+    {
+      "id": "paryatech-logo-stacked-white",
+      "name": "Stacked \u00b7 White",
+      "color": "#FFFFFF",
+      "background": "dark",
+      "usage": "For centered layouts and taller spaces. Keep the symbol and wordmark together.",
+      "group": "stacked",
+      "width": 1200,
+      "height": 700,
+      "transparent": true,
+      "source": "C/22.svg, B/22.png",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-stacked-white.svg",
+          "bytes": 10261,
+          "sha256": "8db6b9c4ae8f0a2613f4e2bf9a0c78b79cf351a002898487285a030fbdf59a8f"
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-stacked-white.png",
+          "bytes": 18853,
+          "sha256": "6033f0402a9e5f07fc951b9747f0275e20f95c5012edc8a99155bcdad7c9800a"
+        }
+      }
+    },
+    {
+      "id": "paryatech-logo-stacked-deep-teal",
+      "name": "Stacked \u00b7 Deep teal",
+      "color": "#154442",
+      "background": "light",
+      "usage": "For centered layouts and taller spaces. The supplied stacked teal uses #154442.",
+      "group": "stacked",
+      "width": 1200,
+      "height": 700,
+      "transparent": true,
+      "source": "C/23.svg, B/23.png",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-stacked-deep-teal.svg",
+          "bytes": 10292,
+          "sha256": "f7ce99318de5303989b6b31dff781846809db51dc7e5ea52b6c102bd07b9a199"
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-stacked-deep-teal.png",
+          "bytes": 24464,
+          "sha256": "d55a3fa8967579ef584c122f892b58e3768db226567ba23c7c6fdc46eeea1486"
+        }
+      }
+    },
+    {
+      "id": "paryatech-logo-stacked-pink",
+      "name": "Stacked \u00b7 Pale pink",
+      "color": "#F8DEE8",
+      "background": "dark",
+      "usage": "For centered layouts and taller spaces. Keep the symbol and wordmark together.",
+      "group": "stacked",
+      "width": 1200,
+      "height": 700,
+      "transparent": true,
+      "source": "C/24.svg, B/24.png",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-logo-stacked-pink.svg",
+          "bytes": 10297,
+          "sha256": "4f1a31b34e8e55e6a43f60ba2875546fd4fa64a30b1b9c87c50a78f4b8229321"
+        },
+        "png": {
+          "path": "brand/png/paryatech-logo-stacked-pink.png",
+          "bytes": 23815,
+          "sha256": "a69f8af3ad81e4182cee9b921d12098f9ba2226aa70aa8e2e28c7b710ab594e4"
+        }
+      }
+    },
+    {
+      "id": "paryatech-symbol-black",
+      "name": "Symbol \u00b7 Black",
+      "color": "#000000",
+      "background": "light",
+      "usage": "Use the supplied symbol where the Paryatech brand is already clear. Original transparent PNG; SVG was not supplied.",
+      "group": "symbol",
+      "width": 840,
+      "height": 840,
+      "transparent": true,
+      "source": "A/17.png",
+      "files": {
+        "png": {
+          "path": "brand/png/paryatech-symbol-black.png",
+          "bytes": 14544,
+          "sha256": "8a2ffaa6d336f24e112216510dff03d564efdc0508b889ad2444a08dddeaf735"
+        }
+      }
+    },
+    {
+      "id": "paryatech-symbol-white",
+      "name": "Symbol \u00b7 White",
+      "color": "#FFFFFF",
+      "background": "dark",
+      "usage": "Use the supplied symbol where the Paryatech brand is already clear. Original transparent PNG; SVG was not supplied.",
+      "group": "symbol",
+      "width": 840,
+      "height": 840,
+      "transparent": true,
+      "source": "A/18.png",
+      "files": {
+        "png": {
+          "path": "brand/png/paryatech-symbol-white.png",
+          "bytes": 15665,
+          "sha256": "1ac9174e32a4aff405f713a2e893e8b6aa6df9cae4bdba42fab9517e6ad70289"
+        }
+      }
+    },
+    {
+      "id": "paryatech-symbol-teal",
+      "name": "Symbol \u00b7 Teal",
+      "color": "#115553",
+      "background": "light",
+      "usage": "Use the supplied symbol where the Paryatech brand is already clear. Original transparent PNG; SVG was not supplied.",
+      "group": "symbol",
+      "width": 840,
+      "height": 840,
+      "transparent": true,
+      "source": "A/19.png",
+      "files": {
+        "png": {
+          "path": "brand/png/paryatech-symbol-teal.png",
+          "bytes": 19545,
+          "sha256": "6a7a2fbd7c646036260776f167845396a695aeb75305c6b40a9eb9e44c363ec4"
+        }
+      }
+    },
+    {
+      "id": "paryatech-symbol-pink",
+      "name": "Symbol \u00b7 Pale pink",
+      "color": "#F8DEE8",
+      "background": "dark",
+      "usage": "Use the supplied symbol where the Paryatech brand is already clear. Original transparent PNG; SVG was not supplied.",
+      "group": "symbol",
+      "width": 840,
+      "height": 840,
+      "transparent": true,
+      "source": "A/20.png",
+      "files": {
+        "png": {
+          "path": "brand/png/paryatech-symbol-pink.png",
+          "bytes": 19761,
+          "sha256": "e32dbfb1af5b7c4487cf757e7aa1f2258628887a4e67b2fcb2deeb0102192eef"
+        }
+      }
+    },
+    {
+      "id": "paryatech-app-tile-teal-on-pink",
+      "name": "App tile \u00b7 Teal on pink",
+      "color": "#115553",
+      "background": "light",
+      "usage": "Teal symbol on the supplied pale-pink background. Preserve the square artwork.",
+      "group": "tile",
+      "width": 387,
+      "height": 387,
+      "transparent": false,
+      "source": "A/Frame 2147224932.svg",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-app-tile-teal-on-pink.svg",
+          "bytes": 1871,
+          "sha256": "c7ff4f6176c2572536c681dfa9d2e3788ab85a6446f7159ac2a9f8ca41c1950d"
+        }
+      }
+    },
+    {
+      "id": "paryatech-app-tile-white-on-teal",
+      "name": "App tile \u00b7 White on teal",
+      "color": "#FFFFFF",
+      "background": "light",
+      "usage": "White symbol on the supplied teal background. Preserve the square artwork.",
+      "group": "tile",
+      "width": 387,
+      "height": 387,
+      "transparent": false,
+      "source": "A/Frame 2147224948.svg",
+      "files": {
+        "svg": {
+          "path": "brand/svg/paryatech-app-tile-white-on-teal.svg",
+          "bytes": 1867,
+          "sha256": "0470bf92cb19d67711ee7cb589e6c67c78e4839530fe08a6b137d25121049711"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "horizontal",
+      "name": "Horizontal logo",
+      "description": "The familiar symbol and wordmark for wide spaces."
+    },
+    {
+      "id": "stacked",
+      "name": "Stacked logo",
+      "description": "The symbol above the wordmark for centered layouts and taller spaces."
+    },
+    {
+      "id": "symbol",
+      "name": "Standalone symbol",
+      "description": "The supplied symbol-only exports, in transparent PNG."
+    },
+    {
+      "id": "tile",
+      "name": "App tiles",
+      "description": "Square artwork with its supplied background, in SVG."
+    }
+  ],
+  "paper": {
+    "fileId": "01M5KKMF33S23DNN84NAWWBTJR",
+    "pageId": "p-2-0",
+    "artboardId": "255C-0",
+    "url": "https://app.paper.design/file/01M5KKMF33S23DNN84NAWWBTJR/p-2-0"
+  }
+}

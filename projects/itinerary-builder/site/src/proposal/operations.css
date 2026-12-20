@@ -1,0 +1,277 @@
+/* H adds operational regions while retaining G's shell, typography and day rows. */
+.ph-tabs {
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.ph-tabs button {
+  white-space: nowrap;
+}
+.ph-tabs > button[aria-current="page"] {
+  color: var(--pt-color-text-selected);
+  background: var(--pt-color-bg-selected);
+  border-bottom-color: var(--pt-color-action-accent);
+}
+.ph-record-section {
+  padding: var(--pt-space-6);
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+.ph-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--pt-space-4);
+  margin-bottom: var(--pt-space-5);
+}
+.ph-section-heading h2,
+.ph-section-heading h3 {
+  margin: 0 0 var(--pt-space-2);
+}
+.ph-section-heading p,
+.ph-muted,
+.ph-record-section small {
+  color: var(--pt-color-text-muted);
+}
+.ph-section-heading p {
+  margin: 0;
+}
+.ph-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: var(--pt-space-8);
+  margin-bottom: var(--pt-space-8);
+}
+.ph-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pt-space-5);
+  margin: 0 0 var(--pt-space-6);
+}
+.ph-facts dt {
+  color: var(--pt-color-text-muted);
+  margin-bottom: var(--pt-space-2);
+}
+.ph-facts dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ph-next {
+  background: var(--pt-color-bg-muted);
+  padding: var(--pt-space-5);
+  border-radius: var(--pt-radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--pt-space-3);
+}
+.ph-next h3,
+.ph-next p {
+  margin: 0;
+}
+.ph-next ul {
+  padding-left: var(--pt-space-4);
+  margin: 0;
+}
+.ph-next li {
+  margin-bottom: var(--pt-space-2);
+}
+.ph-inline-actions {
+  display: flex;
+  gap: var(--pt-space-2);
+  flex-wrap: wrap;
+  margin-block: var(--pt-space-4);
+}
+.ph-version-list article {
+  padding-block: var(--pt-space-4);
+  border-bottom: 1px solid var(--pt-color-border-default);
+  display: flex;
+  gap: var(--pt-space-5);
+  justify-content: space-between;
+  align-items: center;
+}
+.ph-version-list small {
+  display: block;
+  margin-top: var(--pt-space-2);
+}
+.ph-version-list p {
+  margin-block: var(--pt-space-2);
+}
+.ph-cost-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--pt-color-border-default);
+  padding-block: var(--pt-space-5);
+  gap: var(--pt-space-4);
+  margin-bottom: var(--pt-space-5);
+}
+.ph-cost-summary span,
+.ph-cost-summary strong {
+  display: block;
+}
+.ph-cost-summary span {
+  color: var(--pt-color-text-muted);
+  margin-bottom: var(--pt-space-2);
+}
+.ph-cost-summary strong {
+  font-variant-numeric: tabular-nums;
+}
+.ph-cost-group {
+  margin-bottom: var(--pt-space-6);
+}
+.ph-cost-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--pt-space-4);
+  align-items: center;
+  padding-block: var(--pt-space-3);
+  border-bottom: 1px solid var(--pt-color-border-default);
+}
+.ph-cost-row small {
+  display: block;
+  margin-top: var(--pt-space-1);
+}
+.ph-settings-form,
+.ph-note-form {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-4);
+}
+.ph-room {
+  border-block-start: 1px solid var(--pt-color-border-default);
+  padding-block: var(--pt-space-4);
+}
+.ph-room > .pd-field-grid {
+  margin-block: var(--pt-space-3);
+}
+.ph-check {
+  display: flex;
+  align-items: start;
+  gap: var(--pt-space-3);
+  margin-block: var(--pt-space-5);
+}
+.ph-check input {
+  margin-top: var(--pt-space-1);
+}
+.ph-warning {
+  color: var(--pt-color-text-primary);
+  background: var(--pt-color-bg-muted);
+  border-left: 2px solid var(--pt-color-text-muted);
+  padding: var(--pt-space-4);
+}
+.ph-events {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--pt-space-6);
+}
+.ph-events li {
+  display: flex;
+  gap: var(--pt-space-4);
+  padding-block: var(--pt-space-4);
+  border-top: 1px solid var(--pt-color-border-default);
+}
+.ph-events p {
+  margin-block: var(--pt-space-2);
+}
+.ph-team-note {
+  margin: var(--pt-space-4) 0;
+  border-left: 2px solid var(--pt-color-border-default);
+  padding: var(--pt-space-3);
+}
+.ph-simple-services {
+  margin: var(--pt-space-6) 0;
+}
+.ph-simple-services > section {
+  padding-block: var(--pt-space-4);
+  border-top: 1px solid var(--pt-color-border-default);
+}
+.ph-simple-services header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+}
+.ph-simple-services h4 {
+  margin: 0;
+}
+.ph-simple-service {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--pt-color-border-default);
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-4);
+  text-align: left;
+  padding: var(--pt-space-3) 0;
+  cursor: pointer;
+}
+.ph-simple-service small {
+  display: block;
+  color: var(--pt-color-text-muted);
+  margin-top: var(--pt-space-1);
+}
+.ph-simple-service > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-3);
+  white-space: nowrap;
+}
+.ph-service-facts {
+  border-top: 1px solid var(--pt-color-border-default);
+  padding: var(--pt-space-5);
+}
+.ph-service-facts h3 {
+  margin-top: 0;
+}
+.ph-frozen-banner {
+  padding: var(--pt-space-3) var(--pt-space-5);
+  background: var(--pt-color-bg-muted);
+}
+.ph-record-section button:focus-visible,
+.ph-simple-service:focus-visible {
+  outline: 2px solid var(--pt-color-action-primary);
+  outline-offset: 2px;
+}
+@media (max-width: 1000px) {
+  .ph-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .ph-cost-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ph-version-list article {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .ph-record-section {
+    padding: var(--pt-space-4);
+  }
+  .ph-facts {
+    grid-template-columns: 1fr;
+  }
+  .ph-section-heading {
+    flex-direction: column;
+  }
+  .ph-cost-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ph-cost-row .pt-button {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+  .ph-simple-service {
+    align-items: start;
+  }
+  .ph-simple-service > span:last-child {
+    white-space: normal;
+  }
+  .ph-overview-grid {
+    gap: var(--pt-space-5);
+  }
+}

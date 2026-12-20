@@ -1,0 +1,194 @@
+.customer-trip[data-layout="postcard-album"] {
+  --postcard-cover: color-mix(in srgb, var(--pt-color-chart-6) 11%, var(--pt-color-bg-surface));
+  --pt-color-border-work: color-mix(in srgb, var(--pt-color-chart-6) 25%, var(--pt-color-bg-surface));
+}
+
+.customer-trip[data-layout="postcard-album"] .postcard-album__cover {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--postcard-cover);
+  border: 1px solid var(--pt-color-border-work);
+}
+.postcard-album__cover .customer-trip__title {
+  justify-items: center;
+  padding: var(--pt-space-6) var(--pt-space-5);
+  text-align: center;
+}
+.postcard-album__cover .customer-trip__title h1 {
+  max-inline-size: 24ch;
+  font-size: clamp(calc(var(--pt-type-record-title-size) * 1.25), 4.8cqi, calc(var(--pt-type-record-title-size) * 2.2));
+}
+.postcard-album__cover .customer-trip__facts { justify-content: center; }
+.postcard-album__mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--pt-space-3);
+  block-size: clamp(22rem, 35cqi, 31rem);
+  margin-block: var(--pt-space-3) var(--pt-space-6);
+}
+.postcard-album__mosaic > :first-child { grid-row: 1 / -1; }
+.postcard-album__mosaic[data-photo-count="2"] > :last-child { grid-row: 1 / -1; }
+.postcard-album__mosaic[data-photo-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.postcard-album__picture {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+}
+.postcard-album__picture > button {
+  position: relative;
+  display: block;
+  min-block-size: 0;
+  block-size: 100%;
+  inline-size: 100%;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--pt-color-bg-subtle);
+  cursor: zoom-in;
+}
+.postcard-album__picture img { position: absolute; inset: 0; block-size: 100%; }
+.postcard-album__picture figcaption {
+  padding: var(--pt-space-2) var(--pt-space-3);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+.postcard-album__mosaic > :nth-child(1) { --postcard-hue: var(--pt-color-chart-7); }
+.postcard-album__mosaic > :nth-child(2) { --postcard-hue: var(--pt-color-chart-3); }
+.postcard-album__mosaic > :nth-child(3) { --postcard-hue: var(--pt-color-chart-2); }
+.postcard-album__mosaic figcaption {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  background: color-mix(in srgb, var(--postcard-hue) 13%, var(--pt-color-bg-surface));
+}
+.postcard-album__photo-icon {
+  position: absolute;
+  inset-block-end: var(--pt-space-3);
+  inset-inline-end: var(--pt-space-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--pt-size-control-sm);
+  aspect-ratio: 1;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-action-primary-text);
+}
+.postcard-album__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-5) var(--pt-space-8);
+  align-items: center;
+  justify-content: space-between;
+  margin-block: var(--pt-space-6);
+}
+.postcard-album__summary > .customer-trip__intro { flex: 1 1 24rem; }
+.postcard-album__summary > .customer-trip__quote {
+  flex: 0 1 22rem;
+  justify-items: stretch;
+  background: var(--pt-color-bg-surface);
+  border-inline-start: var(--pt-space-1) solid var(--pt-color-chart-6);
+}
+.postcard-album__plan h2 {
+  margin-block-end: var(--pt-space-3);
+  font-size: clamp(var(--pt-type-page-title-size), 3cqi, calc(var(--pt-type-record-title-size) * 1.25));
+}
+.postcard-album__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+  margin-block-end: var(--pt-space-4);
+}
+.postcard-album__navigation a,
+.postcard-album__day {
+  --postcard-hue: var(--pt-color-chart-6);
+  --postcard-fill: color-mix(in srgb, var(--postcard-hue) 13%, var(--pt-color-bg-surface));
+  --postcard-edge: color-mix(in srgb, var(--postcard-hue) 26%, var(--pt-color-bg-surface));
+  --postcard-ink: color-mix(in srgb, var(--postcard-hue) 58%, var(--pt-color-text-primary));
+}
+.postcard-album__plan [data-tone="0"] { --postcard-hue: var(--pt-color-chart-7); }
+.postcard-album__plan [data-tone="1"] { --postcard-hue: var(--pt-color-chart-3); }
+.postcard-album__plan [data-tone="2"] { --postcard-hue: var(--pt-color-chart-2); }
+.postcard-album__navigation a {
+  padding: var(--pt-space-1) var(--pt-space-3);
+  border: 1px solid var(--postcard-edge);
+  border-radius: var(--pt-radius-pill);
+  background: var(--postcard-fill);
+  color: var(--postcard-ink);
+  font-weight: var(--pt-type-body-strong-weight);
+  text-decoration: none;
+}
+.postcard-album__navigation a:hover { text-decoration: underline; }
+.postcard-album__days { display: grid; gap: var(--pt-space-5); }
+.postcard-album__day {
+  min-inline-size: 0;
+  padding: var(--pt-space-3);
+  border: 1px solid var(--postcard-edge);
+  border-radius: var(--pt-radius-xl);
+  background: var(--postcard-fill);
+  scroll-margin-block-start: var(--pt-space-14);
+}
+.postcard-album__day:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+.postcard-album__day-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--pt-space-5);
+  align-items: center;
+}
+.postcard-album__day-intro:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
+.postcard-album__day-intro > div { padding: var(--pt-space-3); }
+.postcard-album__day-intro .postcard-album__picture { block-size: clamp(14rem, 25cqi, 22rem); }
+.postcard-album__date,
+.postcard-album__location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+  align-items: center;
+  color: var(--postcard-ink);
+  font-size: var(--pt-type-body-sm-size);
+}
+.postcard-album__day-intro h3 {
+  margin-block: var(--pt-space-2);
+  font-size: clamp(var(--pt-type-page-title-size), 3cqi, calc(var(--pt-type-record-title-size) * 1.2));
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.postcard-album__description { max-inline-size: 54ch; margin-block-start: var(--pt-space-2); }
+.postcard-album__day .customer-trip__services {
+  margin-block-start: var(--pt-space-3);
+  padding: 0 var(--pt-space-3);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+}
+.postcard-album__day .customer-trip__service:last-child { border-block-end: 0; }
+.postcard-album__day .customer-trip__service:not(:has(.customer-trip__service-photo)) { grid-template-columns: auto minmax(0, 1fr); }
+
+@media screen {
+@container customer-trip (max-width: 44rem) {
+  .postcard-album__cover .customer-trip__title { padding: var(--pt-space-4); }
+  .postcard-album__mosaic, .postcard-album__mosaic[data-photo-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    block-size: auto;
+    gap: var(--pt-space-2);
+  }
+  .postcard-album__mosaic > :first-child { grid-column: 1 / -1; grid-row: auto; }
+  .postcard-album__mosaic[data-photo-count="2"] > :last-child { grid-column: 1 / -1; grid-row: auto; }
+  .postcard-album__mosaic .postcard-album__picture { grid-template-rows: auto 1fr; }
+  .postcard-album__mosaic .postcard-album__picture > button { aspect-ratio: 4 / 3; }
+  .postcard-album__mosaic > :first-child > button { aspect-ratio: 1.65 / 1; }
+  .postcard-album__photo-icon { inset-block-end: var(--pt-space-2); inset-inline-end: var(--pt-space-2); }
+  .postcard-album__summary > .customer-trip__quote { flex-basis: 100%; }
+  .postcard-album__day-intro { grid-template-columns: minmax(0, 1fr); gap: var(--pt-space-2); }
+  .postcard-album__day-intro .postcard-album__picture { grid-row: 1; block-size: auto; }
+  .postcard-album__day-intro .postcard-album__picture > button { aspect-ratio: 1.5 / 1; }
+  .postcard-album__day-intro > div { padding: var(--pt-space-2); }
+}
+}

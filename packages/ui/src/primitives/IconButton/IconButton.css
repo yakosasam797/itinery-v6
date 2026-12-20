@@ -1,0 +1,110 @@
+.pt-icon-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pt-color-text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-icon-button:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* sizes */
+.pt-icon-button--xs {
+  width: var(--pt-size-control-xs);
+  height: var(--pt-size-control-xs);
+  border-radius: var(--pt-radius-sm);
+}
+.pt-icon-button--sm {
+  width: var(--pt-size-control-sm);
+  height: var(--pt-size-control-sm);
+  border-radius: var(--pt-radius-sm);
+}
+.pt-icon-button--md {
+  width: var(--pt-size-control-md);
+  height: var(--pt-size-control-md);
+  border-radius: var(--pt-radius-md);
+}
+
+/* variants */
+.pt-icon-button--outline {
+  background: var(--pt-color-bg-surface);
+  border-color: var(--pt-color-border-default);
+}
+.pt-icon-button--outline:hover:not(:disabled) {
+  background: var(--pt-color-bg-muted);
+  border-color: var(--pt-color-border-strong);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-icon-button--ghost {
+  color: var(--pt-color-text-muted);
+}
+.pt-icon-button--ghost:hover:not(:disabled),
+.pt-icon-button--ghost[data-state="open"] {
+  background: var(--pt-color-bg-subtle);
+  border-color: var(--pt-color-border-default);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-icon-button:active:not(:disabled) {
+  background: var(--pt-color-bg-muted-strong);
+}
+
+/* Primary icon actions use the same action states as Button primary. */
+.pt-icon-button--primary {
+  background: var(--pt-color-action-primary);
+  border-color: var(--pt-color-action-primary);
+  color: var(--pt-color-text-on-action);
+}
+.pt-icon-button--primary:hover:not(:disabled) {
+  background: var(--pt-color-action-primary-hover);
+  border-color: var(--pt-color-action-primary-hover);
+}
+.pt-icon-button--primary:active:not(:disabled) {
+  background: var(--pt-color-action-primary-pressed);
+  border-color: var(--pt-color-action-primary-pressed);
+}
+
+/* alert dot: 7px with a surface-coloured ring so it reads on any background */
+.pt-icon-button__badge {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-alert-dot);
+  box-shadow: 0 0 0 1.5px var(--pt-color-bg-surface);
+  pointer-events: none;
+}
+.pt-icon-button--xs .pt-icon-button__badge,
+.pt-icon-button--sm .pt-icon-button__badge {
+  top: 4px;
+  right: 4px;
+}
+
+/* Numeric badge (badge={12}): a CountBadge chip over the top-right corner, ringed like the dot. */
+.pt-icon-button__count {
+  position: absolute;
+  top: calc(-1 * var(--pt-space-1-5));
+  right: calc(-1 * var(--pt-space-1-5));
+  box-shadow: 0 0 0 1.5px var(--pt-color-bg-surface);
+  pointer-events: none;
+}

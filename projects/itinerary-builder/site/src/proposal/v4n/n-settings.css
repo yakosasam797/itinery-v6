@@ -1,0 +1,112 @@
+.n-settings {
+  min-inline-size: 0;
+}
+
+.n-settings-title {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font: var(--pt-type-page-title-weight) var(--pt-type-page-title-size) / var(--pt-type-page-title-line) var(--pt-type-page-title-family);
+  letter-spacing: var(--pt-type-page-title-tracking);
+}
+
+.n-settings-header {
+  display: grid;
+  gap: var(--pt-space-1);
+}
+
+.n-settings .n-settings-compact-layout {
+  row-gap: 0;
+}
+
+.n-settings-panel-content {
+  display: grid;
+  gap: var(--pt-space-4);
+  padding: var(--pt-space-4) var(--pt-space-5);
+}
+
+.n-settings-description {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.n-settings-row-action {
+  display: flex;
+}
+
+.n-settings[data-reference] .n-settings-row-action {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2) var(--pt-space-4);
+}
+
+.n-settings-action {
+  flex: none;
+}
+
+.n-settings[data-reference] .n-settings-validity-field {
+  max-inline-size: 20rem;
+}
+
+.n-settings-cover .jb-section,
+.n-settings-cover .jb-cover {
+  max-inline-size: none;
+}
+
+.n-settings-cover .jb-section {
+  gap: 0;
+}
+
+.n-settings-panel-heading,
+.n-settings-cover .jb-section-head {
+  align-items: center;
+  min-block-size: var(--pt-space-14);
+  padding: var(--pt-space-3) var(--pt-space-5);
+  border-block-end: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+}
+
+.n-settings-panel-heading {
+  display: flex;
+}
+
+.n-settings-panel-heading :is(h2, h3),
+.n-settings-cover .jb-section-head h2 {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font: var(--pt-type-section-title-weight) var(--pt-type-section-title-size) / var(--pt-type-section-title-line) var(--pt-type-section-title-family);
+  letter-spacing: var(--pt-type-section-title-tracking);
+}
+
+.n-settings-cover .jb-cover {
+  padding: var(--pt-space-4) var(--pt-space-5);
+}
+
+.n-settings-save,
+.n-settings-lifecycle {
+  margin-block-start: var(--pt-space-4);
+}
+
+.n-settings-lifecycle {
+  display: grid;
+  justify-items: start;
+  gap: var(--pt-space-3);
+}
+
+.n-settings-lifecycle p {
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.n-settings[data-reference] .n-settings-lifecycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2) var(--pt-space-4);
+  margin-block-start: 0;
+}

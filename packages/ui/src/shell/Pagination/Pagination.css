@@ -1,0 +1,70 @@
+/* Pagination — prototype .pt-pager / .pt-pg: 30px mono buttons, radius sm, pink active page. */
+.pt-pagination {
+  flex: none;
+}
+
+.pt-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-pagination__button {
+  display: grid;
+  place-items: center;
+  min-width: var(--pt-size-pager);
+  height: var(--pt-size-pager);
+  margin: 0;
+  padding: 0 var(--pt-space-2);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-pagination__step {
+  padding: 0;
+}
+
+.pt-pagination__button:hover:not(:disabled):not([aria-current="page"]) {
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-pagination__button:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-pagination__button[aria-current="page"] {
+  border-color: var(--pt-color-border-selected);
+  background: var(--pt-color-bg-selected);
+  color: var(--pt-color-text-selected);
+  cursor: default;
+}
+
+.pt-pagination__button:disabled {
+  border-color: var(--pt-color-border-subtle);
+  color: var(--pt-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pt-pagination__ellipsis {
+  display: grid;
+  place-items: center;
+  min-width: var(--pt-space-5);
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+}

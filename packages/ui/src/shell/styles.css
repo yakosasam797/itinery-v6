@@ -1,0 +1,15 @@
+/* Styles for the shell area: @import each component stylesheet here. */
+@import "./AppShell/AppShell.css";
+@import "./Sidebar/Sidebar.css";
+@import "./OpenRecordsList/OpenRecordsList.css";
+@import "./Topbar/Topbar.css";
+@import "./Breadcrumbs/Breadcrumbs.css";
+@import "./BackButton/BackButton.css";
+@import "./NotesStrip/NotesStrip.css";
+@import "./NotesPanel/NotesPanel.css";
+@import "./CreditsMeter/CreditsMeter.css";
+@import "./AccountMenu/AccountMenu.css";
+@import "./NotificationsPanel/NotificationsPanel.css";
+@import "./NotificationsDrawer/NotificationsDrawer.css";
+@import "./TabBar/TabBar.css";
+@import "./Pagination/Pagination.css";

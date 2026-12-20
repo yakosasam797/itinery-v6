@@ -1,0 +1,76 @@
+/* FormFooter: right-aligned actions; sticky variant is a 72px translucent bar.
+   The root is its own inline-size container so the row responds inside pages, modals and sheets. */
+.pt-form-footer {
+  container-type: inline-size;
+  container-name: pt-form-footer;
+  width: 100%; /* size containment: never shrink-to-fit (e.g. inside a flex row) */
+  min-width: 0;
+}
+
+.pt-form-footer__row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-3);
+}
+
+.pt-form-footer__start {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--pt-space-2);
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+}
+
+.pt-form-footer__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2-5);
+}
+
+.pt-form-footer--sticky {
+  position: sticky;
+  z-index: var(--pt-z-sticky);
+  bottom: 0;
+  /* 32px buttons + 20px block padding = 72px bar */
+  padding: var(--pt-space-5) var(--pt-page-pad, var(--pt-space-6));
+  border-top: 1px solid var(--pt-color-border-default);
+  background: color-mix(in srgb, var(--pt-color-bg-surface) 94%, transparent);
+  box-shadow: var(--pt-shadow-sticky);
+  backdrop-filter: blur(12px);
+}
+
+@container pt-workspace (max-width: 760px) {
+  .pt-form-footer--sticky {
+    padding: var(--pt-space-3-5) var(--pt-space-4);
+  }
+}
+
+/* Narrow: start above the actions; actions keep natural width, right aligned. */
+@container pt-form-footer (max-width: 559.98px) {
+  .pt-form-footer__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--pt-space-2-5);
+  }
+
+  .pt-form-footer__start {
+    flex: none;
+  }
+
+  .pt-form-footer__actions {
+    flex: none;
+  }
+
+  /* Exactly two actions (Cancel + primary): equal halves of the row. */
+  .pt-form-footer__actions:has(> :nth-child(2):last-child) > * {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+}

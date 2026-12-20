@@ -1,0 +1,126 @@
+/* ItemList: header-less ruled rows for rails and panels (Important dates, bank details,
+   linked records). The root is a size container: below 320px the value drops under the
+   label. Horizontal padding matches the Panel gutter (20px).
+   Long values never squeeze the label: the value column is fit-content(60%) — it takes its
+   natural width up to 60% of the row and wraps beyond it — so the label keeps at least the rest. */
+.pt-item-list {
+  container: pt-item-list / inline-size;
+  min-width: 0;
+}
+
+.pt-item-list__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-item-list__row {
+  display: grid;
+  min-width: 0;
+  min-height: var(--pt-space-12); /* 48px row */
+  grid-template-columns: auto minmax(0, 1fr) fit-content(60%) auto;
+  grid-template-areas: "icon text value action";
+  align-items: center;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  padding: var(--pt-space-2) var(--pt-space-5);
+}
+
+.pt-item-list__row + .pt-item-list__row {
+  border-top: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-item-list__icon {
+  grid-area: icon;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-item-list__text {
+  display: grid;
+  min-width: 0;
+  grid-area: text;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-item-list__label {
+  min-width: 0;
+  /* Wrap on words; only break inside a word that is longer than the column. */
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: 500;
+  line-height: var(--pt-type-label-line);
+  overflow-wrap: break-word;
+}
+
+.pt-item-list__meta {
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  line-height: var(--pt-type-label-line);
+}
+
+.pt-item-list__value {
+  min-width: 0;
+  grid-area: value;
+  justify-self: end;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-label-line);
+  text-align: right;
+  /* Long unbroken values (account numbers, URLs, e-mails) wrap inside the capped column. */
+  overflow-wrap: anywhere;
+}
+
+.pt-item-list__value--mono {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-date-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+}
+
+.pt-item-list__value--empty {
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-item-list__action {
+  display: flex;
+  grid-area: action;
+  align-items: center;
+  gap: var(--pt-space-1);
+}
+
+.pt-item-list__action--placeholder {
+  width: var(--pt-size-control-xs); /* same width as an xs IconButton */
+}
+
+/* Rows without an icon: the text starts at the gutter. */
+.pt-item-list__row:not(:has(> .pt-item-list__icon)) {
+  grid-template-columns: minmax(0, 1fr) fit-content(60%) auto;
+  grid-template-areas: "text value action";
+}
+
+/* Narrow: value under the label, action stays on the right. */
+@container pt-item-list (max-width: 320px) {
+  .pt-item-list__row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon text action"
+      ". value action";
+  }
+
+  .pt-item-list__row:not(:has(> .pt-item-list__icon)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "text action"
+      "value action";
+  }
+
+  .pt-item-list__value {
+    justify-self: start;
+    text-align: left;
+  }
+}

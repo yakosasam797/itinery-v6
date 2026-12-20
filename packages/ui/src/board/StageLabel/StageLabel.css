@@ -1,0 +1,35 @@
+/* StageLabel — 8px tone dot + label. info = channel blue (distinct from neutral slate), so early stages read as "in motion". */
+.pt-stage-label {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2);
+  color: var(--pt-color-text-primary);
+  font: var(--pt-type-label-weight) var(--pt-type-body-sm-size) / var(--pt-type-label-line) var(--pt-type-label-family);
+}
+
+.pt-stage-label--sm {
+  gap: var(--pt-space-1-5);
+  font-weight: var(--pt-type-body-strong-weight);
+  font-size: var(--pt-type-meta-size);
+}
+
+.pt-stage-label__dot {
+  width: 8px; /* geometric detail */
+  height: 8px;
+  flex: none;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-text-muted);
+}
+
+.pt-stage-label[data-tone="info"] .pt-stage-label__dot { background: var(--pt-color-tone-channel-text); }
+.pt-stage-label[data-tone="warning"] .pt-stage-label__dot { background: var(--pt-color-status-warning-text); }
+.pt-stage-label[data-tone="success"] .pt-stage-label__dot { background: var(--pt-color-status-success-text); }
+.pt-stage-label[data-tone="danger"] .pt-stage-label__dot { background: var(--pt-color-status-danger-text); }
+
+.pt-stage-label__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

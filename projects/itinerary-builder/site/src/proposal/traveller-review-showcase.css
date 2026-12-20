@@ -1,0 +1,187 @@
+.customer-trip[data-layout="traveller-reviews"] .customer-trip__cover {
+  gap: var(--pt-space-2);
+  background: var(--pt-color-bg-record);
+  border: 1px solid var(--pt-color-border-work);
+}
+.customer-trip[data-layout="traveller-reviews"] .customer-trip__cover > figure {
+  block-size: clamp(20rem, 27cqi, 25rem);
+  min-block-size: 0;
+}
+.customer-trip[data-layout="traveller-reviews"] .customer-trip__cover > figure img { position: absolute; inset: 0; }
+.customer-trip[data-layout="traveller-reviews"] .customer-trip__title h1 {
+  font-size: clamp(calc(var(--pt-type-record-title-size) * 1.25), 4.5cqi, calc(var(--pt-type-record-title-size) * 2.1));
+}
+.customer-trip[data-layout="traveller-reviews"] .customer-trip__quote {
+  border-block-start: var(--pt-space-1) solid var(--pt-color-action-primary);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-panel);
+}
+
+.traveller-view__showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pt-space-8);
+}
+.traveller-view__showcase h2 {
+  font-size: clamp(var(--pt-type-page-title-size), 3cqi, calc(var(--pt-type-record-title-size) * 1.25));
+  line-height: 1.2;
+  letter-spacing: var(--pt-type-page-title-tracking);
+}
+.traveller-view__sample {
+  margin-block-start: var(--pt-space-1);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+.traveller-view__cards,
+.traveller-view__quotes,
+.traveller-view__photo-grid {
+  display: grid;
+  gap: var(--pt-space-3);
+  margin-block-start: var(--pt-space-4);
+}
+.traveller-view__cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.traveller-view__card,
+.traveller-view__quote-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-inline-size: 0;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+  overflow: clip;
+}
+.traveller-view__card-media {
+  position: relative;
+  aspect-ratio: 1.55 / 1;
+  overflow: hidden;
+}
+.traveller-view__card-media img { position: absolute; inset: 0; block-size: 100%; }
+.traveller-view__card-media:has(img[hidden]) { display: none; }
+.traveller-view__card-content {
+  display: grid;
+  align-content: start;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-4);
+}
+.traveller-view__card-content h3 {
+  font-size: var(--pt-type-section-title-size);
+  line-height: 1.25;
+}
+.traveller-view__card-meta,
+.traveller-view__review-source {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+.traveller-view__card-meta { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); justify-content: space-between; }
+.traveller-view__card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  margin-block-start: var(--pt-space-1);
+  padding-block-start: var(--pt-space-2);
+  border-block-start: 1px solid var(--pt-color-border-subtle);
+  font-size: var(--pt-type-body-sm-size);
+}
+.traveller-view__card-footer > span { color: var(--pt-color-text-secondary); }
+.traveller-score,
+.traveller-view__review-score {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-1);
+  color: var(--pt-color-action-primary-text);
+  font-size: var(--pt-type-body-sm-size);
+}
+.traveller-score > span { color: var(--pt-color-text-secondary); }
+.traveller-score > svg, .traveller-view__review-score > svg { flex: none; }
+.customer-trip__service .traveller-score { margin-block-start: var(--pt-space-1); }
+
+.traveller-view__reviews, .traveller-view__photos {
+  padding-block-start: var(--pt-space-5);
+  border-block-start: 1px solid var(--pt-color-border-default);
+}
+.traveller-view__filter {
+  display: flex;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: var(--pt-space-1);
+  margin-block-start: var(--pt-space-3);
+}
+.traveller-view__filter > button { flex: 0 0 auto; }
+.traveller-view__quotes, .traveller-view__photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.traveller-view__quote-card { gap: var(--pt-space-3); padding: var(--pt-space-4); }
+.traveller-view__reviewer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--pt-space-2);
+}
+.traveller-view__reviewer-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--pt-space-6);
+  aspect-ratio: 1;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-action-primary-soft);
+  color: var(--pt-color-action-primary-text);
+}
+.traveller-view__reviewer p {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+.traveller-view__review-score { font-weight: var(--pt-type-body-strong-weight); }
+.traveller-view__quote-card blockquote {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.traveller-view__pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pt-space-2);
+  margin-block-start: var(--pt-space-3);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+.traveller-view__pager > div { display: flex; gap: var(--pt-space-2); }
+
+.traveller-view__photo-tile {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised);
+  cursor: zoom-in;
+}
+.traveller-view__photo-tile img { aspect-ratio: 1.65 / 1; }
+.traveller-view__photo-grid figcaption {
+  display: grid;
+  gap: var(--pt-space-1);
+  padding-block-start: var(--pt-space-2);
+  line-height: 1.4;
+}
+.traveller-view__photo-grid figcaption > :is(a, span) {
+  justify-self: start;
+  font-size: var(--pt-type-body-sm-size);
+}
+[data-layout="traveller-reviews"] .customer-trip__days > div + div .customer-trip__day { margin-block-start: var(--pt-space-5); }
+
+@media screen {
+@container customer-trip (max-width: 44rem) {
+  .customer-trip[data-layout="traveller-reviews"] .customer-trip__cover > figure { block-size: auto; }
+  .traveller-view__cards, .traveller-view__quotes { grid-template-columns: minmax(0, 1fr); }
+  .traveller-view__photo-tile img { aspect-ratio: 1.2 / 1; }
+}
+}
+@media screen {
+.traveller-view__quotes > [data-hidden-review="true"] { display: none; }
+}

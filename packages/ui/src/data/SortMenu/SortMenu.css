@@ -1,0 +1,52 @@
+/*
+  SortMenu — the menu surface reuses the overlays Menu classes (pt-menu, pt-menu__item,
+  pt-menu__label, pt-menu__separator) so it is visually identical to row menus; this file
+  only adds the leading check column for radio items.
+*/
+
+.pt-sort-menu__check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--pt-size-icon-md);
+  height: var(--pt-size-icon-md);
+  color: var(--pt-color-action-accent);
+}
+
+.pt-sort-menu__item[data-state="checked"] .pt-menu__title {
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.pt-sort-menu__field {
+  color: var(--pt-color-text-primary);
+}
+
+/* Narrow toolbar: drop the "Sort:" prefix; very narrow: icon only. */
+@container pt-list-toolbar (max-width: 759px) {
+  .pt-sort-menu__prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@container pt-list-toolbar (max-width: 479px) {
+  .pt-sort-menu__field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .pt-sort-menu__trigger {
+    justify-content: center;
+    width: var(--pt-size-control-md);
+    padding-inline: 0;
+    gap: 0;
+  }
+}

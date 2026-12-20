@@ -1,0 +1,57 @@
+/* V4 · E (version=q) only — rooms per family under each stay card, and nights at another hotel.
+   Every class is .cx-e-rooms*, rendered only by StayRoomsE, so B, C and D never match.
+   The base reads as the Trip guide; each template below restyles it in its own language. */
+
+.cx-e-rooms {
+  display: grid; gap: var(--pt-space-3); margin-block-start: var(--pt-space-1); padding-block-start: var(--pt-space-3);
+  border-block-start: 1px solid var(--cx-rule); font-size: var(--pt-type-body-sm-size); line-height: 1.4;
+}
+.cx-e-rooms svg { flex: none; color: var(--cx-accent-text); }
+.cx-e-rooms-family { display: grid; gap: var(--pt-space-1-5); min-width: 0; }
+.cx-e-rooms-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-1) var(--pt-space-2); margin: 0; }
+.cx-e-rooms-name strong { font-weight: 700; }
+.cx-e-rooms-partly {
+  padding: 0 var(--pt-space-1-5); border-radius: var(--pt-radius-pill);
+  background: var(--cx-surface-tint); color: var(--cx-muted); font-size: var(--pt-type-caption-size); font-weight: 600;
+}
+.cx-e-rooms ul { display: grid; gap: var(--pt-space-1); margin: 0; padding: 0; list-style: none; }
+.cx-e-rooms-name + ul { padding-inline-start: var(--pt-space-6); }
+.cx-e-rooms li { display: flex; align-items: baseline; gap: var(--pt-space-2); min-width: 0; }
+.cx-e-rooms li > svg { align-self: center; color: var(--cx-muted); }
+.cx-e-rooms li > span { min-width: 0; }
+.cx-e-rooms li strong { font-weight: 600; }
+.cx-e-rooms-guests { color: var(--cx-muted); }
+.cx-e-rooms-guests::before { content: " · "; }
+
+/* Another hotel on some nights: a quiet callout that links to that stay's card. */
+.cx-e-rooms-away {
+  display: flex; align-items: flex-start; gap: var(--pt-space-2); margin: 0;
+  padding: var(--pt-space-2) var(--pt-space-3); border-radius: var(--pt-radius-md);
+  background: var(--cx-surface-tint); color: var(--cx-ink); font-weight: 600;
+}
+.cx-e-rooms-away svg { margin-block-start: var(--pt-space-0-5); }
+.cx-e-rooms-away a { color: var(--cx-link); text-underline-offset: var(--pt-space-0-5); }
+
+/* Compare columns: each option's own rooms, tighter. */
+.cx-d-col-body .cx-e-rooms { gap: var(--pt-space-2); padding-block-start: var(--pt-space-2); }
+
+/* ── Heritage atlas: small caps names, diamond marks, ruled callout ─────────────────────── */
+[data-customer-template="heritage-atlas"] .cx-e-rooms-name strong { font-variant: small-caps; letter-spacing: 0.02em; color: var(--cx-accent-text); }
+[data-customer-template="heritage-atlas"] .cx-e-rooms-away {
+  border-radius: 0; background: transparent; border-inline-start: var(--pt-space-1) solid var(--cx-accent); padding-block: var(--pt-space-1);
+}
+[data-customer-template="heritage-atlas"] .cx-e-rooms-partly { border-radius: 0; background: transparent; border: 1px solid var(--cx-rule-strong); }
+
+/* ── Journey Rajasthan: dashed rules and link-coloured marks ────────────────────────────── */
+[data-customer-template="journey-rajasthan"] .cx-e-rooms { border-block-start: 1px dashed var(--cx-action); }
+[data-customer-template="journey-rajasthan"] .cx-e-rooms svg { color: var(--cx-link); }
+[data-customer-template="journey-rajasthan"] .cx-e-rooms-away { border-radius: 0; background: var(--cx-page); border: 1px dashed var(--cx-action); }
+
+/* ── Journey Bali: soft, rounded, display face for names ────────────────────────────────── */
+[data-customer-template="journey-bali"] .cx-e-rooms { border-block-start-style: dashed; }
+[data-customer-template="journey-bali"] .cx-e-rooms-name strong { font-family: var(--cx-font-display); }
+[data-customer-template="journey-bali"] .cx-e-rooms-away { border-radius: var(--pt-radius-lg); background: var(--cx-page); }
+
+@media print {
+  .cx-e-rooms-away a { color: inherit; text-decoration: none; }
+}

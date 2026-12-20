@@ -1,0 +1,6 @@
+/* Styles for the pricing area: @import each component stylesheet here. */
+@import "./SeasonHeader/SeasonHeader.css";
+@import "./PriceChip/PriceChip.css";
+@import "./RateVersionBar/RateVersionBar.css";
+@import "./RateMatrix/RateMatrix.css";
+@import "./MinorRateMatrix/MinorRateMatrix.css";

@@ -1,0 +1,218 @@
+.q-stay-room-fields {
+  display: grid;
+  justify-items: stretch;
+  gap: var(--pt-space-1);
+}
+
+.q-stay-details {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.q-stay-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--pt-space-2);
+}
+
+.q-stay-booking {
+  display: grid;
+  justify-items: end;
+  gap: var(--pt-space-1);
+}
+
+.q-stay-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1);
+  margin: 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+}
+
+.q-stay-room-fields > button:last-child {
+  justify-self: start;
+  margin-block-start: var(--pt-space-2);
+}
+
+.q-stay-room-group-title,
+.q-stay-room-help {
+  margin: 0;
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.q-stay-room-group-title {
+  margin-block-start: var(--pt-space-2);
+}
+
+.q-stay-room-help {
+  color: var(--pt-color-text-secondary);
+}
+
+.q-stay-room-review {
+  display: block;
+}
+
+.q-stay-conflict-actions,
+.q-stay-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+.q-stay-conflict-actions {
+  justify-content: center;
+}
+
+.q-stay-footer {
+  gap: var(--pt-space-2);
+}
+
+.q-stay-footer-actions {
+  justify-content: flex-end;
+}
+
+.q-stay-room {
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.q-stay-room-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  inline-size: 100%;
+  min-block-size: var(--pt-size-control-md);
+  padding: var(--pt-space-1) var(--pt-space-2);
+  border: 0;
+  border-radius: var(--pt-radius-sm);
+  background: transparent;
+  color: var(--pt-color-text-primary);
+  font: inherit;
+  font-size: var(--pt-type-body-sm-size);
+  cursor: pointer;
+}
+
+.q-stay-room-toggle:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.q-stay-room-toggle-copy {
+  display: grid;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  text-align: start;
+  white-space: normal;
+  padding-block: var(--pt-space-1);
+  overflow-wrap: anywhere;
+}
+
+.q-stay-room-toggle-copy span {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.q-stay-room-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1) var(--pt-space-3);
+}
+
+.q-stay-room-fields[data-direct-rooms] {
+  container: stay-room-fields / inline-size;
+  gap: 0;
+}
+
+.q-stay-room-fields[data-direct-rooms] .q-stay-room-group-title {
+  margin-block-start: var(--pt-space-3);
+  padding-block-end: var(--pt-space-1);
+  font-size: var(--pt-type-body-size);
+}
+
+.q-stay-room-direct {
+  display: grid;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  padding-block: var(--pt-space-3);
+}
+
+.q-stay-room-direct .q-stay-room-heading .q-stay-room-rate {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--pt-space-1);
+  text-align: start;
+}
+
+.q-stay-room-direct-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--pt-space-2) var(--pt-space-4);
+  max-inline-size: 62rem;
+}
+
+.q-stay-room-direct-row > * {
+  min-inline-size: 0;
+}
+
+@container stay-room-fields (min-width: 31rem) {
+  .q-stay-room-direct-row {
+    grid-template-columns: minmax(10rem, 14rem) minmax(0, 24rem);
+  }
+
+  .q-stay-room-direct-row > :is(.q-stay-room-heading, .q-stay-room-direct-actions) {
+    grid-column: 1 / -1;
+  }
+}
+
+.q-stay-room-direct-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+@container stay-room-fields (min-width: 52rem) {
+  .q-stay-room-direct-row {
+    grid-template-columns: 8.5rem minmax(10rem, 13rem) minmax(0, 23rem) 11rem;
+  }
+
+  .q-stay-room-direct-row > :is(.q-stay-room-heading, .q-stay-room-direct-actions) {
+    grid-column: auto;
+    min-block-size: var(--pt-size-control-md);
+  }
+
+  .q-stay-room-heading {
+    display: grid;
+    align-content: center;
+    gap: 0;
+  }
+
+  .q-stay-room-direct-actions {
+    justify-content: flex-end;
+  }
+}
+
+.q-stay-room-editor,
+.q-stay-room-beds {
+  display: grid;
+  gap: var(--pt-space-3);
+}
+
+.q-stay-room-direct-beds {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 14rem));
+  max-inline-size: 62rem;
+  padding-inline-start: var(--pt-space-3);
+  border-inline-start: 1px solid var(--pt-color-border-default);
+}
+
+.q-stay-room-editor {
+  padding: var(--pt-space-2) var(--pt-space-2) var(--pt-space-3);
+}
+
+.q-stay-room-editor > button {
+  justify-self: start;
+}

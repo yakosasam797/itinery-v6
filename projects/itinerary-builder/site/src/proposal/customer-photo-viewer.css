@@ -1,0 +1,15 @@
+.customer-photo-viewer__image {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 55dvh;
+  object-fit: contain;
+}
+.customer-photo-viewer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  color: var(--pt-color-text-secondary);
+}
+.customer-photo-viewer__controls > a { margin-inline-end: var(--pt-space-3); }

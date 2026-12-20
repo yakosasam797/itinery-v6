@@ -1,0 +1,71 @@
+/* Sheet — right-edge panel, full height. Flush with the viewport edge; rounded on the inner (left) corners only. */
+
+.pt-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--pt-z-overlay);
+  background: var(--pt-color-bg-scrim);
+}
+
+.pt-sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--pt-z-overlay);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--pt-size-sheet-sm), 100vw);
+  overflow: hidden;
+  border-left: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-lg) 0 0 var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-overlay);
+  color: var(--pt-color-text-primary);
+  outline: none;
+}
+
+.pt-sheet--md { width: min(var(--pt-size-sheet-md), 100vw); }
+
+/* ---------- motion ---------- */
+@keyframes pt-sheet-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes pt-sheet-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.pt-sheet-overlay[data-state="open"] {
+  animation: pt-overlay-fade-in var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-sheet-overlay[data-state="closed"] {
+  animation: pt-overlay-fade-out var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-sheet[data-state="open"] {
+  animation: pt-sheet-in var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+.pt-sheet[data-state="closed"] {
+  animation: pt-sheet-out var(--pt-motion-base) var(--pt-motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-sheet-overlay[data-state],
+  .pt-sheet[data-state] {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pt-sheet,
+  .pt-sheet--md {
+    width: 100vw;
+    border-left: 0;
+    border-radius: 0;
+  }
+}

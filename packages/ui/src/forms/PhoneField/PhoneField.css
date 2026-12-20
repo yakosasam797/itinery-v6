@@ -1,0 +1,48 @@
+/* PhoneField: [phone icon +91 ▾ | national number] in one control. */
+.pt-phone {
+  gap: 0;
+  padding: 0;
+}
+
+.pt-phone__code {
+  display: flex;
+  height: 100%;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: 0 var(--pt-space-2-5) 0 var(--pt-space-3);
+  border: 0;
+  border-right: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm) 0 0 var(--pt-radius-sm);
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pt-phone__code:hover:not(:disabled) {
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-phone__code:focus-visible {
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-phone__code:disabled {
+  cursor: not-allowed;
+}
+
+.pt-phone__code-value {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-phone__number {
+  padding: 0 var(--pt-space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-phone__menu {
+  min-width: var(--pt-size-popover-sm);
+}

@@ -1,0 +1,89 @@
+/* SegmentedControl: subtle track (radius md, 2px inset) with a raised white active segment. */
+.pt-segmented {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: stretch;
+  gap: var(--pt-space-0-5);
+  padding: var(--pt-space-0-5);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-subtle);
+}
+
+.pt-segmented__item {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pt-space-1-5);
+  padding: 0 var(--pt-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--pt-radius-sm);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-tab-family);
+  font-size: var(--pt-type-tab-sm-size);
+  font-weight: var(--pt-type-tab-weight);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    color var(--pt-motion-fast) var(--pt-motion-ease),
+    box-shadow var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+/* Heights exclude the 2px track padding + 1px border on each side. */
+.pt-segmented--md .pt-segmented__item {
+  height: calc(var(--pt-size-control-sm) - var(--pt-space-1-5));
+}
+
+/* Toolbar track shares the existing 36px control token; inset and border stay unchanged. */
+.pt-segmented--toolbar .pt-segmented__item {
+  height: calc(var(--pt-size-control-md) - var(--pt-space-1-5));
+}
+
+.pt-segmented--sm .pt-segmented__item {
+  height: calc(var(--pt-size-control-xs) - var(--pt-space-1-5));
+  padding: 0 var(--pt-space-2-5);
+}
+
+.pt-segmented__item .pt-icon {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-segmented__item:hover:not(:disabled):not([data-state="on"]) {
+  color: var(--pt-color-text-primary);
+}
+
+.pt-segmented__item[data-state="on"] {
+  border-color: var(--pt-color-border-default);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-block);
+  color: var(--pt-color-text-primary);
+  font-weight: var(--pt-type-tab-weight-active);
+}
+
+.pt-segmented__item[data-state="on"] .pt-icon {
+  color: var(--pt-color-text-primary);
+}
+
+.pt-segmented__item:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 1px;
+}
+
+.pt-segmented__item:disabled {
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-segmented__count {
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: var(--pt-type-mono-weight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-segmented__item {
+    transition: none;
+  }
+}

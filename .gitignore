@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-standalone/
+.local/
+.shots/
+.sunny-private/
+.env*
+!.env.example
+*.log
+*.tgz
+playwright-report/
+test-results/
+artifacts/

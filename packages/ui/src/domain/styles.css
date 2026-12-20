@@ -1,0 +1,6 @@
+/* Styles for the domain area. */
+@import "./EnumLabel/EnumLabel.css";
+@import "./ServiceTypeList/ServiceTypeList.css";
+@import "./TierBadge/TierBadge.css";
+@import "./DocumentTypeTile/DocumentTypeTile.css";
+@import "./CustomerTierDialog/CustomerTierDialog.css";

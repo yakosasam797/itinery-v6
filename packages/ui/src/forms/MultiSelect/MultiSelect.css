@@ -1,0 +1,59 @@
+/* MultiSelect: tags + trigger inside one 38px (min) control that grows as tags wrap. */
+.pt-multiselect {
+  height: auto;
+  min-height: var(--pt-size-input);
+  flex-wrap: wrap;
+  gap: var(--pt-space-1);
+  padding: var(--pt-space-1) var(--pt-space-3) var(--pt-space-1) var(--pt-space-1-5);
+  cursor: pointer;
+}
+
+.pt-multiselect:has(.pt-multiselect__trigger:focus-visible),
+.pt-multiselect[data-state="open"] {
+  border-color: var(--pt-color-focus);
+  box-shadow: 0 0 0 3px var(--pt-color-focus-soft);
+}
+
+.pt-multiselect:focus-within:not(:has(.pt-multiselect__trigger:focus-visible)):not([data-state="open"]) {
+  /* focus on a tag's remove button uses that button's own ring */
+  border-color: var(--pt-color-border-default);
+  box-shadow: none;
+}
+
+.pt-multiselect__more {
+  display: inline-flex;
+  height: var(--pt-space-6);
+  align-items: center;
+  padding: 0 var(--pt-space-1-5);
+  border-radius: var(--pt-radius-xs);
+  background: var(--pt-color-bg-muted-strong);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+}
+
+.pt-multiselect__trigger {
+  display: flex;
+  min-width: var(--pt-space-14);
+  height: var(--pt-space-7);
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+  padding: 0 0 0 var(--pt-space-1-5);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.pt-multiselect__trigger .pt-control__chevron {
+  margin-left: auto;
+}
+
+.pt-multiselect__trigger:disabled {
+  cursor: not-allowed;
+}

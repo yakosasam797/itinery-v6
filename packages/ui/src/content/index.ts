@@ -1,0 +1,36 @@
+// Barrel for the content area. Owned by the content area.
+export { PageHeader } from "./PageHeader/PageHeader";
+export type { PageHeaderProps } from "./PageHeader/PageHeader";
+export { RecordHeader } from "./RecordHeader/RecordHeader";
+export type { RecordHeaderProps, RecordHeaderMedia } from "./RecordHeader/RecordHeader";
+export { IconText } from "./IconText/IconText";
+export type { IconTextProps } from "./IconText/IconText";
+export { Panel } from "./Panel/Panel";
+export type { PanelProps } from "./Panel/Panel";
+export { DescriptionList } from "./DescriptionList/DescriptionList";
+export type { DescriptionListProps, DescriptionItem } from "./DescriptionList/DescriptionList";
+export { KpiStrip } from "./KpiStrip/KpiStrip";
+export type { KpiStripProps, KpiItem } from "./KpiStrip/KpiStrip";
+export { ActivityTimeline } from "./ActivityTimeline/ActivityTimeline";
+export type { ActivityTimelineProps, ActivityItem, ActivityActor } from "./ActivityTimeline/ActivityTimeline";
+export { ContactList } from "./ContactList/ContactList";
+export type { ContactListProps, Contact } from "./ContactList/ContactList";
+export { EmailCommunication } from "./EmailCommunication/EmailCommunication";
+export type { EmailCommunicationProps, EmailMessage, EmailDraft, EmailAttachment, EmailTemplate } from "./EmailCommunication/EmailCommunication";
+export { FileDropzone } from "./FileDropzone/FileDropzone";
+export type { FileDropzoneProps, FileDropzoneFile } from "./FileDropzone/FileDropzone";
+export { Steps } from "./Steps/Steps";
+export type { StepsProps, Step } from "./Steps/Steps";
+export { Checklist } from "./Checklist/Checklist";
+export type { ChecklistProps, ChecklistItem } from "./Checklist/Checklist";
+export { ItemList } from "./ItemList/ItemList";
+export type { ItemListProps, ItemListItem } from "./ItemList/ItemList";
+export { PersonInline } from "./PersonInline/PersonInline";
+export type { PersonInlineProps } from "./PersonInline/PersonInline";
+export { Money } from "./Money/Money";
+export type { MoneyProps, MoneyTone, MoneySize } from "./Money/Money";
+export { DateText } from "./DateText/DateText";
+export type { DateTextProps } from "./DateText/DateText";
+
+export { InboxWorkspace } from "./InboxWorkspace/InboxWorkspace";
+export type { InboxWorkspaceProps, InboxConversation, InboxContact, InboxMessage, InboxDraft, InboxAttachment } from "./InboxWorkspace/InboxWorkspace";

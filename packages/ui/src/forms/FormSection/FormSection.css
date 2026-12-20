@@ -1,0 +1,99 @@
+/* FormSection: intro column | fields. Its own container so it responds inside
+   pages, modals and sheets alike. Sections are separated by a hairline. */
+.pt-form-section {
+  container-type: inline-size;
+  container-name: pt-form-section;
+  min-width: 0;
+  background: var(--pt-color-bg-surface);
+  scroll-margin-top: var(--pt-space-4);
+}
+
+.pt-form-section + .pt-form-section {
+  border-top: 1px solid var(--pt-color-border-default);
+}
+
+.pt-form-section__inner {
+  display: grid;
+  grid-template-columns: var(--pt-size-form-intro) minmax(0, 1fr);
+  min-width: 0;
+}
+
+.pt-form-section__intro {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-6) var(--pt-space-6) var(--pt-space-7) var(--pt-page-pad, var(--pt-space-6));
+  border-right: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-raised);
+}
+
+.pt-form-section__tile {
+  display: grid;
+  width: var(--pt-size-form-intro-tile);
+  height: var(--pt-size-form-intro-tile);
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--pt-color-tone-work-border);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-tone-work-bg);
+  color: var(--pt-color-tone-work-text);
+}
+
+.pt-form-section__copy {
+  min-width: 0;
+  padding-top: var(--pt-space-1-5); /* centre the title's first line on the 34px tile */
+}
+
+.pt-form-section__title {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-section-title-family);
+  font-size: var(--pt-type-section-title-size);
+  font-weight: var(--pt-type-section-title-weight);
+  line-height: var(--pt-type-label-line);
+  letter-spacing: var(--pt-type-section-title-tracking);
+  text-wrap: balance;
+}
+
+.pt-form-section__description {
+  margin: var(--pt-space-1-5) 0 0;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+  text-wrap: pretty;
+}
+
+.pt-form-section__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--pt-space-5);
+  padding: var(--pt-space-6) var(--pt-page-pad, var(--pt-space-6)) var(--pt-space-7) var(--pt-space-7);
+}
+
+.pt-form-section__intro:not(:has(.pt-form-section__tile)) .pt-form-section__copy {
+  padding-top: 0;
+}
+
+@container pt-form-section (max-width: 760px) {
+  .pt-form-section__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pt-form-section__intro {
+    align-items: center;
+    padding: var(--pt-space-4) var(--pt-space-4) var(--pt-space-3-5);
+    border-right: 0;
+    border-bottom: 1px solid var(--pt-color-border-subtle);
+  }
+
+  .pt-form-section__copy {
+    padding-top: 0;
+  }
+
+  .pt-form-section__content {
+    padding: var(--pt-space-4) var(--pt-space-4) var(--pt-space-5);
+  }
+}

@@ -1,0 +1,104 @@
+/*
+  Popover — prototype AnchoredImport / Filters panel.
+  z-index uses the overlay layer (not --pt-z-dropdown) so popovers opened inside a
+  Modal or Sheet stack above it; portal order then decides.
+*/
+
+.pt-popover {
+  z-index: var(--pt-z-overlay);
+  display: flex;
+  flex-direction: column;
+  width: min(var(--pt-size-popover-md), calc(100vw - 2 * var(--pt-space-4)));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-menu);
+  color: var(--pt-color-text-primary);
+  outline: none;
+}
+
+.pt-popover--sm { width: min(var(--pt-size-popover-sm), calc(100vw - 2 * var(--pt-space-4))); }
+.pt-popover--lg { width: min(var(--pt-size-popover-lg), calc(100vw - 2 * var(--pt-space-4))); }
+
+.pt-popover__head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--pt-space-3);
+  padding: var(--pt-space-4) var(--pt-space-3) var(--pt-space-3-5) var(--pt-space-4);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-popover__head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-1);
+  min-width: 0;
+  padding-top: var(--pt-space-0-5);
+}
+
+.pt-popover__title {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-subsection-title-family);
+  font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight);
+  line-height: var(--pt-type-subsection-title-line);
+  letter-spacing: var(--pt-type-subsection-title-tracking);
+}
+
+/* The large popover is a mini dialog (Import): dialog title scale, as in the prototype. */
+.pt-popover--lg .pt-popover__title {
+  font-family: var(--pt-type-dialog-title-family);
+  font-size: var(--pt-type-dialog-title-size);
+  font-weight: var(--pt-type-dialog-title-weight);
+  line-height: var(--pt-type-dialog-title-line);
+  letter-spacing: var(--pt-type-dialog-title-tracking);
+}
+
+.pt-popover__description {
+  margin: 0;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.pt-popover__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--pt-space-3);
+  overscroll-behavior: contain;
+}
+
+.pt-popover__head + .pt-popover__body {
+  padding: var(--pt-space-4);
+}
+
+.pt-popover__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-3) var(--pt-space-4);
+  border-top: 1px solid var(--pt-color-border-subtle);
+  background: var(--pt-color-bg-subtle);
+}
+
+/* ---------- motion ---------- */
+.pt-popover[data-state="open"][data-side="bottom"] { animation: pt-float-in-down var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-popover[data-state="open"][data-side="top"] { animation: pt-float-in-up var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-popover[data-state="open"][data-side="left"] { animation: pt-float-in-left var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-popover[data-state="open"][data-side="right"] { animation: pt-float-in-right var(--pt-motion-fast) var(--pt-motion-ease); }
+.pt-popover[data-state="closed"] { animation: pt-overlay-fade-out var(--pt-motion-fast) var(--pt-motion-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-popover[data-state] {
+    animation: none;
+  }
+}

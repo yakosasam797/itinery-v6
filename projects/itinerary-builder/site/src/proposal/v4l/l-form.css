@@ -1,0 +1,85 @@
+/* V4 · L New proposal: headcount-first travellers, the route drawn as a line, trip length. Semantic tokens only. */
+.l-travellers { gap: var(--pt-space-4); }
+.l-head { display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.l-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: var(--pt-space-3) var(--pt-space-8); }
+.l-age-head { display: flex; gap: var(--pt-space-2); align-items: center; justify-content: space-between; max-inline-size: 36rem; }
+.l-family-line { margin: calc(var(--pt-space-1) * -1) 0 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); font-variant-numeric: tabular-nums; }
+.l-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pt-space-4) var(--pt-space-8);
+  /* The choices sit first (under the summary), with the details below the rule. */
+  padding-block-end: var(--pt-space-4);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+.l-choice { display: grid; gap: var(--pt-space-2); align-content: start; min-inline-size: 0; }
+
+/* Trip length, read-only while the route sets it: aligned with the Start date field beside it. */
+.l-length { display: grid; gap: var(--pt-space-1-5); align-content: start; }
+.l-length-value {
+  display: flex; gap: var(--pt-space-2); align-items: center; margin: 0;
+  min-block-size: var(--pt-size-control-md);
+  padding-inline: var(--pt-space-3);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-body-size);
+  font-variant-numeric: tabular-nums;
+}
+.l-length-value svg { color: var(--pt-color-text-muted); }
+
+/* The route: start, stops and end on one vertical line. */
+.l-route { display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.l-route-line { position: relative; display: grid; gap: var(--pt-space-3); margin: 0; padding: 0; list-style: none; }
+.l-route-line::before {
+  content: ""; position: absolute; inset-block: var(--pt-space-8) var(--pt-space-8); inset-inline-start: calc(var(--pt-space-6) / 2 - 0.5px);
+  border-inline-start: 1px dashed var(--pt-color-border-default);
+}
+.l-route-line > li { position: relative; display: grid; grid-template-columns: var(--pt-space-6) minmax(0, 1fr); gap: var(--pt-space-3); align-items: start; min-inline-size: 0; }
+.l-route-dot {
+  position: relative; z-index: 1;
+  display: inline-grid; place-items: center;
+  inline-size: var(--pt-space-6); block-size: var(--pt-space-6);
+  margin-block-start: var(--pt-space-8);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-bg-raised);
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-label-weight);
+  font-variant-numeric: tabular-nums;
+}
+.l-route-stop .l-route-dot { margin-block-start: var(--pt-space-2); background: var(--pt-color-bg-selected); border-color: var(--pt-color-border-selected); color: var(--pt-color-text-primary); }
+.l-route-add .l-route-dot { margin-block-start: var(--pt-space-1); border-style: dashed; }
+.l-route-add { align-items: center; }
+.l-route-line > li.l-route-add { grid-template-columns: var(--pt-space-6) auto minmax(0, 1fr); }
+.l-route-add > button { justify-self: start; }
+.l-route-stop-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 11rem) auto; gap: var(--pt-space-2); align-items: start;
+  padding: var(--pt-space-2) var(--pt-space-2) var(--pt-space-2) var(--pt-space-1);
+  border: 1px solid var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised);
+}
+.l-route-stop[data-dragging] .l-route-stop-row { opacity: .5; }
+.l-route-stop-row .h-np-grip { align-self: center; }
+.l-route-stop-row .h-np-stop-tools { display: inline-flex; align-self: center; }
+.l-route-endfield { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--pt-space-3); align-items: end; }
+.l-route-endfield > :last-child { margin-block-end: var(--pt-space-2); }
+.l-route-summary {
+  display: flex; flex-wrap: wrap; gap: var(--pt-space-1-5); align-items: center; margin: 0;
+  padding-inline-start: calc(var(--pt-space-6) + var(--pt-space-3));
+  color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size);
+}
+.l-route-summary svg { color: var(--pt-color-text-muted); }
+
+@media (max-width: 40rem) {
+  .l-counts, .l-choices { grid-template-columns: minmax(0, 1fr); }
+  .l-route-stop-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .l-route-stop-row .h-np-grip { display: none; }
+  .l-route-stop-row .h-np-stop-tools { grid-column: 2; grid-row: 1; }
+  .l-route-stop-row > :nth-child(3) { grid-column: 1 / -1; }
+  .l-route-endfield { grid-template-columns: minmax(0, 1fr); }
+  .l-route-line > li.l-route-add { grid-template-columns: var(--pt-space-6) minmax(0, 1fr); }
+  .l-route-add > .h-np-muted { grid-column: 2; }
+}

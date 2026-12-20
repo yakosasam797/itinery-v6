@@ -1,0 +1,244 @@
+/* Cell recipes for DataTable (prototype pt-sheet__lead / __line / __money / __owner). */
+
+/* ---------- EntityCell ---------- */
+.pt-entity-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+  min-width: 0;
+}
+
+.pt-entity-cell__tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--pt-size-media-cell);
+  height: var(--pt-size-media-cell);
+  border: 1px solid transparent;
+  border-radius: var(--pt-radius-sm);
+}
+
+.pt-entity-cell__tile--work { background: var(--pt-color-tone-work-bg); color: var(--pt-color-tone-work-text); border-color: var(--pt-color-tone-work-border); }
+.pt-entity-cell__tile--person { background: var(--pt-color-tone-person-bg); color: var(--pt-color-tone-person-text); border-color: var(--pt-color-tone-person-border); }
+.pt-entity-cell__tile--warm { background: var(--pt-color-tone-warm-bg); color: var(--pt-color-tone-warm-text); border-color: var(--pt-color-tone-warm-border); }
+.pt-entity-cell__tile--channel { background: var(--pt-color-tone-channel-bg); color: var(--pt-color-tone-channel-text); border-color: var(--pt-color-tone-channel-border); }
+.pt-entity-cell__tile--neutral { background: var(--pt-color-tone-neutral-bg); color: var(--pt-color-tone-neutral-text); border-color: var(--pt-color-tone-neutral-border); }
+
+.pt-entity-cell__text,
+.pt-person-cell__text,
+.pt-stack-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+  min-width: 0;
+}
+
+.pt-entity-cell__title,
+.pt-person-cell__name {
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Title/name + inline tags on one line: the text truncates first, tags keep their size. */
+.pt-cell-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+}
+
+.pt-cell-heading > .pt-entity-cell__title,
+.pt-cell-heading > .pt-person-cell__name {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.pt-cell-heading__tags {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-1);
+  white-space: nowrap;
+}
+
+.pt-entity-cell__meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pt-entity-cell__separator { color: var(--pt-color-text-muted); flex: none; }
+
+.pt-entity-cell__code {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-id-size);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-entity-cell__subtitle {
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- IconTextCell ---------- */
+.pt-icon-text-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.pt-icon-text-cell__icon {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-icon-text-cell__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-icon-text-cell--muted,
+.pt-icon-text-cell--muted .pt-icon-text-cell__icon {
+  color: var(--pt-color-text-muted);
+}
+
+.pt-icon-text-cell--danger,
+.pt-icon-text-cell--danger .pt-icon-text-cell__icon {
+  color: var(--pt-color-status-danger-text);
+}
+
+/* ---------- PersonCell ---------- */
+.pt-person-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-width: 0;
+}
+
+.pt-person-cell__text {
+  gap: 0;
+}
+
+.pt-person-cell__subtitle {
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-micro-size);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- StackCell ---------- */
+.pt-stack-cell__primary {
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-stack-cell--mono .pt-stack-cell__primary {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-weight: var(--pt-type-mono-weight);
+  letter-spacing: var(--pt-type-mono-tracking);
+}
+
+.pt-stack-cell__secondary {
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-meta-size);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- MoneyCell ---------- */
+.pt-money-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--pt-space-0-5);
+  min-width: 0;
+  text-align: end;
+}
+
+.pt-money-cell__amount {
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+.pt-money-cell--success .pt-money-cell__amount { color: var(--pt-color-status-success-text); }
+.pt-money-cell--danger .pt-money-cell__amount { color: var(--pt-color-status-danger-text); }
+
+.pt-money-cell__note {
+  font-size: var(--pt-type-micro-size);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.pt-money-cell__note--muted { color: var(--pt-color-text-muted); }
+.pt-money-cell__note--danger { color: var(--pt-color-status-danger-text); }
+
+/* ---------- DateCell ---------- */
+.pt-date-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+  color: var(--pt-color-text-primary);
+}
+
+.pt-date-cell__icon {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-date-cell__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-date-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pt-type-mono-tracking);
+  white-space: nowrap;
+}
+
+.pt-date-cell--danger,
+.pt-date-cell--danger .pt-date-cell__icon {
+  color: var(--pt-color-status-danger-text);
+}

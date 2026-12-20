@@ -1,0 +1,295 @@
+.q-costing .o-costing-service-group h3 {
+  background: transparent;
+  border: 0;
+  padding-block-end: var(--pt-space-2);
+}
+
+.q-costing .q-costing-cards {
+  display: grid;
+  gap: var(--pt-space-2);
+  margin: 0;
+  padding: 0 var(--pt-space-5) var(--pt-space-3);
+  list-style: none;
+}
+
+.q-costing-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  padding: var(--pt-space-2);
+  border: 1px solid transparent;
+  border-block-end-color: var(--pt-color-border-subtle);
+  border-radius: var(--pt-radius-md);
+}
+
+.q-costing-card[data-current] {
+  background: var(--pt-color-tone-work-bg);
+  border-color: var(--pt-color-border-default);
+}
+
+.q-costing-card:hover:not([data-current]) {
+  background: var(--pt-color-bg-raised);
+  border-color: var(--pt-color-border-default);
+}
+
+.q-costing-card-action button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--pt-radius-md);
+  content: "";
+}
+
+.q-costing-card:has(button:focus-visible) {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.q-costing-card-photo {
+  position: relative;
+  display: grid;
+  inline-size: clamp(3.5rem, 9cqi, 6rem);
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-tone-work-bg);
+  color: var(--pt-color-tone-work-text);
+}
+
+.q-costing-card-photo img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.q-costing-card-content {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.q-costing-card-content h4 {
+  margin: 0;
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-body-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: var(--pt-type-body-line);
+}
+
+.q-costing-card-content p {
+  margin: var(--pt-space-1) 0 0;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.q-costing-card-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-1) var(--pt-space-2);
+}
+
+.q-costing-editor .o-costing-editor-body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pt-space-3);
+  margin-block-start: var(--pt-space-3);
+}
+
+.q-costing-editor .q-costing-empty-rate {
+  gap: var(--pt-space-1);
+  padding: 0 0 var(--pt-space-3);
+  border: 0;
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  border-radius: 0;
+}
+
+.q-costing-editor {
+  overflow: clip;
+}
+
+.q-costing-editor .q-costing-editor-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--pt-space-2) var(--pt-space-3);
+  padding: var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-raised);
+}
+
+.q-costing-editor-card .q-costing-card-photo {
+  inline-size: clamp(3.5rem, 10cqi, 7.5rem);
+}
+
+.q-costing-editor-card:has(.q-costing-editor-status) .q-costing-card-photo {
+  grid-row: 1 / span 2;
+}
+
+.q-costing-editor-card .q-costing-card-content h3 {
+  font-size: var(--pt-type-section-title-size);
+  line-height: var(--pt-type-section-title-line);
+}
+
+.q-costing-editor-status {
+  grid-row: 2;
+  grid-column: 2 / -1;
+}
+
+.q-costing-editor-tabs,
+.q-costing-margin-form {
+  margin-block-start: var(--pt-space-3);
+}
+
+.q-costing-charge-list,
+.q-costing-charge {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--pt-space-3);
+}
+
+.q-costing-charge {
+  padding-block: var(--pt-space-2);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.q-costing-room-quote-head,
+.q-costing-charge-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 23cqi, 7rem) var(--pt-size-control-sm);
+  gap: var(--pt-space-1) var(--pt-space-2);
+}
+
+.q-costing-room-quote-head {
+  padding-block-end: var(--pt-space-2);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.q-costing-room-quote-head > span,
+.q-costing-charge-summary > span {
+  color: var(--pt-color-text-secondary);
+}
+
+.q-costing-charge-summary {
+  display: grid;
+  align-content: start;
+  gap: var(--pt-space-1);
+  padding-block: var(--pt-space-2) var(--pt-space-1);
+  overflow-wrap: anywhere;
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.q-costing-charge-summary label {
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.q-costing-charge-toggle {
+  margin-block-start: var(--pt-space-1-5);
+}
+
+.q-costing-extra-rates {
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+.q-costing-extra-rates .q-costing-charge:last-child {
+  border-block-end: 0;
+}
+
+.q-costing-extra-rates-heading {
+  margin: 0;
+  padding-block-end: var(--pt-space-2);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+.q-costing-extra-rates [data-worksheet-room] .costing-room-amount-field {
+  grid-column: -3 / -2;
+}
+
+.q-costing-charge-total {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+
+.q-costing-package-preview {
+  padding: var(--pt-space-2) var(--pt-space-3);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-tone-work-bg);
+}
+
+.q-costing-charge-total > strong {
+  flex: 1 1 7rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.q-costing-charge-total {
+  padding: var(--pt-space-3);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-tone-work-bg);
+  color: var(--pt-color-tone-work-text);
+}
+
+.q-costing-supplement-total {
+  flex-basis: 100%;
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.q-costing-disclosure {
+  min-inline-size: 0;
+  inline-size: 100%;
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-body-sm-size);
+}
+
+.q-costing-disclosure summary {
+  padding-block: var(--pt-space-2);
+  cursor: pointer;
+}
+
+.q-costing-rail-jump {
+  display: none;
+}
+
+.q-costing-package-action {
+  padding-block-start: 0;
+}
+
+@container o-costing (min-width: 51rem) {
+  .q-costing .o-costing-columns[data-q-editor] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(23rem, 1fr);
+  }
+
+  .q-costing-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .q-costing-card-controls {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+@container o-costing (width < 51rem) {
+  .q-costing-rail-jump {
+    display: inline-block;
+  }
+
+  .q-costing .o-costing-columns[data-q-editor] .o-costing-lines {
+    display: none;
+  }
+
+  .q-costing .o-costing-columns[data-q-editor] .o-costing-rail {
+    min-block-size: 100svb;
+  }
+}

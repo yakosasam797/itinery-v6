@@ -1,0 +1,118 @@
+/* AccountMenu — prototype .account-btn + .account-launcher (menu rows reuse the overlays Menu styles). */
+.pt-account-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pt-space-1);
+  height: var(--pt-size-control-md);
+  margin: 0;
+  padding: 0 var(--pt-space-2) 0 var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-border-selected);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-action-accent);
+  cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.pt-account-button:hover,
+.pt-account-button[data-state="open"] {
+  background: var(--pt-color-bg-selected);
+}
+.pt-account-button:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+.pt-account-button__chevron {
+  flex: none;
+}
+
+/* Sits in the Menu header slot (which draws the padding and bottom hairline). */
+.pt-account-menu__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+}
+
+.pt-account-menu__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-0-5);
+  min-width: 0;
+}
+
+.pt-account-menu__name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-account-menu__subtitle {
+  margin: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer: "Theme" [Light · Dark · System] … "Shortcuts ?" — radio items and an item, so arrow keys reach them. */
+.pt-account-menu__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2-5);
+}
+.pt-account-menu__footer-label {
+  flex: none;
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-nav-weight);
+}
+.pt-account-menu__theme {
+  display: inline-flex;
+  flex: none;
+  gap: var(--pt-space-0-5);
+  padding: var(--pt-space-0-5);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-muted);
+}
+.pt-account-menu__theme-option,
+.pt-account-menu__shortcuts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  height: var(--pt-size-control-xs);
+  padding: 0 var(--pt-space-2);
+  border-radius: var(--pt-radius-xs);
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-nav-weight);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+.pt-account-menu__theme-option[data-state="checked"] {
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-block);
+  color: var(--pt-color-text-primary);
+}
+.pt-account-menu__theme-option[data-highlighted],
+.pt-account-menu__shortcuts[data-highlighted] {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+  color: var(--pt-color-text-primary);
+}
+.pt-account-menu__shortcuts {
+  flex: none;
+  margin-left: auto;
+}
+.pt-account-menu__shortcuts:hover { background: var(--pt-color-bg-raised-hover); }

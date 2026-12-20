@@ -1,0 +1,82 @@
+/* NotesStrip — prototype .pt-notes: 38px white strip, radius md, pink notes icon, "+" split button. */
+.pt-notes-strip {
+  display: flex;
+  align-items: stretch;
+  height: var(--pt-size-input);
+  overflow: hidden;
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+}
+
+.pt-notes-strip__open,
+.pt-notes-strip__add {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.pt-notes-strip__open:hover,
+.pt-notes-strip__add:hover {
+  background: var(--pt-color-bg-selected);
+}
+.pt-notes-strip__open:focus-visible,
+.pt-notes-strip__add:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.pt-notes-strip__open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-width: 0;
+  padding: 0 var(--pt-space-2) 0 var(--pt-space-3);
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  text-align: left;
+}
+
+.pt-notes-strip__icon,
+.pt-notes-strip__add {
+  color: var(--pt-color-action-accent);
+}
+
+.pt-notes-strip__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-notes-strip__add {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--pt-size-input);
+  border-left: 1px solid var(--pt-color-border-default);
+}
+
+.pt-notes-strip--collapsed .pt-notes-strip__open {
+  justify-content: center;
+  padding: 0;
+}
+
+/* The rail owns one square target; shrinking a wide strip left it misaligned. */
+.pt-notes-strip--collapsed { width: var(--pt-size-input); flex: none; margin-inline: auto; }
+.pt-notes-strip--collapsed .pt-notes-strip__open { position: relative; }
+.pt-notes-strip--collapsed .pt-notes-strip__open[data-count]::after {
+  content: "";
+  position: absolute;
+  top: var(--pt-space-1-5);
+  right: var(--pt-space-1-5);
+  width: var(--pt-space-1);
+  height: var(--pt-space-1);
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-action-accent);
+}

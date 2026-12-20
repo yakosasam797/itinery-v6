@@ -1,0 +1,58 @@
+.pt-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-1-5);
+  min-width: 0;
+}
+
+.pt-meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+  min-width: 0;
+}
+.pt-meter__label {
+  color: var(--pt-color-text-secondary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-caption-size);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-meter__value {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-count-size);
+  font-weight: var(--pt-type-mono-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-meter__track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-bg-muted-strong);
+}
+/* Accent (credits): pink-tinted track under the pink fill, as in the prototype. */
+.pt-meter--accent .pt-meter__track {
+  background: var(--pt-color-action-accent-soft);
+}
+.pt-meter--sm .pt-meter__track { height: 4px; }
+.pt-meter--md .pt-meter__track { height: 6px; }
+
+.pt-meter__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--pt-meter-value, 0) * 100%);
+  border-radius: inherit;
+  background: var(--pt-color-action-accent);
+  transition: width var(--pt-motion-base) var(--pt-motion-ease);
+}
+.pt-meter--primary .pt-meter__fill { background: var(--pt-color-action-primary); }
+.pt-meter--success .pt-meter__fill { background: var(--pt-color-status-success-text); }
+.pt-meter--warning .pt-meter__fill { background: var(--pt-color-status-warning-text); }
+.pt-meter--danger .pt-meter__fill { background: var(--pt-color-status-danger-text); }

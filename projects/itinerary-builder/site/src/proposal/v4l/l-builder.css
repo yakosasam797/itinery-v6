@@ -1,0 +1,507 @@
+/* V4 · L builder: day list on the left of every tab, category tabs, in-page side panel. Semantic tokens only.
+   The shell (record bar, rail, customer view column) is K's (`v4j/j-builder.css`); this file adds L's parts. */
+.lb-sr, .j-sr {
+  position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+.lb-label { color: var(--pt-color-text-primary); font-size: var(--pt-type-label-size); font-weight: var(--pt-type-label-weight); line-height: var(--pt-type-label-line); }
+.lb-muted-inline { color: var(--pt-color-text-muted); font-weight: var(--pt-type-body-weight); }
+.lb-hint { margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.lb-error { margin: 0; color: var(--pt-color-status-danger-text); font-size: var(--pt-type-meta-size); }
+.lb-quiet { margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); }
+.lb-price { color: var(--pt-color-text-secondary); font-family: var(--pt-type-mono-family); font-size: var(--pt-type-mono-money-size); font-variant-numeric: tabular-nums; }
+
+/* Tabs: the category tabs and the trip parts share one row; the trip parts read as a quieter group after a rule. */
+.lb-navrow { align-items: end; }
+.lb-tabs { flex: 1 1 auto; min-inline-size: 0; }
+.lb .jb-tab[id$="-trip"] { margin-inline-start: var(--pt-space-4); }
+.lb .jb-tab[id$="-trip"]::before {
+  content: ""; position: absolute; inset-block: var(--pt-space-2-5); inset-inline-start: calc(var(--pt-space-4) * -0.5 - var(--pt-space-2));
+  border-inline-start: 1px solid var(--pt-color-border-default);
+}
+.lb .jb-tab { position: relative; }
+
+/* ── A day ── */
+.lb-day { display: grid; gap: var(--pt-space-6); min-inline-size: 0; max-inline-size: 52rem; }
+.lb-day-head { display: flex; gap: var(--pt-space-3); align-items: center; justify-content: space-between; }
+.lb-day-id { display: flex; gap: var(--pt-space-3); align-items: center; min-inline-size: 0; }
+.lb-day-num {
+  flex: none; color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-record-title-family); font-size: var(--pt-type-record-title-size); font-weight: var(--pt-type-record-title-weight);
+  line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: var(--pt-type-record-title-tracking);
+}
+.lb-day-meta { margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-label-weight); line-height: var(--pt-type-label-line); }
+.lb-day-date { font-variant-numeric: tabular-nums; }
+.lb-day-tools { display: inline-flex; gap: var(--pt-space-1); flex: none; }
+
+.lb-story { display: grid; gap: var(--pt-space-4); min-inline-size: 0; }
+.lb-group { display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.lb-group-head { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); align-items: baseline; padding-block-end: var(--pt-space-2); border-block-end: 1px solid var(--pt-color-border-subtle); }
+.lb-group-head h3 { margin: 0; color: var(--pt-color-text-primary); font-family: var(--pt-type-subsection-title-family); font-size: var(--pt-type-subsection-title-size); font-weight: var(--pt-type-subsection-title-weight); line-height: var(--pt-type-subsection-title-line); }
+.lb-count { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); font-variant-numeric: tabular-nums; }
+
+/* Weather: the chip the customer sees; it is also the way in to edit it (a pencil shows on hover and focus). */
+.lb-weather { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); align-items: center; min-inline-size: 0; }
+.lb-weather-chip {
+  display: inline-flex; gap: var(--pt-space-2); align-items: center; max-inline-size: 100%;
+  min-block-size: var(--pt-size-control-sm); padding-inline: var(--pt-space-3) var(--pt-space-2-5);
+  border: 1px solid transparent; border-radius: var(--pt-radius-pill); background: var(--pt-color-status-info-bg); color: var(--pt-color-status-info-text);
+  font: inherit; font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-label-weight); font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.lb-weather-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-weather-chip svg { flex: none; inline-size: 1rem; block-size: 1rem; }
+.lb-weather-chip > svg:last-child { inline-size: .875rem; block-size: .875rem; opacity: .55; transition: opacity var(--pt-motion-fast) var(--pt-motion-ease); }
+.lb-weather-chip:hover:not(:disabled) { border-color: currentColor; }
+.lb-weather-chip:hover > svg:last-child, .lb-weather-chip:focus-visible > svg:last-child { opacity: 1; }
+.lb-weather-chip:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-weather-chip:disabled { cursor: default; }
+.lb-weather-tip { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.lb-weather-none { display: flex; gap: var(--pt-space-2); align-items: center; margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); }
+/* In-place editor (fix pass 3): one line in the region card where the chip was — no inner box, no title. */
+.lb-weather-edit { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); align-items: flex-start; min-inline-size: 0; }
+.lb-weather-num { flex: 0 0 6.5rem; min-inline-size: 0; }
+.lb-weather-sky { flex: 1 1 11rem; min-inline-size: 0; }
+.lb-weather-actions { display: inline-flex; flex: none; gap: var(--pt-space-1); align-items: center; min-block-size: var(--pt-size-input); margin-inline-start: auto; }
+
+/* Places to go: the customer template's line ("16:00  Hawa Mahal" + one line under it), with its photo, on a ruled list.
+   Columns: time · photo · name and line · menu. Each part is plain text until clicked; then it becomes its field. */
+.lb-places { display: grid; margin: 0; padding: 0; list-style: none; }
+.lb-place {
+  display: grid; grid-template-columns: 3.75rem var(--pt-space-12) minmax(0, 1fr) auto; column-gap: var(--pt-space-3); align-items: center;
+  min-block-size: calc(var(--pt-space-12) + var(--pt-space-4)); padding-block: var(--pt-space-2);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+.lb-place:last-child { border-block-end: 0; }
+.lb-place-photo { inline-size: var(--pt-space-12); }
+.lb-place-photo, .lb-item-media, .lb-result-media {
+  display: grid; place-items: center; overflow: hidden; aspect-ratio: 1;
+  border-radius: var(--pt-radius-md); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-muted);
+}
+.lb-place-photo img, .lb-item-media img, .lb-result-media img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.lb-place-time { align-self: start; min-inline-size: 0; }
+/* The time sits on the name's line, as in the customer template. */
+.lb-place-text { display: grid; gap: var(--pt-space-0-5); min-inline-size: 0; }
+.lb-place-tools { display: inline-flex; align-self: center; }
+/* Text that turns into its field: no box at rest, a soft wash on hover, the focus ring on keyboard focus. */
+.lb-place-edit {
+  display: block; justify-self: start; max-inline-size: 100%; overflow: hidden;
+  margin-inline: calc(var(--pt-space-1-5) * -1); padding: var(--pt-space-0-5) var(--pt-space-1-5);
+  border: 0; border-radius: var(--pt-radius-sm); background: transparent; color: inherit; font: inherit; text-align: start; text-overflow: ellipsis; white-space: nowrap; cursor: text;
+  transition: background var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.lb-place-edit:hover:not(:disabled) { background: var(--pt-color-bg-subtle); }
+.lb-place-edit:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 0; }
+.lb-place-edit:disabled { cursor: default; }
+.lb-place-clock { color: var(--pt-color-text-secondary); font-family: var(--pt-type-mono-family); font-size: var(--pt-type-mono-date-size); line-height: var(--pt-type-label-line); font-variant-numeric: tabular-nums; }
+.lb-place-name { color: var(--pt-color-text-primary); font-size: var(--pt-type-body-size); font-weight: var(--pt-type-label-weight); line-height: var(--pt-type-label-line); }
+.lb-place-sub { color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); }
+.lb-place-edit[data-empty] { color: var(--pt-color-text-muted); font-style: normal; opacity: .8; }
+.lb-place-clock[data-empty] { font-family: inherit; font-size: var(--pt-type-meta-size); }
+/* Editing: the field takes the part's place; the time field spans the first two columns so it has room. */
+.lb-place[data-editing="time"] { grid-template-columns: 8.5rem minmax(0, 1fr) auto; }
+.lb-place[data-editing="time"] .lb-place-photo { display: none; }
+.lb-place-input { min-inline-size: 0; }
+.lb-also { display: flex; flex-wrap: wrap; gap: var(--pt-space-1-5) var(--pt-space-2); align-items: center; margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+
+.lb-empty {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--pt-space-3); align-items: center;
+  padding: var(--pt-space-4); border: 1px dashed var(--pt-color-border-default); border-radius: var(--pt-radius-lg);
+}
+.lb-empty strong { color: var(--pt-color-text-primary); font-size: var(--pt-type-body-sm-size); }
+.lb-empty p { margin: var(--pt-space-0-5) 0 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.lb-empty-icon { display: grid; place-items: center; inline-size: var(--pt-space-10); block-size: var(--pt-space-10); border-radius: var(--pt-radius-pill); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-secondary); }
+.lb-empty[data-tone="missing"] .lb-empty-icon { background: var(--pt-color-status-warning-bg); color: var(--pt-color-status-warning-text); }
+.lb-note { display: flex; gap: var(--pt-space-2); align-items: center; margin: 0; padding: var(--pt-space-2) var(--pt-space-3); border-radius: var(--pt-radius-md); background: var(--pt-color-status-info-bg); color: var(--pt-color-status-info-text); font-size: var(--pt-type-body-sm-size); }
+.lb-rooms-line { display: flex; flex-wrap: wrap; gap: var(--pt-space-1-5) var(--pt-space-2); align-items: center; margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); }
+.lb-rooms-line svg { color: var(--pt-color-text-muted); }
+
+/* Items of one kind (stays, flights, transfers, activities, meals). Fix pass 3: the place row's grammar — ruled rows,
+   no cards: time · photo · name and one line · status · menu. */
+.lb-items { display: grid; margin: 0; padding: 0; list-style: none; }
+.lb-item {
+  display: grid; grid-template-columns: 3.75rem var(--pt-space-12) minmax(0, 1fr) auto auto; column-gap: var(--pt-space-3); align-items: center;
+  min-block-size: calc(var(--pt-space-12) + var(--pt-space-4)); padding-block: var(--pt-space-2);
+  border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+.lb-item:last-child { border-block-end: 0; }
+.lb-item:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; border-radius: var(--pt-radius-sm); }
+.lb-item-time { color: var(--pt-color-text-secondary); font-family: var(--pt-type-mono-family); font-size: var(--pt-type-mono-date-size); font-variant-numeric: tabular-nums; }
+.lb-item-text { display: grid; gap: var(--pt-space-0-5); min-inline-size: 0; }
+.lb-item-text strong { overflow: hidden; color: var(--pt-color-text-primary); font-size: var(--pt-type-body-size); font-weight: var(--pt-type-label-weight); line-height: var(--pt-type-label-line); text-overflow: ellipsis; white-space: nowrap; }
+.lb-item-sub { overflow: hidden; color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); text-overflow: ellipsis; white-space: nowrap; }
+.lb-item-status { display: inline-flex; justify-self: end; }
+.lb-item-status:empty { display: none; }
+.lb-item-actions { display: inline-flex; gap: var(--pt-space-1); grid-column: 5; }
+.lb-notes { gap: var(--pt-space-5); }
+
+/* ── + Add to Day N (DS gap: add row) ── */
+.lb-add { display: flex; flex-wrap: wrap; gap: var(--pt-space-2) var(--pt-space-3); align-items: center; padding-block-start: var(--pt-space-2); }
+.lb-add-open { gap: var(--pt-space-2); }
+.lb-add-row { display: flex; flex-wrap: wrap; gap: var(--pt-space-2-5); margin: 0; padding: 0; list-style: none; }
+/* TripAdvisor's row, in our tokens: bare round icon buttons, the name on hover and focus. */
+/* Round 3: the brand's colours, not black — teal icons on a soft ring, the primary teal on hover. */
+.lb-add-choice {
+  display: grid; place-items: center; inline-size: var(--pt-size-control-lg); block-size: var(--pt-size-control-lg);
+  /* Fix pass 2: brand at rest — teal icon on a soft teal disc with a teal ring; filled teal on hover. */
+  border: 1px solid var(--pt-color-action-primary-soft-hover); border-radius: var(--pt-radius-pill); background: var(--pt-color-action-primary-soft);
+  color: var(--pt-color-action-primary); cursor: pointer;
+  transition: background var(--pt-motion-fast) var(--pt-motion-ease), border-color var(--pt-motion-fast) var(--pt-motion-ease), color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.lb-add-choice:hover { border-color: var(--pt-color-action-primary); background: var(--pt-color-action-primary); color: var(--pt-color-text-on-action); }
+.lb-add-choice:active { border-color: var(--pt-color-action-primary-pressed); background: var(--pt-color-action-primary-pressed); color: var(--pt-color-text-on-action); }
+.lb-add-choice:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-add-choice:disabled { cursor: not-allowed; opacity: .4; }
+.lb-add-choice:disabled:hover { border-color: var(--pt-color-action-primary-soft-hover); background: var(--pt-color-action-primary-soft); color: var(--pt-color-action-primary); }
+
+/* Big day numbers in the day list, like the day editor's numeral. */
+.lb .jb-rail-lead {
+  align-self: center; min-inline-size: 2.4ch; color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-record-title-family); font-size: var(--pt-type-record-title-size); font-weight: var(--pt-type-record-title-weight);
+  line-height: 1; letter-spacing: var(--pt-type-record-title-tracking); font-variant-numeric: tabular-nums;
+}
+.lb .jb-rail-item[aria-current] .jb-rail-lead { color: var(--pt-color-text-primary); }
+
+/* Region first, then the title as the customer reads it (click to edit). */
+.lb-title { display: grid; gap: var(--pt-space-1); }
+.lb-title-button {
+  display: inline-flex; gap: var(--pt-space-2); align-items: center; justify-self: start; max-inline-size: 100%;
+  margin-inline-start: calc(var(--pt-space-2) * -1); padding: var(--pt-space-1) var(--pt-space-2);
+  border: 0; border-radius: var(--pt-radius-md); background: transparent; color: var(--pt-color-text-primary); cursor: text; font: inherit; text-align: start;
+}
+.lb-title-button svg { flex: none; color: var(--pt-color-text-muted); opacity: 0; transition: opacity var(--pt-motion-fast) var(--pt-motion-ease); }
+.lb-title-button:hover { background: var(--pt-color-bg-subtle); }
+.lb-title-button:hover svg, .lb-title-button:focus-visible svg { opacity: 1; }
+.lb-title-button:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-title-text {
+  font-family: var(--pt-type-record-title-family); font-size: var(--pt-type-record-title-size); font-weight: var(--pt-type-record-title-weight);
+  line-height: var(--pt-type-record-title-line); letter-spacing: var(--pt-type-record-title-tracking);
+}
+.lb-title-text[data-empty] { color: var(--pt-color-text-muted); font-weight: var(--pt-type-body-weight); }
+@media (hover: none) { .lb-title-button svg { opacity: 1; } }
+
+/* ── Side panel (DS gap) in the right column ── */
+.lb-panel { background: var(--pt-color-bg-surface); }
+.lb-panel-head { display: flex; gap: var(--pt-space-2); align-items: flex-start; padding: var(--pt-space-4) var(--pt-space-4) var(--pt-space-3); border-block-end: 1px solid var(--pt-color-border-subtle); }
+.lb-panel-title { flex: 1; min-inline-size: 0; }
+.lb-panel-title h2 { margin: 0; color: var(--pt-color-text-primary); font-family: var(--pt-type-section-title-family); font-size: var(--pt-type-section-title-size); font-weight: var(--pt-type-section-title-weight); line-height: var(--pt-type-section-title-line); }
+.lb-panel-title p { margin: var(--pt-space-1) 0 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.lb-panel-body { min-block-size: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: var(--pt-space-3) var(--pt-space-4) var(--pt-space-4); }
+.lb-panel-foot { padding: var(--pt-space-3) var(--pt-space-4); border-block-start: 1px solid var(--pt-color-border-subtle); background: var(--pt-color-bg-surface); }
+.lb-panel-actions { display: flex; gap: var(--pt-space-3); align-items: center; justify-content: flex-end; }
+.lb-panel-picked { flex: 1; min-inline-size: 0; overflow: hidden; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); text-overflow: ellipsis; white-space: nowrap; }
+.lb-panel-picked strong { color: var(--pt-color-text-primary); }
+.lb-panel[data-mode="inline"] { position: static; block-size: auto; margin: 0; border: 1px solid var(--pt-color-border-default); border-radius: var(--pt-radius-lg); }
+.lb-panel[data-mode="inline"] .lb-panel-body { overflow: visible; }
+.lb-panel[data-mode="inline"] .lb-panel-foot { position: sticky; inset-block-end: 0; border-end-start-radius: var(--pt-radius-lg); border-end-end-radius: var(--pt-radius-lg); }
+
+.lb-search { position: sticky; inset-block-start: calc(var(--pt-space-3) * -1); z-index: 1; margin-block: calc(var(--pt-space-3) * -1) var(--pt-space-3); padding-block: var(--pt-space-3) var(--pt-space-2); background: var(--pt-color-bg-surface); }
+.lb-results { display: grid; gap: var(--pt-space-1-5); margin: 0; padding: 0; list-style: none; }
+.lb-result {
+  display: grid; grid-template-columns: var(--pt-space-14) minmax(0, 1fr) auto; gap: var(--pt-space-3); align-items: center;
+  inline-size: 100%; padding: var(--pt-space-2); border: 1px solid var(--pt-color-border-subtle); border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised); color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.lb-result:hover { border-color: var(--pt-color-border-strong); }
+.lb-result[aria-pressed="true"] { border-color: var(--pt-color-border-selected); background: var(--pt-color-bg-selected); }
+.lb-result:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-result-icon { aspect-ratio: 1; }
+/* Already on the day: shown, marked "Added", not pickable again. */
+.lb-result[data-added] { cursor: default; background: var(--pt-color-bg-surface); }
+.lb-result[data-added]:hover { border-color: var(--pt-color-border-subtle); }
+.lb-result[data-added] .lb-result-media img { opacity: .7; }
+.lb-panel[data-mode="inline"] { scroll-margin-block-start: calc(var(--jb-head, 0px) + var(--pt-space-3)); }
+.lb-result-text { display: grid; gap: var(--pt-space-0-5); min-inline-size: 0; }
+.lb-result-text strong { color: var(--pt-color-text-primary); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-label-weight); }
+.lb-result-place { display: inline-flex; gap: var(--pt-space-1); align-items: center; color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.lb-result-sub { overflow: hidden; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); text-overflow: ellipsis; white-space: nowrap; }
+.lb-result-end { display: grid; justify-items: end; gap: var(--pt-space-1); }
+.lb-check {
+  display: grid; place-items: center; inline-size: var(--pt-space-5); block-size: var(--pt-space-5);
+  border: 1px solid var(--pt-color-border-control); border-radius: var(--pt-radius-pill); color: var(--pt-color-text-on-action);
+}
+.lb-result[aria-pressed="true"] .lb-check { border-color: var(--pt-color-action-primary); background: var(--pt-color-action-primary); }
+.lb-result-time { padding: var(--pt-space-2) var(--pt-space-2) var(--pt-space-1) calc(var(--pt-space-14) + var(--pt-space-5)); max-inline-size: 22rem; }
+.lb-manual-link { display: flex; flex-wrap: wrap; gap: var(--pt-space-1-5); align-items: center; margin: var(--pt-space-4) 0 0; padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); }
+.lb-empty-results { padding-block: var(--pt-space-6); }
+/* Loading: skeleton rows in the results' own shape; while a new search runs, the last results stay, dimmed. */
+.lb-skeleton { display: grid; gap: var(--pt-space-1-5); }
+.lb-skeleton-item {
+  display: grid; grid-template-columns: var(--pt-space-14) minmax(0, 1fr); gap: var(--pt-space-3); align-items: center;
+  padding: var(--pt-space-2); border: 1px solid var(--pt-color-border-subtle); border-radius: var(--pt-radius-lg);
+}
+.lb-skeleton-photo { display: block; aspect-ratio: 1; }
+.lb-skeleton-text { display: grid; gap: var(--pt-space-2); }
+.lb-skeleton[data-shape="card"] { gap: var(--pt-space-2-5); }
+.lb-skeleton[data-shape="card"] .lb-skeleton-item { grid-template-columns: 6rem minmax(0, 1fr); padding: var(--pt-space-3); border-color: var(--pt-color-border-default); }
+.lb-results[data-pending], .ls-list[data-pending] { opacity: .55; transition: opacity var(--pt-motion-fast) var(--pt-motion-ease); }
+
+/* Manual add: the template's fields and a preview. */
+.lb-manual { display: grid; gap: var(--pt-space-4); }
+.lb-manual-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--pt-space-3); }
+.lb-manual-photo { display: grid; gap: var(--pt-space-2); }
+.lb-manual-photo-row { display: flex; gap: var(--pt-space-3); align-items: center; }
+.lb-manual-thumb { display: grid; place-items: center; flex: none; inline-size: calc(var(--pt-space-14) + var(--pt-space-4)); aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--pt-radius-md); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-muted); }
+.lb-manual-thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.lb-manual-photo-actions { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-2); align-items: center; }
+.lb-manual-photo-actions .lb-hint { inline-size: 100%; }
+.lb-preview { display: grid; gap: var(--pt-space-2); padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); }
+.lb-preview-card { display: grid; gap: var(--pt-space-3); padding: var(--pt-space-3); border-radius: var(--pt-radius-lg); background: var(--pt-color-bg-subtle); }
+.lb-preview-photo { position: relative; margin: 0; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--pt-radius-md); }
+.lb-preview-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+/* The caption the customer page puts on each photo: a soft scrim at the foot, the name in small white type. */
+.lb-preview-photo figcaption {
+  position: absolute; inset: auto 0 0; padding: var(--pt-space-5) var(--pt-space-2-5) var(--pt-space-2);
+  background: linear-gradient(to top, var(--pt-color-bg-scrim), transparent); color: var(--pt-color-text-inverse);
+  font-size: var(--pt-type-meta-size); font-weight: var(--pt-type-label-weight);
+}
+.lb-preview-line { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--pt-space-3); margin: 0; font-size: var(--pt-type-body-sm-size); }
+.lb-preview-line strong { display: block; color: var(--pt-color-text-primary); }
+.lb-preview-line small { display: block; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.lb-preview-time { color: var(--pt-color-text-secondary); font-family: var(--pt-type-mono-family); font-variant-numeric: tabular-nums; }
+
+/* A short confirmation after adding ("Amber Fort added to Day 2 in Activities"). */
+.lb-notice {
+  position: fixed; inset-block-end: var(--pt-space-6); inset-inline-start: 50%; z-index: 30; margin: 0;
+  transform: translate(-50%, var(--pt-space-4)); opacity: 0; pointer-events: none;
+  padding: var(--pt-space-2) var(--pt-space-4); border-radius: var(--pt-radius-pill); background: var(--pt-color-bg-tooltip); color: var(--pt-color-text-inverse);
+  font-size: var(--pt-type-body-sm-size); box-shadow: var(--pt-shadow-tooltip);
+  transition: opacity var(--pt-motion-fast) var(--pt-motion-ease), transform var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.lb-notice[data-shown] { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .lb-notice, .lb-add-choice, .lb-title-button svg, .lb-weather-chip, .lb-weather-chip svg, .lb-place-edit { transition: none; } }
+
+/* Add hotel modal additions (L only): Booked? and the rooms note. */
+.j-booked-row { display: flex; flex-wrap: wrap; gap: var(--pt-space-2) var(--pt-space-3); align-items: center; }
+.j-booked-row > :last-child:not(:first-child) { flex: 1 1 12rem; }
+.j-rooms-note { margin: 0; font-size: var(--pt-type-meta-size); }
+
+@container jb-main (max-width: 560px) {
+  .lb-place { grid-template-columns: 3.25rem var(--pt-space-10) minmax(0, 1fr) auto; column-gap: var(--pt-space-2-5); }
+  .lb-place-photo { inline-size: var(--pt-space-10); }
+  .lb-item { grid-template-columns: var(--pt-space-10) minmax(0, 1fr) auto; row-gap: var(--pt-space-1); }
+  .lb-item-time { display: none; }
+  .lb-item-media { grid-row: span 2; align-self: start; }
+  .lb-item-sub { white-space: normal; }
+  .lb-item-status { grid-column: 2; grid-row: 2; justify-self: start; }
+  .lb-item-actions { grid-column: 3; grid-row: 1 / span 2; }
+  .lb-empty { grid-template-columns: auto minmax(0, 1fr); }
+  .lb-empty > :last-child { grid-column: 1 / -1; justify-self: start; }
+  .lb-day-num { font-size: var(--pt-type-section-title-size); }
+}
+@container pt-workspace (max-width: 767px) {
+  .lb .jb-tab[id$="-trip"] { margin-inline-start: 0; }
+  .lb .jb-tab[id$="-trip"]::before { display: none; }
+}
+
+/* The right column is sticky: the editor column is at least as tall, so a short day never pushes the panel's title
+   up under the tabs. */
+.lb[data-live] .jb-main { min-block-size: var(--jb-live-h, var(--jb-view-h)); }
+
+.lb .jb-rail-item { column-gap: var(--pt-space-3); }
+@container pt-workspace (max-width: 1100px) { .lb[data-live] .jb-rail-lead { font-size: var(--pt-type-section-title-size); } }
+
+/* ── Add a place to stay (round 2): TripAdvisor-style hotel cards ── */
+.ls-search { display: flex; gap: var(--pt-space-2); align-items: center; }
+.ls-search > :first-child { flex: 1; min-inline-size: 0; }
+.ls-list { display: grid; gap: var(--pt-space-2-5); margin: 0; padding: 0; list-style: none; }
+.ls-card {
+  display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: var(--pt-space-3-5, var(--pt-space-4)); align-items: start;
+  inline-size: 100%; padding: var(--pt-space-3); border: 1px solid var(--pt-color-border-default); border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface); color: inherit; font: inherit; text-align: start;
+}
+button.ls-card { cursor: pointer; transition: border-color var(--pt-motion-fast) var(--pt-motion-ease), box-shadow var(--pt-motion-fast) var(--pt-motion-ease); }
+button.ls-card:hover { border-color: var(--pt-color-border-strong); box-shadow: var(--pt-shadow-block); }
+button.ls-card[aria-pressed="true"] { border-color: var(--pt-color-border-selected); outline: 1px solid var(--pt-color-border-selected); outline-offset: -2px; }
+button.ls-card:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.ls-card[data-compact] { grid-template-columns: 5rem minmax(0, 1fr); }
+.ls-photo { display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; border-radius: var(--pt-radius-md); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-muted); }
+.ls-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.ls-text { display: grid; gap: var(--pt-space-1); justify-items: start; min-inline-size: 0; }
+.ls-area {
+  padding: var(--pt-space-0-5) var(--pt-space-1-5); border-radius: var(--pt-radius-sm); background: var(--pt-color-bg-subtle);
+  color: var(--pt-color-text-secondary); font-size: var(--pt-type-micro-size); font-weight: var(--pt-type-label-weight);
+}
+.ls-name { max-inline-size: 100%; overflow: hidden; color: var(--pt-color-text-primary); font-size: var(--pt-type-body-size); font-weight: var(--pt-type-label-weight); text-overflow: ellipsis; white-space: nowrap; }
+.ls-rating { display: inline-flex; gap: var(--pt-space-1-5); align-items: center; color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); font-variant-numeric: tabular-nums; }
+.ls-rating-value { color: var(--pt-color-text-primary); font-weight: var(--pt-type-label-weight); }
+.ls-dots { display: inline-flex; gap: var(--pt-space-0-5); }
+/* Rating dots: filled, half or empty, in the success green the DS uses for good. */
+.ls-dot { inline-size: var(--pt-space-3); block-size: var(--pt-space-3); border: 1px solid var(--pt-color-status-success-text); border-radius: var(--pt-radius-pill); }
+.ls-dot[data-fill="full"] { background: var(--pt-color-status-success-text); }
+.ls-dot[data-fill="half"] { background: linear-gradient(to right, var(--pt-color-status-success-text) 50%, transparent 50%); }
+.ls-new { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.ls-facts { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.ls-facts > span { display: inline-flex; gap: var(--pt-space-1); align-items: center; }
+.ls-facts svg { color: var(--pt-color-text-muted); }
+.ls-check {
+  display: grid; place-items: center; inline-size: var(--pt-space-5); block-size: var(--pt-space-5);
+  border: 1px solid var(--pt-color-border-control); border-radius: var(--pt-radius-pill); color: var(--pt-color-text-on-action);
+}
+.ls-card[aria-pressed="true"] .ls-check { border-color: var(--pt-color-action-primary); background: var(--pt-color-action-primary); }
+.ls-foot { justify-content: space-between; }
+.ls-elsewhere { display: flex; flex-wrap: wrap; gap: var(--pt-space-1-5); align-items: baseline; margin: var(--pt-space-4) 0 0; padding-block-start: var(--pt-space-3); border-block-start: 1px solid var(--pt-color-border-subtle); color: var(--pt-color-text-muted); font-size: var(--pt-type-body-sm-size); }
+.ls-filter { display: grid; gap: var(--pt-space-3); }
+.ls-details { display: grid; gap: var(--pt-space-4); }
+.ls-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 11rem); gap: var(--pt-space-3); }
+.ls-field { display: grid; gap: var(--pt-space-2); justify-items: start; }
+.ls-field > :not(.lb-label):not(.lb-hint) { justify-self: stretch; }
+.ls-field > [role="radiogroup"] { justify-self: start; }
+.ls-more {
+  display: inline-flex; gap: var(--pt-space-1); align-items: center; justify-self: start; padding: 0; border: 0; background: none;
+  color: var(--pt-color-text-primary); font: inherit; font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-label-weight); cursor: pointer;
+}
+.ls-more:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; border-radius: var(--pt-radius-sm); }
+.ls-more-body { display: grid; gap: var(--pt-space-4); padding-block-start: var(--pt-space-1); }
+.ls-details > .ls-card { pointer-events: none; }
+@media (max-width: 40rem) { .ls-row { grid-template-columns: minmax(0, 1fr); } .ls-card { grid-template-columns: 4.5rem minmax(0, 1fr) auto; } }
+.ls-details .lb-rooms-line { flex-wrap: nowrap; align-items: flex-start; }
+.ls-details .lb-rooms-line > svg { margin-block-start: 0.15em; flex: none; }
+.ls-details .lb-rooms-line > span { flex: 1 1 auto; min-inline-size: 0; }
+.lb-add-open { flex-wrap: nowrap; }
+@container jb-main (max-width: 560px) {
+  .lb-add-row { gap: var(--pt-space-2); flex-wrap: nowrap; }
+  .lb-add-choice { inline-size: var(--pt-size-control-md); block-size: var(--pt-size-control-md); }
+}
+
+
+/* ── Round 3 ── */
+/* Day list: the trip guide's day buttons, in staff colours — outlined pills, the selected day filled. */
+.lb-days { display: grid; gap: var(--pt-space-2); }
+.lb-days-list { display: grid; gap: var(--pt-space-2); margin: 0; padding: 0; list-style: none; }
+.lb-days-item {
+  display: flex; gap: var(--pt-space-1-5); align-items: center; inline-size: 100%; min-block-size: var(--pt-size-control-lg);
+  padding-inline: var(--pt-space-3-5, var(--pt-space-4)); border: 1px solid var(--pt-color-border-strong); border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); cursor: pointer;
+  font: inherit; font-family: var(--pt-type-section-title-family); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-section-title-weight);
+  text-align: start; transition: background var(--pt-motion-fast) var(--pt-motion-ease), border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.lb-days-item:hover { border-color: var(--pt-color-action-primary); }
+.lb-days-item:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-days-item[aria-current] { border-color: var(--pt-color-action-primary); background: var(--pt-color-action-primary); color: var(--pt-color-text-on-action); }
+.lb-days-add { border-style: dashed; color: var(--pt-color-text-secondary); font-family: var(--pt-type-body-family); font-weight: var(--pt-type-label-weight); }
+.lb-days-add:disabled { cursor: not-allowed; opacity: .5; }
+.lb[data-rail] { --jb-rail-w: 9.5rem; }
+.lb .jb-rail-slot { border-inline-end: 0; }
+@media (prefers-reduced-motion: reduce) { .lb-days-item { transition: none; } }
+@container pt-workspace (max-width: 599px) {
+  .lb-days { display: flex; gap: var(--pt-space-2); overflow-x: auto; scrollbar-width: none; padding-block-end: var(--pt-space-1); }
+  .lb-days-list { display: flex; flex: none; gap: var(--pt-space-2); }
+  .lb-days-list > li, .lb-days > .lb-days-add { flex: none; }
+  .lb-days-item { inline-size: auto; }
+}
+
+/* Region: one field that shows the picked region's photo and name, and opens the region cards. */
+.lb-region { display: grid; gap: var(--pt-space-1-5); }
+.lb-region-field {
+  display: flex; gap: var(--pt-space-3); align-items: center; inline-size: 100%; min-block-size: calc(var(--pt-size-control-lg) + var(--pt-space-2));
+  padding: var(--pt-space-1-5) var(--pt-space-3) var(--pt-space-1-5) var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-border-control); border-radius: var(--pt-radius-md); background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary); font: inherit; text-align: start; cursor: pointer;
+}
+.lb-region-field:hover { border-color: var(--pt-color-border-strong); }
+.lb-region-field:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-region-field > svg { margin-inline-start: auto; color: var(--pt-color-text-muted); }
+.lb-region-photo { display: grid; place-items: center; flex: none; inline-size: var(--pt-size-control-lg); block-size: var(--pt-size-control-lg); overflow: hidden;
+  border-radius: var(--pt-radius-sm); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-muted); }
+.lb-region-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.lb-region-value { font-size: var(--pt-type-body-size); font-weight: var(--pt-type-label-weight); }
+.lb-region-field[data-empty] .lb-region-value { color: var(--pt-color-text-muted); font-weight: var(--pt-type-body-weight); }
+.lb-region-area { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.lr-title { color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.lb-story { gap: var(--pt-space-5); }
+.lb-empty-quiet { display: flex; grid-template-columns: none; padding: var(--pt-space-3); border-style: dashed; }
+.lb-adds { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); }
+.ls-row-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Round 3: the route at the end of the record tabs, in the bar's quiet type (same as K's record bar). */
+.lb-route { display: flex; flex: 1 1 0; justify-content: flex-end; min-width: 0; }
+.lb-route .jb-route {
+  display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; mask-image: none;
+  font-family: var(--pt-type-label-family); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-body-strong-weight);
+}
+.lb-route .jb-route > svg { display: inline-block; vertical-align: -0.2em; margin-inline-end: var(--pt-space-1-5); }
+.lb-route .jb-stop { display: inline; }
+.lb-route .jb-arrow { margin-inline: var(--pt-space-1); }
+.lb-route .jb-nights { margin-inline-start: var(--pt-space-1); }
+
+/* ── Round 4 ── */
+/* Region card: one bordered card holding the region (opens the region search) and, once picked, its weather. */
+.lb-region-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-space-2) var(--pt-space-3);
+  padding: var(--pt-space-1-5) var(--pt-space-2) var(--pt-space-1-5) var(--pt-space-1-5);
+  border: 1px solid var(--pt-color-border-control); border-radius: var(--pt-radius-md); background: var(--pt-color-bg-surface);
+}
+.lb-region-card:hover { border-color: var(--pt-color-border-strong); }
+.lb-region-card .lb-region-field { flex: 1 1 12rem; min-block-size: var(--pt-size-control-lg); padding: 0; border: 0; background: transparent; }
+.lb-region-card .lb-region-field:hover { border: 0; }
+.lb-region-card .lb-weather { flex: 0 1 auto; }
+.lb-region-card .lb-weather-edit { flex-basis: 100%; }
+.lb-region-card[data-empty] .lb-region-value { color: var(--pt-color-text-muted); font-weight: var(--pt-type-body-weight); }
+
+/* Day column: its own quiet surface and dividing line (as the customer view column has), so it reads as the
+   trip's spine; the selected day is a raised white card with a thin brand edge rather than a block of green. */
+.lb .jb-rail-slot {
+  align-self: stretch;
+  margin-inline-start: calc(-1 * var(--pt-page-pad, var(--pt-space-6)));
+  padding: var(--pt-space-4) var(--pt-space-3) var(--pt-space-6) var(--pt-page-pad, var(--pt-space-6));
+  border-inline-end: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-bg-muted);
+}
+.lb[data-rail] { --jb-rail-w: calc(9rem + var(--pt-page-pad, var(--pt-space-6))); }
+.lb-days-list { gap: var(--pt-space-1); }
+.lb-days-item {
+  min-block-size: var(--pt-size-control-lg); border: 1px solid transparent; border-inline-start-width: 3px; background: transparent;
+  color: var(--pt-color-text-secondary); font-family: var(--pt-type-body-family); font-weight: var(--pt-type-label-weight);
+}
+.lb-days-item:hover { border-color: transparent; background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); }
+.lb-days-item[aria-current] {
+  border-color: var(--pt-color-border-default); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary);
+  border-inline-start-color: var(--pt-color-action-primary);
+  box-shadow: var(--pt-shadow-block);
+}
+.lb-days-add { margin-block-start: var(--pt-space-1); border: 1px dashed var(--pt-color-border-strong); background: transparent; color: var(--pt-color-text-secondary); }
+.lb-days-add:hover { border-color: var(--pt-color-action-primary); background: var(--pt-color-bg-surface); }
+@container pt-workspace (max-width: 599px) {
+  .lb .jb-rail-slot { margin-inline-start: 0; padding: var(--pt-space-3) 0 0; border: 0; background: transparent; }
+  .lb[data-rail] { --jb-rail-w: auto; }
+  .lb-days-item { border-color: var(--pt-color-border-default); border-inline-start-width: 1px; background: var(--pt-color-bg-surface); }
+  .lb-days-item[aria-current] { border-color: var(--pt-color-action-primary); }
+}
+.lb .jb-rail-slot { min-block-size: calc(100dvh - var(--jb-top, 0px) - var(--jb-head, 0px) - var(--pt-space-6)); }
+@container pt-workspace (max-width: 599px) { .lb .jb-rail-slot { min-block-size: 0; } }
+
+/* ── Fix pass 2 ── */
+/* Flight row: a brand tile with the plane where a transfer shows its car photo (the airline is in the line under). */
+.lb-item[data-kind="flight"] .lb-item-media { background: var(--pt-color-action-primary-soft); color: var(--pt-color-action-primary); }
+/* Day story reads as the day (fix pass 2): the description is text at rest, like the title; the field appears on edit. */
+.lb-intro-button {
+  display: flex; gap: var(--pt-space-2); align-items: flex-start; justify-self: stretch; max-inline-size: 100%;
+  margin-inline: calc(var(--pt-space-2) * -1); padding: var(--pt-space-1-5) var(--pt-space-2);
+  border: 0; border-radius: var(--pt-radius-md); background: transparent; color: var(--pt-color-text-secondary); cursor: text;
+  font: inherit; font-size: var(--pt-type-body-size); line-height: var(--pt-type-body-line); text-align: start;
+}
+.lb-intro-button svg { flex: none; margin-block-start: var(--pt-space-0-5); color: var(--pt-color-text-muted); opacity: 0; transition: opacity var(--pt-motion-fast) var(--pt-motion-ease); }
+.lb-intro-button:hover { background: var(--pt-color-bg-subtle); }
+.lb-intro-button:hover svg, .lb-intro-button:focus-visible svg { opacity: 1; }
+.lb-intro-button:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.lb-intro-text { flex: 1 1 auto; min-inline-size: 0; max-inline-size: 68ch; }
+.lb-intro-button[data-empty] { color: var(--pt-color-text-muted); }
+@media (hover: none) { .lb-intro-button svg { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lb-intro-button svg { transition: none; } }
+/* One rhythm: title, region card and description sit on the same step. */
+.lb-story { gap: var(--pt-space-4); }
+/* Inclusions & terms (fix pass 3): headings and the text the customer reads, edited in place. */
+.lb-terms { display: grid; gap: var(--pt-space-8); min-inline-size: 0; max-inline-size: 52rem; }
+.lb-terms-block { display: grid; gap: var(--pt-space-2); min-inline-size: 0; }
+.lb-terms-block h2 {
+  margin: 0; color: var(--pt-color-text-primary); font-family: var(--pt-type-subsection-title-family); font-size: var(--pt-type-subsection-title-size);
+  font-weight: var(--pt-type-subsection-title-weight); line-height: var(--pt-type-subsection-title-line);
+}
+.lb-terms .lb-intro-text { white-space: pre-line; }
+/* Fix pass 3: the day pills are for phones only. Between 600px and 767px of workspace (a 1024 laptop with the sidebar
+   open, a tablet) the day column stays on the left, as at 768 and wider. */
+@container pt-workspace (min-width: 600px) and (max-width: 767px) {
+  .lb[data-rail] { --jb-gap: var(--pt-space-5); --jb-rail-w: calc(7.5rem + var(--pt-page-pad, var(--pt-space-6))); }
+  .lb[data-rail] .jb-body { grid-template-columns: var(--jb-rail-w) minmax(0, 1fr); }
+  .lb .jb-rail-slot { position: sticky; max-height: var(--jb-view-h); overflow-y: auto; }
+}

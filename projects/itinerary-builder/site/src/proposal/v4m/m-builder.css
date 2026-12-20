@@ -1,0 +1,693 @@
+/* V4 · M builder: one centered day-by-day timeline. Semantic tokens only. The shell (record bar, tabs, right column)
+   is K's (`v4j/j-builder.css`); panels, add row, weather chip and in-place fields are L's (`v4l/l-builder.css`).
+   Every rule here is scoped to `.mb` (only M renders it), so L, K and J are untouched.
+
+   The day grid: a rail column for the big numeral and the timeline nodes, and a content column. One axis line runs
+   from under the numeral to the day's last node, so the eye follows the day down the page.
+   DS-GAP: there is no display numeral size token; the numeral is derived from the record title size. */
+.mb {
+  --mt-rail: 4.5rem;
+  --mt-gap: var(--pt-space-5);
+  --mt-node: var(--pt-size-control-md);
+  --mt-thumb: 4rem;
+  --mt-row-pad: var(--pt-space-4);
+  --mt-axis: 1px;
+  --mt-col: 46rem;
+}
+
+.mb[data-scrollable-header] .jb-head { display: grid; }
+
+.mb[data-route-first] .journey-tab-strip {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+}
+
+.mb[data-route-first] .jb-navrow .journey-tab-strip .lb-tabs { flex: 1 1 0; }
+.journey-tab-strip > button { flex: none; }
+
+@container jb (max-width: 600px) {
+  .mb[data-route-first] .journey-tab-strip[data-unified-controls] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journey-unified-toolbar { padding-block-end: var(--pt-space-2); }
+}
+
+/* The itinerary column: centered, at a reading width, whether or not the right column is open. */
+.mb .mt-trip { display: grid; gap: var(--pt-space-14); inline-size: 100%; max-inline-size: calc(var(--mt-col) + var(--mt-rail) + var(--mt-gap)); margin-inline: auto; padding-block: var(--pt-space-2) var(--pt-space-10); }
+.mb .mt-trip:not([data-tab="itinerary"]) { gap: var(--pt-space-10); }
+/* Stay tab toolbar: the party and rooms in one quiet line over the day column, a hairline under it. */
+.mb .mt-toolbar {
+  display: flex; flex-wrap: wrap; gap: var(--pt-space-2) var(--pt-space-4); align-items: center; justify-content: space-between;
+  margin-inline-start: calc(var(--mt-rail) + var(--mt-gap)); padding-block: 0 var(--pt-space-3); border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+
+/* ── A day ── */
+.mb .mt-day {
+  position: relative; display: grid; grid-template-columns: var(--mt-rail) minmax(0, 1fr); column-gap: var(--mt-gap); row-gap: var(--pt-space-5);
+  align-items: start; scroll-margin-block-start: calc(var(--jb-head, 0px) + var(--pt-space-4));
+}
+/* The axis: from under the numeral down to the end node's centre. */
+.mb .mt-day::before {
+  content: ""; position: absolute; inset-block: calc(var(--mt-num-day-block) + var(--mt-num-size) + var(--pt-space-4)) calc(var(--mt-node) / 2);
+  inset-inline-start: calc(var(--mt-rail) / 2 - var(--mt-axis) / 2); border-inline-start: var(--mt-axis) solid var(--pt-color-border-default);
+}
+.mb .mt-day:not(:has(.mt-line, .mt-end))::before { display: none; }
+/* "Day 02": "Day" over the big figure, both
+   brand teal and centred on the rail, so the label reads as one and the axis starts under it. */
+.mb .mt-num {
+  --mt-num-size: calc(var(--pt-type-record-title-size) * 2.6);
+  grid-column: 1; grid-row: 1; justify-self: center; display: grid; justify-items: center; color: var(--pt-color-action-primary);
+}
+.mb .mt-num-day {
+  display: flex; align-items: center; block-size: var(--mt-num-day-block);
+  font-family: var(--pt-type-label-family); font-size: var(--mt-num-day); font-weight: var(--pt-type-label-weight); line-height: 1;
+}
+.mb .mt-num-figure {
+  font-family: var(--pt-type-record-title-family); font-size: var(--mt-num-size); font-weight: var(--pt-type-record-title-weight);
+  line-height: var(--pt-type-record-title-line); letter-spacing: var(--pt-type-record-title-tracking); font-variant-numeric: tabular-nums;
+  /* The record title's line height, with the extra leading taken off the top so the figure sits level with the title. */
+  margin-block-start: calc(var(--mt-num-size) * (1 - var(--pt-type-record-title-line)) / 2);
+}
+.mb .mt-day, .mb-loading .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 2.6); --mt-num-day: var(--pt-type-body-size); --mt-num-day-block: var(--pt-size-control-sm); }
+.mb .mt-head { grid-column: 2; grid-row: 1; display: grid; gap: var(--pt-space-1); min-inline-size: 0; }
+.mb .mt-head-line { display: flex; gap: var(--pt-space-3); align-items: center; justify-content: space-between; min-block-size: var(--pt-size-control-sm); }
+.mb .mt-day-line {
+  display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-2); align-items: baseline; min-inline-size: 0; margin: 0;
+  color: var(--pt-color-text-muted); font-family: var(--pt-type-body-family); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-body-weight); line-height: var(--pt-type-label-line);
+}
+.mb .mt-day-date { font-variant-numeric: tabular-nums; }
+
+/* Title: the day's headline, large; the description directly under it, quiet and borderless. */
+.mb .mt-title .lb-title-text { font-size: calc(var(--pt-type-record-title-size) * 1.3); line-height: var(--pt-type-record-title-line); letter-spacing: var(--pt-type-record-title-tracking); }
+.mb .mt-head .lb-intro-button { margin-block-start: var(--pt-space-1); }
+.mb .mt-head .lb-intro-text { color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-size); line-height: var(--pt-type-body-line); }
+.mb .mt-title-edit { max-inline-size: 36rem; }
+
+/* ── Region: a wide photo with the place's name and the weather ── */
+.mb .mt-hero { grid-column: 2; display: grid; gap: var(--pt-space-3); min-inline-size: 0; }
+.mb .mt-region { position: relative; margin: 0; overflow: hidden; border-radius: var(--pt-radius-xl); background: var(--pt-color-bg-subtle); }
+.mb .mt-region-photo {
+  position: relative; display: block; inline-size: 100%; aspect-ratio: 3 / 1; padding: 0; overflow: hidden;
+  border: 0; border-radius: inherit; background: var(--pt-color-action-primary-soft); color: var(--pt-color-text-on-action); cursor: pointer; text-align: start;
+}
+.mb .mt-region-photo img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform var(--pt-motion-base) var(--pt-motion-ease); }
+/* Two layers of the scrim token at the foot of the photo: the caption and weather read on any picture, even a busy
+   lattice like Hawa Mahal, while the top of the photo stays clear. */
+.mb .mt-region[data-photo] .mt-region-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--pt-color-bg-scrim), transparent 45%), linear-gradient(to top, var(--pt-color-bg-scrim), transparent 75%);
+}
+.mb .mt-region-photo:hover img { transform: scale(1.015); }
+.mb .mt-region-photo:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.mb .mt-region-photo:disabled { cursor: default; }
+.mb .mt-region-caption {
+  position: absolute; z-index: 1; inset-inline-start: var(--pt-space-5); inset-block-end: var(--pt-space-4);
+  display: grid; gap: var(--pt-space-0-5); max-inline-size: calc(100% - 18rem);
+}
+.mb .mt-region-caption strong { font-family: var(--pt-type-page-title-family); font-size: var(--pt-type-page-title-size); font-weight: var(--pt-type-page-title-weight); line-height: var(--pt-type-page-title-line); letter-spacing: var(--pt-type-page-title-tracking); }
+.mb .mt-region-caption span { color: var(--pt-color-text-on-action); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-label-weight); }
+.mb .mt-region:not([data-photo]) .mt-region-photo { aspect-ratio: auto; min-block-size: 7rem; }
+.mb .mt-region:not([data-photo]) .mt-region-caption { color: var(--pt-color-action-primary-text); }
+.mb .mt-region:not([data-photo]) .mt-region-caption span { color: var(--pt-color-text-secondary); }
+.mb .mt-region-change {
+  position: absolute; z-index: 1; inset-block-start: var(--pt-space-3); inset-inline-end: var(--pt-space-3);
+  display: inline-flex; gap: var(--pt-space-1); align-items: center; padding: var(--pt-space-1) var(--pt-space-2-5);
+  border-radius: var(--pt-radius-pill); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-meta-size); font-weight: var(--pt-type-label-weight); box-shadow: var(--pt-shadow-panel);
+  opacity: 0; transition: opacity var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.mb .mt-region-photo:hover .mt-region-change, .mb .mt-region-photo:focus-visible .mt-region-change { opacity: 1; }
+@media (hover: none) { .mb .mt-region-change { opacity: 1; } }
+/* The weather chip sits on the photo, bottom right, on its own surface so it reads on any image. */
+.mb .mt-region > .mt-weather-chip {
+  position: absolute; z-index: 1; inset-inline-end: var(--pt-space-4); inset-block-end: var(--pt-space-4);
+  max-inline-size: calc(100% - var(--pt-space-8)); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); box-shadow: var(--pt-shadow-panel);
+}
+.mb .mt-region > .mt-weather-chip:hover:not(:disabled) { border-color: var(--pt-color-border-strong); }
+.mb .mt-weather-edit { padding-block: var(--pt-space-1); }
+/* Before a region: one calm prompt in the photo's place. */
+.mb .mt-region-empty {
+  display: flex; gap: var(--pt-space-3); align-items: center; inline-size: 100%; min-block-size: 7.5rem; padding: var(--pt-space-5);
+  border: 1px dashed var(--pt-color-border-strong); border-radius: var(--pt-radius-xl); background: transparent;
+  color: var(--pt-color-text-secondary); font: inherit; font-size: var(--pt-type-body-size); font-weight: var(--pt-type-label-weight); cursor: pointer; text-align: start;
+  transition: border-color var(--pt-motion-fast) var(--pt-motion-ease), background var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.mb .mt-region-empty:hover:not(:disabled) { border-color: var(--pt-color-action-primary); background: var(--pt-color-action-primary-soft); color: var(--pt-color-text-primary); }
+.mb .mt-region-empty:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.mb .mt-region-empty-icon, .mb .mt-node {
+  display: grid; place-items: center; flex: none; inline-size: var(--mt-node); block-size: var(--mt-node);
+  border: 1px solid var(--pt-color-action-primary-soft-hover); border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-action-primary-soft); color: var(--pt-color-action-primary);
+}
+
+/* ── The day's line: plain rows on the axis (no cards), a hairline between them ── */
+.mb .mt-line { grid-column: 1 / -1; display: grid; margin: 0; padding: 0; list-style: none; }
+.mb .mt-item { display: grid; grid-template-columns: var(--mt-rail) minmax(0, 1fr); column-gap: var(--mt-gap); align-items: start; }
+.mb .mt-item:focus-visible { outline: none; }
+.mb .mt-item:focus-visible .mt-row { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; border-radius: var(--pt-radius-md); }
+/* The node sits on the axis, level with the thumbnail's middle (or the name, on a row without one). */
+.mb .mt-node {
+  position: relative; z-index: 1; justify-self: center; margin-block-start: calc(var(--mt-row-pad) + (var(--mt-thumb) - var(--mt-node)) / 2);
+  box-shadow: 0 0 0 var(--pt-space-1) var(--pt-color-bg-surface);
+}
+.mb .mt-item:not(:has(.mt-media)) .mt-node { margin-block-start: calc(var(--mt-row-pad) - var(--pt-space-1)); }
+.mb .mt-item[data-kind="team-note"] .mt-node { border-color: var(--pt-color-border-default); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-secondary); }
+.mb .mt-row {
+  display: grid; grid-template-columns: var(--mt-thumb) minmax(0, 1fr) auto; column-gap: var(--pt-space-4); align-items: start; min-inline-size: 0;
+  padding-block: var(--mt-row-pad); border-block-end: 1px solid var(--pt-color-border-subtle);
+}
+.mb .mt-item:last-child .mt-row { border-block-end-color: transparent; }
+.mb .mt-row:not(:has(> .mt-media)) { grid-template-columns: minmax(0, 1fr) auto; }
+.mb .mt-media {
+  display: grid; place-items: center; overflow: hidden; inline-size: var(--mt-thumb); aspect-ratio: 1;
+  border-radius: var(--pt-radius-md); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-muted);
+}
+.mb .mt-media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.mb .mt-text { display: grid; gap: var(--pt-space-1); align-content: start; justify-items: start; min-inline-size: 0; }
+.mb .mt-name {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  min-inline-size: 0; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--pt-color-text-primary); text-align: start;
+  font-family: var(--pt-type-section-title-family); font-size: var(--pt-type-section-title-size); font-weight: var(--pt-type-section-title-weight); line-height: var(--pt-type-section-title-line);
+}
+.mb .mt-aside { display: flex; gap: var(--pt-space-1); align-items: flex-start; }
+/* Times never shrink or truncate ("16:00", "Add time"), however narrow the column gets. */
+.mb .mt-aside, .mb .mt-facts { flex: none; }
+.mb .mt-facts > .mt-time { min-inline-size: max-content; max-inline-size: none; overflow: visible; white-space: nowrap; text-overflow: clip; }
+.mb .mt-facts { display: grid; justify-items: end; gap: var(--pt-space-0-5); }
+/* Times and prices: the body face with tabular figures, so they line up down the day without reading as code. */
+.mb .mt-time { flex: none; color: var(--pt-color-text-primary); font-family: var(--pt-type-body-family); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-label-weight); font-variant-numeric: tabular-nums; line-height: var(--pt-type-section-title-line); }
+.mb button.mt-time[data-empty] { font-size: var(--pt-type-meta-size); font-weight: var(--pt-type-body-weight); color: var(--pt-color-text-muted); }
+.mb .mt-price { color: var(--pt-color-text-muted); font-family: var(--pt-type-body-family); font-size: var(--pt-type-meta-size); font-variant-numeric: tabular-nums; line-height: var(--pt-type-label-line); }
+.mb .mt-sub, .mb .mt-sub-line { color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); line-height: var(--pt-type-body-line); }
+.mb .mt-sub { white-space: normal; text-align: start; }
+.mb .mt-sub-line { margin: 0; font-variant-numeric: tabular-nums; }
+.mb .mt-meta { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-2); align-items: center; max-inline-size: 100%; min-inline-size: 0; margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); line-height: var(--pt-type-body-line); }
+.mb .mt-meta:not(.mt-meta-rating) > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mb .mt-meta:not(.mt-meta-rating) { flex-wrap: nowrap; }
+.mb .mt-meta-rating { gap: var(--pt-space-3); }
+.mb .mt-staff { display: flex; flex-wrap: wrap; gap: var(--pt-space-2) var(--pt-space-3); align-items: center; margin-block-start: var(--pt-space-1); }
+.mb .mt-staff:empty { display: none; }
+/* ⋯ stays out of the way until the row is hovered or focused; touch screens always show it. */
+.mb .mt-more { display: inline-flex; margin-block-start: calc(var(--pt-space-1) * -1); margin-inline-end: calc(var(--pt-space-1) * -1); opacity: 0; transition: opacity var(--pt-motion-fast) var(--pt-motion-ease); }
+.mb .mt-item:hover .mt-more, .mb .mt-item:focus-within .mt-more, .mb .mt-more:has([aria-expanded="true"]) { opacity: 1; }
+@media (hover: none) { .mb .mt-more { opacity: 1; } }
+.mb .mt-row[data-editing="time"] .mt-aside { flex-wrap: wrap; justify-content: flex-end; }
+.mb .mt-time-edit { flex: 0 0 9rem; }
+.mb .mt-note .mt-meta { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); font-weight: var(--pt-type-label-weight); }
+.mb .mt-note .lb-intro-text { color: var(--pt-color-text-primary); font-size: var(--pt-type-body-size); }
+
+/* Rating dots (DS gap, `m-rating.gap.tsx`). */
+.mt-rating { display: inline-flex; gap: var(--pt-space-1-5); align-items: center; color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-sm-size); font-variant-numeric: tabular-nums; }
+.mt-rating-score { color: var(--pt-color-text-primary); font-weight: var(--pt-type-label-weight); }
+.mt-rating-dots { display: inline-flex; gap: var(--pt-space-0-5); }
+.mt-rating-dot { inline-size: .75rem; block-size: .75rem; border: 1.5px solid var(--pt-color-action-primary); border-radius: var(--pt-radius-pill); }
+.mt-rating-dot[data-fill="full"] { background: var(--pt-color-action-primary); }
+.mt-rating-dot[data-fill="half"] { background: linear-gradient(to right, var(--pt-color-action-primary) 50%, transparent 50%); }
+.mt-rating-count { color: var(--pt-color-text-muted); }
+
+/* ── End of the day: + Add on the axis ── */
+.mb .mt-end { grid-column: 1 / -1; display: grid; grid-template-columns: var(--mt-rail) minmax(0, 1fr); column-gap: var(--mt-gap); align-items: center; }
+.mb .mt-end-node {
+  position: relative; z-index: 1; justify-self: center; display: grid; place-items: center;
+  inline-size: var(--pt-space-3); block-size: var(--pt-space-3); border: 1.5px solid var(--pt-color-border-strong); border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-bg-surface);
+}
+.mb .mt-end[data-empty] .mt-end-node { inline-size: var(--mt-node); block-size: var(--mt-node); border-style: dashed; color: var(--pt-color-text-muted); }
+.mb .mt-end .lb-add { padding-block-start: 0; }
+.mb .mt-adds { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-2); margin-inline-start: calc(var(--pt-space-2-5) * -1); }
+.mb .mt-end-quiet .lb-quiet { color: var(--pt-color-text-muted); }
+/* "+ Add day" starts at the content edge, under the days' "+ Add", and is drawn the same way. */
+.mb .mt-add-day { padding-inline-start: calc(var(--mt-rail) + var(--mt-gap)); margin-block-start: calc(var(--pt-space-2) * -1); }
+.mb .mt-day-line:focus { outline: none; }
+.mb .mt-day-line:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; border-radius: var(--pt-radius-sm); }
+
+/* Right of the one tab row (designer 2026-11-28): route · options · Customer view, each at the tab height, quiet
+   until used. Groups are separated by hairlines, not boxes; the selected option is the only tinted thing. */
+.mb .mb-side { flex: none; flex-wrap: nowrap; gap: var(--pt-space-2); padding-inline-start: var(--pt-space-3); }
+/* The tiers (designer 2026-11-28): one pill track — the DS segmented control's subtle track with a raised, filled
+   segment for the tier in use — holding every tier and a round "+" (Add tier) at its end. */
+.mb .mb-tiers { --mb-seg: calc(var(--pt-size-control-sm) - var(--pt-space-1-5)); display: inline-flex; align-items: center; gap: var(--pt-space-0-5); padding: var(--pt-space-0-5);
+  border: 1px solid var(--pt-color-border-subtle); border-radius: var(--pt-radius-pill); background: var(--pt-color-bg-subtle); }
+.mb .mb-tier { display: inline-flex; align-items: center; gap: var(--pt-space-1); block-size: var(--mb-seg); padding-inline: var(--pt-space-3);
+  border: 1px solid transparent; border-radius: var(--pt-radius-pill); background: transparent; color: var(--pt-color-text-secondary); cursor: pointer; white-space: nowrap;
+  font-family: var(--pt-type-tab-family); font-size: var(--pt-type-tab-sm-size); font-weight: var(--pt-type-tab-weight); line-height: 1;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease), color var(--pt-motion-fast) var(--pt-motion-ease), box-shadow var(--pt-motion-fast) var(--pt-motion-ease); }
+.mb .mb-tier:hover:not(:disabled):not([aria-pressed="true"]) { color: var(--pt-color-text-primary); }
+.mb .mb-tier[aria-pressed="true"] { border-color: var(--pt-color-border-default); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); box-shadow: var(--pt-shadow-block); }
+.mb [data-option-manager] .mb-tier { max-inline-size: 9rem; }
+.mb [data-option-manager] .mb-tier > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.mb .mb-tier:focus-visible, .mb .mb-tier-add:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 1px; }
+.mb .mb-tier:disabled { cursor: default; opacity: .5; }
+/* The round "+" closes the pill: the segment's height, a circle, quiet until hovered. */
+.mb .mb-tier-add { display: inline-grid; place-items: center; flex: none; inline-size: var(--mb-seg); block-size: var(--mb-seg); padding: 0;
+  border: 1px solid transparent; border-radius: var(--pt-radius-pill); background: transparent; color: var(--pt-color-text-secondary); cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease), color var(--pt-motion-fast) var(--pt-motion-ease), border-color var(--pt-motion-fast) var(--pt-motion-ease); }
+.mb .mb-tier-add:hover:not(:disabled) { border-color: var(--pt-color-border-default); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); }
+.mb .mb-tier-add:disabled { cursor: not-allowed; opacity: .45; }
+.mb .mb-tiers-group { display: inline-flex; align-items: center; gap: var(--pt-space-1); }
+/* Route: a quiet button; the popover lists the stops on a thin line, start to end. */
+.mb-route-list { display: grid; gap: var(--pt-space-2); margin: 0; padding: 0; list-style: none; }
+.mb-route-stop { position: relative; display: grid; grid-template-columns: var(--pt-space-4) minmax(0, 1fr) auto; gap: var(--pt-space-2); align-items: center;
+  color: var(--pt-color-text-primary); font-size: var(--pt-type-body-sm-size); font-weight: var(--pt-type-body-strong-weight); }
+.mb-route-stop + .mb-route-stop::before { content: ""; position: absolute; inset-inline-start: calc(var(--pt-space-2) - 0.5px); inset-block-start: calc(var(--pt-space-2) * -1 - 2px); block-size: calc(var(--pt-space-2) + 4px); border-inline-start: 1px solid var(--pt-color-border-default); }
+.mb-route-dot { justify-self: center; inline-size: var(--pt-space-2); block-size: var(--pt-space-2); border-radius: var(--pt-radius-pill); background: var(--pt-color-action-primary); }
+.mb-route-stop[data-end] .mb-route-dot { background: transparent; border: 1.5px solid var(--pt-color-action-primary); }
+.mb-route-n { color: var(--pt-color-text-muted); font-weight: var(--pt-type-body-weight); font-variant-numeric: tabular-nums; }
+.mb-route-total { margin: var(--pt-space-3) 0 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-caption-size); }
+.mb .mb-view-toggle { flex: none; }
+.mb .mb-view-toggle[aria-pressed="true"] { background: var(--pt-color-action-primary-soft); color: var(--pt-color-action-primary-text); }
+.mb .mb-options-compact { display: none; }
+.mb .mb-options-compact-standard { align-items: center; gap: var(--pt-space-1); }
+.mb .mb-option-scroll { display: flex; min-inline-size: 0; max-inline-size: 30rem; overflow-x: auto; scrollbar-width: thin; }
+.journey-worksheet-controls,
+.journey-worksheet-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.journey-worksheet-controls { flex-wrap: wrap; }
+.journey-worksheet-options > button { flex: none; }
+.mb .journey-worksheet-options .mb-option-scroll { max-inline-size: min(24rem, 50vw); }
+.mb .mb-tiers-mobile { display: none; }
+.mb .mb-current-option { min-inline-size: 0; max-inline-size: 12rem; }
+/* Tight rows: Customer view keeps only its eye, then the route keeps only its icon (the full route is its tooltip). */
+@container jb (max-width: 1079px) { .mb .mb-view-label { display: none; } }
+@container pt-workspace (max-width: 599px) { .mb .mb-side { padding-inline-start: 0; } }
+.mb .mb-option-dot { display: inline-block; vertical-align: middle; margin-inline-end: var(--pt-space-1-5); background: currentColor; color: var(--pt-color-action-primary); }
+/* One tab line at every desktop width: when the row is narrow (the customer view open at 1280, or 1024), the
+   options fold into one compact menu at the row's end, beside the day jump, instead of wrapping above the tabs;
+   section tabs that don't fit go into the tabs' own "More" menu. Phones (under 600px) keep the options on their own row. */
+@container jb (max-width: 999px) {
+  .mb .jb-navrow { flex-wrap: nowrap; }
+  .mb .jb-navrow .jb-options { order: 0; flex: none; flex-basis: auto; margin-inline-start: auto; padding-block: var(--pt-space-1); overflow: visible; }
+  .mb .mb-tiers-group { display: none; }
+  .mb .mb-options-compact { display: inline-flex; }
+}
+@container jb (min-width: 900px) and (max-width: 999px) {
+  .mb .jb-options[data-shared-options] .mb-tiers-group {
+    display: inline-flex;
+    max-inline-size: 16rem;
+  }
+  .mb .jb-options[data-shared-options] .mb-options-compact { display: none; }
+}
+/* A 1024 laptop with the sidebar open, or a tablet (600–767px of workspace): still one sticky tab line. */
+@container pt-workspace (min-width: 600px) and (max-width: 767px) {
+  .mb .jb-head { display: grid; }
+  .mb .jb-navrow { display: flex; flex-wrap: nowrap; border-block-end: 1px solid var(--pt-color-border-default); }
+  .mb .jb-navrow .jb-tabs-wrap { position: static; border-block-end: 0; }
+}
+@container pt-workspace (max-width: 599px) {
+  .mb .jb-navrow .jb-options { order: -1; margin-inline-start: 0; padding-block: var(--pt-space-2) var(--pt-space-1); }
+  .mb .jb-navrow .jb-options[data-costing-options] { justify-self: end; }
+  .mb .mb-tiers-group { display: inline-flex; }
+  .mb .mb-options-compact { display: none; }
+  .mb .jb-options[data-option-manager] { min-inline-size: 0; max-inline-size: 100%; }
+  .mb .jb-options[data-option-manager] .mb-tiers-group { display: none; }
+  .mb[data-proposal-r] .jb-navrow .jb-options { justify-self: end; }
+  .mb .jb-navrow[data-settings-only] {
+    display: flex;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 4;
+    column-gap: var(--pt-space-2);
+    border-block-end: 1px solid var(--pt-color-border-default);
+    background: var(--pt-color-bg-surface);
+  }
+  .mb .jb-navrow[data-settings-only] .jb-tabs-wrap { position: static; border-block-end: 0; }
+  .mb .jb-navrow[data-settings-only] .jb-options { order: 0; padding-block: var(--pt-space-1); }
+  .mb .jb-options[data-option-manager] .mb-options-compact { display: inline-flex; flex: 0 1 auto; min-inline-size: 0; }
+  .mb .jb-options[data-shared-options] .mb-options-compact { display: none; }
+  .mb .jb-options[data-shared-options][data-costing-options] .mb-tiers-group {
+    display: inline-flex;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .mb .jb-options[data-shared-options]:not([data-costing-options]) { flex-wrap: wrap; }
+  .mb .mb-tiers-mobile {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    gap: var(--pt-space-1);
+    min-inline-size: 0;
+  }
+  .mb .mb-current-option { flex: 1 1 auto; max-inline-size: 9rem; }
+  .mb .mb-current-option .mb-option-dot { display: none; }
+}
+
+/* Filtered tabs: the same days, without the story — numeral, date line, title, then that kind only. */
+.mb .mt-day:not([data-full]) { row-gap: var(--pt-space-4); }
+.mb .mt-day:not([data-full]) .mt-title .lb-title-text { font-size: var(--pt-type-record-title-size); }
+
+/* The main column needs no extra top space above the first day. */
+.mb .jb-main { padding-block-start: var(--pt-space-8); }
+
+/* Undo · Redo (designer 2026-11-28): a quiet pair of round buttons at the content's top-left, under the tab row.
+   On the day timeline (Itinerary, Services) a wide column has room left of the day numerals, so the pair sits there
+   without pushing the days down; narrower columns and the whole-trip tabs give it its own short line above. */
+.mb .mb-history { display: flex; align-items: center; gap: var(--pt-space-1); margin-block: calc(var(--pt-space-3) * -1) var(--pt-space-5); }
+.mb .mb-side > .mb-history { flex: none; margin: 0; }
+.mb .journey-day-list__controls > .mb-history { flex: none; margin: 0; }
+.mb .journey-worksheet-controls > .mb-history { flex: none; margin: 0; }
+.mb .mb-history-btn { display: inline-grid; place-items: center; flex: none; inline-size: var(--pt-size-control-sm); block-size: var(--pt-size-control-sm);
+  padding: 0; border: 1px solid var(--pt-color-border-subtle); border-radius: var(--pt-radius-pill); background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-secondary); cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease), border-color var(--pt-motion-fast) var(--pt-motion-ease), color var(--pt-motion-fast) var(--pt-motion-ease); }
+.mb .mb-history-btn:hover:not(:disabled) { border-color: var(--pt-color-border-default); background: var(--pt-color-bg-subtle); color: var(--pt-color-text-primary); }
+.mb .mb-history-btn:active:not(:disabled) { background: var(--pt-color-bg-muted); }
+.mb .mb-history-btn:focus-visible { outline: 2px solid var(--pt-color-focus); outline-offset: 2px; }
+.mb .mb-history-btn:disabled { cursor: not-allowed; opacity: .45; }
+.mb .journey-unified-options .mb-history-btn { border-radius: var(--pt-radius-sm); }
+/* DS-GAP: no clockwise rotate icon — Redo mirrors Undo's. */
+.mb .mb-history-redo > svg { transform: scaleX(-1); }
+.mb .jb-main { position: relative; }
+@container jb-main (min-width: 1040px) {
+  .mb .jb-main[data-timeline] > .mb-history { position: absolute; inset-block-start: calc(var(--pt-space-8) + var(--pt-space-2)); inset-inline-start: 0; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb .mt-region-photo img, .mb .mt-region-change, .mb .mt-more, .mb .mt-region-empty { transition: none; }
+  .mb .mt-region-photo:hover img { transform: none; }
+}
+
+/* Narrower columns (the right column open at 1280, or tablets): a slimmer rail and smaller photos. */
+@container jb-main (max-width: 720px) {
+  .mb .mt-trip { --mt-rail: 3.5rem; --mt-gap: var(--pt-space-4); --mt-thumb: 3.5rem; }
+  .mb .mt-num, .mb .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 2.1); }
+  .mb .mt-region-photo { aspect-ratio: 2 / 1; }
+  .mb .mt-region-caption { max-inline-size: calc(100% - var(--pt-space-10)); inset-block-end: calc(var(--pt-space-4) + var(--pt-size-control-sm) + var(--pt-space-2)); }
+  .mb .mt-region > .mt-weather-chip { inset-inline: var(--pt-space-4) auto; }
+}
+/* Phones: the numeral sits above the day's words; the axis and nodes stay. */
+@container jb-main (max-width: 520px) {
+  .mb .mt-trip { --mt-rail: 2.5rem; --mt-gap: var(--pt-space-3); --mt-thumb: 3.5rem; --mt-node: var(--pt-size-control-sm); --mt-row-pad: var(--pt-space-3); }
+  .mb .mt-num, .mb .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 1.75); }
+  .mb .mt-trip { gap: var(--pt-space-10); }
+  .mb .mt-title .lb-title-text { font-size: var(--pt-type-record-title-size); }
+  .mb .mt-hero, .mb .mt-region-empty { grid-column: 1 / -1; }
+  .mb .mt-region-photo { aspect-ratio: 4 / 3; }
+  .mb .mt-region-caption strong { font-size: var(--pt-type-record-title-size); }
+  /* Phones: the time and price move under the name, so the name gets the row's width (two lines at most). */
+  .mb .mt-row { --mt-c: 2; column-gap: var(--pt-space-3); row-gap: var(--pt-space-1); }
+  .mb .mt-row:not(:has(> .mt-media:not([data-empty]))) { --mt-c: 1; }
+  .mb .mt-media[data-empty] { display: none; }
+  .mb .mt-row > .mt-text, .mb .mt-row > .mt-aside { display: contents; }
+  .mb .mt-row > .mt-media { grid-column: 1; grid-row: 1 / span 4; }
+  .mb .mt-row .mt-name { grid-column: var(--mt-c); grid-row: 1; }
+  .mb .mt-row .mt-facts { grid-column: var(--mt-c); grid-row: 2; display: flex; gap: var(--pt-space-2); align-items: baseline; justify-items: start; }
+  .mb .mt-row .mt-facts:not(:has(> *)) { display: none; }
+  /* The line under the name uses the row's full width (the ⋯ column only holds the first line). */
+  .mb .mt-row > .mt-text > :not(.mt-name) { grid-column: var(--mt-c) / -1; }
+  .mb .mt-row .mt-more { grid-column: calc(var(--mt-c) + 1); grid-row: 1; }
+  .mb .mt-name { font-size: var(--pt-type-body-size); }
+  .mb .mt-meta > svg { display: none; }
+  .mb .mt-toolbar { margin-inline-start: 0; }
+}
+
+/* ── Loading skeleton (fix pass 1, `m-loading.tsx`): M's own layout, sized from the same variables as the page. ── */
+.mb-sk-titleline { display: inline-flex; gap: var(--pt-space-3); align-items: center; min-inline-size: 0; }
+.mb-sk-rtabs { display: flex; gap: var(--pt-space-5); align-items: center; min-block-size: calc(var(--pt-size-control-lg) + var(--pt-space-1)); padding-inline: var(--pt-space-2-5); overflow: hidden; }
+.mb-sk-slot { gap: var(--pt-space-2); }
+.mb-sk-rtabs > *, .mb-loading .mb-sk-tabs > * { flex: none; }
+.mb-loading .mb-sk-tabs { display: flex; gap: var(--pt-space-5); align-items: center; min-block-size: calc(var(--pt-size-control-lg) - var(--pt-space-1)); padding-inline: var(--pt-space-2-5); overflow: hidden; }
+.mb-loading .mb-sk-options { display: flex; gap: var(--pt-space-3); align-items: center; }
+.mb-loading .mt-sk-num { grid-column: 1; grid-row: 1; justify-self: center; display: grid; gap: var(--pt-space-1); justify-items: center; inline-size: calc(var(--mt-num-size) * 1.3);
+  padding-block-start: calc((var(--mt-num-day-block) - var(--mt-num-day)) / 2); }
+.mb-loading .mt-sk-head { --mt-sk-title: calc(var(--pt-type-record-title-size) * 1.3); gap: var(--pt-space-1); }
+.mb-loading .mt-sk-title { display: flex; align-items: center; block-size: calc(var(--mt-sk-title) * var(--pt-type-record-title-line)); }
+.mb-loading .mt-sk-dayline { display: flex; align-items: center; min-block-size: var(--pt-size-control-sm); }
+.mb-loading .mt-sk-intro { display: grid; gap: var(--pt-space-3); margin-block-start: var(--pt-space-1-5); padding-block: var(--pt-space-3); }
+.mb-loading .mt-sk-intro-more { display: none; }
+.mb-loading .mt-sk-hero { aspect-ratio: 3 / 1; border-radius: var(--pt-radius-xl); overflow: hidden; }
+.mb-loading .mt-sk-node { position: relative; z-index: 1; justify-self: center; margin-block-start: calc(var(--mt-row-pad) + (var(--mt-thumb) - var(--mt-node)) / 2); }
+.mb-loading .mt-item:has(.mt-row > :first-child.mt-text) .mt-sk-node { margin-block-start: calc(var(--mt-row-pad) - var(--pt-space-1)); }
+.mb-loading .mt-text { gap: var(--pt-space-2); padding-block-start: var(--pt-space-1); }
+@container jb (max-width: 999px) { .mb-loading .mb-sk-wide { display: none; } }
+@container jb-main (max-width: 720px) { .mb-loading .mt-sk-hero { aspect-ratio: 2 / 1; } }
+@container jb-main (max-width: 520px) {
+  .mb-loading .mt-sk-hero { aspect-ratio: 4 / 3; }
+  .mb-loading .mt-sk-head { --mt-sk-title: var(--pt-type-record-title-size); }
+  .mb-loading .mt-sk-intro-more { display: block; }
+  .mb-loading .mt-row > .mt-aside { display: none; }
+}
+
+/* Designer 2026-11-28: the customer view follows the day being edited by scrolling only — no outline, ring or tint
+   around the followed part (J, K and L keep their outline). */
+.mb .jb-live [data-jb-focus] { outline: none; animation: none; }
+/* Edit panels: "Different place? Choose another from the library" sits apart from the fields under it. */
+.mb .mb-edit-swap { margin-block: 0 var(--pt-space-3); }
+
+/* Services' second row (designer 2026-11-28): the kinds, one level down — quieter than the main row, on a faint
+   surface so it reads as "inside Services", never as a second set of destinations. */
+/* Services kinds (designer 2026-11-28): no band — the tier pill's design, aligned left with the tab row (designer:
+   "bring this to left only"). Narrow rows scroll the pill sideways. */
+.mb .mb-subrow { display: flex; padding-block: var(--pt-space-3) 0; padding-inline: 0; }
+.mb[data-live] .mb-subrow { padding-inline-end: calc(var(--jb-live) + var(--jb-gap, 0px) + var(--pt-space-1)); }
+.mb .mb-kinds-scroll { display: flex; min-inline-size: 0; margin-inline: 0; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.mb .mb-kinds-scroll::-webkit-scrollbar { display: none; }
+.mb .mb-subrow[data-proposal-q] .mb-kinds-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pt-color-border-strong) transparent;
+}
+.mb .mb-subrow[data-proposal-q] .mb-kinds-scroll::-webkit-scrollbar { display: revert; }
+.mb .mb-kinds { flex: none; }
+.mb .mb-segment-track { flex: none; max-inline-size: none; }
+.mb .mb-tier[aria-selected="true"] { border-color: var(--pt-color-border-default); background: var(--pt-color-bg-surface); color: var(--pt-color-text-primary); box-shadow: var(--pt-shadow-block); }
+@container pt-workspace (max-width: 450px) {
+  .mb .mb-subrow[data-proposal-q] .mb-kinds-scroll { inline-size: 100%; }
+  .mb .mb-subrow[data-proposal-q] .mb-kinds {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-radius: var(--pt-radius-lg);
+  }
+  .mb .mb-subrow[data-proposal-q] .mb-kinds .mb-tier { justify-content: center; padding-inline: var(--pt-space-1); }
+}
+@container pt-workspace (max-width: 767px) { .mb[data-live] .mb-subrow { padding-inline-end: var(--pt-space-1); } }
+/* One flat main row: no rule before Settings (L's trip-parts group). */
+.mb .jb-tab[id$="-trip"] { margin-inline-start: 0; }
+.mb .jb-tab[id$="-trip"]::before { display: none; }
+
+/* Add / edit panels (designer 2026-11-28: "where is the Add?"): a column that never runs past the bottom of the
+   window — title and search pinned on top, the results the only part that scrolls, the footer (the picked item and
+   the primary action) always visible. The cap holds even before the page's own height measurement catches up
+   (inside the lab's frame, while a sub-row appears, or on a short window). Inline panels (narrow windows) pin
+   their footer to the window bottom. */
+.mb .lb-panel[data-mode="panel"] {
+  max-block-size: calc(100dvh - var(--jb-top, 0px) - var(--jb-head, 0px));
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.mb .lb-panel[data-mode="panel"] > .lb-panel-head, .mb .lb-panel[data-mode="panel"] > .lb-panel-foot { flex: none; }
+.mb .lb-panel[data-mode="panel"] > .lb-panel-body { overflow: auto; }
+.mb .lb-panel[data-mode="panel"] .lb-search { position: sticky; inset-block-start: calc(var(--pt-space-3) * -1); z-index: 1; margin-block: calc(var(--pt-space-3) * -1) 0; padding-block: var(--pt-space-3); background: var(--pt-color-bg-surface); }
+.mb .lb-panel[data-mode="inline"] .lb-panel-foot { position: sticky; inset-block-end: 0; z-index: 1; box-shadow: var(--pt-shadow-sticky); }
+
+
+/* Critic r2 polish ─────────────────────────────────────────────────────────────────────────────────────────────
+   Photo or nothing: a row without a photo keeps an empty slot of the photo's width (no grey box, no second icon),
+   so every name — places, meals, flights, notes — starts in one column; the node then sits level with the name. */
+.mb .mt-media[data-empty] { aspect-ratio: auto; block-size: 0; background: none; }
+.mb .mt-item:has(.mt-media[data-empty]) .mt-node { margin-block-start: calc(var(--mt-row-pad) - var(--pt-space-1)); }
+/* One wrap rule for the line under a name: up to two lines, the full text on hover; the supplier on its own line. */
+.mb .mt-meta:not(.mt-meta-rating) > span, .mb .mt-sub {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; white-space: normal; text-overflow: clip;
+}
+.mb .mt-supplier { margin: 0; color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); line-height: var(--pt-type-label-line); }
+/* The day's photo never takes the first screen: a wide band, capped to a share of the window, so the first item shows. */
+.mb .mt-region[data-photo] .mt-region-photo { aspect-ratio: 7 / 2; max-block-size: 30vh; }
+@container jb-main (max-width: 720px) { .mb .mt-region[data-photo] .mt-region-photo { aspect-ratio: 5 / 2; } }
+@container jb-main (max-width: 520px) { .mb .mt-region[data-photo] .mt-region-photo { aspect-ratio: 16 / 10; max-block-size: 28vh; } }
+/* A row that just got focus (after an add or an edit) scrolls fully clear of the sticky tabs. */
+.mb .mt-item { scroll-margin-block: calc(var(--jb-head, 0px) + var(--pt-space-4)) var(--pt-space-6); }
+/* The add-type row (designer 2026-11-28): round icons only; each is named by its tooltip and accessible name. */
+.mb .lb-add-row { column-gap: var(--pt-space-3); }
+
+/* "Day 01" in one voice (designer 2026-11-28): "Day" is set like the figure — the same size, weight, tracking and
+   teal — stacked over it, tight. The rail widens to hold the word ("Day" is ~1.85 figures wide), so the nodes and
+   the axis stay centred under the label at every width. */
+.mb .mt-day, .mb-loading .mt-day { --mt-num-day: var(--mt-num-size); --mt-num-day-block: var(--mt-num-size); }
+.mb .mt-num-day, .mb .mt-num-figure {
+  display: block; block-size: auto; margin: 0; font-family: var(--pt-type-record-title-family); font-size: var(--mt-num-size);
+  font-weight: var(--pt-type-record-title-weight); letter-spacing: var(--pt-type-record-title-tracking); line-height: 1;
+}
+.mb .mt-trip { --mt-rail: calc(var(--pt-type-record-title-size) * 4.9); }
+@container jb-main (max-width: 720px) {
+  .mb .mt-trip { --mt-rail: calc(var(--pt-type-record-title-size) * 4); }
+}
+@container jb-main (max-width: 520px) {
+  .mb .mt-trip { --mt-rail: calc(var(--pt-type-record-title-size) * 2.9); }
+  .mb .mt-num, .mb .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 1.5); }
+}
+
+/* "Day 01" smaller (designer 2026-11-28: "now it looking too big"): the pair keeps one voice — same size, weight
+   and teal for word and figure — at a size that still leads the day without towering over the title. */
+.mb .mt-num, .mb .mt-day, .mb-loading .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 1.9); }
+.mb .mt-trip { --mt-rail: calc(var(--pt-type-record-title-size) * 3.7); }
+@container jb-main (max-width: 720px) {
+  .mb .mt-num, .mb .mt-day, .mb-loading .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 1.45); }
+  .mb .mt-trip { --mt-rail: calc(var(--pt-type-record-title-size) * 2.9); }
+}
+@container jb-main (max-width: 520px) {
+  .mb .mt-num, .mb .mt-day, .mb-loading .mt-day { --mt-num-size: calc(var(--pt-type-record-title-size) * 1.25); }
+  .mb .mt-trip { --mt-rail: calc(var(--pt-type-record-title-size) * 2.5); }
+}
+
+/* Bigger row photos (designer 2026-11-28): places, activities and every other row with a photo show a 4:3 landscape
+   picture (120 × 90 on a wide column), one radius. Rows without a photo keep the empty column, so every title starts
+   on the same line; the node stays level with the picture's middle. */
+.mb .mt-trip { --mt-thumb: 7.5rem; --mt-thumb-h: calc(var(--mt-thumb) * 3 / 4); }
+.mb .mt-media:not([data-empty]) { aspect-ratio: 4 / 3; border-radius: var(--pt-radius-md); }
+.mb .mt-node, .mb-loading .mt-sk-node { margin-block-start: calc(var(--mt-row-pad) + (var(--mt-thumb-h) - var(--mt-node)) / 2); }
+.mb .mt-item:not(:has(.mt-media)) .mt-node, .mb .mt-item:has(.mt-media[data-empty]) .mt-node { margin-block-start: calc(var(--mt-row-pad) - var(--pt-space-1)); }
+@container jb-main (max-width: 720px) { .mb .mt-trip { --mt-thumb: 6rem; } }
+@container jb-main (max-width: 520px) { .mb .mt-trip { --mt-thumb: 5.5rem; } }
+
+/* ── Stay facts (designer 2026-11-28): the picked hotel big, Contact hotel, the proposal's Requirement ── */
+.ms-details { gap: var(--pt-space-5); }
+.ms-hero { display: grid; gap: var(--pt-space-3); }
+.ms-hero-photo {
+  display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-subtle); color: var(--pt-color-text-muted);
+}
+.ms-hero-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.ms-hero-text { display: grid; gap: var(--pt-space-1); justify-items: start; min-inline-size: 0; }
+.ms-hero-area { color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.ms-hero-name {
+  margin: 0; max-inline-size: 100%; color: var(--pt-color-text-primary); overflow-wrap: anywhere;
+  font-family: var(--pt-type-section-title-family); font-size: var(--pt-type-section-title-size); font-weight: var(--pt-type-section-title-weight); line-height: 1.25;
+}
+.ms-hero-new { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); }
+.ms-hero-facts { display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-3); margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-meta-size); }
+.ms-hero-facts > span { display: inline-flex; gap: var(--pt-space-1); align-items: center; }
+.ms-hero-facts svg { color: var(--pt-color-text-muted); }
+.ms-hero-actions { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); align-items: center; }
+/* Requirement: one quiet list, muted labels in a narrow column, no boxes. */
+.ms-req { display: grid; gap: var(--pt-space-2); }
+.ms-req-title {
+  display: flex; flex-wrap: wrap; gap: var(--pt-space-1) var(--pt-space-2); align-items: baseline; margin: 0;
+  color: var(--pt-color-text-primary); font-family: var(--pt-type-body-family); font-size: var(--pt-type-body-size); font-weight: var(--pt-type-label-weight);
+}
+.ms-req-hint { color: var(--pt-color-text-muted); font-size: var(--pt-type-meta-size); font-weight: var(--pt-type-body-weight); }
+.ms-req-list { display: grid; gap: var(--pt-space-1-5); margin: 0; }
+.ms-req-line { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--pt-space-3); font-size: var(--pt-type-body-sm-size); line-height: 1.45; }
+.ms-req-line dt { color: var(--pt-color-text-muted); }
+.ms-req-line dd { margin: 0; color: var(--pt-color-text-primary); overflow-wrap: anywhere; }
+.ms-req-more { display: block; color: var(--pt-color-text-secondary); }
+.ms-rule { margin: 0; border: 0; border-block-start: 1px solid var(--pt-color-border-subtle); }
+/* Detail view (designer 2026-11-28): a row opens read-only in the panel; the row says so with the pointer only. */
+.mb .mt-row[data-viewable] { cursor: pointer; }
+.mb .mt-row[data-viewable][data-editing] { cursor: auto; }
+.mb-detail-desc { margin: 0; color: var(--pt-color-text-secondary); font-size: var(--pt-type-body-size); line-height: 1.5; }
+.mb-detail .ms-hero-name { font-size: var(--pt-type-section-title-size); }
+/* Add manually (designer 2026-11-28): the secondary action sits bottom-left of every pinned panel footer, the primary bottom-right. */
+.mb .lb-panel-foot .lb-panel-actions { justify-content: space-between; }
+.ms-stay-modal-picker .ls-search { position: static; margin: 0; padding: 0; }
+.worksheet-hotel-picker.ms-stay-modal-picker .ls-area { display: block; }
+.ms-stay-modal-footer { inline-size: 100%; flex-wrap: wrap; }
+.ms-stay-picker-actions { display: flex; flex-wrap: wrap; gap: var(--pt-space-2); }
+.ms-stay-modal-details .ms-details[data-route-stay] { gap: var(--pt-space-3); }
+.ms-stay-modal-details .ms-hero {
+  grid-template-columns: var(--pt-space-14) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--pt-space-2) var(--pt-space-3);
+}
+.ms-stay-modal-details .ms-hero-photo {
+  inline-size: 100%;
+  block-size: var(--pt-space-14);
+  border-radius: var(--pt-radius-sm);
+}
+.ms-stay-modal-details .ls-route-dates .ls-row { margin-block-end: 0; }
+.ms-stay-modal-rooms { min-inline-size: 0; outline: none; }
+.ms-stay-modal-picker[data-practical-stay] .ls-card {
+  align-items: center;
+  min-block-size: calc(var(--pt-space-14) + var(--pt-space-3));
+}
+.ms-stay-modal-picker[data-practical-stay] .ls-area {
+  padding: 0;
+  background: transparent;
+  color: var(--pt-color-text-muted);
+}
+.ms-stay-modal-details [data-practical-stay] .ls-route-dates .ls-row,
+.ms-practical-stay-schedule-step .ls-route-dates .ls-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 14rem));
+}
+.ms-practical-stay-schedule,
+.ms-practical-stay-schedule-step {
+  display: grid;
+  gap: var(--pt-space-3);
+}
+.ms-practical-stay-schedule-collapsed { display: none; }
+.ms-practical-stay-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 16rem));
+  gap: var(--pt-space-3);
+}
+.ms-practical-stay-quote,
+.ms-practical-stay-room {
+  display: grid;
+  align-content: start;
+  gap: var(--pt-space-1);
+  min-inline-size: 0;
+}
+.ms-practical-stay-quote { max-inline-size: 14rem; }
+.ms-practical-stay-room-control {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: var(--pt-space-1);
+  min-inline-size: 0;
+  max-inline-size: calc(32rem + var(--pt-space-3));
+}
+.ms-practical-room-assignments {
+  justify-self: stretch;
+  min-inline-size: 0;
+  margin-block-start: var(--pt-space-1);
+}
+.ms-practical-stay-rates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pt-space-2);
+}
+.ms-practical-stay-total {
+  display: grid;
+  gap: var(--pt-space-1);
+  color: var(--pt-color-text-primary);
+  font-size: var(--pt-type-label-size);
+}
+@media (max-width: 47.99rem) and (max-height: 46rem) {
+  .ms-practical-stay-schedule { display: none; }
+  .ms-practical-stay-schedule-collapsed {
+    display: grid;
+    justify-items: start;
+    gap: var(--pt-space-1);
+    border-block: 1px solid var(--pt-color-border-subtle);
+    padding-block: var(--pt-space-2);
+    color: var(--pt-color-text-secondary);
+    font-size: var(--pt-type-body-sm-size);
+  }
+}
+@media (min-width: 48rem) {
+  .ms-stay-modal-picker[data-practical-stay] .ls-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .ms-stay-modal-details .ms-hero { grid-template-columns: var(--pt-space-14) minmax(0, 1fr); }
+  .ms-stay-modal-details .ms-hero-actions { grid-column: 1 / -1; }
+  .ms-stay-modal-details .ls-route-dates .ls-row { grid-template-columns: minmax(0, 1fr); }
+}
+#mb-detail-title:focus { outline: none; }
+.mt-stay-room-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pt-space-2);
+}

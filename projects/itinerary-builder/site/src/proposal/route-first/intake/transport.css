@@ -1,0 +1,123 @@
+.proposal-transport {
+  display: grid;
+  gap: var(--pt-space-2);
+  max-inline-size: 30rem;
+}
+
+.proposal-transport-row,
+.proposal-transport-picker {
+  align-items: end;
+  justify-content: start;
+  gap: var(--pt-space-3);
+  min-inline-size: 0;
+}
+
+.proposal-transport-row {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(7rem, 7.5rem) auto;
+}
+
+.proposal-transport-picker {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.proposal-transport-picker > :first-child {
+  inline-size: min(100%, 14rem);
+}
+
+.proposal-transport-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  scroll-margin-block-end: calc(var(--pt-space-14) * 2);
+}
+
+.proposal-transport-footer[data-empty] {
+  position: absolute;
+}
+
+.proposal-transport-shortfall {
+  margin: 0;
+  color: var(--pt-color-status-warning-text);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-body-line);
+}
+
+.proposal-transport-shortfall:empty {
+  position: absolute;
+}
+
+.proposal-vehicle-photo-trigger {
+  justify-content: space-between;
+  font-weight: var(--pt-type-body-weight);
+}
+
+.proposal-vehicle-photo-options {
+  display: grid;
+  gap: var(--pt-space-1);
+}
+
+.proposal-vehicle-photo-option {
+  justify-content: start;
+  min-block-size: var(--pt-space-12);
+  padding-inline: var(--pt-space-2);
+  text-align: start;
+}
+
+.proposal-vehicle-photo-option[aria-pressed="true"] {
+  background: var(--pt-color-bg-muted);
+}
+
+.proposal-vehicle-photo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-2);
+}
+
+.proposal-vehicle-photo-thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--pt-space-12);
+  block-size: var(--pt-space-8);
+  overflow: hidden;
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-muted);
+}
+
+.proposal-vehicle-photo-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.proposal-vehicle-photo-label {
+  display: grid;
+  gap: var(--pt-space-0-5);
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.proposal-vehicle-photo-label small {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-meta-size);
+  font-weight: var(--pt-type-body-weight);
+}
+
+@container proposal-fields (max-width: 24rem) {
+  .proposal-transport-row,
+  .proposal-transport-picker {
+    gap: var(--pt-space-2);
+  }
+
+  .proposal-transport-row {
+    grid-template-columns: minmax(0, 7.5rem) auto minmax(0, 1fr);
+  }
+
+  .proposal-transport-row > :first-child {
+    grid-column: 1 / -1;
+    max-inline-size: 14rem;
+  }
+}

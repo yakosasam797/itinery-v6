@@ -1,0 +1,32 @@
+/* PriorityDot — 8px dot inside a 14px hit box (tooltip trigger). */
+.pt-priority-dot {
+  display: inline-grid;
+  width: var(--pt-size-icon-sm);
+  height: var(--pt-size-icon-sm);
+  flex: none;
+  place-items: center;
+}
+
+.pt-priority-dot::before {
+  content: "";
+  width: 8px; /* geometric detail */
+  height: 8px;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-tone-channel-text);
+}
+
+.pt-priority-dot[data-priority="urgent"]::before { background: var(--pt-color-status-danger-text); }
+.pt-priority-dot[data-priority="high"]::before { background: var(--pt-color-status-warning-text); }
+.pt-priority-dot[data-priority="low"]::before {
+  border: 1px solid var(--pt-color-text-muted);
+  background: transparent;
+}
+
+.pt-priority-dot:focus-visible { outline: none; }
+
+/* Card vocabulary is solid and named; default dot semantics stay unchanged. */
+.pt-priority-dot[data-appearance="card"] { width: var(--pt-size-kanban-priority-dot); height: var(--pt-size-kanban-header-icon); }
+.pt-priority-dot[data-appearance="card"]::before { width: var(--pt-size-kanban-priority-dot); height: var(--pt-size-kanban-priority-dot); border: 0; background: var(--pt-color-kanban-priority-medium); }
+.pt-priority-dot[data-appearance="card"][data-priority="low"]::before { background: var(--pt-color-kanban-priority-low); }
+.pt-priority-dot[data-appearance="card"][data-priority="high"]::before { background: var(--pt-color-kanban-priority-high); }
+.pt-priority-dot[data-appearance="card"][data-priority="urgent"]::before { background: var(--pt-color-kanban-priority-urgent); }

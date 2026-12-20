@@ -1,0 +1,35 @@
+.pk-day-title > button,
+.pk-day-title > input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.pk-day-title > button {
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+.pk-day-title > button:hover:enabled {
+  border-color: var(--pt-color-border-strong);
+  background: var(--pt-color-bg-surface);
+}
+.pk-day-title > button:disabled {
+  cursor: default;
+}
+.pk-day-title > input {
+  border-color: var(--pt-color-action-primary);
+  background: var(--pt-color-bg-surface);
+}
+.pk-day-title > input:focus-visible {
+  outline: 2px solid var(--pt-color-action-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,18 @@
+.proposal-requirements .proposal-v5-section {
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  column-gap: var(--pt-space-6);
+}
+
+.proposal-requirements-help {
+  margin-block-start: var(--pt-space-2);
+}
+
+.proposal-requirements-transport-help {
+  margin-block-end: var(--pt-space-3);
+}
+
+@media (max-width: 48rem) {
+  .proposal-requirements .proposal-v5-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

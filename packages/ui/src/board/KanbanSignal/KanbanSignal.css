@@ -1,0 +1,18 @@
+/* KanbanSignal — a StatusChip sm without a dot; only the tooltip-trigger focus ring is suppressed (tabIndex -1). */
+.pt-kanban-signal {
+  flex: none;
+}
+
+.pt-kanban-signal:focus-visible {
+  outline: none;
+}
+
+.pt-kanban-signal--card { display: inline-flex; height: var(--pt-size-kanban-capsule); align-items: center; padding: 0 var(--pt-space-1); border: 1px solid var(--pt-color-tone-neutral-border); border-radius: var(--pt-radius-kanban-due); background: var(--pt-color-tone-neutral-bg); color: var(--pt-color-tone-neutral-text); font: var(--pt-type-body-weight) var(--pt-type-kanban-capsule-size) / var(--pt-type-kanban-capsule-line) var(--pt-type-kanban-card-family); white-space: nowrap; }
+.pt-kanban-signal--card[data-kind="due"][data-tone="warning"] { background: var(--pt-color-kanban-due-bg); border-color: var(--pt-color-kanban-due-border); color: var(--pt-color-kanban-due-text); }
+.pt-kanban-signal--card[data-overdue] { background: var(--pt-color-kanban-overdue-bg); border-color: var(--pt-color-kanban-overdue-bg); color: var(--pt-color-kanban-overdue-text); }
+.pt-kanban-signal--card[data-kind="flag"][data-tone="danger"],
+.pt-kanban-signal--card[data-kind="age"][data-tone="danger"] { background: var(--pt-color-status-danger-bg); border-color: var(--pt-color-status-danger-border); color: var(--pt-color-status-danger-text); }
+.pt-kanban-signal--card[data-kind="flag"][data-tone="warning"],
+.pt-kanban-signal--card[data-kind="age"][data-tone="warning"] { background: var(--pt-color-status-warning-bg); border-color: var(--pt-color-status-warning-border); color: var(--pt-color-status-warning-text); }
+.pt-kanban-signal--card[data-tone="success"] { background: var(--pt-color-status-success-bg); border-color: var(--pt-color-status-success-border); color: var(--pt-color-status-success-text); }
+.pt-kanban-signal--card[data-tone="info"] { background: var(--pt-color-status-info-bg); border-color: var(--pt-color-status-info-border); color: var(--pt-color-status-info-text); }

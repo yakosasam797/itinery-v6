@@ -1,0 +1,293 @@
+/* EventRow: [time 64] [kind tile 28] [title + meta] [status · amount · owner] [actions].
+   The title button/link stretches over the whole row (::after) so the row is one target while
+   trailing actions stay clickable above it. Tone comes from data-tone (kind, or danger/done). */
+.pt-event-row {
+  --pt-event-bg: var(--pt-color-tone-neutral-bg);
+  --pt-event-fg: var(--pt-color-tone-neutral-text);
+  --pt-event-line: var(--pt-color-tone-neutral-border);
+  position: relative;
+  min-width: 0;
+  color: var(--pt-color-text-primary);
+  container: pt-event-row / inline-size;
+}
+
+.pt-event-row__grid {
+  display: grid;
+  min-width: 0;
+  min-height: var(--pt-size-table-row);
+  grid-template-columns: calc(var(--pt-space-14) + var(--pt-space-4)) var(--pt-space-7) minmax(0, 1fr) auto auto;
+  grid-template-areas: "time tile main end actions";
+  align-items: center;
+  column-gap: var(--pt-space-3);
+  row-gap: var(--pt-space-1-5);
+  padding: var(--pt-space-2-5) var(--pt-space-4);
+}
+
+.pt-event-row[data-tone="work"] {
+  --pt-event-bg: var(--pt-color-tone-work-bg);
+  --pt-event-fg: var(--pt-color-tone-work-text);
+  --pt-event-line: var(--pt-color-tone-work-border);
+}
+
+.pt-event-row[data-tone="channel"] {
+  --pt-event-bg: var(--pt-color-tone-channel-bg);
+  --pt-event-fg: var(--pt-color-tone-channel-text);
+  --pt-event-line: var(--pt-color-tone-channel-border);
+}
+
+.pt-event-row[data-tone="person"] {
+  --pt-event-bg: var(--pt-color-tone-person-bg);
+  --pt-event-fg: var(--pt-color-tone-person-text);
+  --pt-event-line: var(--pt-color-tone-person-border);
+}
+
+.pt-event-row[data-tone="warm"] {
+  --pt-event-bg: var(--pt-color-tone-warm-bg);
+  --pt-event-fg: var(--pt-color-tone-warm-text);
+  --pt-event-line: var(--pt-color-tone-warm-border);
+}
+
+.pt-event-row[data-tone="danger"] {
+  --pt-event-bg: var(--pt-color-status-danger-bg);
+  --pt-event-fg: var(--pt-color-status-danger-text);
+  --pt-event-line: var(--pt-color-status-danger-border);
+}
+
+.pt-event-row[data-tone="done"] {
+  --pt-event-bg: var(--pt-color-bg-subtle);
+  --pt-event-fg: var(--pt-color-text-muted);
+  --pt-event-line: var(--pt-color-border-subtle);
+}
+
+.pt-event-row[data-interactive="true"] {
+  cursor: pointer;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-event-row[data-interactive="true"]:hover {
+  background: var(--pt-color-bg-subtle);
+}
+
+/* Time column */
+.pt-event-row__time {
+  display: grid;
+  min-width: 0;
+  grid-area: time;
+  gap: var(--pt-space-0-5);
+  align-self: center;
+}
+
+.pt-event-row__time-main,
+.pt-event-row__time-sub {
+  overflow: hidden;
+  font-family: var(--pt-type-label-family);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-event-row__time-main {
+  color: var(--pt-color-text-secondary);
+  font-size: var(--pt-type-caption-size);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.pt-event-row__time-sub {
+  color: var(--pt-color-text-muted);
+  font-size: var(--pt-type-micro-size);
+}
+
+.pt-event-row__time [data-mono="true"],
+.pt-event-row__time-main[data-mono="true"],
+.pt-event-row__time-sub[data-mono="true"] {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-ref-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--pt-type-mono-weight);
+}
+
+.pt-event-row__time-main[data-mono="true"] {
+  color: var(--pt-color-text-primary);
+  white-space: normal;
+}
+
+.pt-event-row[data-tone="danger"] .pt-event-row__time-sub {
+  color: var(--pt-color-status-danger-text);
+  font-weight: var(--pt-type-label-weight);
+}
+
+/* Kind tile */
+.pt-event-row__tile {
+  display: inline-flex;
+  width: var(--pt-space-7);
+  height: var(--pt-space-7);
+  grid-area: tile;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--pt-event-line);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-event-bg);
+  color: var(--pt-event-fg);
+}
+
+.pt-event-row[data-state="tentative"] .pt-event-row__tile {
+  border-style: dashed;
+  border-color: var(--pt-event-fg);
+  background: var(--pt-color-bg-surface);
+}
+
+/* Title + meta */
+.pt-event-row__main {
+  display: grid;
+  min-width: 0;
+  grid-area: main;
+  gap: var(--pt-space-0-5);
+}
+
+.pt-event-row__title {
+  display: flex;
+  min-width: 0;
+}
+
+.pt-event-row__open,
+.pt-event-row__title-text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-primary);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-event-row__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+}
+
+/* The row-sized hit area. */
+.pt-event-row__open::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+}
+
+.pt-event-row__open:focus-visible {
+  outline: none;
+}
+
+.pt-event-row__open:focus-visible::after {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: -2px;
+}
+
+.pt-event-row[data-state="cancelled"] :is(.pt-event-row__open, .pt-event-row__title-text) {
+  color: var(--pt-color-text-muted);
+  text-decoration: line-through;
+}
+
+.pt-event-row[data-state="settled"] :is(.pt-event-row__open, .pt-event-row__title-text) {
+  color: var(--pt-color-text-secondary);
+}
+
+.pt-event-row__meta {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--pt-color-text-muted);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-meta-size);
+  line-height: var(--pt-type-label-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-event-row__code {
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-id-size);
+  letter-spacing: var(--pt-type-mono-tracking);
+}
+
+/* Trailing facts + actions */
+.pt-event-row__end {
+  display: inline-flex;
+  min-width: 0;
+  grid-area: end;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--pt-space-3);
+}
+
+.pt-event-row__amount {
+  white-space: nowrap;
+}
+
+.pt-event-row__actions {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  grid-area: actions;
+  align-items: center;
+  gap: var(--pt-space-1);
+}
+
+/* Narrow rows (phones, rails): status/amount drop under the title; owner hides. */
+@container pt-event-row (max-width: 520px) {
+  .pt-event-row__grid {
+    grid-template-columns: var(--pt-space-14) var(--pt-space-7) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "time tile main actions"
+      ". . end end";
+    align-items: start;
+    padding-inline: var(--pt-space-4) var(--pt-space-3);
+  }
+
+  .pt-event-row__time,
+  .pt-event-row__tile {
+    align-self: start;
+  }
+
+  .pt-event-row__time {
+    padding-top: var(--pt-space-1);
+  }
+
+  .pt-event-row__end {
+    justify-content: flex-start;
+    gap: var(--pt-space-2);
+  }
+
+  .pt-event-row__owner {
+    display: none;
+  }
+
+  .pt-event-row__time-sub {
+    white-space: normal;
+  }
+
+  .pt-event-row__meta {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .pt-event-row__open,
+  .pt-event-row__title-text {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-event-row[data-interactive="true"] {
+    transition: none;
+  }
+}

@@ -1,0 +1,95 @@
+/* QuantityField — experimental. Whole-number stepper: − / value / +. Semantic tokens only. */
+.pt-quantity-field__control {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: var(--pt-size-input);
+  align-items: center;
+  gap: var(--pt-space-1);
+  padding: 0 var(--pt-space-1);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-sm);
+  background: var(--pt-color-bg-surface);
+  color: var(--pt-color-text-primary);
+  transition:
+    border-color var(--pt-motion-fast) var(--pt-motion-ease),
+    box-shadow var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-quantity-field__control:hover {
+  border-color: var(--pt-color-border-strong);
+}
+
+.pt-quantity-field__control:focus-within {
+  border-color: var(--pt-color-focus);
+  box-shadow: 0 0 0 3px var(--pt-color-focus-soft);
+}
+
+.pt-quantity-field__control[data-invalid] {
+  border-color: var(--pt-color-status-danger-text);
+}
+
+.pt-quantity-field__control[data-disabled] {
+  background: var(--pt-color-bg-muted);
+  color: var(--pt-color-text-disabled);
+}
+
+.pt-quantity-field__input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--pt-type-mono-family);
+  font-size: var(--pt-type-mono-money-size);
+  font-weight: var(--pt-type-mono-money-weight);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pt-quantity-field__input:disabled {
+  cursor: not-allowed;
+}
+
+/* Inline: label + hint left, compact stepper right (picker rows). */
+.pt-quantity-field--inline {
+  display: grid;
+  grid-template-areas:
+    "label control"
+    "note control";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--pt-space-4);
+  row-gap: var(--pt-space-0-5);
+}
+
+.pt-quantity-field--inline > .pt-field__label {
+  grid-area: label;
+  align-self: end;
+}
+
+.pt-quantity-field--inline > .pt-field__hint,
+.pt-quantity-field--inline > .pt-field__error {
+  grid-area: note;
+  align-self: start;
+}
+
+.pt-quantity-field--inline > .pt-quantity-field__control {
+  grid-area: control;
+  width: calc(var(--pt-size-control-xs) * 4);
+}
+
+.pt-quantity-field__control--sm {
+  height: var(--pt-size-control-sm);
+  padding: 0 var(--pt-space-0-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-quantity-field__control {
+    transition: none;
+  }
+}

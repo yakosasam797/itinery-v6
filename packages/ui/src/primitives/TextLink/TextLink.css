@@ -1,0 +1,27 @@
+.pt-text-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pt-radius-xs);
+  background: none;
+  color: var(--pt-color-text-link);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+.pt-text-link:hover {
+  color: var(--pt-color-text-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pt-text-link:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+.pt-text-link__external {
+  margin-left: var(--pt-space-1);
+  vertical-align: -1px;
+}

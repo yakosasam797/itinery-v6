@@ -1,0 +1,103 @@
+/*
+  ListPageTemplate — measured from the vendor list prototype (01-vendors-list):
+  header (32px row) → 12 → tabs (44) → 0 → subTabs → 16 → toolbar (36) → 16 → table.
+  Assumes the AppShell content box: padding 16px var(--pt-page-pad) 0, flex column,
+  min-height 100% of the scrolling <main>.
+*/
+.pt-list-page {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.pt-list-page--undocked {
+  padding-bottom: var(--pt-space-8);
+}
+
+.pt-list-page__header,
+.pt-list-page__banner,
+.pt-list-page__tabs,
+.pt-list-page__sub-tabs,
+.pt-list-page__toolbar {
+  flex: none;
+  min-width: 0;
+}
+
+.pt-list-page__banner,
+.pt-list-page__tabs,
+.pt-list-page__sub-tabs--first {
+  margin-top: var(--pt-space-3);
+}
+
+/* Second tab row (categories) sits flush under the primary tabs: 0 gap. */
+
+.pt-list-page__toolbar,
+.pt-list-page__table {
+  margin-top: var(--pt-space-4);
+}
+
+/* The table spans the workspace edge to edge; DataTable (bleed) pads its first and
+   last cells with --pt-page-pad so content still aligns with the gutter. */
+.pt-list-page__table {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  margin-inline: calc(var(--pt-page-pad) * -1);
+}
+
+/* Anything that is not a table (EmptyState, a loading card) stays in the gutter. */
+.pt-list-page__table > :not(.pt-table) {
+  margin-inline: var(--pt-page-pad);
+}
+
+/* Bulk bar + footer: one sticky dock at the bottom of the workspace scroll area. */
+.pt-list-page__dock {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--pt-z-sticky);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin-inline: calc(var(--pt-page-pad) * -1);
+  background: var(--pt-color-bg-surface);
+}
+
+.pt-list-page__footer {
+  min-width: 0;
+}
+
+/* Fixed-height list layout (desktop): the page fills the workspace and the table is the
+   vertical scroller, so its header stays sticky and the dock stays pinned — matching the
+   prototype. On short or narrow workspaces it falls back to normal page scrolling. */
+.pt-shell__content:has(> .pt-list-page) {
+  height: 100%;
+}
+
+.pt-list-page {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.pt-list-page__table {
+  flex: 1 1 0;
+  min-height: 280px;
+}
+
+@container pt-workspace (max-width: 640px) {
+  .pt-shell__content:has(> .pt-list-page) { height: auto; }
+  .pt-list-page { flex: 1 0 auto; min-height: auto; }
+  .pt-list-page__table { flex: 1 0 auto; min-height: 0; }
+}
+
+@media (max-height: 560px) {
+  .pt-shell__content:has(> .pt-list-page) { height: auto; }
+  .pt-list-page, .pt-list-page__table { flex: 1 0 auto; min-height: auto; }
+}
+
+/* Opt-in natural page flow: pagination follows the rows, with one shell scroller. */
+.pt-shell__content:has(> .pt-list-page--page) { height: auto; }
+.pt-list-page--page { flex: 1 0 auto; min-height: auto; }
+.pt-list-page--page .pt-list-page__table { flex: 1 0 auto; min-height: 0; }
+.pt-list-page--page .pt-list-page__dock { position: static; }

@@ -1,0 +1,66 @@
+.pt-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  max-width: 100%;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: var(--pt-radius-pill);
+  font-family: var(--pt-type-status-family);
+  font-size: var(--pt-type-status-size);
+  font-weight: var(--pt-type-status-weight);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.pt-status-chip--md {
+  height: var(--pt-size-control-xs);
+  padding: 0 var(--pt-space-2-5);
+}
+
+.pt-status-chip--sm {
+  height: 22px; /* dense table cells; no control token at this height */
+  padding: 0 var(--pt-space-2);
+  gap: var(--pt-space-1);
+}
+
+.pt-status-chip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pt-status-chip__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--pt-radius-pill);
+  background: currentColor;
+}
+
+.pt-status-chip--success {
+  background: var(--pt-color-status-success-bg);
+  border-color: var(--pt-color-status-success-border);
+  color: var(--pt-color-status-success-text);
+}
+.pt-status-chip--warning {
+  background: var(--pt-color-status-warning-bg);
+  border-color: var(--pt-color-status-warning-border);
+  color: var(--pt-color-status-warning-text);
+}
+.pt-status-chip--danger {
+  background: var(--pt-color-status-danger-bg);
+  border-color: var(--pt-color-status-danger-border);
+  color: var(--pt-color-status-danger-text);
+}
+.pt-status-chip--info {
+  background: var(--pt-color-status-info-bg);
+  border-color: var(--pt-color-status-info-border);
+  color: var(--pt-color-status-info-text);
+}
+.pt-status-chip--neutral {
+  background: var(--pt-color-tone-neutral-bg);
+  border-color: var(--pt-color-tone-neutral-border);
+  color: var(--pt-color-tone-neutral-text);
+}

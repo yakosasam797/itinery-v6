@@ -1,0 +1,34 @@
+.pt-enum-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--pt-color-text-primary);
+  line-height: var(--pt-type-label-line);
+  white-space: nowrap;
+}
+
+.pt-enum-label--md {
+  gap: var(--pt-space-2);
+  font-family: var(--pt-type-body-family);
+  font-size: var(--pt-type-body-sm-size);
+  font-weight: var(--pt-type-body-strong-weight);
+}
+
+/* Compact form for table cells (prototype "services offered" column). */
+.pt-enum-label--sm {
+  gap: var(--pt-space-1-5);
+  font-family: var(--pt-type-label-family);
+  font-size: var(--pt-type-label-size);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.pt-enum-label__icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-enum-label__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

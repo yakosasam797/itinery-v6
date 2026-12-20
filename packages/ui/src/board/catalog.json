@@ -1,0 +1,332 @@
+[
+  {
+    "name": "KanbanBoard",
+    "kind": "pattern",
+    "purpose": "Reference-led workflow board: fixed260px lanes,48px uppercase headers with complete plain mono counts,16px lane gap and independent vertical lists. Ordinary lane bodies stay transparent; optional controlled Pinned is a pink saved projection of existing filtered records and preserves original workflow stages, counts and totals. Pointer/touch/keyboard/menu moves, canonical source IDs, async pending lock/refusal rollback, readOnly, money/forecast/WIP, quick add, collapsed empty stages, loading/empty and narrow snap/stage layouts remain supported. Host height controls the viewport; no fixed468px universal body. Current DS Public Sans is the owner-authorized font adaptation; dark is a semantic adaptation to the light reference.",
+    "useWhen": [
+      "Records move through a workflow of stages and people act by moving them: sales queries/pipeline, tasks, booking operations",
+      "A list page needs a Board view next to its DataTable List view (same filtered rows, BoardViewSwitch in the toolbar)",
+      "People may see the pipeline but not move records (no permission, closed period, shared or embedded view) \u2192 readOnly",
+      "A board inside a Panel, Sheet or demo (not the page workspace) \u2192 bleed={false}",
+      "Pin from existing card actions without a saved-lane header picker \u2192 showPinnedAdd={false}"
+    ],
+    "avoidWhen": [
+      "Status-only lists without a workflow (nobody moves records between stages) \u2192 DataTable with StatusBadge",
+      "Finding one record among many, bulk selection or pagination \u2192 DataTable (list-page recipe)",
+      "Dates and schedules (bookings by day, departures) \u2192 calendar views, not a board",
+      "Opening a card on its own page from the board \u2192 onSelect navigates to RecordPageTemplate, preserving the originating collection URL for Back"
+    ],
+    "props": "label; columns: KanbanColumn[] ({ id, label, tone?, probability?, wipLimit?, quickAdd? }); items: T[] (already filtered/sorted); getId; getColumn; getItemLabel; renderCard(item, { selected, overlay, columnId }) \u2192 <KanbanCard/>; onMove?(move: { id, from, to, beforeId, source: \"drag\"|\"keyboard\"|\"menu\" }) \u2192 boolean | void | Promise<boolean | void> (required unless readOnly); readOnly? (view-only: no drag, Move to, quick add or drop zones; cards still open); reorder? (true; false while a SortMenu sort is active); selectedId?; onSelect?; getValue? (\u20b9 totals); columnSummary?: \"count\"|\"total\"|\"forecast\"; columnMeta?; columnActions? \u2192 MenuItem[]; onColumnAdd?, onQuickAdd?(columnId, title); quickAddPlaceholder?; collapseEmpty?; dropZones?: { id, label, tone: \"success\"|\"danger\", icon, hint? }[]; loading?; empty? (<EmptyState/>); noun?: { one, other }; mobileLayout?: \"snap\"|\"stage\"; bleed? (true \u2014 edge to edge in a page workspace; use bleed={false} outside a page workspace, e.g. inside a Panel, Sheet or demo); currency?; pinnedIds?: readonly string[] (undefined hides saved lane, [] visible empty); onPinChange?: (sourceId,pinned)=>void; pinnedLabel? \"Pinned\"; showPinnedAdd?: boolean (true; false hides header picker only, preserving card Pin/Unpin and drag-to-pin)",
+    "example": "<KanbanBoard label=\"Tasks board\" columns={stages} items={tasks} getId={(task) => task.id} getColumn={(task) => task.stage} getItemLabel={(task) => task.title} pinnedIds={pins} onPinChange={savePin} onMove={moveTask} onSelect={openRecord} renderCard={(task) => <KanbanCard title={task.title} code={task.code} priority={task.priority} assignees={task.assignees} relatedRecord={task.related} signals={<KanbanSignal kind=\"due\" appearance=\"card\" date={task.due} today={today} />} updatedAt={task.updatedAt} today={today} />} empty={<EmptyState title=\"No tasks\" />} />",
+    "synonyms": [
+      "kanban",
+      "board",
+      "pipeline",
+      "stages",
+      "stage board",
+      "swimlane",
+      "deal board",
+      "task board",
+      "drag and drop",
+      "columns of cards",
+      "trello",
+      "workflow board",
+      "won lost",
+      "saved pinned cards",
+      "independent lane scroll",
+      "reference-led board"
+    ],
+    "related": [
+      "KanbanCard",
+      "StageLabel",
+      "KanbanSignal",
+      "RecordPageTemplate",
+      "BoardViewSwitch",
+      "ListPageTemplate",
+      "ListToolbar",
+      "DataTable"
+    ]
+  },
+  {
+    "name": "KanbanCard",
+    "kind": "component",
+    "purpose": "Standard reference-led card with natural content height: code/priority, one resting title line that expands fully in normal flow,24px deadline and structured related-record capsule, mono short age, rounded chip24 assignees with accessible overflow. Related contextLabel is separate from label and native href. Pointer preview follows50ms entry/300ms expansion/1500ms hold/300ms collapse; focus and touch retain full text, reduced motion is immediate. Rich/compact retain their supported anatomy. Inside Board canonical source IDs, Move/Open/Pin menus, keyboard dragging, async pending and readOnly remain meaningful. Current DS Public Sans is the owner-selected font adaptation. Optional priorityAppearance=pill adds the named20px Figma priority header; dot remains the default, and priority/motion/drag semantics are unchanged.",
+    "useWhen": [
+      "Rendering an item in KanbanBoard renderCard",
+      "A static card preview of a workflow item in a gallery or empty-state illustration",
+      "Labelled priority capsules matching the four-priority Queries reference \u2192 priorityAppearance=\"pill\""
+    ],
+    "avoidWhen": [
+      "Generic content cards or panels \u2192 Panel",
+      "Rows of a table \u2192 DataTable columns (EntityCell, MoneyCell)",
+      "Status on the card \u2192 KanbanSignal (time) or StatusBadge (fixed domain status), never coloured text"
+    ],
+    "props": "title: string; code?; priority?: \"urgent\"|\"high\"|\"medium\"|\"low\"; meta?: ReactNode; details?: ReactNode; signals?: ReactNode (\u2264 3); value?: ReactNode (<Money/>); person?: string | null; personLabel? (\"Owner\"); updatedAt? (instant); today? (civil \"YYYY-MM-DD\" or instant; pins the \"\u2026 ago\" text like KanbanSignal today; per card); assign?: { options, onAssign, label? }; menuItems?: MenuItem[]; density?: \"rich\"|\"standard\"|\"compact\"; openLabel?; selected?/onOpen? (standalone only); assignees?: readonly {name;src?}[]; relatedRecord?: {label;href?;contextLabel?} (separate mono suffix); formatTimestamp?: (value:string)=>string (absolute timestamp/date copy only; relative age and geometry unchanged, default DS formatter); priorityAppearance?: \"dot\"|\"pill\" (dot default; pill gives named uppercase 20px priority capsules)",
+    "example": "<KanbanCard title={task.title} code={task.code} priority={task.priority} signals={<KanbanSignal kind=\"due\" appearance=\"card\" date={task.due} today={today} />} relatedRecord={{label:query.title, href:query.href, contextLabel:\"Query\"}} assignees={task.assignees} updatedAt={task.updatedAt} today={today} />",
+    "synonyms": [
+      "kanban card",
+      "board card",
+      "deal card",
+      "task card",
+      "pipeline card",
+      "card"
+    ],
+    "related": [
+      "KanbanBoard",
+      "KanbanSignal",
+      "PriorityDot",
+      "Money",
+      "TierBadge",
+      "Avatar"
+    ]
+  },
+  {
+    "name": "KanbanSignal",
+    "kind": "component",
+    "purpose": "Named due/age/flag signal with complete accessible date/state. Default preserves StatusChip semantics and appearance; appearance=\"card\" is a24px rounded reference capsule with pale upcoming due and solid overdue. describeKanbanSignal keeps the same classification for tables and filters.",
+    "useWhen": [
+      "Deadlines or transient workflow flags on KanbanCard \u2192 use appearance=\"card\" for the owner reference anatomy",
+      "Time-in-stage or due information outside a card \u2192 keep default appearance; full dates remain accessible"
+    ],
+    "avoidWhen": [
+      "Fixed domain statuses (booking, payment, vendor\u2026) \u2192 StatusBadge",
+      "Configurable pipeline stage names \u2192 StageLabel",
+      "A plain date in a table \u2192 DateCell (tone=\"danger\" when overdue)"
+    ],
+    "props": "kind: \"due\" (date, label? \"Due\", today?, compact?) | \"age\" (since, today?, warnAfter? 7, dangerAfter? 14) | \"flag\" (tone, label, description?); appearance?: \"default\"|\"card\" (default); due formatDate?: (value:string,style:\"date\"|\"dayMonth\")=>string (absolute copy only; classification/overdue appearance unchanged)",
+    "example": "<KanbanSignal kind=\"due\" appearance=\"card\" date={task.dueDate} today={workspaceToday} />",
+    "synonyms": [
+      "follow up",
+      "due date",
+      "overdue",
+      "ageing",
+      "aging",
+      "time in stage",
+      "rotting",
+      "sla chip",
+      "signal",
+      "card deadline",
+      "solid overdue",
+      "rounded due capsule"
+    ],
+    "related": [
+      "KanbanCard",
+      "StatusChip",
+      "DateCell",
+      "describeKanbanSignal"
+    ]
+  },
+  {
+    "name": "describeKanbanSignal",
+    "kind": "foundation",
+    "purpose": "Pure helper behind KanbanSignal: { tone, text, full } for a due / age / flag signal, so tables, filters and previews classify follow-ups exactly like the board (e.g. overdue = tone \"danger\").",
+    "useWhen": [
+      "Filtering or sorting by overdue follow-ups",
+      "Showing a signal's text in a DataTable cell or DescriptionList"
+    ],
+    "avoidWhen": [
+      "Rendering the chip \u2192 KanbanSignal",
+      "Hand-written day arithmetic in pages \u2192 describeKanbanSignal"
+    ],
+    "props": "describeKanbanSignal(props: KanbanSignalProps): { tone: StatusTone; text: string; full: string }; due props accept optional formatDate for absolute copy without changing chronology",
+    "example": "const overdue = describeKanbanSignal({ kind: \"due\", date: q.followUp, label: \"Follow up\" }).tone === \"danger\";",
+    "synonyms": [
+      "overdue check",
+      "days until due",
+      "follow up status"
+    ],
+    "related": [
+      "KanbanSignal",
+      "filterRows"
+    ]
+  },
+  {
+    "name": "StageLabel",
+    "kind": "component",
+    "purpose": "8px tone dot + label for a workspace-configurable stage (New, Quoting, Options sent, Vouchers pending). md 13.5/600 for column headers; sm 12.5/500 for table cells and previews. Takes the board column ({ label, tone }).",
+    "useWhen": [
+      "Stage column in a DataTable list view of a board",
+      "Stage in a RecordPreviewPanel identity row, RecordHeader status or a Move to confirmation"
+    ],
+    "avoidWhen": [
+      "Fixed domain statuses \u2192 StatusBadge; configurable stages \u2192 StageLabel",
+      "Time or state warnings (overdue, awaiting confirm) \u2192 KanbanSignal"
+    ],
+    "props": "stage: { label: string; tone?: StatusTone }; size?: \"sm\"|\"md\" (md)",
+    "example": "<StageLabel stage={stages.find((s) => s.id === row.stage)!} size=\"sm\" />",
+    "synonyms": [
+      "stage",
+      "pipeline stage",
+      "stage label",
+      "column label",
+      "workflow step"
+    ],
+    "related": [
+      "KanbanBoard",
+      "StatusBadge",
+      "KanbanSignal"
+    ]
+  },
+  {
+    "name": "PriorityDot",
+    "kind": "component",
+    "purpose": "Accessible named priority marker. Default preserves8px urgent/high/medium/low vocabulary. Card appearance uses a solid10px marker and is selected by standard KanbanCard; name and tooltip always identify the level.",
+    "useWhen": [
+      "Priority on a KanbanCard (KanbanCard priority prop renders it)",
+      "Priority before a title in a compact list"
+    ],
+    "avoidWhen": [
+      "Priority as a table column or filter option \u2192 EnumLabel / IconTextCell with PRIORITY_LEVELS[p].icon + label (text, not colour only)",
+      "Status or stage \u2192 StatusBadge / StageLabel"
+    ],
+    "props": "priority: \"urgent\"|\"high\"|\"medium\"|\"low\"; appearance?: \"default\"|\"card\" (default)",
+    "example": "<PriorityDot priority=\"high\" appearance=\"card\" />",
+    "synonyms": [
+      "priority",
+      "urgency",
+      "priority dot",
+      "importance",
+      "card priority",
+      "solid priority dot"
+    ],
+    "related": [
+      "PRIORITY_LEVELS",
+      "KanbanCard"
+    ]
+  },
+  {
+    "name": "PRIORITY_LEVELS",
+    "kind": "domain",
+    "purpose": "Priority vocabulary: urgent \"Urgent\" (alert-circle), high \"High\" (arrow-up), medium \"Medium\" (minus), low \"Low\" (arrow-down), with a sort rank (0 = most urgent). PRIORITY_LEVEL_IDS lists them in order.",
+    "useWhen": [
+      "Priority FilterMenu options, SortMenu accessors, table cells and pickers"
+    ],
+    "avoidWhen": [
+      "Hand-written priority labels or colours \u2192 PRIORITY_LEVELS + PriorityDot"
+    ],
+    "props": "PRIORITY_LEVELS: Record<PriorityLevel, { label: string; icon: IconName; rank: number }>; PRIORITY_LEVEL_IDS: PriorityLevel[]",
+    "example": "{ id: \"priority\", label: \"Priority\", options: PRIORITY_LEVEL_IDS.map((p) => ({ value: p, label: PRIORITY_LEVELS[p].label, icon: PRIORITY_LEVELS[p].icon })) }",
+    "synonyms": [
+      "priority levels",
+      "urgency levels",
+      "priority options"
+    ],
+    "related": [
+      "PriorityDot",
+      "FilterMenu",
+      "sortRows"
+    ]
+  },
+  {
+    "name": "RecordPreviewPanel",
+    "kind": "pattern",
+    "purpose": "Supported compatibility record-preview drawer for existing consumers. New product record navigation uses a full-page RecordPageTemplate; the binding product surface rule reserves drawers for notifications. Preview a record from a collection without leaving it: a right-edge drawer (Sheet md 640px, scrim, focus trap, Escape/close; focus returns to the card or row that opened it) with the record title (h2), an identity row (IdChip reference, status/StageLabel, meta, \"Open full record\" link), RecordPreviewSection blocks (summary facts, customer, travellers, activity) and quick actions in the footer. Full width below 640px.",
+    "useWhen": [
+      "Maintaining an existing compatibility preview; new record navigation \u2192 use RecordPageTemplate"
+    ],
+    "avoidWhen": [
+      "Creating or editing a record \u2192 Sheet with a form (create-sheet recipe) or Modal (edit-modal)",
+      "The record's full detail with tabs \u2192 RecordPageTemplate (the drawer links to it)",
+      "Confirming one action \u2192 ConfirmDialog",
+      "New record views or deep previews \u2192 use RecordPageTemplate on a full page; drawers are reserved for notifications"
+    ],
+    "props": "open; onOpenChange; title: string; reference?; referenceLabel?; status?: ReactNode; meta?: ReactNode; onOpenRecord?: () => void; openRecordLabel? (\"Open full record\"); actions?: ReactNode (footer: secondary\u2026, primary last); size?: \"sm\"|\"md\" (md); children = <RecordPreviewSection title actions? flush?>",
+    "example": "<RecordPreviewPanel open={open != null} onOpenChange={(o) => !o && setOpenId(null)} title={q.title} reference={q.code} referenceLabel=\"Query reference\" status={<StageLabel stage={stage} size=\"sm\" />} onOpenRecord={() => navigate(`/queries/${q.id}`)} actions={<><Button leadingIcon=\"phone\">Log call</Button><Button variant=\"primary\" leadingIcon=\"send\">Build proposal</Button></>}><RecordPreviewSection title=\"Summary\" flush><ItemList items={facts} /></RecordPreviewSection></RecordPreviewPanel>",
+    "synonyms": [
+      "preview",
+      "record preview",
+      "peek",
+      "quick view",
+      "side panel",
+      "detail drawer",
+      "preview drawer",
+      "slide over preview",
+      "inspector"
+    ],
+    "related": [
+      "RecordPreviewSection",
+      "KanbanBoard",
+      "DataTable",
+      "Sheet",
+      "ItemList",
+      "ActivityTimeline",
+      "RecordPageTemplate"
+    ]
+  },
+  {
+    "name": "RecordPreviewSection",
+    "kind": "component",
+    "purpose": "Titled block (h3) inside RecordPreviewPanel with an optional trailing action; sections are separated by hairlines; flush lets ItemList / ActivityTimeline rows run edge to edge.",
+    "useWhen": [
+      "Grouping facts, people and activity inside a RecordPreviewPanel"
+    ],
+    "avoidWhen": [
+      "Sections on a record page \u2192 Panel",
+      "Form sections \u2192 FormSection",
+      "Composing new full record pages \u2192 use Panel within RecordPageTemplate"
+    ],
+    "props": "title: string; actions?: ReactNode; flush?: boolean; children",
+    "example": "<RecordPreviewSection title=\"Deal\" flush><ItemList items={signals} /></RecordPreviewSection>",
+    "synonyms": [
+      "preview section",
+      "drawer section"
+    ],
+    "related": [
+      "RecordPreviewPanel",
+      "ItemList",
+      "Panel"
+    ]
+  },
+  {
+    "name": "BoardViewSwitch",
+    "kind": "component",
+    "purpose": "Board | List SegmentedControl (toolbar by default; toolbar matches 36px search, icons board / list, named \"View\") for the ListToolbar actions slot: the same filtered, sorted records as a KanbanBoard or a DataTable.",
+    "useWhen": [
+      "A list page that offers both a board and a table of the same records"
+    ],
+    "avoidWhen": [
+      "Other view modes (Week | Month, Cost | Sell) \u2192 SegmentedControl",
+      "Page sections \u2192 TabBar"
+    ],
+    "props": "value: \"board\"|\"list\"; onValueChange; aria-label? (\"View\"); size?: \"sm\"|\"md\"|\"toolbar\" (toolbar default)",
+    "example": "<ListToolbar \u2026 actions={<BoardViewSwitch value={view} onValueChange={setView} />} />",
+    "synonyms": [
+      "board list toggle",
+      "view switch",
+      "view toggle",
+      "board view",
+      "list view"
+    ],
+    "related": [
+      "KanbanBoard",
+      "DataTable",
+      "ListToolbar",
+      "SegmentedControl"
+    ]
+  },
+  {
+    "name": "Board page",
+    "kind": "guideline",
+    "purpose": "Anatomy of a board page (golden page /queries, recipe board-page): AppShell breadcrumbs [Sales, Queries] \u203a ListPageTemplate(header = PageHeader(title + count, actions Import (brand) + New query (primary)), tabs = TabBar of record types with counts (each type has its own stage set), toolbar = ListToolbar(search, FilterMenu, SortMenu with \"Board order\", FilterChips, actions = Mine/All SegmentedControl + BoardViewSwitch), table = KanbanBoard (stage columns, count + \u20b9 totals, Won/Lost dropZones) or DataTable (StageLabel column, activeRowId)). Card click / Enter / row click navigates to the real RecordPageTemplate page; Back restores the originating filtered collection URL. Moves the workflow forbids return false with a toast; moves that need input (Lost reason) return a Promise resolved by a ConfirmDialog. View, type, scope and filters live in the collection URL. Optional controlled Pinned is saved metadata and never a workflow stage; filtered source identities/counts remain truthful.",
+    "useWhen": [
+      "Building a pipeline, task board or operations board screen"
+    ],
+    "avoidWhen": [
+      "A directory or register without stages \u2192 list-page recipe"
+    ],
+    "props": "",
+    "example": "See apps/reference/src/pages/queries/QueriesPage.tsx",
+    "synonyms": [
+      "board page",
+      "pipeline page",
+      "kanban page",
+      "queries page"
+    ],
+    "related": [
+      "KanbanBoard",
+      "RecordPageTemplate",
+      "BoardViewSwitch",
+      "ListPageTemplate"
+    ]
+  }
+]

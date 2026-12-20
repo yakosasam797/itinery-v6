@@ -1,0 +1,37 @@
+/* Four review compositions: instructions, wizard header, checklist rail, and segmented strip. */
+.pt-steps { display:flex; min-width:0; flex-direction:column; gap:var(--pt-space-5); margin:0; padding:0; list-style:none; }
+.pt-steps__step { position:relative; display:grid; grid-template-columns:var(--pt-size-control-xs) minmax(0,1fr); align-items:start; gap:var(--pt-space-3); }
+.pt-steps__number { display:grid; width:var(--pt-size-control-xs); height:var(--pt-size-control-xs); place-items:center; border:1px solid var(--pt-color-border-default); border-radius:var(--pt-radius-sm); background:var(--pt-color-bg-raised); color:var(--pt-color-text-secondary); font-family:var(--pt-type-mono-family); font-size:var(--pt-type-mono-ref-size); font-weight:var(--pt-type-label-weight); }
+.pt-steps__step[data-state="current"] .pt-steps__number { border-color:var(--pt-color-action-primary); background:var(--pt-color-action-primary); color:var(--pt-color-text-on-action); }
+.pt-steps__step[data-state="complete"] .pt-steps__number { border-color:var(--pt-color-border-work); background:var(--pt-color-action-primary-soft); color:var(--pt-color-action-primary-text); }
+.pt-steps__content { display:flex; min-width:0; flex-direction:column; gap:var(--pt-space-3); }
+.pt-steps__copy { display:grid; min-width:0; gap:var(--pt-space-1); padding-top:var(--pt-space-1); }
+.pt-steps__title { color:var(--pt-color-text-primary); font-family:var(--pt-type-body-family); font-size:var(--pt-type-body-sm-size); font-weight:var(--pt-type-body-strong-weight); line-height:var(--pt-type-label-line); }
+.pt-steps__description { color:var(--pt-color-text-secondary); font-family:var(--pt-type-body-family); font-size:var(--pt-type-caption-size); line-height:var(--pt-type-label-line); }
+.pt-steps__body { display:flex; min-width:0; flex-wrap:wrap; align-items:center; gap:var(--pt-space-2); }
+.pt-steps__body > .pt-file-dropzone { flex:1 1 100%; }
+.pt-steps-view { display:flex; min-width:0; flex-direction:column; gap:var(--pt-space-4); }
+.pt-steps-view__count { margin:0; color:var(--pt-color-text-secondary); font-family:var(--pt-type-body-family); font-size:var(--pt-type-meta-size); }
+/* Horizontal wizard header; the active step gets a separate full-width detail region. */
+.pt-steps--progress { flex-direction:row; gap:0; }
+.pt-steps--progress .pt-steps__step { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:var(--pt-space-2); padding-inline:var(--pt-space-2); }
+.pt-steps--progress .pt-steps__step:not(:last-child)::after { content:""; position:absolute; top:calc(var(--pt-size-control-xs) / 2); left:calc(50% + var(--pt-size-control-xs)); right:calc(-50% + var(--pt-size-control-xs)); height:1px; background:var(--pt-color-border-default); }
+.pt-steps-view__detail { padding:var(--pt-space-5); border-top:1px solid var(--pt-color-border-default); background:var(--pt-color-bg-raised); }
+.pt-steps-view__detail h3 { margin:0 0 var(--pt-space-2); font-size:var(--pt-type-body-size); font-weight:var(--pt-type-body-strong-weight); }
+.pt-steps-view__detail p { margin:0 0 var(--pt-space-3); color:var(--pt-color-text-secondary); font-size:var(--pt-type-body-sm-size); }
+/* A bounded checklist rail; only the active item expands with details and actions. */
+.pt-steps-view--cards { max-inline-size:var(--pt-size-rail); padding:var(--pt-space-4); border:1px solid var(--pt-color-border-default); border-radius:var(--pt-radius-md); background:var(--pt-color-bg-surface); }
+.pt-steps--cards { gap:0; }
+.pt-steps--cards .pt-steps__step { padding-block:var(--pt-space-3); border-bottom:1px solid var(--pt-color-border-subtle); }
+.pt-steps--cards .pt-steps__step:last-child { border-bottom:0; }
+/* A single control-height strip; labels remain in the accessibility tree at narrow widths. */
+.pt-steps--compact { flex-direction:row; align-items:center; gap:var(--pt-space-1); height:var(--pt-size-control-sm); padding:var(--pt-space-1); border:1px solid var(--pt-color-border-default); border-radius:var(--pt-radius-sm); background:var(--pt-color-bg-raised); }
+.pt-steps--compact .pt-steps__step { display:flex; align-items:center; flex:1; min-width:0; gap:var(--pt-space-1-5); height:100%; padding-inline:var(--pt-space-2); border-radius:var(--pt-radius-xs); }
+.pt-steps--compact .pt-steps__step[data-state="current"] { background:var(--pt-color-bg-surface); outline:1px solid var(--pt-color-border-default); }
+.pt-steps--compact .pt-steps__step .pt-steps__number { flex:none; width:auto; height:auto; border:0; background:transparent; color:var(--pt-color-text-secondary); }
+.pt-steps--compact .pt-steps__step[data-state="current"] .pt-steps__number { color:var(--pt-color-action-primary-text); }
+.pt-steps--compact .pt-steps__copy { padding:0; }
+.pt-steps--compact .pt-steps__title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--pt-type-caption-size); font-weight:var(--pt-type-body-weight); }
+.pt-steps--compact .pt-steps__step[data-state="current"] .pt-steps__title { font-weight:var(--pt-type-body-strong-weight); color:var(--pt-color-action-primary-text); }
+.pt-steps--compact .pt-steps__step[data-state="complete"] .pt-steps__title { font-weight:var(--pt-type-body-weight); color:var(--pt-color-text-muted); }
+@media (max-width:740px) { .pt-steps--compact .pt-steps__step:not([data-state="current"]) { flex:0 0 auto; } .pt-steps--compact .pt-steps__step:not([data-state="current"]) .pt-steps__content { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }

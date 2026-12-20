@@ -1,0 +1,18 @@
+.pt-icon-text {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+}
+
+.pt-icon-text__icon {
+  flex: none;
+  color: var(--pt-color-text-muted);
+}
+
+.pt-icon-text__label {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,491 @@
+/*
+  KanbanBoard — column/card anatomy with column totals and Won/Lost drop zones.
+  Owner-reference fixed-width lanes with 48px headers, independent vertical lists and board pan.
+  The authored 532/468px lane/list heights arise from the host viewport; component geometry stays responsive.
+
+  In ListPageTemplate's table region the board spans the workspace edge to edge like a DataTable: the
+  scroller pads with --pt-page-pad so the first column aligns with the page gutter.
+*/
+.pt-kanban {
+  container: pt-kanban / inline-size;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--pt-space-2);
+}
+
+/* The template keeps non-table children in the gutter; a bled board is a table-like region. */
+.pt-list-page__table > .pt-kanban--bleed {
+  margin-inline: 0;
+}
+
+.pt-kanban--empty {
+  justify-content: flex-start;
+}
+
+.pt-kanban--bleed.pt-kanban--empty {
+  padding-inline: var(--pt-page-pad, 0px);
+}
+
+/* ---------- scroller + columns ---------- */
+.pt-kanban__scroller {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  gap: var(--pt-space-kanban-column-gap);
+  padding-block: var(--pt-space-4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.pt-kanban--bleed .pt-kanban__scroller {
+  padding-inline: var(--pt-page-pad, 0px);
+  scroll-padding-inline: var(--pt-page-pad, 0px);
+}
+
+.pt-kanban__column {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 var(--pt-size-kanban-column);
+  width: var(--pt-size-kanban-column);
+  flex-direction: column;
+  border: 0;
+  padding-bottom: var(--pt-space-4);
+  overflow: hidden;
+  border-radius: var(--pt-radius-kanban-column);
+  background: transparent;
+}
+
+.pt-kanban__head {
+  position: sticky;
+  top: 0;
+  z-index: var(--pt-z-sticky);
+  display: flex;
+  height: var(--pt-size-kanban-header);
+  min-height: var(--pt-size-kanban-header);
+  flex: none;
+  border-bottom: 1px solid var(--pt-color-border-default);
+  border-radius: 0;
+  background: var(--pt-color-kanban-header);
+  font: var(--pt-type-kanban-header-weight) var(--pt-type-kanban-header-size) / var(--pt-type-kanban-header-line) var(--pt-type-kanban-header-family);
+  letter-spacing: var(--pt-type-kanban-header-tracking);
+  text-transform: uppercase;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-2-5) var(--pt-space-3);
+}
+
+.pt-kanban__title {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  align-items: center;
+  gap: var(--pt-space-2);
+  font: var(--pt-type-kanban-header-weight) var(--pt-type-kanban-header-size) / var(--pt-type-kanban-header-line) var(--pt-type-kanban-header-family);
+  letter-spacing: var(--pt-type-kanban-header-tracking);
+  text-transform: uppercase;
+}
+
+.pt-kanban__stage {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-2);
+  font: inherit;
+}
+
+.pt-kanban__stage-dot {
+  width: var(--pt-size-kanban-stage-dot);
+  height: var(--pt-size-kanban-stage-dot);
+  flex: none;
+  border-radius: var(--pt-radius-pill);
+  background: var(--pt-color-text-muted);
+}
+.pt-kanban__stage[data-tone="info"] .pt-kanban__stage-dot { background: var(--pt-color-kanban-stage-info); }
+.pt-kanban__stage[data-tone="warning"] .pt-kanban__stage-dot { background: var(--pt-color-kanban-stage-warning); }
+.pt-kanban__stage[data-tone="success"] .pt-kanban__stage-dot { background: var(--pt-color-status-success-text); }
+.pt-kanban__stage[data-tone="danger"] .pt-kanban__stage-dot { background: var(--pt-color-status-danger-text); }
+
+.pt-kanban__stage-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-kanban__pin-icon { color: var(--pt-color-kanban-pin); flex: none; }
+
+.pt-kanban__count {
+  flex: none;
+  color: var(--pt-color-text-muted);
+  font: var(--pt-type-kanban-count-weight) var(--pt-type-kanban-count-size) / var(--pt-type-kanban-count-line) var(--pt-type-kanban-count-family);
+  letter-spacing: var(--pt-type-kanban-count-tracking);
+}
+.pt-kanban__count[data-pinned] { font-weight: var(--pt-type-kanban-count-pinned-weight); }
+.pt-kanban__count[data-over] { color: var(--pt-color-status-danger-text); }
+
+.pt-kanban__total,
+.pt-kanban__meta {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--pt-space-1);
+  white-space: nowrap;
+}
+
+.pt-kanban__tools {
+  display: flex;
+  flex: none;
+  gap: var(--pt-space-0-5);
+  margin-left: auto;
+}
+
+.pt-kanban__forecast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--pt-space-1) var(--pt-space-3);
+  padding: 0 var(--pt-space-3) var(--pt-space-2);
+  border-bottom: 1px solid var(--pt-color-border-subtle);
+}
+
+.pt-kanban__forecast-meter {
+  min-width: 0;
+}
+
+.pt-kanban__forecast-meta {
+  grid-column: 1 / -1;
+  color: var(--pt-color-text-muted);
+  font: var(--pt-type-body-weight) var(--pt-type-caption-size) / var(--pt-type-label-line) var(--pt-type-body-family);
+  white-space: nowrap;
+}
+
+.pt-kanban__wip {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1-5);
+  margin: 0 var(--pt-space-3) var(--pt-space-1-5);
+  color: var(--pt-color-text-muted);
+  font: var(--pt-type-body-weight) var(--pt-type-caption-size) / var(--pt-type-label-line) var(--pt-type-body-family);
+}
+
+.pt-kanban__wip[data-over] {
+  color: var(--pt-color-status-warning-text);
+  font-weight: var(--pt-type-label-weight);
+}
+
+.pt-kanban__list {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--pt-space-kanban-card-gap);
+  padding: var(--pt-space-kanban-list-block) var(--pt-space-kanban-list-inline);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  transition: background-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-kanban__list[data-drop-target] {
+  background: var(--pt-color-tone-work-bg);
+}
+
+.pt-kanban__slot {
+  flex: none;
+  transform: var(--pt-kanban-drag-transform, none);
+  transition: var(--pt-kanban-drag-transition, none);
+  touch-action: manipulation;
+}
+
+/* Preserve the live pickup footprint, including a title midway through expansion. */
+.pt-kanban__slot[data-dragging] {
+  width: var(--pt-kanban-slot-width, auto);
+  height: var(--pt-kanban-slot-height, auto);
+}
+
+/* The place a dragged card left behind. */
+.pt-kanban__slot[data-dragging] .pt-kanban-card {
+  border-style: dashed;
+  border-color: var(--pt-color-border-strong);
+  background: var(--pt-color-bg-subtle);
+  box-shadow: none;
+}
+
+.pt-kanban__slot[data-dragging] .pt-kanban-card > * {
+  visibility: hidden;
+}
+
+.pt-kanban[data-dragging] .pt-kanban__slot {
+  cursor: grabbing;
+}
+
+.pt-kanban__overlay {
+  width: var(--pt-kanban-overlay-width, auto);
+  height: var(--pt-kanban-overlay-height, auto);
+  cursor: grabbing;
+}
+
+.pt-kanban__adder {
+  flex: none;
+}
+
+.pt-kanban__column-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--pt-space-1);
+  padding: var(--pt-space-6) var(--pt-space-3);
+  border: 1px dashed var(--pt-color-border-strong);
+  border-radius: var(--pt-radius-md);
+  color: var(--pt-color-text-muted);
+  font: var(--pt-type-label-weight) var(--pt-type-meta-size) / var(--pt-type-label-line) var(--pt-type-label-family);
+  text-align: center;
+}
+
+/* Read-only board: an empty column is not a drop target, so no dashed drop outline. */
+.pt-kanban[data-readonly] .pt-kanban__column-empty {
+  border-color: transparent;
+}
+
+.pt-kanban__column-empty-hint {
+  color: var(--pt-color-text-disabled);
+  font-weight: var(--pt-type-body-weight);
+  font-size: var(--pt-type-caption-size);
+}
+
+.pt-kanban__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-3);
+  border: 1px solid var(--pt-color-border-default);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+}
+
+/* ---------- collapsed (empty) column rail — still a drop target ---------- */
+.pt-kanban__column--collapsed {
+  flex: 0 0 var(--pt-size-control-lg);
+  max-width: none;
+  align-items: stretch;
+  padding: var(--pt-space-1);
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-kanban__column--collapsed[data-drop-target] {
+  border-style: dashed;
+  border-color: var(--pt-color-tone-work-border);
+  background: var(--pt-color-tone-work-bg);
+}
+
+.pt-kanban__expand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-2) 0;
+  border: 0;
+  border-radius: var(--pt-radius-md);
+  background: none;
+  color: var(--pt-color-text-secondary);
+  cursor: pointer;
+}
+
+.pt-kanban__expand:hover {
+  background: var(--pt-color-bg-raised-hover);
+  color: var(--pt-color-text-primary);
+}
+
+.pt-kanban__expand:focus-visible {
+  outline: 2px solid var(--pt-color-focus);
+  outline-offset: 2px;
+}
+
+.pt-kanban__vertical {
+  writing-mode: vertical-rl;
+}
+
+.pt-kanban__drop-hint {
+  margin-top: auto;
+  padding-bottom: var(--pt-space-2);
+  color: var(--pt-color-tone-work-text);
+  font: var(--pt-type-label-weight) var(--pt-type-micro-size) / 1 var(--pt-type-label-family);
+  text-align: center;
+}
+
+/* ---------- quick add ---------- */
+.pt-kanban__quick-add {
+  display: flex;
+  align-items: center;
+  gap: var(--pt-space-1);
+  padding: var(--pt-space-0-5) var(--pt-space-0-5) var(--pt-space-0-5) var(--pt-space-2-5);
+  border: 1px solid var(--pt-color-action-primary);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-color-bg-surface);
+  box-shadow: var(--pt-shadow-block);
+}
+
+.pt-kanban__quick-add-input {
+  min-width: 0;
+  height: var(--pt-size-control-xs);
+  flex: 1 1 auto;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--pt-color-text-primary);
+  font: var(--pt-type-body-weight) var(--pt-type-body-sm-size) / 1 var(--pt-type-body-family);
+}
+
+.pt-kanban__quick-add-input::placeholder {
+  color: var(--pt-color-text-disabled);
+}
+
+/* ---------- Won / Lost drop zones ---------- */
+.pt-kanban__zones {
+  display: grid;
+  flex: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--pt-space-3);
+}
+
+.pt-kanban--bleed .pt-kanban__zones {
+  padding-inline: var(--pt-page-pad, 0px);
+}
+
+.pt-kanban__zone {
+  display: flex;
+  min-width: 0;
+  min-height: var(--pt-size-control-lg);
+  align-items: center;
+  justify-content: center;
+  gap: var(--pt-space-2);
+  padding: var(--pt-space-2) var(--pt-space-4);
+  border: 1px dashed var(--pt-color-border-strong);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-color-bg-raised);
+  color: var(--pt-color-text-secondary);
+  font: var(--pt-type-label-weight) var(--pt-type-body-sm-size) / 1 var(--pt-type-label-family);
+  transition:
+    background-color var(--pt-motion-fast) var(--pt-motion-ease),
+    border-color var(--pt-motion-fast) var(--pt-motion-ease);
+}
+
+.pt-kanban__zone[data-tone="success"] { color: var(--pt-color-status-success-text); }
+.pt-kanban__zone[data-tone="danger"] { color: var(--pt-color-status-danger-text); }
+
+.pt-kanban__zone[data-tone="success"][data-dragging] {
+  border-color: var(--pt-color-status-success-border);
+  background: var(--pt-color-status-success-bg);
+}
+
+.pt-kanban__zone[data-tone="danger"][data-dragging] {
+  border-color: var(--pt-color-status-danger-border);
+  background: var(--pt-color-status-danger-bg);
+}
+
+.pt-kanban__zone[data-tone="success"][data-drop-target] {
+  border-style: solid;
+  border-color: var(--pt-color-status-success-text);
+  background: var(--pt-color-status-success-bg-hover);
+}
+
+.pt-kanban__zone[data-tone="danger"][data-drop-target] {
+  border-style: solid;
+  border-color: var(--pt-color-status-danger-text);
+  background: var(--pt-color-status-danger-bg-hover);
+}
+
+.pt-kanban__zone-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- narrow board: stage tabs + snap / single stage ---------- */
+.pt-kanban__stages {
+  display: none;
+}
+
+@container pt-kanban (max-width: 640px) {
+  .pt-kanban__stages {
+    display: block;
+  }
+
+  .pt-kanban--bleed .pt-kanban__stages {
+    padding-inline: var(--pt-page-pad, 0px);
+  }
+
+  .pt-kanban__scroller {
+    align-items: stretch;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+
+  /* Keyboard and pointer auto-scroll must not compete with resting column snapping. */
+  .pt-kanban[data-dragging] .pt-kanban__scroller {
+    scroll-snap-type: none;
+  }
+
+  .pt-kanban__column {
+    scroll-snap-align: start;
+  }
+
+  .pt-kanban__column--collapsed {
+    flex-basis: var(--pt-size-control-lg);
+  }
+
+  .pt-kanban[data-mobile="stage"] .pt-kanban__scroller {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+  }
+
+  .pt-kanban[data-mobile="stage"] .pt-kanban__column {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .pt-kanban[data-mobile="stage"] .pt-kanban__column:not([data-active]) {
+    display: none;
+  }
+
+  /* Won / Lost stay reachable while scrolling a long column. */
+  .pt-kanban__zones {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--pt-z-sticky);
+    padding-block: var(--pt-space-2);
+    border-top: 1px solid var(--pt-color-border-subtle);
+    background: var(--pt-color-bg-surface);
+    box-shadow: var(--pt-shadow-sticky);
+  }
+
+  .pt-kanban__zone {
+    padding-inline: var(--pt-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-kanban__slot,
+  .pt-kanban__column,
+  .pt-kanban__list,
+  .pt-kanban__zone {
+    transition: none;
+  }
+}
+
+/* Saved cards retain their workflow stage; this lane reflects pin metadata only. */
+.pt-kanban__column--pinned {
+  border-radius: var(--pt-radius-kanban-pinned);
+  background: var(--pt-color-kanban-pinned);
+}
+.pt-kanban__column--pinned .pt-kanban__head {
+  border-top: 1px solid var(--pt-color-border-default);
+  background: var(--pt-color-kanban-pinned);
+}
